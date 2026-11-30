@@ -39,6 +39,7 @@ export const RETENTION_JOB_NAMES = [
   'edr_detection_retention',
   'event_log_retention',
   'filesystem_cleanup_run_retention',
+  'filesystem_scan_retention',
   'flow_run_retention',
   'intent_outbox_retention',
   'ip_history_retention',
