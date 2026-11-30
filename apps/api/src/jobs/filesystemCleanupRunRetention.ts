@@ -33,6 +33,7 @@ import { extractRowCount } from '../db/rowCount';
 import { captureException } from '../services/sentry';
 import { getBullMQConnection } from '../services/redis';
 import { recordRetentionRun } from '../services/retentionMetrics';
+import { runFilesystemScanRetention } from './filesystemScanRetention';
 import { jobSchedule } from './scheduleRegistry';
 import { attachWorkerObservability } from './workerObservability';
 import {
@@ -197,7 +198,12 @@ export function createFilesystemCleanupRunRetentionWorker(): Worker<RetentionJob
     QUEUE_NAME,
     // No context wrapper here: each sweep opens one per batch so every batch
     // commits and releases its locks (see retentionBatch.ts).
-    async (job: Job<RetentionJobData>) => runFilesystemCleanupRunRetention(job.data ?? {}),
+    async (job: Job<RetentionJobData>) => {
+      const runs = await runFilesystemCleanupRunRetention(job.data ?? {});
+      // After the run sweeps, so a failure here cannot hold them up.
+      const scans = await runFilesystemScanRetention();
+      return { ...runs, scans };
+    },
     { connection: getBullMQConnection(), concurrency: 1 },
   );
 }
