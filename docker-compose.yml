@@ -1314,7 +1314,6 @@ services:
       # verbose is off: it logs detail for every session, including
       # unauthenticated ones. Enable it temporarily when debugging.
       - --log-file=stdout
-      - --verbose
       - --min-port=${TURN_MIN_PORT:-49152}
       - --max-port=${TURN_MAX_PORT:-65535}
       - --no-cli

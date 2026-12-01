@@ -126,7 +126,8 @@ if [[ "${DO_BACKUP}" == true ]]; then
     mkdir -p "${BACKUP_DIR}"
     dump="${BACKUP_DIR}/pre-update-$(date +%Y%m%d_%H%M%S)-${old_rev}.dump"
     log "Backing up database to ${dump}..."
-    if ! docker exec breeze-postgres pg_dump -U "${pg_user}" -d "${pg_db}" -Fc > "${dump}"; then
+    # Owner-only: the dump holds every tenant's data. Subshell, so the build keeps its umask.
+    if ! (umask 077 && docker exec breeze-postgres pg_dump -U "${pg_user}" -d "${pg_db}" -Fc > "${dump}"); then
       rm -f "${dump}"
       die "Database backup failed; nothing was changed. Rerun with --skip-backup to proceed without one."
     fi
