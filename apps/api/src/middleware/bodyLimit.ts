@@ -25,6 +25,7 @@ export type BodyLimitRule =
   | 'default'
   | 'dev-push'
   | 'file-upload'
+  | 'file-upload-chunk'
   | 'software-chunk'
   | 'software-package'
   | 'agent-command-result'
