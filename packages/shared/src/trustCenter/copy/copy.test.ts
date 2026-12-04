@@ -54,7 +54,7 @@ describe('trust catalog copy', () => {
     }
   });
 
-  it.each(SUPPORTED_LOCALES.filter((l) => l !== 'en'))('%s is really translated (>= 90%% of strings differ from English)', (locale) => {
+  it.each(SUPPORTED_LOCALES.filter((l) => l !== 'en' && l !== 'vi' /* fork: vi reuses English (copy/index.ts) */))('%s is really translated (>= 90%% of strings differ from English)', (locale) => {
     const en = new Map(leaves(TRUST_CATALOG_COPY.en));
     const rows = leaves(TRUST_CATALOG_COPY[locale]);
     const same = rows.filter(([path, v]) => v === en.get(path) && !PROPER_NOUN.test(v));

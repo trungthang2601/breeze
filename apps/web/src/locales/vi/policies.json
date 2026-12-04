@@ -1,50 +1,17 @@
 {
   "configurationPolicies": {
     "assignmentsTab": {
-      "deviceGroup": "Nhóm thiết bị",
       "windows": "Windows",
       "macOS": "macOS",
       "linux": "Linux",
-      "failedToFetchAssignments": "Không thể tải danh sách gán",
-      "thisPolicyHasNoOrganizationSoAssignment": "Chính sách này chưa có tổ chức, do đó không thể hiển thị mục tiêu gán.",
-      "failedToAddAssignment": "Không thể thêm gán",
-      "failedToRemoveAssignment": "Không thể xóa gán",
-      "assignmentAdded": "Đã thêm gán",
-      "assignmentRemoved": "Đã xóa gán",
       "roleFilter": "Bộ lọc vai trò",
       "optional": "(tùy chọn)",
       "noRestrictionAppliesToAllDeviceRoles": "Không hạn chế - áp dụng cho mọi vai trò thiết bị",
       "oSFilter": "Bộ lọc hệ điều hành",
       "optional2": "(tùy chọn)",
       "noRestrictionAppliesToAllOperatingSystems": "Không hạn chế - áp dụng cho mọi hệ điều hành",
-      "priority": "Ưu tiên",
-      "currentAssignments": "Gán hiện tại",
-      "noAssignmentsYetAssignThisPolicyTo": "Chưa có gán nào. Hãy gán chính sách này cho các mục tiêu ở trên.",
-      "level": "Cấp độ",
-      "target": "Mục tiêu",
-      "priority2": "Ưu tiên",
-      "filters": "Bộ lọc",
-      "allOrganizations": "Tất cả tổ chức",
       "allDevices": "Tất cả thiết bị",
-      "addAssignment": "Thêm gán",
-      "level2": "Cấp độ",
-      "target2": "Mục tiêu",
-      "target3": "Mục tiêu",
-      "search": "Tìm kiếm...",
-      "loading": "Đang tải...",
-      "restrictThisAssignmentToDevicesWithSpecific": "Giới hạn gán này cho các thiết bị có vai trò cụ thể. Để trống để áp dụng cho mọi vai trò.",
-      "lowerValuesOverrideHigherOnesWhenMultiple": "Giá trị nhỏ hơn sẽ ghi đè giá trị lớn hơn khi nhiều chính sách áp dụng cho cùng một thiết bị ở cùng cấp độ.",
-      "partner": "đối tác",
-      "scopeOfTheAssignmentMoreSpecificLevels": "Phạm vi gán. Cấp độ cụ thể hơn (thiết bị) được ưu tiên hơn cấp độ rộng hơn (tổ chức).",
-      "organization": "tổ chức",
-      "anOrganizationPolicyAlwaysTargetsItsOwn": "Chính sách tổ chức luôn nhắm đến tổ chức của chính nó. Chọn cấp độ hẹp hơn (chi nhánh, nhóm thiết bị, thiết bị) để mở rộng phạm vi.",
-      "thisOrganization": "Tổ chức này",
-      "selectATarget": "Chọn mục tiêu...",
-      "noTargetsAvailable": "Không có mục tiêu nào",
-      "noMatchesFound": "Không tìm thấy kết quả phù hợp",
-      "assigning": "Đang gán...",
-      "assign": "Gán",
-      "failedToLoadTargetsHttp": "Không thể tải mục tiêu (HTTP {{status}})"
+      "restrictThisAssignmentToDevicesWithSpecific": "Giới hạn gán này cho các thiết bị có vai trò cụ thể. Để trống để áp dụng cho mọi vai trò."
     },
     "breezeDefaultsPage": {
       "receivedAnInvalidResponseFromTheServer": "Nhận được phản hồi không hợp lệ từ máy chủ.",
@@ -68,76 +35,42 @@
       "check": "Kiểm tra",
       "lastChecked": "Kiểm tra lần cuối",
       "noComplianceResultsYetAssignThisPolicy": "Chưa có kết quả tuân thủ. Gán chính sách này cho thiết bị và thêm quy tắc tuân thủ; trạng thái sẽ hiển thị sau lần đánh giá tiếp theo.",
-      "summary": "Hiển thị {{shown}} trên tổng số {{total}} kết quả — phần tóm tắt bên dưới chỉ phản ánh trang này."
-    },
-    "configPolicyCreatePage": {
-      "selectAnOrganizationForThisPolicy": "Chọn một tổ chức cho chính sách này.",
-      "failedToCreatePolicy": "Không thể tạo chính sách",
-      "configurationPolicies": "Chính sách cấu hình",
-      "newPolicy": "Chính sách mới",
-      "newConfigurationPolicy": "Chính sách cấu hình mới",
-      "howWouldYouLikeToConfigureThis": "Bạn muốn cấu hình chính sách này như thế nào?",
-      "configureNew": "Cấu hình mới",
-      "startFreshWithCustomSettingsForEach": "Bắt đầu mới với cài đặt tùy chỉnh cho từng tính năng",
-      "linkToExisting": "Liên kết với có sẵn",
-      "useAnotherPolicyAsTheMasterBaseline": "Sử dụng chính sách khác làm cơ sở chuẩn",
-      "newConfigurationPolicy2": "Chính sách cấu hình mới",
-      "masterPolicy": "Chính sách chuẩn",
-      "selectTheConfigurationPolicyToUseAs": "Chọn chính sách cấu hình để làm cơ sở. Bạn có thể ghi đè từng cài đặt riêng lẻ theo tính năng.",
-      "policyDetails": "Chi tiết chính sách",
-      "eGStandardWorkstationPolicy": "ví dụ: Chính sách máy trạm tiêu chuẩn",
-      "optionalDescriptionOfWhatThisPolicyConfigures": "Mô tả tùy chọn về nội dung cấu hình của chính sách này",
-      "scope": "Phạm vi",
-      "partnerLibrary": "Thư viện đối tác",
-      "assignToOrganizationsAfterCreating": "(gán cho các tổ chức sau khi tạo)",
-      "aSpecificOrganization": "Một tổ chức cụ thể",
-      "selectAnOrganization": "Chọn một tổ chức",
-      "createAReusablePolicyOwnedByYour": "Tạo chính sách có thể tái sử dụng do đối tác của bạn quản lý. Chính sách này chưa áp dụng cho tổ chức nào cho đến khi bạn gán trên tab Tổ chức của chính sách. Cài đặt sao lưu không khả dụng trên chính sách do đối tác quản lý.",
-      "new": "mới",
-      "linked": "đã liên kết",
-      "createAPolicyLinkedToAnExisting": "Tạo chính sách liên kết với chính sách chuẩn có sẵn.",
-      "createANewConfigurationPolicyToBundle": "Tạo chính sách cấu hình mới để gom nhóm cài đặt tính năng.",
-      "name": "tên",
-      "description": "mô tả",
-      "status": "trạng thái",
-      "partner": "đối tác",
-      "organization": "tổ chức",
-      "policyOwnerOrgSelect": "chọn-tổ chức-chủ-sở-chính-sách",
-      "creating": "Đang tạo...",
-      "createPolicy": "Tạo chính sách",
-      "policyCreated": "Đã tạo chính sách"
+      "summary": "Hiển thị {{shown}} trên tổng số {{total}} kết quả — phần tóm tắt bên dưới chỉ phản ánh trang này.",
+      "notCollectedProbeLimit": "Not collected (probe limit)",
+      "notCollectedProbeLimitHint": "This organization's compliance probe list is full, so at least one check here is not collected. It is not evaluated, alerted on or remediated until the list has room."
     },
     "configPolicyDetailPage": {
       "archived": "Đã lưu trữ",
       "failedToFetchPolicy": "Không thể tải chính sách",
       "failedToFetchFeatures": "Không thể tải các tính năng",
       "failedToUpdatePolicy": "Không thể cập nhật chính sách",
-      "overview": "Tổng quan",
       "complianceStatus": "Trạng thái tuân thủ",
-      "assignments": "Gán",
       "loadingPolicy": "Đang tải chính sách...",
       "backToList": "Quay lại danh sách",
       "configurationPolicies": "Chính sách cấu hình",
       "policyDetails": "Chi tiết chính sách",
-      "archived2": "Đã lưu trữ",
-      "inheritingFrom": "Kế thừa từ",
-      "overrideIndividualTabsToCustomizeSettings": "— Ghi đè các tab riêng lẻ để tùy chỉnh cài đặt",
+      "inheritingFrom": "Based on",
       "managedByYourMsp": "Được quản lý bởi MSP của bạn",
-      "inheritedByPolicies_one": "Được kế thừa bởi {{count}} chính sách",
-      "inheritedByPolicies_other": "Được kế thừa bởi {{count}} chính sách",
-      "isnTAvailableOnPartnerWidePolicies": "không khả dụng trên chính sách áp dụng cho toàn đối tác",
-      "configureThisFeatureOnAnOrganizationScoped": "Cấu hình tính năng này trên chính sách cấp tổ chức.",
+      "inheritedByPolicies_one": "Parent of {{count}} policy",
+      "inheritedByPolicies_other": "Parent of {{count}} policies",
       "thisPolicyStillCarriesAnExisting": "Chính sách này vẫn đang mang một",
       "configurationThatWillNeverBeApplied": " cấu hình hiện có sẽ không bao giờ được áp dụng.",
       "policy": "Chính sách",
-      "overview2": "tổng quan",
       "saving": "Đang lưu...",
       "saveChanges": "Lưu Thay Đổi",
-      "parentPolicy": "chính sách gốc",
       "removing": "Đang gỡ...",
       "removeConfiguration": "Gỡ cấu hình",
-      "complianceStatus2": "compliance_status",
-      "assignments2": "phân bổ"
+      "appliesToDrawerTitle": "Applies to",
+      "detailsSaved": "Policy details saved",
+      "refreshAppliesToFailed": "Couldn't refresh where this policy applies. Reload the page to see it.",
+      "appliesToCloseBlocked": "Apply or discard your changes first.",
+      "gatedFeatureUnavailable": "{{feature}} is unavailable on this policy",
+      "gatedFeatureReason": "{{feature}} works with one organization's own accounts and services, so only a policy managed by that organization can set it. This policy is managed by your MSP.",
+      "unsavedLeaveConfirm": "You have unsaved changes on this policy. Leave and discard them?",
+      "discardChangesTitle": "Discard unsaved changes?",
+      "discardChangesMessage": "Your changes to {{feature}} are not saved. Discard them, or stay and save them first.",
+      "discardChanges": "Discard",
+      "stayOnFeature": "Stay"
     },
     "configPolicyList": {
       "archived": "Đã lưu trữ",
@@ -151,20 +84,24 @@
       "archived2": "Đã lưu trữ",
       "features": "Tính năng",
       "noPoliciesFoundTryAdjustingYourSearch": "Không tìm thấy chính sách. Hãy thử điều chỉnh tìm kiếm.",
-      "noPoliciesYet": "Chưa có chính sách cấu hình nào. Hãy tạo một chính sách, sau đó gán cho tổ chức, chi nhánh hoặc thiết bị.",
-      "partnerWidePolicyAppliesToEveryOrganization": "Chính sách toàn đối tác — áp dụng cho mọi tổ chức",
-      "allOrgs": "Toàn đối tác",
+      "noPoliciesYet": "No configuration policies yet. Create one, then choose where it applies.",
       "page": "Trang",
       "of2": "của",
       "itsOwningOrganization": "tổ chức sở hữu",
-      "organizationPolicyTitle": "Chính sách tổ chức — chỉ áp dụng cho {{organization}}",
-      "summary": "{{filtered}} / {{total}} chính sách",
-      "partnerPolicy": "Đối tác",
-      "partnerPolicyAppliesOnlyWhereAssigned": "Chính sách đối tác — chỉ áp dụng nơi được gán. Hãy gán cho tất cả tổ chức để áp dụng toàn đối tác."
+      "rangeSummary": "{{from}}-{{to}} of {{total}} policies",
+      "organizationFilterLabel": "Organization",
+      "allOrganizations": "All organizations",
+      "notAppliedFilterLabel": "Not applied",
+      "appliesToHeader": "Applies to",
+      "managedByOrganization": "Managed by {{organization}}",
+      "notAppliedChip": "Not applied",
+      "inUseChip_one": "In use through {{count}} policy",
+      "inUseChip_other": "In use through {{count}} policies"
     },
     "configurationPoliciesPage": {
       "failedToFetchConfigurationPolicies": "Không thể tải chính sách cấu hình",
       "failedToDeletePolicy": "Không thể xóa chính sách",
+      "orgFilterForbidden": "You cannot use this organization as a filter. Choose another organization.",
       "deleteBlockedByChildren": "Hãy xóa các chính sách kế thừa từ chính sách này trước:",
       "loadingConfigurationPolicies": "Đang tải chính sách cấu hình...",
       "tryAgain": "Thử lại",
@@ -178,31 +115,6 @@
       "thisWillAlsoRemoveAllFeatureLinks": "? Thao tác này cũng sẽ xóa mọi liên kết tính năng và phân bổ. Không thể hoàn tác thao tác này.",
       "delete": "xóa",
       "deleting": "Đang xóa..."
-    },
-    "organizationScopePanel": {
-      "failedToLoadAssignments": "Không thể tải phân bổ",
-      "failedToLoadOrganizations": "Không thể tải tổ chức",
-      "failedToRemove": "Không thể gỡ",
-      "failedToRemove2": "Không thể gỡ",
-      "failedToAssignAllOrgs": "Không thể gán tất cả tổ chức",
-      "failedToRemove3": "Không thể gỡ",
-      "failedToNarrow": "Không thể thu hẹp",
-      "failedToAssignOrg": "Không thể gán tổ chức",
-      "organizations": "Tổ chức",
-      "thisPartnerLibraryPolicyAppliesOnlyTo": "Chính sách thư viện đối tác này chỉ áp dụng cho các tổ chức bạn chọn.",
-      "filtersApplyOnAssign": "Các bộ lọc này áp dụng khi bạn gán bên dưới. Để trống nghĩa là mọi vai trò và HĐH. Để thay đổi bộ lọc trên một phân bổ, hãy tắt và bật lại.",
-      "allOrganizationsPartnerWide": "Tất cả tổ chức (toàn đối tác)",
-      "allOrganizationsPartnerWide2": "Tất cả tổ chức (toàn đối tác)",
-      "assigned": "Đã gán",
-      "searchOrganizations": "Tìm kiếm tổ chức...",
-      "searching": "Đang tìm kiếm…",
-      "noOrganizationsMatchYourSearch": "Không có tổ chức nào khớp với tìm kiếm của bạn.",
-      "appliedToAllOrganizationsUncheckAllOrganizations": "Đã áp dụng cho tất cả tổ chức. Bỏ chọn “Tất cả tổ chức” để chọn một tập con.",
-      "polite": "lịch sự",
-      "loading": "Đang tải…",
-      "loadMoreOrganizations": "Tải thêm tổ chức",
-      "appliedToAllOrgs": "Chính sách hiện áp dụng cho tất cả tổ chức",
-      "removedFromAllOrgs": "Chính sách không còn áp dụng cho tất cả tổ chức"
     },
     "featureTabs": {
       "automationTab": {
@@ -228,6 +140,7 @@
         "weeklySunday": "Hàng tuần (Chủ Nhật)",
         "deviceOffline": "Thiết Bị Ngoại Tuyến",
         "deviceOnline": "Thiết Bị Trực Tuyến",
+        "deviceEnrolled": "Device enrolled",
         "alertTriggered": "Cảnh Báo Đã Kích Hoạt",
         "alertResolved": "Cảnh Báo Đã Xử Lý",
         "complianceFailed": "Tuân Thủ Thất Bại",
@@ -300,8 +213,8 @@
         "sat": "T7",
         "amazonS3S3Compatible": "Amazon S3 / Tương thích S3",
         "aWSS3MinIOWasabiBackblazeB2": "AWS S3, MinIO, Wasabi, Backblaze B2",
-        "localNetworkPath": "Đường dẫn Cục bộ / Mạng",
-        "localDiskNASOrUNCShare": "Đĩa cục bộ, NAS, hoặc chia sẻ UNC",
+        "localDiskDestination": "Local Disk",
+        "localDiskOnDeviceDescription": "Dedicated directory on a disk attached to the device",
         "tempFiles": "Tệp tạm",
         "logFiles": "Tệp nhật ký",
         "nodeModules": "Thư mục node_modules",
@@ -368,8 +281,8 @@
         "httpsS3UsWest002Backblazeb2Com": "https://s3.us-west-002.backblazeb2.com",
         "forMinIOWasabiBackblazeB2Etc": "Dành cho MinIO, Wasabi, Backblaze B2, v.v.",
         "backupPath": "Đường Dẫn Sao Lưu",
-        "varBackupsBreezeOrNasBackups": "/var/backups/breeze hoặc \\\\\\\\nas\\\\backups",
-        "localDiskPathMountedNASOrUNC": "Đường dẫn đĩa cục bộ, NAS đã mount, hoặc chia sẻ mạng UNC. Agent phải truy cập được đường dẫn này.",
+        "localPathExample": "/var/backups/breeze or D:\\BreezeBackups",
+        "localPathAttachedDiskHelp": "A dedicated directory on a disk attached to the device, private to the agent service account. Network shares (SMB or NAS shares, including mapped network drives) are not supported; use an S3 destination for off-device copies.",
         "backupPaths": "Các Đường Dẫn Sao Lưu",
         "directoriesAndFilesToIncludeInBackups": "Thư mục và tệp cần đưa vào sao lưu. Agent sao lưu các đường dẫn này trên từng thiết bị được chỉ định.",
         "cUsersOrHomeOrEtc": "C:\\Users hoặc /home hoặc /etc",
@@ -437,6 +350,7 @@
         "testing2": "Đang kiểm tra...",
         "connected": "Đã kết nối",
         "failed2": "Thất bại",
+        "notTestedHere": "Not tested here",
         "test": "Kiểm tra",
         "off": "tắt",
         "s3Prefix": "s3Prefix",
@@ -689,13 +603,25 @@
         "providerLimit": "{{total}} / {{max}} nhà cung cấp bổ sung"
       },
       "featureTabShell": {
-        "override": "Ghi đè",
-        "revertToParent": "Hoàn nguyên về Cấp cha",
+        "unlockAction": "Change for this policy",
+        "unlockedHint": "Changing for this policy. Nothing is saved until you Save.",
+        "revertToParent": "Reset to parent",
         "saving": "Đang lưu...",
-        "revertConfirmTitle": "Hoàn nguyên về chính sách cấp cha?",
-        "revertConfirmMessage": "Thao tác này sẽ xóa phần ghi đè {{feature}} trên chính sách này. Các cài đặt sẽ bị mất và cài đặt của chính sách cấp cha sẽ áp dụng cho mọi thiết bị sử dụng chính sách này. Không thể hoàn tác thao tác này.",
+        "notSaved": "Not saved: {{reason}}",
+        "saveBlocked": "Not saved. Fix the highlighted problem and try again.",
+        "revertConfirmTitle": "Reset to the parent policy?",
+        "revertConfirmMessage": "This deletes this policy's own {{feature}} settings, and the parent policy's settings apply instead. This cannot be undone.",
         "removeConfirmTitle": "Xóa cấu hình này?",
-        "removeConfirmMessage": "Thao tác này sẽ xóa cấu hình {{feature}} khỏi chính sách này. Các cài đặt sẽ bị mất và tính năng này ngừng áp dụng cho mọi thiết bị sử dụng chính sách này. Không thể hoàn tác thao tác này."
+        "removeConfirmMessage": "This deletes the {{feature}} settings from this policy, and the feature goes back to Not set. This cannot be undone.",
+        "badgeSavedNotDeployed": "Saved (not deployed)",
+        "saveWithReach": "Save · {{reach}}",
+        "removeImpactReaches": "This policy reaches {{devices}}: {{feature}} is no longer set on them by this policy.",
+        "removeImpactInUse": "Policies based on this one stop inheriting {{feature}} from it, unless they set their own: {{policies}}, {{devices}}.",
+        "resetImpactReaches": "This policy reaches {{devices}}: they get the parent policy's {{feature}} settings instead.",
+        "resetImpactInUse": "Policies based on this one get the parent policy's {{feature}} settings through it instead, unless they set their own: {{policies}}, {{devices}}.",
+        "impactNoDeviceNow": "No device changes now: this policy is not active and no policy is based on it.",
+        "fromParentPolicy": "From {{policy}}",
+        "openParent": "Open"
       },
       "helperTab": {
         "deployBreezeAssistToDevices": "Triển khai Breeze Assist tới thiết bị",
@@ -725,7 +651,24 @@
         "endpointMessaging": "Nhắn tin đầu cuối",
         "endpointMessagingHelp": "Cho phép kỹ thuật viên gửi tin nhắn cho người dùng tại thiết bị.",
         "allowUserReply": "Cho phép người dùng trả lời",
-        "allowUserReplyHelp": "Cho phép người dùng tại thiết bị trả lời trong phiên chat do kỹ thuật viên bắt đầu. Khi tắt, chat sẽ là một chiều."
+        "allowUserReplyHelp": "Cho phép người dùng tại thiết bị trả lời trong phiên chat do kỹ thuật viên bắt đầu. Khi tắt, chat sẽ là một chiều.",
+        "brandingTitle": "Helper branding",
+        "brandingHelp": "Text and colors shown in the Helper. Leave a field blank to inherit. Logos, links and custom styles are not supported.",
+        "brandingDisplayName": "Display name",
+        "brandingCompanyName": "Company name",
+        "brandingWelcomeTitle": "Welcome title",
+        "brandingWelcomeMessage": "Welcome message",
+        "brandingSupportLabel": "Support label",
+        "brandingPortalLabel": "Portal label",
+        "brandingPrimaryColor": "Primary color",
+        "brandingAccentColor": "Accent color",
+        "brandingInheritedFromParent": "Inherited from parent policy: {{value}}",
+        "brandingBlankUsesDefault": "Blank uses the Breeze default.",
+        "brandingCharCount": "{{used}} / {{max}}",
+        "brandingErrorTooLong": "Use at most {{max}} characters.",
+        "brandingErrorControl": "Remove control or invisible formatting characters.",
+        "brandingErrorColor": "Use a color in the form #RRGGBB, for example #1A3C8F.",
+        "brandingErrorContrast": "This color is hard to read on the Helper background. Choose a darker or lighter color."
       },
       "inlineEntityPicker": {
         "search": "Tìm kiếm...",
@@ -776,8 +719,10 @@
         "notifyOnEnd": "Thông báo khi kết thúc",
         "sendNotificationWhenWindowCloses": "Gửi thông báo khi đóng khung giờ.",
         "notifyOnEnd2": "notifyOnEnd",
-        "weeklyOpensEverySunday": "Khung giờ hàng tuần mở vào mọi Chủ Nhật lúc giờ bắt đầu, theo múi giờ đã chọn.",
-        "monthlyOpensOnTheFirst": "Khung giờ hàng tháng mở vào ngày 1 hàng tháng lúc giờ bắt đầu, theo múi giờ đã chọn."
+        "dayOfWeek": "Day of week",
+        "dayOfWeekHint": "The day each weekly window opens, in the selected timezone.",
+        "dayOfMonth": "Day of month",
+        "dayOfMonthHint": "The day each monthly window opens, in the selected timezone. In a month without that day, the window opens on the month's last day."
       },
       "monitorsTab": {
         "agentCollectionTitle": "Thu thập của Agent",
@@ -794,6 +739,7 @@
         "overridesLabel": "Đã ghi đè:",
         "failedToLoadMonitors": "Không thể tải trình theo dõi",
         "createMonitor": "Tạo trình theo dõi",
+        "helpText": "Monitor definitions live under Alerts > Monitors. This tab picks which monitors apply to this policy and can override a monitor's value.",
         "notAttachable": "Trình theo dõi này không thể gắn vào chính sách này. Chính sách của đối tác chỉ có thể sử dụng trình theo dõi toàn đối tác.",
         "monitorDeleted": "Đã xóa trình theo dõi",
         "recommended": {
@@ -840,7 +786,6 @@
         "failedToLoadUpdateRings": "Không thể tải vòng cập nhật",
         "patchSettingsSaved": "Đã lưu cài đặt vá lỗi",
         "patchSettingsRemoved": "Đã xóa cài đặt vá lỗi",
-        "patchSettingsOverridden": "Đã ghi đè cài đặt vá lỗi",
         "revertedToInheritedPatchSettings": "Đã khôi phục về cài đặt vá lỗi kế thừa",
         "approvalRing": "Vòng Phê duyệt",
         "selectWhichUpdateRingGovernsPatchApprovals": "Chọn vòng cập nhật quản lý việc phê duyệt bản vá cho chính sách này. Để trống nếu chỉ dùng phê duyệt thủ công.",
@@ -1178,9 +1123,112 @@
         "aboutTitle": "Giới thiệu về System Restore",
         "aboutBody": "Chỉ áp dụng cho thiết bị Windows. System Restore bao gồm các tệp hệ thống, registry, chương trình và cài đặt đã cài đặt. Đây không phải là bản sao lưu và không bao gồm các tệp cá nhân. Windows giới hạn việc tạo điểm khôi phục tối đa 24 giờ một lần mặc định và điểm đã tạo có thể bị Windows xóa sau đó hoặc trở nên không sử dụng được."
       },
+      "wakeOnLanTab": {
+        "title": "Wake on LAN",
+        "description": "Choose when the Wake button shows for an offline device.",
+        "platformDefaultNote": "No policy is assigned. Platform default: the Wake button shows on every offline device.",
+        "modeTitle": "When the Wake button shows",
+        "mode": {
+          "always": "Always",
+          "alwaysHelp": "Show Wake on every offline device. Devices that keep timing out are flagged below but never hidden.",
+          "verified": "Only when verified ready",
+          "verifiedHelp": "Show Wake only for devices reporting ready, or proven by a past wake that came online. Other devices can be sent one test wake."
+        },
+        "verifiedWarning": "With this mode the Wake button stays hidden on a device until a wake has been proven there (a past wake that came online) or the device reports ready. Expect it to be hidden on most devices at first.",
+        "aboutTitle": "About this setting",
+        "aboutBody": "This policy only decides when the Wake button shows. Breeze reads each device's Wake-on-LAN readiness but does not change BIOS, network adapter or Windows settings.",
+        "panel": {
+          "title": "Device status",
+          "description": "Readiness of the devices this policy governs.",
+          "advisory": "Laptops wake only on AC power, and Modern Standby support varies by model, so a laptop that reports ready may still not come online.",
+          "cappedNote": "Showing the first {{scanned}} devices this policy reaches. Counts cover only those devices.",
+          "chipAll": "All ({{count}})",
+          "loading": "Loading device status...",
+          "loadFailed": "Could not load device status.",
+          "empty": "No devices governed by this policy match.",
+          "noAttempts": "No wake attempts",
+          "flagged": "Flagged: {{count}} timeouts in a row",
+          "testWake": "Send test wake",
+          "allowAgain": "Allow wake again",
+          "testWakeSent": "Test wake sent to {{host}}.",
+          "allowedAgain": "{{host}} can be woken again.",
+          "actionFailed": "The action failed. Try again.",
+          "previous": "Previous",
+          "next": "Next",
+          "pageOf": "Page {{page}} of {{pages}}",
+          "columns": {
+            "device": "Device",
+            "state": "State",
+            "reasons": "Reasons",
+            "hardware": "Hardware",
+            "lastAttempt": "Last attempt",
+            "actions": "Actions"
+          },
+          "states": {
+            "ready": "Ready",
+            "needs_reboot": "Needs reboot",
+            "not_configured": "Not configured",
+            "apply_failed": "Apply failed",
+            "firmware_protected": "Firmware protected",
+            "unproven": "Unproven",
+            "no_wired_adapter": "No wired adapter",
+            "unsupported_vm": "Virtual machine",
+            "unsupported_os": "Unsupported OS",
+            "agent_update_required": "Agent update required",
+            "no_data": "No data yet"
+          },
+          "reasons": {
+            "virtual_machine": "Virtual machine",
+            "no_wired_adapter": "No wired network adapter",
+            "fast_startup_enabled": "Fast Startup is on",
+            "fast_startup_unknown": "Fast Startup state unknown",
+            "nic_magic_packet_disabled": "Adapter magic packet wake is off",
+            "nic_magic_packet_unknown": "Adapter magic packet wake state unknown",
+            "nic_unreadable": "A wired adapter is present but could not be read",
+            "nic_cmdlets_unavailable": "Network adapter settings cannot be read on this device",
+            "nic_eee_enabled": "Energy-Efficient Ethernet is on",
+            "firmware_adapter_unavailable": "Firmware settings cannot be read yet",
+            "nic_eee_unknown": "Energy-Efficient Ethernet state unknown",
+            "firmware_wake_on_lan_not_lan_only": "BIOS Wake on LAN is not set to LAN only",
+            "firmware_deep_sleep_enabled": "BIOS Deep Sleep Control is on",
+            "firmware_setting_unrecognised": "A BIOS setting Breeze checks was not recognised on this model",
+            "firmware_value_not_allowed": "This model does not allow the BIOS value Breeze needs",
+            "firmware_value_unrecognised": "A BIOS setting value Breeze checks was not recognised",
+            "firmware_unreadable": "BIOS settings could not be read",
+            "firmware_interface_unavailable": "This model does not expose BIOS settings to Windows",
+            "vendor_observe_only": "Observing vendor firmware (read only)"
+          },
+          "attempts": {
+            "pending": "Pending",
+            "sent": "Sent",
+            "send_failed": "Send failed",
+            "came_online": "Came online",
+            "timed_out": "Timed out",
+            "unknown": "Unknown",
+            "refused": "Refused"
+          },
+          "observing": "Observing {{vendor}}: {{interface}}",
+          "observingWithCode": "Observing {{vendor}}: {{interface}} ({{code}})",
+          "observeInterfaces": {
+            "present": "interface present",
+            "absent": "interface not present",
+            "access_denied": "access denied",
+            "error": "read error"
+          }
+        }
+      },
       "containmentTab": {
         "title": "Containment",
         "description": "Extra destinations an isolated device may still reach. The Breeze control plane is always allowed.",
+        "deadManLabel": "Dead-man release",
+        "deadManOff": "Off",
+        "deadMan15": "15 minutes",
+        "deadMan30": "30 minutes",
+        "deadMan60": "1 hour",
+        "deadMan240": "4 hours",
+        "deadMan1440": "24 hours",
+        "deadManCustom": "{{minutes}} minutes",
+        "deadManHelp": "When set, an isolated device that cannot reach Breeze for this long releases itself and reports a self-release, which must be acknowledged before the device can be isolated again. Use it only when availability matters more than containment: anything that cuts the device off from Breeze for this long, including an outage on the Breeze side, releases it, and every isolated device that loses contact at the same time releases together. Applies only to agents that support it; others isolate without it.",
         "empty": "No extra destinations. An isolated device reaches only the Breeze control plane.",
         "addRow": "Add destination",
         "removeRow": "Remove destination {{index}}",
@@ -1260,6 +1308,8 @@
         "blockedLabel": "Blocked updates",
         "blockedPlaceholder": "Update IDs, separated by commas",
         "blockedHelp": "Breeze never installs an update listed here.",
+        "blockedUnsupported": "{{vendor}} does not support blocking individual updates. To stop its updates, turn off the category or the vendor.",
+        "blockedStoredUnsupported": "This policy blocks {{vendor}} updates {{ids}}, which {{vendor}} does not support, so no {{vendor}} updates run under it. Saving removes the blocked updates.",
         "executeRequired": "Turning on vendor updates, adding a category, switching on overnight restarts or unblocking an update needs the devices.execute permission and MFA. Ask someone who has it to save this change.",
         "gateClosedRefusal": "One of the selected update categories is not available yet, so the policy was not saved. Clear it and save again.",
         "invalid": "Check the schedule: the window is 1 to 8 whole hours, catch-up is 0 to 14 nights, and the start time is HH:MM.",
@@ -1322,22 +1372,343 @@
         "body": "Các điều kiện này tồn tại dưới dạng bộ giám sát đính kèm và quy tắc hoặc bộ theo dõi cũ: {{names}}"
       }
     },
-    "partnerGroupAssignment": {
-      "title": "Nhóm thiết bị (tất cả tổ chức)",
-      "description": "Nhắm mục tiêu vào nhóm thiết bị trên toàn đối tác. Việc gán nhóm áp dụng ở cấp nhóm thiết bị, do đó sẽ ưu tiên hơn việc gán ở cấp tổ chức và chi nhánh của các chính sách khác.",
-      "selectGroup": "Chọn nhóm thiết bị",
-      "assign": "Gán",
-      "remove": "Gỡ",
-      "assigned": "Đã gán nhóm thiết bị",
-      "removed": "Đã gỡ gán nhóm thiết bị",
-      "failedToLoad": "Không thể tải nhóm thiết bị",
-      "failedToAssign": "Không thể gán nhóm thiết bị",
-      "failedToRemove": "Không thể gỡ gán nhóm thiết bị",
-      "empty": "Chưa có nhóm thiết bị nào trên toàn đối tác. Hãy tạo một nhóm trong Nhóm thiết bị → Tất cả tổ chức.",
-      "loading": "Đang tải nhóm thiết bị…"
+    "featureNames": {
+      "patch": {
+        "label": "Patches"
+      },
+      "monitors": {
+        "label": "Monitors"
+      },
+      "backup": {
+        "label": "Backup"
+      },
+      "security": {
+        "label": "Security"
+      },
+      "maintenance": {
+        "label": "Maintenance"
+      },
+      "compliance": {
+        "label": "Compliance"
+      },
+      "automation": {
+        "label": "Automations"
+      },
+      "event_log": {
+        "label": "Event Logs"
+      },
+      "software_policy": {
+        "label": "Software Policy"
+      },
+      "sensitive_data": {
+        "label": "Data Discovery"
+      },
+      "peripheral_control": {
+        "label": "Peripheral Control"
+      },
+      "warranty": {
+        "label": "Warranty"
+      },
+      "helper": {
+        "label": "Breeze Assist"
+      },
+      "remote_access": {
+        "label": "Remote Access"
+      },
+      "pam": {
+        "label": "Privileged Access"
+      },
+      "vulnerability": {
+        "label": "Vulnerability Scanning"
+      },
+      "onedrive_helper": {
+        "label": "OneDrive Helper"
+      },
+      "device_lifecycle": {
+        "label": "Device Lifecycle"
+      },
+      "hardware_monitoring": {
+        "label": "Hardware Monitoring"
+      }
+    },
+    "levelNames": {
+      "partner": {
+        "label": "All organizations"
+      },
+      "organization": {
+        "label": "Organization"
+      },
+      "site": {
+        "label": "Site"
+      },
+      "device_group": {
+        "label": "Device group"
+      },
+      "device": {
+        "label": "Device"
+      },
+      "default": {
+        "label": "Breeze Defaults"
+      }
+    },
+    "appliesToStrip": {
+      "heading": "Applies to",
+      "unknownState": "Unknown",
+      "notAppliedWarning": "Not applied to any device. This policy applies to nothing until you choose where it applies.",
+      "notAppliedNeutral": "Not applied yet",
+      "inUseCount_one": "In use through {{count}} policy",
+      "inUseCount_other": "In use through {{count}} policies",
+      "moreTargets_one": "{{count}} more target",
+      "moreTargets_other": "{{count}} more targets",
+      "assignButton": "Assign"
+    },
+    "appliesToPanel": {
+      "loadFailed": "Could not load where this policy applies",
+      "applyFailed": "Could not apply the changes",
+      "applied": "Changes applied",
+      "loading": "Loading where this policy applies",
+      "retry": "Try again",
+      "unnamedTarget": "Target {{id}}",
+      "rowStateAdded": "New",
+      "rowStateChanged": "Changed",
+      "rowStateRemoved": "Will be removed",
+      "undoRemove": "Undo",
+      "removeTarget": "Remove {{name}}",
+      "advanced": "Advanced",
+      "priorityLabel": "Priority",
+      "priorityHint": "At the same level, the lower number wins.",
+      "entryRefused": "This change was refused.",
+      "conflictFallback": "Where this policy applies changed since you opened it. Nothing was applied.",
+      "lockedOrganization": "Managed by {{organization}}. It applies within that organization only.",
+      "scopeLegend": "Applies to",
+      "scopeAllOrganizations": "All organizations",
+      "scopeAllOrganizationsHint": "Every organization your MSP manages, including ones added later.",
+      "scopeSpecificTargets": "Specific targets",
+      "scopeSpecificTargetsHint": "Only the organizations, sites, device groups and devices listed below.",
+      "targetsHeading": "Targets",
+      "noTargets": "No targets yet. Add one below.",
+      "hiddenRows_one": "{{count}} more target applies that you do not have access to. Apply leaves it as it is.",
+      "hiddenRows_other": "{{count}} more targets apply that you do not have access to. Apply leaves them as they are.",
+      "addTargetHeading": "Add target",
+      "precedenceLegend": "Most specific wins, per feature: Device › Device group › Site › Organization › All organizations. A closer policy replaces the whole feature; it does not merge.",
+      "reload": "Reload",
+      "zeroMatching": "0 matching devices. After this change the policy reaches no device you can see.",
+      "counting": "Counting devices…",
+      "countUnavailable": "Could not count the devices this change affects.",
+      "estimateNote": "Estimate: too many targets to count exactly.",
+      "discard": "Discard changes",
+      "discardConfirmQuestion": "Discard the staged changes?",
+      "discardConfirm": "Discard",
+      "keepEditing": "Keep editing",
+      "applying": "Applying…",
+      "applyButton": "Apply",
+      "applyWithDelta_one": "Apply · adds {{added}} device, removes {{removed}}",
+      "applyWithDelta_other": "Apply · adds {{added}} devices, removes {{removed}}",
+      "applyWithEstimate_one": "Apply · adds about {{added}} device, removes about {{removed}}",
+      "applyWithEstimate_other": "Apply · adds about {{added}} devices, removes about {{removed}}"
+    },
+    "targetPicker": {
+      "levelGroupLabel": "Target level",
+      "searchPlaceholder": "Search",
+      "loading": "Loading…",
+      "loadFailed": "Could not load targets",
+      "noResults": "No matches",
+      "alreadyListed": "Already listed",
+      "changeOrganization": "Change organization",
+      "chooseOrganizationFirst": "Choose the organization first.",
+      "lockedOrganizationHint": "An org-managed policy applies only within its own organization.",
+      "mspGroupsHeading": "Device groups across organizations"
+    },
+    "reachCount": {
+      "devices_one": "{{count}} device",
+      "devices_other": "{{count}} devices",
+      "atLeastDevices_one": "At least {{count}} device",
+      "atLeastDevices_other": "At least {{count}} devices",
+      "noneVisible": "No devices you can see"
+    },
+    "featureStates": {
+      "set_here": {
+        "label": "Set here"
+      },
+      "from_parent": {
+        "label": "From parent"
+      },
+      "changed_from_parent": {
+        "label": "Changed here"
+      },
+      "not_set": {
+        "label": "Not set"
+      },
+      "unavailable": {
+        "label": "Unavailable on this policy"
+      }
+    },
+    "featureRail": {
+      "navLabel": "Policy features",
+      "selectLabel": "Policy feature",
+      "groups": {
+        "updates_software": {
+          "label": "Updates & software"
+        },
+        "monitoring": {
+          "label": "Monitoring"
+        },
+        "security": {
+          "label": "Security"
+        },
+        "backup": {
+          "label": "Backup"
+        },
+        "access_end_user": {
+          "label": "Access & end user"
+        },
+        "lifecycle": {
+          "label": "Lifecycle"
+        },
+        "results": {
+          "label": "Results"
+        }
+      },
+      "statusOutranked_one": "{{state}} · Outranked on {{count}} device",
+      "statusOutranked_other": "{{state}} · Outranked on {{count}} devices"
+    },
+    "policyHeader": {
+      "editDetails": "Edit details",
+      "managedByOrganization": "Managed by {{organization}}",
+      "readOnly": {
+        "msp_managed_org_user": {
+          "message": "View only. Your MSP manages this policy, so only your MSP can change it."
+        },
+        "msp_managed_limited_access": {
+          "message": "View only. Your MSP manages this policy, and your access covers only some organizations."
+        },
+        "site_restricted": {
+          "message": "View only. Your access is limited to some sites, and this policy reaches beyond them."
+        },
+        "no_write_permission": {
+          "message": "View only. Your role can view configuration policies but not change them."
+        },
+        "not_editable": {
+          "message": "View only. You can view this policy but not change it."
+        },
+        "unexplained": {
+          "message": "View only."
+        }
+      }
+    },
+    "reachLine": {
+      "deviceCount_one": "{{count}} device",
+      "deviceCount_other": "{{count}} devices",
+      "atLeastDeviceCount_one": "at least {{count}} device",
+      "atLeastDeviceCount_other": "at least {{count}} devices",
+      "noVisibleDevices": "no devices you can see",
+      "policyCount_one": "{{count}} policy",
+      "policyCount_other": "{{count}} policies",
+      "reaches": "reaches {{devices}}",
+      "inUseThrough": "in use through {{policies}} · {{devices}}"
+    },
+    "policyStateActions": {
+      "activateAction": "Activate",
+      "activateWithReach": "Activate · {{reach}}",
+      "deactivateAction": "Deactivate",
+      "archiveAction": "Archive",
+      "restoreAction": "Restore",
+      "restoreHint": "Restores the policy as Inactive.",
+      "deactivateConfirmTitle": "Deactivate this policy?",
+      "deactivateConfirmMessage": "It stops applying its settings to the devices it targets directly. You can activate it again later.",
+      "deactivateImpactDirect": "It targets {{devices}} directly: they stop receiving its settings.",
+      "deactivateImpactNoneVisible": "It targets no devices you can see directly.",
+      "deactivateImpactChildren": "Policies based on it keep its settings: {{policies}}, {{devices}}.",
+      "activateExecuteRequired": "Activating this policy turns on vendor updates on the devices it applies to. That needs the devices.execute permission and MFA. Ask someone who has it to activate this policy.",
+      "changeFailed": "The policy state was not changed.",
+      "activatedToast": "Policy activated",
+      "deactivatedToast": "Policy deactivated",
+      "archivedToast": "Policy archived",
+      "restoredToast": "Policy restored as Inactive"
+    },
+    "policyCreate": {
+      "title": "New configuration policy",
+      "startsInactive": "A new policy starts inactive and reaches no device until you activate it. You can set every feature before anything is saved.",
+      "namePlaceholder": "e.g. Standard workstations",
+      "descriptionPlaceholder": "Optional: what this policy is for",
+      "nameRequired": "Name the policy before saving.",
+      "organizationRequired": "Choose the organization that manages this policy.",
+      "createFailed": "The policy could not be created.",
+      "invalidParent": "That policy cannot be the parent of this one.",
+      "managedByLabel": "Managed by",
+      "managedByMspOption": "Your MSP (can apply to any of your organizations)",
+      "chooseOrganizationOption": "Choose an organization",
+      "managedByOrganization": "Managed by {{organization}}",
+      "managedByOwnOrgFallback": "Managed by your organization",
+      "mspTrade": "An MSP-managed policy cannot link one customer's own software, security or backup items or a specific backup destination, and cannot carry OneDrive Helper.",
+      "mspTradePicker": "This policy is MSP-managed: it can link only items shared across your organizations, not one customer's own.",
+      "orgManagedHint": "Managed by one organization: it applies only to that organization's devices and can link that organization's own items.",
+      "startFromLegend": "Start from",
+      "startFromBlank": "Blank",
+      "startFromParent": "Based on a parent policy",
+      "parentNeedsOrganization": "Choose the organization first. The parents it can use are listed for it.",
+      "parentHint": "Features this policy does not set come from the parent.",
+      "parentReadFailed": "The parent policy's features could not be read, so the feature list does not show what it sets. Saving still bases this policy on it.",
+      "fixedAtFirstSave": "Managed by and Based on are fixed when the policy is first saved.",
+      "fixedNote": "Managed by and Based on were fixed when this policy was first saved.",
+      "firstSaveFailed": "The policy was saved as Inactive and applies to no device, but {{feature}} was not saved. Fix the problem below and save again.",
+      "savedInactiveToast": "Saved as Inactive. It applies to no device yet."
+    },
+    "activation": {
+      "drawerTitle": "Activate this policy",
+      "activateWithReach": "Activate · {{reach}}",
+      "needsDecision": "Activate needs at least one target. Or choose Don't apply yet, and the policy stays inactive.",
+      "dontApplyYet": "Don't apply yet",
+      "dontApplyHint": "Keeps the policy inactive and applied nowhere.",
+      "applyFailedStaysInactive": "The targets were not applied, so nothing was activated. The policy stays inactive.",
+      "activateFailedAfterApply": "The targets were applied, but the policy is still inactive: {{reason}}"
+    },
+    "outranked": {
+      "line_one": "Outranked on {{count}} device",
+      "line_other": "Outranked on {{count}} devices",
+      "detail": "A more specific or higher-priority policy wins this feature there. Of the devices you can see, this policy reaches {{reached}}.",
+      "capped": "Too many devices to count where another policy wins this feature.",
+      "openDevice": "Open a device's Configuration tab to see which policy applies to it."
+    },
+    "copyPolicy": {
+      "action": "Copy",
+      "title": "Copy policy",
+      "defaultName": "{{name}} (copy)",
+      "startsInactive": "The copy starts inactive and applies to no device until you apply and activate it. Items it links, such as update rings and monitors, are shared with the original, not duplicated.",
+      "checking": "Checking what can be copied…",
+      "carriedHeading": "Copied",
+      "carriedNone": "This policy sets no features of its own.",
+      "droppedHeading": "Not copied",
+      "reasons": {
+        "org_only_feature": "only a policy managed by one organization can set this feature.",
+        "linked_item_unavailable": "it uses an item the new owner cannot use.",
+        "settings_not_valid": "its saved settings no longer pass today's checks."
+      },
+      "noticesHeading": "Copied with a change",
+      "notices": {
+        "consent_required": "“Collect HP warranty from the device” is copied switched off: a copy never accepts HP's licence for anyone. Tick it in the copy to accept the licence again."
+      },
+      "confirm": "Copy policy",
+      "copying": "Copying…",
+      "copiedToast": "Policy copied. It is inactive until you activate it.",
+      "failed": "The policy could not be copied.",
+      "previewFailed": "Could not check what can be copied. Try again.",
+      "invalidParent": "That parent cannot be used for the owner you chose. Choose another parent, or none.",
+      "executeRequired": "This policy turns on features that install software or move files on devices, so copying it needs the devices:execute permission.",
+      "mfaRequired": "Confirm your identity with MFA to copy this policy.",
+      "copyToOrganization": "Copy to one organization",
+      "changeWithCopy": "Copy with a different owner or parent",
+      "droppedSincePreview": "Copied, but these features were not copied because something changed since the check: {{features}}."
     }
   },
   "software": {
+    "uploadFailure": {
+      "stepCreate": "Starting the upload",
+      "stepChunk": "Uploading the file",
+      "stepComplete": "Finalizing the upload",
+      "failedHttp": "{{step}} failed (HTTP {{status}})",
+      "failedReason": "{{step}} failed: {{reason}}"
+    },
     "addPackageModal": {
       "failedToCreatePackage": "Không thể tạo gói",
       "missingPackageId": "Thiếu ID gói",
@@ -1418,6 +1789,8 @@
       "searchPlaceholder": "Tìm kiếm theo tên hoặc ID gói",
       "searchFailed": "Tìm kiếm gói thất bại — hãy thử lại hoặc nhập thủ công ID gói.",
       "searchDegraded": "Tìm kiếm gói hiện không khả dụng — hãy nhập thủ công ID gói bên dưới.",
+      "indexLastUpdated": "Index last updated {{when}}",
+      "indexStale": "— the winget index is out of date, so newer packages may be missing.",
       "noPackagesMatched": "Không có gói nào khớp",
       "breezeTested": "Breeze đã thử nghiệm v{{version}}",
       "selectedPackages": "Gói đã chọn",
@@ -1859,6 +2232,7 @@
       "loadingSoftwareCatalog": "Đang tải danh mục phần mềm...",
       "softwareLibrary": "Thư viện phần mềm",
       "browseAndDeployApprovedSoftwarePackages": "Duyệt và triển khai các gói phần mềm đã phê duyệt.",
+      "libraryScopeNote": "This library lists packages you can deploy to devices on demand. It is not a list of software Breeze keeps up to date. Updates to installed apps come from a configuration policy's patch sources, an update ring, and what winget, Chocolatey or Homebrew reports on each device.",
       "addPackage": "Thêm gói",
       "bulkDeploy": "Triển khai hàng loạt",
       "dismiss": "Bỏ qua",
@@ -1895,6 +2269,11 @@
       "summaryCompleted7d": "Đã hoàn thành (7 ngày)",
       "summaryFailed7d": "Thất bại (7 ngày)",
       "categoryFilterLabel": "Danh mục",
+      "sourceFilterLabel": "Source",
+      "allSources": "All sources",
+      "sourceWinget": "winget",
+      "sourceBrew": "Homebrew",
+      "sourceInstaller": "Installer file / URL",
       "requiredVariables": "Biến bắt buộc",
       "uninstallCommand": "Lệnh gỡ cài đặt",
       "managedByBreezeHint": "Quản lý bởi Breeze. Không thể chỉnh sửa, xóa hoặc thêm phiên bản mới cho gói này tại đây."
@@ -2048,7 +2427,9 @@
       "builtinVersionsReadOnly": "Được quản lý bởi Breeze. Không thể thêm hoặc thay đổi phiên bản của các gói tích hợp ở đây.",
       "installScriptsReadOnlyOnEdit": "Không thể thay đổi tập lệnh cài đặt trên phiên bản hiện có và chúng cố định hệ điều hành mục tiêu. Để thay đổi, hãy thêm phiên bản mới: phiên bản đó bắt đầu bằng các tập lệnh này.",
       "partnerWideRequiresFullAccess": "Partner-wide packages can only be changed by a full-access partner admin.",
-      "builtinArgsDefault": "Leave blank to use the package's default arguments, including its per-organization key."
+      "builtinArgsDefault": "Leave blank to use the package's default arguments, including its per-organization key.",
+      "versionRequired": "Version is required",
+      "downloadUrlInvalid": "Enter a valid http(s) URL, for example https://example.com/package.msi"
     },
     "variableInput": {
       "insertADeployTimeVariable": "Chèn biến thời gian triển khai",

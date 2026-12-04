@@ -42,6 +42,9 @@
     "filesProgress": "{{done}} / {{total}} tệp",
     "speedValue": "{{value}}/s",
     "etaValue": "about {{value}} left",
+    "writerWaitLabel": "Waiting for the interrupted run to be released",
+    "writerWaitRemaining": "starts in about {{value}}",
+    "writerWaitExplain": "An earlier run of this backup was interrupted. The next run waits until the earlier one can no longer write to the same snapshot, so the two never mix data. Nothing is wrong; the backup starts by itself.",
     "created": "Đã tạo",
     "updated": "Đã cập nhật",
     "files": "Tệp",
@@ -228,6 +231,7 @@
     "activePhase": {
       "waiting_for_device": "Sent to the device, waiting for it to start",
       "queued_on_device": "Waiting for another backup on this device to finish",
+      "waiting_for_previous_run": "Waiting for an interrupted run to be released",
       "resuming": "Resuming an interrupted backup",
       "scanning": "Scanning files",
       "backing_up": "Backing up"
@@ -266,28 +270,16 @@
   "encryptionKeyList": {
     "loadingEncryptionKeys": "Đang tải khóa mã hóa...",
     "encryptionKeys": "Khóa mã hóa",
-    "createKey": "Tạo khóa",
-    "keyName": "Tên khóa",
-    "eGProductionBackupKey": "ví dụ: Khóa sao lưu sản xuất",
-    "keyType": "Loại khóa",
-    "aes256": "AES-256",
-    "rsa2048": "RSA-2048",
-    "create": "Tạo",
-    "cancel": "Hủy",
-    "keyCreatedSuccessfully": "Đã tạo khóa thành công",
-    "saveThisKeyHashSecurelyItWillNot": "Hãy lưu trữ mã băm khóa này an toàn. Khóa sẽ không hiển thị lại.",
     "noEncryptionKeysConfigured": "Chưa cấu hình khóa mã hóa nào.",
     "name": "Tên",
     "type": "Loại",
     "status": "Trạng thái",
     "created": "Đã tạo",
     "expires": "Hết hạn",
-    "actions": "Thao tác",
-    "rotate": "Đổi khóa",
-    "deactivate": "Vô hiệu hóa",
-    "rotateEncryptionKey": "Đổi khóa mã hóa",
-    "thisWillGenerateANewKeyAndMark": "Thao tác này sẽ tạo một khóa mới và đánh dấu khóa hiện tại là đã đổi. Các bản sao lưu hiện có được mã hóa bằng khóa cũ sẽ vẫn truy cập được.",
-    "confirmRotate": "Xác nhận đổi"
+    "unavailableNotice": "Client-side encryption keys are not available yet. Keys listed here are not used to encrypt any backup.",
+    "providerEncryptionNote": "Backups are encrypted at rest by the storage provider today, where the storage destination supports it (Amazon S3 server-side encryption).",
+    "statusActive": "Active",
+    "statusInactive": "Inactive"
   },
   "hypervDashboard": {
     "loadingHyperVVms": "Đang tải các máy ảo Hyper-V...",
@@ -488,6 +480,8 @@
     "failedToLoadToken": "Không thể tải token",
     "failedToRefreshToken": "Không thể làm mới token",
     "failedToPreviewBootstrap": "Không thể xem trước khởi động",
+    "previewUnavailableSessionActive": "Preview is unavailable: this token already has a recovery session. A Preview signs in with the token and cannot read a session the recovery helper holds. Use Refresh to follow the restore.",
+    "previewUnavailableNeedsRecoveryHelper": "Preview is unavailable: this snapshot references files stored with earlier snapshots, which only the recovery helper can read. Run the recovery command on the target machine.",
     "failedToRevokeToken": "Không thể thu hồi token",
     "failedToCopyToClipboard": "Không thể sao chép vào khay nhớ tạm.",
     "failedToCreateRecoveryBundle": "Không thể tạo gói khôi phục",
@@ -536,10 +530,14 @@
     "destination": "Đích đến",
     "restoreToAStagingFolderOrProvideAn": "Khôi phục vào thư mục tạm trên thiết bị, hoặc vào đường dẫn bạn chọn.",
     "stagingFolder": "Thư mục tạm trên thiết bị",
-    "stagingFolderHint": "Tệp nằm trong thư mục tạm của thiết bị (breeze-restore); tệp gốc không bao giờ bị ghi đè.",
+    "stagingFolderHint": "Files go to a staging folder in the Breeze agent's data directory; originals are never overwritten.",
     "alternatePath": "Đường dẫn khác",
     "alternatePathPlaceholder": "ví dụ: D:\\Restored hoặc /var/restore",
     "alternatePathRequired": "Nhập đường dẫn đích để tiếp tục.",
+    "alternatePathLayoutHint": "Each file keeps its full original path under this folder. For example C:\\Users\\a\\report.docx, restored to D:\\Restored, lands at D:\\Restored\\Users\\a\\report.docx.",
+    "rootTargetWarning": "{{path}} is the root of a drive or share. Each file keeps its full path under the target, so if the files came from this drive, a restore here writes each one back over its original. To keep the originals, choose a new, empty folder instead.",
+    "rootTargetConfirm": "Overwrite the original files",
+    "reviewOverwritesOriginals": "Overwrites the original files at their original paths.",
     "restoreToANewFolder": "Khôi phục vào thư mục mới.",
     "reviewConfirm": "Xem lại & xác nhận",
     "confirmTheRestoreSummaryBeforeStarting": "Xác nhận tóm tắt khôi phục trước khi bắt đầu.",
@@ -559,6 +557,7 @@
     "commandTarget": "Lệnh / đích",
     "command": "Lệnh:",
     "targetPath": "Đường dẫn đích:",
+    "restoredTo": "Files written to:",
     "completed": "Đã hoàn thành:",
     "noRestoreHistoryYetStartARestoreTo": "Chưa có lịch sử khôi phục. Bắt đầu khôi phục để tải chi tiết kết quả trực tiếp ở đây.",
     "recentRestoreHistory": "Lịch sử khôi phục gần đây",
@@ -693,7 +692,8 @@
     "confirmLargeFolderSelection": "Lựa chọn này bao gồm khoảng {{count}} tệp và có thể mất một lúc để khôi phục. Tiếp tục?",
     "name": "Tên",
     "size2": "Kích thước",
-    "modified": "Đã sửa đổi"
+    "modified": "Đã sửa đổi",
+    "noSnapshotsYetFilesAppearHere": "No snapshots yet. Files appear here after the first backup completes."
   },
   "vMRestoreConfirmStep": {
     "reviewConfirm": "Xem lại & xác nhận",
@@ -1091,6 +1091,7 @@
     "status": {
       "no_backups": "Không có bản sao lưu",
       "completed": "Hoàn tất",
+      "overdue": "No recent backup",
       "completed_with_errors": "Hoàn tất có lỗi",
       "in_progress": "Đang xử lý",
       "unsuccessful": "Thất bại",
@@ -1162,6 +1163,7 @@
       "other": "Khác"
     },
     "noObservation": "Không có quan sát",
+    "overdueLast": "Last: {{date}}",
     "openDevice": "Mở thiết bị",
     "empty": "Không có thiết bị nào khớp với bộ lọc này.",
     "loadMore": "Tải thêm",
@@ -1261,6 +1263,42 @@
       "hint": "Breeze does not recognise this error yet. The full message is shown below."
     },
     "troubleshootingLink": "Troubleshooting guide"
+  },
+  "failureCause": {
+    "storage_access_denied": {
+      "hint": "The backup destination refused the request. Check that the access key is valid and can write, the bucket policy and the storage account's standing, then run Test connection."
+    },
+    "storage_cap_exceeded": {
+      "hint": "The storage provider refused the request because an account cap or quota was reached. Raise the cap or free space at the provider. Daily caps reset on their own."
+    },
+    "storage_not_found": {
+      "hint": "The backup destination says the bucket or its objects are missing. Check that the bucket still exists and that no lifecycle rule deletes backup data."
+    },
+    "storage_clock_skew": {
+      "hint": "The backup destination rejected the time on the request, which commonly means a clock that is far off. Check the date and time on the device."
+    },
+    "storage_operation_failed": {
+      "hint": "Breeze could not complete a storage operation with the destination. This is usually temporary or a provider incompatibility. If it keeps happening, contact support."
+    },
+    "storage_session_expired": {
+      "hint": "The upload session ended before the run finished. The next run continues from where this one stopped."
+    },
+    "helper_stopped": {
+      "hint": "The backup process on the device was stopped mid-run, commonly because the device slept, restarted or shut down. Keep it awake and on during the backup window."
+    },
+    "run_cancelled_on_device": {
+      "hint": "The run was interrupted on the device, commonly by a restart or shutdown."
+    },
+    "never_started": {
+      "hint": "The device never started this run, usually because another backup was still running or the agent was restarting."
+    },
+    "no_agent_signal": {
+      "hint": "Breeze stopped hearing from the device during the run."
+    },
+    "destination": {
+      "title": "{{name}}: the latest backup failed on {{failing}} of {{total}} devices",
+      "link": "Open backup profiles to test the connection"
+    }
   },
   "fullRunReason": {
     "no_prior_snapshot": "First backup for this device and destination",

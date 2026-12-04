@@ -384,11 +384,11 @@
         "backup_status": "Trạng thái sao lưu"
       },
       "threatDetection": {
-        "agents": "Điểm cuối có tác nhân phát hiện",
         "breezeDevices": "Thiết bị do Breeze quản lý",
         "carriedIn": "Mang sang, vẫn mở",
         "coverage": "Giới hạn của báo cáo này",
-        "devicesWithoutAgent": "Thiết bị quản lý không có tác nhân",
+        "devicesWithAgent": "Managed devices with a detection agent",
+        "devicesWithoutAgent": "Managed devices with no detection agent",
         "notMeasured": "N/A",
         "opened": "Phát hiện được nêu",
         "resolved": "Phát hiện đã giải quyết"

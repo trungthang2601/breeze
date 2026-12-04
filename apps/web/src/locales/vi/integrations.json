@@ -159,7 +159,8 @@
       "missing": "Thiếu quyền",
       "unexpectedAlert": "Phát hiện quyền không mong muốn",
       "unknownPermission": "Quyền không xác định (vai trò {{appRoleId}})",
-      "grantsVerifiedAt": "Đã xác minh quyền"
+      "grantsVerifiedAt": "Đã xác minh quyền",
+      "graphTokenOnly": "Graph permissions verified. Permissions on other Microsoft resources could not be checked. Do not grant extra permissions to fix this: any permission outside the required set is reported as unexpected."
     },
     "actions": {
       "connect": "Kết nối",
@@ -170,6 +171,7 @@
       "consentFailed": "Không thể bắt đầu đồng thuận.",
       "retestFailed": "Không thể kiểm tra lại kết nối.",
       "retestSucceeded": "Đã hoàn tất kiểm tra lại kết nối.",
+      "retestNeedsAttention": "Retest finished, but the connection still needs attention.",
       "disconnectWarning": "Ngắt kết nối sẽ ngăn Breeze sử dụng kết nối này. Sự đồng thuận trên toàn đối tượng thuê Microsoft vẫn giữ nguyên cho đến khi quản trị viên của khách hàng gỡ bỏ trong Microsoft Entra.",
       "disconnectFailed": "Không thể ngắt kết nối.",
       "disconnectSucceeded": "Đã ngắt kết nối Breeze.",
@@ -192,6 +194,7 @@
       "grant_unexpected": "Microsoft báo cáo có các quyền nằm ngoài tệp kê khai được phê duyệt.",
       "manifest_stale": "Các quyền được cấp sử dụng tệp kê khai cũ hơn. Vui lòng cấp quyền lại.",
       "organization_probe_failed": "Kiểm tra tổ chức Microsoft thất bại. Hãy kiểm tra lại kết nối.",
+      "grant_reconciliation_unavailable": "Microsoft accepted the connection, but Breeze can't read which permissions this tenant granted to the Admin actions app, so they can't be verified. Admin actions stay paused until they are.",
       "executor_unavailable": "Dịch vụ xác minh không khả dụng. Vui lòng kiểm tra lại sau.",
       "executor_unavailablePending": "Không thể hoàn tất kết nối. Hãy thử Kết nối lại; nếu vẫn lỗi, hãy liên hệ bộ phận hỗ trợ.",
       "unknown": "Quá trình xác minh cần được chú ý. Hãy kiểm tra lại kết nối hoặc bắt đầu đồng thuận lại."
@@ -289,11 +292,9 @@
     "unableToSendTestNotification": "Không thể gửi thông báo thử nghiệm.",
     "failedToLoadCommunicationSettings": "Không thể tải cài đặt liên lạc",
     "slackSettingsSaved": "Đã lưu cài đặt Slack.",
-    "slackTestNotificationQueued": "Đã đưa thông báo thử nghiệm Slack vào hàng đợi.",
     "teamsSettingsSaved": "Đã lưu cài đặt Teams.",
-    "teamsTestNotificationQueued": "Đã đưa thông báo thử nghiệm Teams vào hàng đợi.",
     "discordSettingsSaved": "Đã lưu cài đặt Discord.",
-    "discordTestNotificationQueued": "Đã đưa thông báo thử nghiệm Discord vào hàng đợi.",
+    "discordTestNotificationSent": "Discord test notification sent.",
     "loadingCommunicationIntegrations": "Đang tải tích hợp liên lạc...",
     "communicationIntegrations": "Tích hợp liên lạc",
     "connectChatToolsRouteAlertsBySeverityAnd": "Kết nối công cụ chat, định tuyến cảnh báo theo mức độ nghiêm trọng và tùy chỉnh mẫu tin nhắn. ",
@@ -374,6 +375,9 @@
       "delivery_failed": "Gửi thất bại",
       "sync_stale": "Đồng bộ bị đình trệ",
       "verification_failed": "Xác minh thất bại",
+      "destination_access_denied": "Destination refused access",
+      "destination_not_found": "Destination not found",
+      "destination_failing": "Destination failing",
       "unknown": "Cần chú ý"
     }
   },
@@ -427,6 +431,12 @@
     "saveAndVerify": "Lưu & xác thực"
   },
   "huntressIntegration": {
+    "disconnect": "Disconnect",
+    "disconnectTitle": "Disconnect Huntress?",
+    "disconnectMessage": "Syncing stops, Huntress webhook deliveries are refused, and the stored API key, account key and webhook signing secret are deleted. Agents, incidents and organization mappings already synced are kept. If you connect Huntress again, they reattach and you enter the keys again.",
+    "disconnectConfirm": "Disconnect",
+    "integrationDisconnected": "Huntress disconnected",
+    "failedToDisconnect": "Failed to disconnect Huntress",
     "notConfigured": "Chưa cấu hình ",
     "syncing": "Đang đồng bộ ",
     "error": "Lỗi ",
@@ -967,6 +977,12 @@
     "noProviderConfigured": "Không có nhà cung cấp kế toán nào được cấu hình trên thể hiện này."
   },
   "securityIntegration": {
+    "disconnect": "Disconnect",
+    "disconnectTitle": "Disconnect SentinelOne?",
+    "disconnectMessage": "Syncing stops, and the stored API token and site registration tokens are deleted. Agents, threats and site-to-organization mappings already synced are kept. If you connect SentinelOne again, they reattach and you enter a new API token.",
+    "disconnectConfirm": "Disconnect",
+    "integrationDisconnected": "SentinelOne disconnected",
+    "failedToDisconnect": "Failed to disconnect SentinelOne",
     "notConfigured": "Chưa cấu hình ",
     "syncing": "Đang đồng bộ ",
     "error": "Lỗi ",
@@ -1053,7 +1069,7 @@
   "unifiIntegration": {
     "failedToSaveSiteMappings": "Không thể lưu ánh xạ chi nhánh.",
     "siteMappingsSaved": "Đã lưu ánh xạ chi nhánh",
-    "pickTheSiteThisControllerServesACollector": "Chọn chi nhánh mà bộ điều khiển này phục vụ, tác nhân thu thập, và nhập URL bộ điều khiển cùng khóa API cục bộ.",
+    "pickTheSiteThisControllerServesACollector": "Pick the collector agent location and a collector agent, and enter the controller URL and local API key.",
     "failedToRegisterTheController": "Không thể đăng ký bộ điều khiển.",
     "controllerRegistered": "Đã đăng ký bộ điều khiển",
     "pickABreezeSiteACollectorAgentAnd": "Chọn chi nhánh Breeze, tác nhân thu thập, và nhập URL bộ điều khiển cùng khóa API cục bộ.",
@@ -1526,6 +1542,9 @@
     "hostname": "Tên máy",
     "os": "HĐH",
     "lastSeen": "Thấy lần cuối",
+    "lastSeenUnknown": "Unknown",
+    "healthStale": "Not recently verified",
+    "stateAsOf": "as of {{time}}",
     "health": "Trạng thái",
     "device": "Thiết bị",
     "selectDevice": "Chọn thiết bị",

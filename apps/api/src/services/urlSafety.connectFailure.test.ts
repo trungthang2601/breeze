@@ -8,10 +8,6 @@
  * address the socket cannot use, so the TCP handle rejects the connect
  * synchronously (EINVAL). The substitute answers synchronously, as the pinned
  * lookup does.
- *
- * Ported from LanternOps/breeze#12851 (GHSA-h525-cf8g-pcpc). This fork's
- * safeFetch dials only the first validated address, so the upstream cases for
- * falling back to the next address are not carried over.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import http from 'http';
@@ -155,6 +151,34 @@ describe('safeFetch — a connect that fails at once', () => {
       expect((err as Error).message).toMatch(/^connect EINVAL/);
     });
   }
+
+  it('https: the next validated address is tried after one that fails at once', async () => {
+    const refused = await closedPort();
+    const dialed = routeDials({ '8.8.8.8': 'fails-at-once', '8.8.4.4': { port: refused } });
+    resolvesTo('8.8.8.8', '8.8.4.4');
+
+    const err = await failureOf(safeFetch('https://connect-fails.example.test/x'));
+    await settle();
+
+    expect(processErrors).toEqual([]);
+    expect(dialed).toEqual(['8.8.8.8', '8.8.4.4']);
+    expect((err as NodeJS.ErrnoException).code).toBe('ECONNREFUSED');
+  });
+
+  it('http: the next validated address answers after one that fails at once', async () => {
+    const srv = await httpServer();
+    const dialed = routeDials({ '8.8.8.8': 'fails-at-once', '8.8.4.4': { port: srv.port } });
+    resolvesTo('8.8.8.8', '8.8.4.4');
+
+    const res = await safeFetch('http://connect-fails.example.test/x');
+    await settle();
+
+    expect(processErrors).toEqual([]);
+    expect(res.status).toBe(200);
+    expect(await res.text()).toBe('ok');
+    expect(dialed).toEqual(['8.8.8.8', '8.8.4.4']);
+    expect(srv.requests()).toBe(1);
+  });
 
   it('a socket error after the request ended is logged and handled', async () => {
     const warn = vi.mocked(console.warn);

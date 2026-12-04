@@ -17,6 +17,7 @@ vi.mock('../../shared/Toast', () => ({
 const ORG = '11111111-1111-4111-8111-111111111111';
 const POLICY = `/orgs/organizations/${ORG}/portal-access-policy`;
 const REQUESTS = `/orgs/organizations/${ORG}/portal-access-requests?status=pending`;
+const DOMAINS = `/orgs/organizations/${ORG}/customer-domains`;
 
 function json(body: unknown, status = 200) {
   return Promise.resolve(new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } }));
@@ -26,14 +27,20 @@ function request(id: string) {
   return {
     id, email: `${id}@acme.test`, name: null, source: 'entra', status: 'pending',
     requestedAt: '2026-11-01T00:00:00.000Z', lastRequestedAt: '2026-11-01T00:00:00.000Z',
-    expiresAt: '2026-11-15T00:00:00.000Z', decidedAt: null, decidedBy: null, portalUserId: null, accountExists: false,
+    expiresAt: '2026-11-15T00:00:00.000Z', decidedAt: null, decidedBy: null, portalUserId: null, accountExists: false, domainVerified: null,
   };
 }
 
-type Routes = { view?: ReturnType<typeof makePolicyView>; patch?: () => Promise<Response>; pending?: unknown[] };
+type Routes = {
+  view?: ReturnType<typeof makePolicyView>;
+  patch?: () => Promise<Response>;
+  pending?: unknown[];
+  domains?: () => Promise<Response>;
+};
 
-function mockRoutes({ view = makePolicyView(), patch, pending = [] }: Routes = {}) {
+function mockRoutes({ view = makePolicyView(), patch, pending = [], domains }: Routes = {}) {
   fetchWithAuthMock.mockImplementation((url: string, init?: RequestInit) => {
+    if (url === DOMAINS && domains) return domains();
     if (url === POLICY && (!init?.method || init.method === 'GET')) return json({ data: view });
     if (url === POLICY && init?.method === 'PATCH') return patch ? patch() : json({ data: view });
     if (url === REQUESTS) return json({ data: pending, hasMore: false });
@@ -50,11 +57,56 @@ function renderCard() {
 
 const patchCalls = () => fetchWithAuthMock.mock.calls.filter(([, init]) => (init as RequestInit | undefined)?.method === 'PATCH');
 
+function domainRow(over: Record<string, unknown>) {
+  return {
+    id: 'd1', orgId: ORG, domain: 'contoso.com', isActive: true, autoCreateContact: true,
+    state: 'declared', method: null, verifiedAt: null, lastCheckedAt: null, lastPassedAt: null,
+    lastCheckStatus: null, clearedAt: null, clearedReason: null, dnsRecord: null, usableForSignIn: false,
+    ...over,
+  };
+}
+
 describe('OrgSignInRegistrationCard', () => {
   beforeEach(() => {
     fetchWithAuthMock.mockReset();
     navigateToMock.mockReset();
     showToastMock.mockReset();
+  });
+
+  it('the Sign-in & registration card lists verified and declared domains and links to #domains', async () => {
+    mockRoutes({
+      domains: () => json({ data: [
+        domainRow({ id: 'd1', domain: 'contoso.com', state: 'verified', method: 'dns_txt', verifiedAt: '2026-11-01T00:00:00.000Z', usableForSignIn: true }),
+        domainRow({ id: 'd2', domain: 'contoso.co.uk' }),
+      ] }),
+    });
+    renderCard();
+    const row = await screen.findByTestId('org-sign-in-domains-row');
+    expect(within(row).getByTestId('org-sign-in-domain-d1')).toHaveTextContent(/contoso\.com.*verified · DNS/i);
+    expect(within(row).getByTestId('org-sign-in-domain-d2')).toHaveTextContent(/contoso\.co\.uk.*declared — mail routing only/i);
+    expect(within(row).getByTestId('org-sign-in-domains-link').getAttribute('href')).toBe('#domains');
+  });
+
+  it('the card hides the Domains row without a toast when customer-domains returns 403', async () => {
+    mockRoutes({ domains: () => json({ error: 'forbidden', code: 'ACCESS_DENIED' }, 403) });
+    renderCard();
+    expect(await screen.findByTestId('org-sign-in-card')).toBeInTheDocument();
+    await waitFor(() => expect(fetchWithAuthMock.mock.calls.some(([u]) => u === DOMAINS)).toBe(true));
+    // Let the 403 settle before asserting absence (the row is also absent while loading).
+    await new Promise((r) => setTimeout(r, 20));
+    expect(screen.queryByTestId('org-sign-in-domains-row')).toBeNull();
+    expect(screen.queryByTestId('org-sign-in-domains-error')).toBeNull();
+    expect(screen.getByTestId('portal-access-policy-invites')).toBeInTheDocument();
+    expect(showToastMock).not.toHaveBeenCalled();
+  });
+
+  it('a failed Domains load (not 403) keeps the row with a could-not-load note and the link', async () => {
+    mockRoutes({ domains: () => json({ error: 'boom' }, 500) });
+    renderCard();
+    const row = await screen.findByTestId('org-sign-in-domains-row');
+    expect(within(row).getByTestId('org-sign-in-domains-error')).toBeInTheDocument();
+    expect(within(row).getByTestId('org-sign-in-domains-link')).toBeInTheDocument();
+    expect(showToastMock).not.toHaveBeenCalled();
   });
 
   it('loads and renders effective values with sources', async () => {
@@ -110,7 +162,8 @@ describe('OrgSignInRegistrationCard', () => {
     fireEvent.click(await screen.findByTestId('portal-access-policy-password-sso_only'));
     fireEvent.click(screen.getByTestId('org-sign-in-card-save'));
     expect(await screen.findByTestId('portal-access-policy-passwordMode-error')).toHaveTextContent(
-      'Turn on Microsoft or Google sign-in before turning off password sign-in.',
+      // Google is not available on this deployment, so the copy names Microsoft only (W7 ships dark).
+      'Turn on Microsoft sign-in before turning off password sign-in.',
     );
     expect(showToastMock).not.toHaveBeenCalled();
     expect(onSave).not.toHaveBeenCalled();
@@ -452,5 +505,100 @@ describe('OrgSignInRegistrationCard — W4', () => {
     await screen.findByTestId('portal-access-policy-form');
     expect(screen.queryByTestId('portal-access-stranded')).toBeNull();
     expect(fetchWithAuthMock.mock.calls.some(([u]) => u === STRANDED)).toBe(false);
+  });
+});
+
+// ── W7 (#11384): Google row domain status, GOOGLE_DOMAIN_NOT_VERIFIED, provider-conditional sso_only copy ──
+
+describe('OrgSignInRegistrationCard — W7', () => {
+  beforeEach(() => {
+    fetchWithAuthMock.mockReset();
+    navigateToMock.mockReset();
+    showToastMock.mockReset();
+  });
+
+  const googleView = (over: Parameters<typeof makePolicyView>[0] = {}) =>
+    makePolicyView({ capabilities: { google: true }, inherited: { googleEnabled: true }, verifiedDomains: ['acme.example.com'], ...over });
+  const ssoOnlyEffective = (view: ReturnType<typeof makePolicyView>) => {
+    view.effective.passwordMode = { value: 'sso_only', source: 'org' };
+    return view;
+  };
+  const tenantNone = () => json({ data: { tenantId: null, state: 'none', provenAt: null, provenVia: null, connectionTenantId: null, consentUrl: null } });
+
+  it("the Google row lists the org's verified domains", async () => {
+    mockFlow({ view: googleView({ verifiedDomains: ['a.example.com', 'b.example.com'] }) });
+    renderCard();
+    const row = await screen.findByTestId('portal-access-policy-google-row');
+    expect(within(row).getByTestId('google-domains-status')).toHaveTextContent('Verified domains: a.example.com, b.example.com');
+  });
+
+  it('the Google row says no verified domain and links to #domains', async () => {
+    mockFlow({ view: googleView({ verifiedDomains: [] }) });
+    renderCard();
+    const none = await screen.findByTestId('google-domains-none');
+    expect(within(none).getByRole('link')).toHaveAttribute('href', '#domains');
+  });
+
+  it('GOOGLE_DOMAIN_NOT_VERIFIED shows the field error on the Google row', async () => {
+    mockFlow({
+      view: googleView({ inherited: { googleEnabled: false }, verifiedDomains: [] }),
+      patch: () => json({ error: 'x', code: 'PORTAL_ACCESS_POLICY_GOOGLE_DOMAIN_NOT_VERIFIED', field: 'googleEnabled' }, 400),
+    });
+    renderCard();
+    fireEvent.click(await screen.findByTestId('portal-access-policy-google-on'));
+    fireEvent.click(screen.getByTestId('org-sign-in-card-save'));
+    expect(await screen.findByTestId('portal-access-policy-googleEnabled-error')).toHaveTextContent(
+      "Verify one of this organization's domains under Organization › Domains before turning on Google sign-in.",
+    );
+    expect(showToastMock).not.toHaveBeenCalled();
+  });
+
+  it('ships dark: with Google not available, nothing on the card, stranded list or sso_only dialog says Google', async () => {
+    const view = ssoOnlyEffective(ssoCapableView({ values: { passwordMode: 'sso_only' }, verifiedDomains: ['acme.example.com'] }));
+    mockFlow({ view, patch: () => confirmRequired('d1'), stranded: () => strandedBody(['u1', 'u2']), tenant: tenantNone });
+    renderCard();
+    const list = await screen.findByTestId('portal-access-stranded');
+    expect(within(list).getByTestId('portal-access-stranded-invite-u1')).toHaveTextContent('Send Microsoft sign-in invite');
+    // Open the sso_only dialog too (a draft change while sso_only is saved).
+    fireEvent.change(screen.getByTestId('portal-access-policy-session-hours'), { target: { value: '24' } });
+    fireEvent.click(screen.getByTestId('org-sign-in-card-save'));
+    const dialog = await screen.findByTestId('sso-only-confirm-dialog');
+    await within(dialog).findByTestId('sso-only-confirm-stranded');
+    expect(dialog).toHaveTextContent('Send Microsoft sign-in invites');
+    expect(document.body.textContent ?? '').not.toMatch(/google/i);
+  });
+
+  it('the sso_only dialog and stranded list say Microsoft or Google when Google is effective', async () => {
+    const view = ssoOnlyEffective(makePolicyView({
+      capabilities: { entra: true, google: true },
+      inherited: { entraEnabled: true, googleEnabled: true },
+      values: { passwordMode: 'sso_only' },
+      entraTenantProven: true,
+      verifiedDomains: ['acme.example.com'],
+    }));
+    mockFlow({ view, patch: () => confirmRequired('d1'), stranded: () => strandedBody(['u1']), tenant: tenantNone });
+    renderCard();
+    const list = await screen.findByTestId('portal-access-stranded');
+    expect(list).toHaveTextContent('no Microsoft or Google connection');
+    expect(within(list).getByTestId('portal-access-stranded-invite-u1')).toHaveTextContent(/^Send sign-in invite$/);
+    fireEvent.change(screen.getByTestId('portal-access-policy-session-hours'), { target: { value: '24' } });
+    fireEvent.click(screen.getByTestId('org-sign-in-card-save'));
+    const dialog = await screen.findByTestId('sso-only-confirm-dialog');
+    expect(dialog).toHaveTextContent('People already connected to Microsoft or Google');
+  });
+
+  it('a Google-only org gets the Google invite copy and can still send sso-invite', async () => {
+    const view = ssoOnlyEffective(googleView({ values: { passwordMode: 'sso_only' } }));
+    mockFlow({
+      view,
+      stranded: () => strandedBody(['u1']),
+      ssoInvite: () => json({ data: [{ portalUserId: 'u1', result: 'invited', emailSent: true }] }),
+    });
+    renderCard();
+    const list = await screen.findByTestId('portal-access-stranded');
+    expect(list).not.toHaveTextContent(/microsoft/i);
+    fireEvent.click(within(list).getByTestId('portal-access-stranded-invite-u1'));
+    await waitFor(() => expect(fetchWithAuthMock.mock.calls.filter(([u]) => u === SSO_INVITE)).toHaveLength(1));
+    await waitFor(() => expect(showToastMock).toHaveBeenCalledWith({ type: 'success', message: 'Sent 1 Google sign-in invite(s).' }));
   });
 });

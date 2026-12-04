@@ -1,217 +1,213 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { SQL } from 'drizzle-orm';
 import { PgDialect } from 'drizzle-orm/pg-core';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const {
-  addMock,
-  getRepeatableJobsMock,
-  removeRepeatableByKeyMock,
-  queueCloseMock,
-  workerCloseMock,
-  withSystemDbAccessContextMock,
-  dbExecuteMock,
-  captureExceptionMock,
-  recordRetentionRunMock,
-  capturedWorkerProcessor,
-} = vi.hoisted(() => ({
-  addMock: vi.fn(),
-  getRepeatableJobsMock: vi.fn(),
-  removeRepeatableByKeyMock: vi.fn(),
-  queueCloseMock: vi.fn(),
-  workerCloseMock: vi.fn(),
-  withSystemDbAccessContextMock: vi.fn(async (fn: () => Promise<unknown>, _label?: string) => fn()),
-  dbExecuteMock: vi.fn(),
+const { upsertJobSchedulerMock, runTargetsMock, captureExceptionMock, workerOnMock } = vi.hoisted(() => ({
+  upsertJobSchedulerMock: vi.fn(),
+  runTargetsMock: vi.fn(),
   captureExceptionMock: vi.fn(),
-  recordRetentionRunMock: vi.fn(),
-  capturedWorkerProcessor: { current: null as null | ((job: { data: Record<string, unknown> }) => Promise<unknown>) },
+  workerOnMock: vi.fn(),
 }));
 
 vi.mock('bullmq', () => ({
   Queue: class {
-    add = (...args: unknown[]) => addMock(...(args as []));
-    getRepeatableJobs = () => getRepeatableJobsMock();
-    removeRepeatableByKey = (...args: unknown[]) => removeRepeatableByKeyMock(...(args as []));
-    close = () => queueCloseMock();
+    upsertJobScheduler = upsertJobSchedulerMock;
+    close = vi.fn();
   },
   Worker: class {
-    constructor(_name: string, processor: (job: { data: Record<string, unknown> }) => Promise<unknown>) {
-      capturedWorkerProcessor.current = processor;
-    }
-    on = vi.fn();
-    close = () => workerCloseMock();
+    constructor(public name: string, public processor: unknown, public opts: unknown) {}
+    on = workerOnMock;
+    close = vi.fn();
   },
-  Job: class {},
 }));
-
+vi.mock('../services/redis', () => ({ getBullMQConnection: vi.fn(() => ({})) }));
+vi.mock('./workerObservability', () => ({ attachWorkerObservability: vi.fn() }));
+vi.mock('../services/sentry', () => ({ captureException: captureExceptionMock, captureMessage: vi.fn() }));
+vi.mock('./retentionTarget', () => ({ runRetentionTargets: runTargetsMock }));
 vi.mock('../db', () => ({
-  db: {
-    execute: (...args: unknown[]) => dbExecuteMock(...(args as [])),
-  },
-  withSystemDbAccessContext: (fn: () => Promise<unknown>, label?: string) => withSystemDbAccessContextMock(fn, label),
-  runOutsideDbContext: (fn: () => unknown) => fn(),
+  db: { execute: vi.fn() },
+  runOutsideDbContext: vi.fn((fn: () => unknown) => fn()),
+  withSystemDbAccessContext: vi.fn((fn: () => unknown) => fn()),
 }));
 
-vi.mock('../services/redis', () => ({
-  getBullMQConnection: vi.fn(() => ({ host: 'localhost', port: 6379 })),
-}));
+const flat = (s: string) => s.replace(/\s+/g, ' ').trim();
+const CUTOFF = '2026-01-01T00:00:00.000Z';
+const NOW = '2026-05-01T00:00:00.000Z';
 
-vi.mock('../services/sentry', () => ({
-  captureException: (...args: unknown[]) => captureExceptionMock(...(args as [])),
-  captureMessage: vi.fn(),
-}));
+const load = () => import('./observationRetention');
 
-vi.mock('../services/retentionMetrics', () => ({
-  recordRetentionRun: (...args: unknown[]) => recordRetentionRunMock(...(args as [])),
-}));
-
-import {
-  __testOnly,
-  agentHealthPrunePredicate,
-  createObservationRetentionWorker,
-  initializeObservationRetention,
-  shutdownObservationRetention,
-  softwareInventoryPrunePredicate,
-} from './observationRetention';
-
-const dialect = new PgDialect();
-function toQuery(call: unknown[]) {
-  return dialect.sqlToQuery(call[0] as SQL);
-}
-
-describe('observation retention worker', () => {
-  let warnSpy: ReturnType<typeof vi.spyOn>;
-
-  beforeEach(() => {
-    vi.resetAllMocks();
-    withSystemDbAccessContextMock.mockImplementation(async (fn: () => Promise<unknown>) => fn());
-    getRepeatableJobsMock.mockResolvedValue([]);
-    removeRepeatableByKeyMock.mockResolvedValue(undefined);
-    addMock.mockResolvedValue(undefined);
-    queueCloseMock.mockResolvedValue(undefined);
-    workerCloseMock.mockResolvedValue(undefined);
-    dbExecuteMock.mockResolvedValue({ rowCount: 0 });
-    capturedWorkerProcessor.current = null;
-    warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-  });
-
-  afterEach(async () => {
-    warnSpy.mockRestore();
-    await shutdownObservationRetention();
-  });
-
-  it('defaults both windows to 30 days', () => {
-    expect(__testOnly.DEFAULT_AGENT_HEALTH_DAYS).toBe(30);
-    expect(__testOnly.DEFAULT_SOFTWARE_INVENTORY_DAYS).toBe(30);
-  });
-
-  it('registers one daily repeatable job carrying both windows and the batch bounds', async () => {
-    await initializeObservationRetention();
-
-    expect(addMock).toHaveBeenCalledWith(
-      'cleanup',
-      {
-        agentHealthDays: __testOnly.DEFAULT_AGENT_HEALTH_DAYS,
-        softwareInventoryDays: __testOnly.DEFAULT_SOFTWARE_INVENTORY_DAYS,
-        batchSize: __testOnly.BATCH_SIZE,
-        maxBatches: __testOnly.MAX_BATCHES,
-      },
-      expect.objectContaining({ repeat: { pattern: '33 8 * * *' } }),
-    );
-  });
-
-  it('prunes agent health first, then software inventory, each in bounded batches', async () => {
-    dbExecuteMock
-      .mockResolvedValueOnce({ rowCount: 3 }) // health batch 1 (full)
-      .mockResolvedValueOnce({ rowCount: 1 }) // health batch 2 (short -> done)
-      .mockResolvedValueOnce({ rowCount: 2 }); // inventory batch 1 (short -> done)
-    createObservationRetentionWorker();
-
-    const result = await capturedWorkerProcessor.current!({
-      data: { agentHealthDays: 30, softwareInventoryDays: 60, batchSize: 3, maxBatches: 5 },
-    });
-
-    expect(dbExecuteMock).toHaveBeenCalledTimes(3);
-    expect(toQuery(dbExecuteMock.mock.calls[0]!).sql).toContain('DELETE FROM agent_health_observations');
-    expect(toQuery(dbExecuteMock.mock.calls[2]!).sql).toContain('DELETE FROM software_inventory_observations');
-    expect(withSystemDbAccessContextMock.mock.calls.map((c) => c[1])).toEqual([
-      'observationRetention.agentHealth',
-      'observationRetention.agentHealth',
-      'observationRetention.softwareInventory',
-    ]);
-    expect(result).toMatchObject({
-      agentHealth: { deleted: 4, batches: 2, hasMore: false, retentionDays: 30 },
-      softwareInventory: { deleted: 2, batches: 1, hasMore: false, retentionDays: 60 },
-    });
-    expect(recordRetentionRunMock).toHaveBeenCalledWith('agent_health_observation_retention', { rowsDeleted: 4, incomplete: false });
-    expect(recordRetentionRunMock).toHaveBeenCalledWith('software_inventory_observation_retention', { rowsDeleted: 2, incomplete: false });
-    expect(warnSpy).not.toHaveBeenCalled();
-  });
-
-  it('uses a cutoff N days in the PAST for each table', async () => {
-    createObservationRetentionWorker();
-    const before = Date.now();
-
-    await capturedWorkerProcessor.current!({
-      data: { agentHealthDays: 10, softwareInventoryDays: 45, batchSize: 5, maxBatches: 1 },
-    });
-
-    const ages = dbExecuteMock.mock.calls.map((call) => {
-      const iso = toQuery(call).params.find((p) => typeof p === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(p)) as string;
-      return (before - new Date(iso).getTime()) / 86_400_000;
-    });
-    expect(ages[0]).toBeGreaterThan(9.9);
-    expect(ages[0]).toBeLessThan(10.1);
-    expect(ages[1]).toBeGreaterThan(44.9);
-    expect(ages[1]).toBeLessThan(45.1);
-  });
-
-  it('falls back to the defaults when the payload asks for zero retention or omits it', async () => {
-    createObservationRetentionWorker();
-
-    const result = await capturedWorkerProcessor.current!({ data: { agentHealthDays: 0 } });
-
-    expect(result).toMatchObject({
-      agentHealth: { retentionDays: __testOnly.DEFAULT_AGENT_HEALTH_DAYS },
-      softwareInventory: { retentionDays: __testOnly.DEFAULT_SOFTWARE_INVENTORY_DAYS },
-    });
-    expect(toQuery(dbExecuteMock.mock.calls[0]!).params).toContain(__testOnly.BATCH_SIZE);
-  });
-
-  it('reports a backlog when a table hits maxBatches', async () => {
-    dbExecuteMock
-      .mockResolvedValueOnce({ rowCount: 2 })
-      .mockResolvedValueOnce({ rowCount: 0 });
-    createObservationRetentionWorker();
-
-    const result = await capturedWorkerProcessor.current!({
-      data: { agentHealthDays: 30, softwareInventoryDays: 30, batchSize: 2, maxBatches: 1 },
-    });
-
-    expect(result).toMatchObject({ agentHealth: { hasMore: true }, softwareInventory: { hasMore: false } });
-    expect(warnSpy).toHaveBeenCalledTimes(1);
-    expect(String(warnSpy.mock.calls[0]![0])).toContain('agent_health_observations');
-  });
+type Entry = { target: { table: string }; knobs: Record<string, unknown> };
+const reportFor = (table: string) => ({
+  mode: 'report', table, retentionDays: 90, eligible: 0, eligibleCapped: false, durationMs: 1,
 });
 
-describe('prune predicates keep every observation that current state references', () => {
-  it('agent health: never deletes a device\'s current health row', () => {
-    const { sql } = dialect.sqlToQuery(agentHealthPrunePredicate('2026-01-01T00:00:00.000Z'));
-    expect(sql).toContain('received_at <');
-    expect(sql).toMatch(/NOT EXISTS[\s\S]*device_agent_health_latest[\s\S]*observation_id = agent_health_observations\.id/);
+describe('observation retention (#11737)', () => {
+  // Each test re-imports after vi.resetModules(); transform the module graph
+  // once up front so the first test does not pay it against the 5 s timeout.
+  beforeAll(async () => { await load(); }, 60_000);
+
+  beforeEach(() => {
+    vi.resetModules();
+    vi.clearAllMocks();
+    vi.unstubAllEnvs();
+    runTargetsMock.mockImplementation(async (entries: Entry[]) => entries.map((e) => reportFor(e.target.table)));
+  });
+  afterEach(() => vi.unstubAllEnvs());
+
+  describe('agent_health_observations predicate', () => {
+    it('ages by server receipt time and never selects the row the latest projection points at', async () => {
+      const { AGENT_HEALTH_OBSERVATION_RETENTION_TARGET: t } = await load();
+      expect(t.table).toBe('agent_health_observations');
+      expect(t.action).toEqual({ kind: 'delete' });
+      expect(t.metricName).toBe('agent_health_observation_retention');
+      const q = new PgDialect().sqlToQuery(t.where(CUTOFF, NOW));
+      const s = flat(q.sql);
+      expect(s).toMatch(/^agent_health_observations\.received_at < \$1::timestamptz AND NOT EXISTS \(/);
+      // device_agent_health_latest.observation_id is ON DELETE CASCADE: deleting
+      // the row it points at would delete the device's health projection.
+      expect(s).toContain('FROM device_agent_health_latest latest');
+      expect(s).toContain('latest.device_id = agent_health_observations.device_id');
+      expect(s).toContain('latest.observation_id = agent_health_observations.id');
+      expect(q.params).toEqual([CUTOFF]);
+    });
   });
 
-  it('software inventory: keeps state pointers, inventory lineage and resolution proofs', () => {
-    const { sql } = dialect.sqlToQuery(softwareInventoryPrunePredicate('2026-01-01T00:00:00.000Z'));
-    expect(sql).toContain('received_at <');
-    for (const ref of [
-      'latest_observation_id = software_inventory_observations.id',
-      'latest_accepted_observation_id = software_inventory_observations.id',
-      'visible_observation_id = software_inventory_observations.id',
-      'si.observation_id = software_inventory_observations.id',
-      'dv.resolved_observation_id = software_inventory_observations.id',
-    ]) {
-      expect(sql).toContain(ref);
-    }
-    expect(sql.match(/NOT EXISTS/g)).toHaveLength(3);
+  describe('software_inventory_observations predicate', () => {
+    it('ages by server receipt time and never selects a row any other row still references', async () => {
+      const { SOFTWARE_INVENTORY_OBSERVATION_RETENTION_TARGET: t } = await load();
+      expect(t.table).toBe('software_inventory_observations');
+      expect(t.action).toEqual({ kind: 'delete' });
+      expect(t.metricName).toBe('software_inventory_observation_retention');
+      const q = new PgDialect().sqlToQuery(t.where(CUTOFF, NOW));
+      const s = flat(q.sql);
+      expect(s).toMatch(/^software_inventory_observations\.received_at < \$1::timestamptz AND NOT EXISTS \(/);
+      // The state row's three pointers (ON DELETE SET NULL): latest drives the
+      // out-of-order check on ingest, latest_accepted feeds vulnerability
+      // correlation, visible is what the software tab shows.
+      expect(s).toContain('FROM device_software_inventory_state state');
+      expect(s).toContain('state.device_id = software_inventory_observations.device_id');
+      for (const col of ['latest_observation_id', 'latest_accepted_observation_id', 'visible_observation_id']) {
+        expect(s).toContain(`state.${col}`);
+      }
+      // Projection lineage and vulnerability resolution evidence.
+      expect(s).toContain('FROM software_inventory si WHERE si.observation_id = software_inventory_observations.id');
+      expect(s).toContain('FROM device_vulnerabilities dv WHERE dv.resolved_observation_id = software_inventory_observations.id');
+      expect(s.match(/NOT EXISTS/g)).toHaveLength(3);
+      expect(q.params).toEqual([CUTOFF]);
+    });
+  });
+
+  it('defaults: 30 days for health, 90 for software (cap 365), sized per table, report-only, hourly', async () => {
+    const { __testOnly } = await load();
+    expect(__testOnly.QUEUE_NAME).toBe('observation-retention');
+    expect(__testOnly.ENTRIES.map((e) => ({
+      table: e.target.table,
+      enforceVar: e.enforceVar,
+      maxRetentionDays: e.maxRetentionDays,
+      knobs: e.knobs,
+    }))).toEqual([
+      {
+        table: 'agent_health_observations',
+        enforceVar: 'AGENT_HEALTH_OBSERVATION_RETENTION_ENFORCE',
+        maxRetentionDays: 365,
+        knobs: { retentionDays: 30, batchSize: 5000, maxBatches: 200, enforce: false },
+      },
+      {
+        table: 'software_inventory_observations',
+        enforceVar: 'SOFTWARE_INVENTORY_OBSERVATION_RETENTION_ENFORCE',
+        maxRetentionDays: 365,
+        knobs: { retentionDays: 90, batchSize: 500, maxBatches: 100, enforce: false },
+      },
+    ]);
+  });
+
+  it('reads each window from its own env var, capped, with garbage falling back to the default', async () => {
+    vi.stubEnv('AGENT_HEALTH_OBSERVATION_RETENTION_DAYS', '14');
+    vi.stubEnv('SOFTWARE_INVENTORY_OBSERVATION_RETENTION_DAYS', '99999');
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    let { __testOnly } = await load();
+    expect(__testOnly.ENTRIES.map((e) => e.knobs.retentionDays)).toEqual([14, 365]);
+
+    vi.resetModules();
+    vi.stubEnv('AGENT_HEALTH_OBSERVATION_RETENTION_DAYS', '0');
+    vi.stubEnv('SOFTWARE_INVENTORY_OBSERVATION_RETENTION_DAYS', 'nonsense');
+    ({ __testOnly } = await load());
+    expect(__testOnly.ENTRIES.map((e) => e.knobs.retentionDays)).toEqual([30, 90]);
+    warn.mockRestore();
+  });
+
+  it('runs each target on its own, with its own flag named in its log line', async () => {
+    const { runObservationRetention } = await load();
+    const results = await runObservationRetention();
+    expect(runTargetsMock).toHaveBeenCalledTimes(2);
+    type Call = [Entry[], Record<string, unknown>];
+    const [[first, firstOpts], [second, secondOpts]] = runTargetsMock.mock.calls as [Call, Call];
+    expect(first.map((e) => e.target.table)).toEqual(['agent_health_observations']);
+    expect(firstOpts).toMatchObject({ enforceVar: 'AGENT_HEALTH_OBSERVATION_RETENTION_ENFORCE', label: 'observationRetention' });
+    expect(second.map((e) => e.target.table)).toEqual(['software_inventory_observations']);
+    expect(secondOpts).toMatchObject({ enforceVar: 'SOFTWARE_INVENTORY_OBSERVATION_RETENTION_ENFORCE' });
+    expect(results.map((r) => r.table)).toEqual(['agent_health_observations', 'software_inventory_observations']);
+  });
+
+  it('enforces a target only when its own flag is set, and forceReport turns every target back off', async () => {
+    vi.stubEnv('SOFTWARE_INVENTORY_OBSERVATION_RETENTION_ENFORCE', 'true');
+    const { runObservationRetention } = await load();
+    await runObservationRetention();
+    const enforced = (runTargetsMock.mock.calls as [Entry[]][]).map(([entries]) => entries[0]!.knobs.enforce);
+    expect(enforced).toEqual([false, true]);
+
+    runTargetsMock.mockClear();
+    await runObservationRetention({ forceReport: true });
+    const forced = (runTargetsMock.mock.calls as [Entry[]][]).map(([entries]) => entries[0]!.knobs.enforce);
+    expect(forced).toEqual([false, false]);
+  });
+
+  it('a malformed enforce value stays report-only', async () => {
+    vi.stubEnv('AGENT_HEALTH_OBSERVATION_RETENTION_ENFORCE', 'yes');
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { __testOnly } = await load();
+    expect(__testOnly.ENTRIES[0]!.knobs.enforce).toBe(false);
+    warn.mockRestore();
+  });
+
+  it('a payload can reshape batches but never set a window or turn enforcement on', async () => {
+    const { runObservationRetention } = await load();
+    await runObservationRetention({ batchSize: 7, maxBatches: 3, retentionDays: 1, enforce: true } as never);
+    const knobs = (runTargetsMock.mock.calls as [Entry[]][]).map(([entries]) => entries[0]!.knobs);
+    expect(knobs).toEqual([
+      { retentionDays: 30, batchSize: 7, maxBatches: 3, enforce: false },
+      { retentionDays: 90, batchSize: 7, maxBatches: 3, enforce: false },
+    ]);
+  });
+
+  it('runs the second target when the first fails, then fails the job naming the failed table', async () => {
+    runTargetsMock
+      .mockImplementationOnce(async (entries: Entry[]) => [{ table: entries[0]!.target.table, error: 'statement timeout' }])
+      .mockImplementationOnce(async (entries: Entry[]) => entries.map((e) => reportFor(e.target.table)));
+    const { runObservationRetention, ObservationRetentionTargetsFailedError } = await load();
+    const err = await runObservationRetention().catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(ObservationRetentionTargetsFailedError);
+    expect((err as Error).message).toContain('agent_health_observations');
+    expect(runTargetsMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('leaves failure reporting to attachWorkerObservability (no second log/capture per failed job)', async () => {
+    const { initializeObservationRetention } = await load();
+    const { attachWorkerObservability } = await import('./workerObservability');
+    await initializeObservationRetention();
+    expect(attachWorkerObservability).toHaveBeenCalledWith(expect.anything(), 'observationRetention');
+    expect(workerOnMock).not.toHaveBeenCalled();
+    expect(captureExceptionMock).not.toHaveBeenCalled();
+  });
+
+  it('schedules hourly on its registry slot, carrying only the batch shape', async () => {
+    const { initializeObservationRetention } = await load();
+    const { jobSchedule } = await import('./scheduleRegistry');
+    expect(jobSchedule('observation-retention')).toBe('41 * * * *');
+    await initializeObservationRetention();
+    expect(upsertJobSchedulerMock).toHaveBeenCalledWith(
+      'observation-retention',
+      { pattern: '41 * * * *' },
+      expect.objectContaining({ data: {} }),
+    );
   });
 });

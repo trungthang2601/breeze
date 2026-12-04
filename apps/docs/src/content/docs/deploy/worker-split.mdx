@@ -151,6 +151,12 @@ container running your heaviest jobs is invisible.
 
 - Authentication is the same `METRICS_SCRAPE_TOKEN` bearer token the API uses,
   so the worker already has it.
+- From v0.130.0, the production Caddyfile (`docker/Caddyfile.prod`) also
+  exposes the worker's metrics at `https://<your-domain>/metrics/worker`,
+  behind the same token, so a Prometheus outside the Docker network can scrape
+  it. Without a running worker, that path returns `502`. If you take the new
+  Caddyfile and use `METRICS_SCRAPE_IP_ALLOWLIST` on the worker, the connecting
+  address is now Caddy's, so add Caddy's address to the allowlist.
 - If you use `METRICS_SCRAPE_IP_ALLOWLIST`, note that the worker matches the
   address that actually connects to it and ignores forwarding headers. Put a
   proxy's own address on the allowlist, not the scraper's.
@@ -171,6 +177,17 @@ setting replaces the whole `NODE_OPTIONS` value for the worker only; the `api`
 container is unchanged, including on an unsplit install where it runs every
 job. If you maintain your own Compose file, copy the worker's `NODE_OPTIONS`
 line across.
+
+## Container name and scaling
+
+From v0.128.0 the shipped Compose files no longer give the worker the fixed
+container name `breeze-worker`. Compose names it after your project (for
+example `breeze-worker-1`), so address it by service name:
+`docker compose logs worker`, `docker compose exec worker …`. Scripts that call
+`docker logs breeze-worker` or `docker exec breeze-worker` need updating. Without
+the fixed name, `docker compose --profile worker-split up -d --scale worker=N`
+can start more than one worker. The Prometheus scrape target (`worker:3001`) is
+unchanged.
 
 ## Keeping the worker upgraded
 

@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import BackupTab, { buildInlineSettings, inflateSettings } from './BackupTab';
+import { FeatureDirtyReporterContext, FeatureReadOnlyContext } from './featureEditing';
 import { fetchWithAuth } from '../../../stores/auth';
 
 const saveMock = vi.fn();
@@ -270,6 +271,42 @@ describe('BackupTab', () => {
     expect(providerOption.disabled).toBe(false);
   });
 
+  it('shows a local destination that this server does not test as not tested, not failed', async () => {
+    const unsupportedMessage = 'Local destinations are not tested from this server: BACKUP_LOCAL_ROOT is not set.';
+    const fallback = fetchMock.getMockImplementation()!;
+    fetchMock.mockImplementation(async (input, init) => {
+      const method = (init as RequestInit | undefined)?.method ?? 'GET';
+      if (String(input) === '/backup/configs/config-1/test' && method === 'POST') {
+        return makeJsonResponse({
+          id: 'config-1',
+          provider: 'local',
+          status: 'unsupported',
+          checkedAt: '2026-03-31T01:00:00Z',
+          error: unsupportedMessage,
+          providerCapabilities: {
+            objectLock: { supported: false, checkedAt: '2026-03-31T01:00:00Z', error: 'Object lock is only supported for S3 providers' },
+          },
+        });
+      }
+      return fallback(input, init);
+    });
+    render(
+      <BackupTab
+        policyId="policy-1"
+        existingLink={baseLink}
+        linkedPolicyId={null}
+        onLinkChanged={vi.fn()}
+      />
+    );
+
+    await screen.findByText(/Primary S3/i);
+    fireEvent.click(screen.getByRole('button', { name: /^Test$/i }));
+
+    await screen.findByText(unsupportedMessage);
+    expect(screen.getByRole('button', { name: /Not tested here/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Failed$/i })).not.toBeInTheDocument();
+  });
+
   it('blocks raw save for invalid provider mode and allows downgrade save', async () => {
     render(
       <BackupTab
@@ -333,6 +370,37 @@ describe('BackupTab', () => {
 
     expect(await screen.findByText(/Add at least one backup path/i)).toBeTruthy();
     expect(saveMock).not.toHaveBeenCalled();
+  });
+
+  it('moves focus to the path field and explains next to Save when paths are missing (#11554)', async () => {
+    Element.prototype.scrollIntoView = vi.fn() as unknown as typeof Element.prototype.scrollIntoView;
+    render(
+      <BackupTab
+        policyId="policy-1"
+        existingLink={{
+          ...baseLink,
+          inlineSettings: {
+            ...baseLink.inlineSettings,
+            targets: { paths: [], excludes: [] },
+            paths: [],
+          },
+        }}
+        linkedPolicyId={null}
+        onLinkChanged={vi.fn()}
+      />
+    );
+
+    await screen.findByText('Primary S3');
+    fireEvent.click(screen.getByRole('button', { name: /^Save$/i }));
+
+    const err = await screen.findByText(/Add at least one backup path/i);
+    expect(err.hasAttribute('data-field-error')).toBe(true);
+    await waitFor(() => expect(document.activeElement?.tagName).toBe('INPUT'));
+    // The focused input is the one belonging to the path list (right above the message).
+    expect(
+      document.activeElement!.compareDocumentPosition(err) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(screen.getByTestId('save-blocked-hint')).toBeTruthy();
   });
 
   it('flushes a typed-but-not-added backup path on save', async () => {
@@ -1073,7 +1141,7 @@ describe('BackupTab', () => {
       });
     });
 
-    it('overriding an inherited link copies its retention unchanged', async () => {
+    it('changing an inherited link for this policy copies its retention unchanged', async () => {
       render(
         <BackupTab
           policyId="policy-1"
@@ -1085,7 +1153,9 @@ describe('BackupTab', () => {
       );
 
       await screen.findByText('Primary S3');
-      fireEvent.click(screen.getByRole('button', { name: /^Override$/i }));
+      fireEvent.click(screen.getByTestId('feature-tab-change-for-policy'));
+      expect(saveMock).not.toHaveBeenCalled();
+      fireEvent.click(screen.getByRole('button', { name: /^Save$/i }));
 
       await waitFor(() => expect(saveMock).toHaveBeenCalled());
       const [linkId, payload] = saveMock.mock.calls[0]!;
@@ -1144,5 +1214,66 @@ describe('BackupTab', () => {
         weeklyDay: 0,
       });
     });
+  });
+
+  it('a read-only viewer gets no retest or downgrade-save controls (#12469)', async () => {
+    const link = {
+      ...baseLink,
+      inlineSettings: {
+        ...baseLink.inlineSettings,
+        retention: {
+          ...((baseLink.inlineSettings?.retention as Record<string, unknown>) ?? {}),
+          immutabilityMode: 'provider',
+          immutableDays: 30,
+        },
+      },
+    };
+    const props = { policyId: 'policy-1', existingLink: link, linkedPolicyId: null, onLinkChanged: vi.fn() } as any;
+
+    const editable = render(<BackupTab {...props} />);
+    await screen.findByText(/Provider immutability is configured/i);
+    expect(screen.getByRole('button', { name: /Save with application protection/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Retest config/i })).toBeInTheDocument();
+    editable.unmount();
+
+    render(
+      <FeatureReadOnlyContext.Provider value={true}>
+        <BackupTab {...props} />
+      </FeatureReadOnlyContext.Provider>,
+    );
+    await screen.findByText(/Provider immutability is configured/i);
+    expect(screen.queryByRole('button', { name: /Save with application protection/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Retest config/i })).toBeNull();
+  });
+
+  it('a read-only viewer can read the advanced retention section (#12469)', async () => {
+    render(
+      <FeatureReadOnlyContext.Provider value={true}>
+        <BackupTab policyId="policy-1" existingLink={baseLink} linkedPolicyId={null} onLinkChanged={vi.fn()} />
+      </FeatureReadOnlyContext.Provider>,
+    );
+    await screen.findByText('Primary S3');
+    // The disclosure toggle is disabled for a read-only viewer; its content is already shown.
+    expect(screen.getByText('GFS Retention')).toBeTruthy();
+    expect(screen.getByText('Backup Window')).toBeTruthy();
+  });
+
+  it('testing or opening a destination does not mark the feature dirty (#12469)', async () => {
+    const reporter = vi.fn();
+    render(
+      <FeatureDirtyReporterContext.Provider value={reporter}>
+        <BackupTab policyId="policy-1" existingLink={baseLink} linkedPolicyId={null} onLinkChanged={vi.fn()} />
+      </FeatureDirtyReporterContext.Provider>,
+    );
+    await screen.findByText('Primary S3');
+
+    fireEvent.click(screen.getByRole('button', { name: /^Test$/i }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/backup/configs/config-1/test', expect.anything()));
+    fireEvent.click(screen.getByRole('button', { name: /^Edit$/i }));
+    expect(reporter).not.toHaveBeenCalledWith(true);
+
+    // Typing into the opened form is a real edit.
+    fireEvent.change(screen.getByDisplayValue('Primary S3'), { target: { value: 'Renamed' } });
+    expect(reporter).toHaveBeenCalledWith(true);
   });
 });

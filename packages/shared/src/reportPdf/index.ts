@@ -2,6 +2,16 @@ export { buildReportPdf, buildDeviceListPdf, parseHexColor, pdfSafeText } from '
 export type { DeviceListPdfInput, DeviceListPdfSection } from './reportPdf';
 export type { ReportBranding, BuildOpts, PdfFont } from './reportPdf';
 export { PDF_TRANSLATIONS, pdfTranslator, type PdfTranslator } from './pdfLabels';
+export {
+  REPORT_META_SEPARATOR,
+  formatReportDate,
+  formatReportDateTime,
+  formatReportPeriod,
+  partnerReportConventions,
+  reportPageGeometry,
+  resolveReportLocale,
+} from './reportLocale';
+export type { ReportDateFormat, ReportLocale, ReportPageSize, ReportTimeFormat } from './reportLocale';
 export { renderThreatDetectionReport } from './threatDetectionPdf';
 export type { ThreatDetectionPdfOpts } from './threatDetectionPdf';
 export { renderEndpointManagementReport } from './endpointManagementPdf';

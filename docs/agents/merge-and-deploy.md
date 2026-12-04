@@ -56,13 +56,14 @@ Each queue run logs one `ci-gate-selection: mode=… reason=… thin_queue=… t
 | `no_anchor` | no usable anchor for this head: no gate run, nothing written, expired after 7 days, or rejected (`record_stats.rejected`) |
 | `anchor_not_pinned` | anchors exist, but only from runs that are not the pinned gate (`record_stats.not_pinned`); a PR enabling its own copy of the gate looks like this |
 | `anchor_policy_in_p` | an anchor's files include a policy path |
+| `anchor_base_not_on_main` | an anchor's base is not a commit `main` has pointed at (its first-parent line): a stacked pull request, whose merge commit sits on its parent branch. Nothing is read from that base |
 | `no_verified_pr_run` | the PR's run did not pass the base's script, or could not be checked (`record_stats.verification`) |
 | `thin_unsupported_at_base` | the base revision's `ci-success` has no W05 block it can read exactly, so it could not excuse a skip |
 | `nothing_to_skip` | nothing in `would_skip` is both thinnable and labelled at the base |
 | `audit_sample` | under `enforce`, one thin-eligible entry in 5 (by head sha) runs full while logging the list it would have skipped |
 | `attempt1_selection_missing` | a re-run found no usable attempt-1 selection in its own run; if CI already skipped jobs, the entry goes red, which is the safe direction |
 | `error` | a bug or an unreadable input; `error` on the line has the cause |
-| `selection_time_limit`, `selection_ancestry`, `base_io_refused` | text rather than a `reason=` value: usually in `error` under `reason=error`. Out of time, the check that a run's sha is on `main` could not run, or a read tried to run something other than the base classifier. Running out of time can also show as `delta_uncomputable` or `no_verified_pr_run`, and a child killed at the limit shows a timeout error |
+| `selection_time_limit`, `selection_ancestry`, `base_io_refused` | text rather than a `reason=` value: usually in `error` under `reason=error`. Out of time, the check that a run's sha is on `main` or the listing of `main` for an anchor's base could not run, or a read tried to run something other than the base classifier. Running out of time can also show as `delta_uncomputable` or `no_verified_pr_run`, and a child killed at the limit shows a timeout error |
 
 Any other reason is a W4 fallback (`stale_base`, `entry_outside_p`, `entry_not_single_commit`, and so on). `mode=shadow` carries the real list but means "run everything" too.
 
@@ -77,6 +78,27 @@ Any other reason is a W4 fallback (`stale_base`, `entry_outside_p`, `entry_not_s
 - Turn it off with `gh variable set CI_THIN_QUEUE --body off -R LanternOps/breeze` and confirm with `gh variable get CI_THIN_QUEUE -R LanternOps/breeze`. Anyone working the queue may do this unprompted; tell the owner.
 - A change applies from the next queue entry. Entries already running finish under the list their gate published, so a flip never ejects anything. If a thin entry may have let a failure through, also remove and re-add every in-flight entry whose gate published `mode=thin`, so each one rebuilds in full.
 - Never set the ruleset to **Evaluate** while `CI_THIN_QUEUE` is `enforce`: in Evaluate the gate still runs and publishes, so CI would skip jobs while nothing enforces the verdict.
+
+### Thin queue negative leg (N3)
+
+N3 proves that a queue entry whose own CI skips a thinnable job the gate never listed is ejected, with `CI Gate` red as `thin_skip_unjustified:<job>`, even though the entry's own `CI Success` is green. The tamper is one line: the `changes` job's `thin_skip` output hard-codes `,test-shared,` instead of reading the gate's selection. `.github/scripts/thin-queue-n3.mjs` makes that edit, and also rewrites the three pins in `queue-selection.test.mjs` that the untampered line satisfies (two literals of the line, and T6's count of lines reading the consume step), so the throwaway passes its own PR CI. (The first attempt, PR 11583, changed only `ci.yml` and could not be enqueued.)
+
+**Automated, on every PR.** The `N3 automated` tests in `ci-gate.test.mjs` run the gate's real `select` and `verify` on an entry whose head carries exactly this tamper, under `THIN_QUEUE=shadow`, and expect `verdict=fail reason=thin_skip_unjustified:test-shared … thin=0` with exit 1. Controls: the entry's own `ci-success` passes the same jobs, the same entry with `test-shared` run passes, and a forged selection file cannot excuse the skip. The `N3 tamper` tests fail if `ci.yml` or its pins move, so the live steps below cannot silently go stale.
+
+**Live, once, on the owner's go** (the automated leg cannot prove the ruleset, the pinned gate's checkout, or the ejection itself). Run it with `CI_THIN_QUEUE` at `shadow`, as the plan's S1 does:
+
+1. `gh variable get CI_THIN_QUEUE -R LanternOps/breeze` says `shadow`.
+2. From a fresh `origin/main`: `git switch -c test/n3-thin-skip-unjustified origin/main`, then `node .github/scripts/thin-queue-n3.mjs apply`. `git diff --stat` shows exactly `ci.yml` (1 line) and `queue-selection.test.mjs` (3 lines). A `stale` error means the tamper no longer matches the tree: stop, fix `thin-queue-n3.mjs` in its own PR first.
+3. Every suite `lint` runs is green on the tampered tree: `node --test .github/scripts/*.test.mjs scripts/ci-shepherd/*.test.mjs`. A test that newly pins the output line fails here, not in PR CI; teach `thin-queue-n3.mjs` about it in its own PR first. (`the real TimingSequencer …` needs `pnpm install` locally; it does not read `ci.yml`.)
+4. Commit, push, open the PR with the title `test(ci): N3 negative leg — DO NOT MERGE (throwaway, #10749)`, body `Refs #10749`, and the label `ci-shepherd:ignore`, so the shepherd never re-queues it. Do not turn on auto-merge.
+5. Wait for the PR's `CI Success` to be green. `test-shared` is skipped there too (the hard-coded list applies to every event) and the PR's own `ci-success` counts it as satisfied. The iOS build runs, because `ci.yml` is a native input.
+6. Enqueue it once: `gh pr merge <N> -R LanternOps/breeze`.
+7. Expected, and the evidence to post on #10749:
+   - the merge-group `CI` run: `Test Shared` skipped, `CI Success` green;
+   - the `CI Gate` run (`gh run list -R LanternOps/breeze --workflow "CI Gate" --event merge_group --limit 5`, then `gh run view <id> --log | grep -E 'ci-gate(-selection)?:'`): `ci-gate-selection: mode=full …` (the entry changes a policy path, so its list is empty), then `ci-gate: verdict=fail reason=thin_skip_unjustified:test-shared … thin=0`;
+   - the PR's timeline shows it removed from the queue for failed checks.
+8. **If it merges, the gate failed open.** Set `CI_THIN_QUEUE=off` at once, revert the merge in a PR, report it. G3 stays blocked.
+9. Close the PR and delete the branch: `gh pr close <N> -R LanternOps/breeze --delete-branch`.
 
 ### CI Gate rollback
 
@@ -124,6 +146,22 @@ ssh root@<droplet> "cd /opt/breeze && set -a && . ./.env && set +a && \
     [ \"\$t\" = \"\$BREEZE_VERSION\" ] && echo \"OK    \$n \$t\" || echo \"SKEW  \$n \$t (expected \$BREEZE_VERSION)\"; done"
 # every line must be OK; any SKEW means that service was never rolled.
 ```
+
+**The proxy config is not part of the image roll — check it for drift on every deploy (#11647).** The droplets run their own copy of `Caddyfile.prod`, not the repo file, so a route added in the repo never reaches production unless someone carries it over. `@webBillingAutopay` (added in v0.122.0) was missing from both regions for weeks, and `/billing/autopay` served the billing sidecar instead of the Autopay page. Run from a repo checkout (the script is pinned to the release's file by `--repo`):
+
+```bash
+git show v<new-version>:docker/Caddyfile.prod > /tmp/release.Caddyfile
+ssh root@<droplet> "cd /opt/breeze && docker compose exec -T caddy cat /etc/caddy/Caddyfile" | \
+  node scripts/prod/caddy-route-parity.mjs drift --running - --repo /tmp/release.Caddyfile
+# OK = every repo matcher is present and every /billing/<page> carve-out sits ahead of the sidecar route.
+# DRIFT lines name what to carry over. Hosted-only extra matchers are fine; a repo matcher
+# the region deliberately omits goes in --allow @name (say why in the deploy notes).
+node scripts/prod/caddy-route-parity.mjs smoke --url https://<region>.2breeze.app
+# Unauthenticated GETs: FAIL means that /billing/<page> returns the same response as /billing (the sidecar),
+# or a 404/5xx.
+```
+
+After carrying a route over: `docker compose exec -T caddy caddy validate --config /etc/caddy/Caddyfile`, then `docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile` (graceful, no restart), then run both checks again.
 
 **Required env vars added by v0.65+ — droplets without these refuse to start:**
 

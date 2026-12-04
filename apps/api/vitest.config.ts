@@ -26,6 +26,7 @@ export default defineConfig({
       'src/services/autopay/**/*.integration.test.ts',
       'src/jobs/scriptVerifyReconciliation.integration.test.ts',
       'src/services/scriptProposals/reviewConcurrency.integration.test.ts',
+      'src/services/scriptProposals/mcpUnattendedCeilingLock.integration.test.ts',
       'src/__tests__/integration/**',
       // Real bearer + PostgreSQL integration connection authority checks.
       'src/routes/integrationConnectionScope.integration.test.ts',
@@ -104,6 +105,9 @@ export default defineConfig({
       // glob above — so the no-DB unit runner would fail it on connect. Belongs
       // to vitest.integration.config.ts (already in its include list).
       'src/routes/agents/enrollmentCollision.integration.test.ts',
+      // Enrollment deadlock real-DB test (#9521): same shape (real pool + real
+      // triggers); belongs to vitest.integration.config.ts.
+      'src/routes/agents/enrollmentDeadlock.integration.test.ts',
       // Software-report re-link real-DB test (BREEZE-3): imports
       // `__tests__/integration/setup` (real postgres pool + autoMigrate), so the
       // no-DB unit runner would fail it on connect. Belongs to
@@ -195,6 +199,7 @@ export default defineConfig({
       'src/services/peripheralPolicyState.integration.test.ts',
       'src/services/agentRollback.integration.test.ts',
       'src/services/agentRollbackResult.integration.test.ts',
+      'src/services/patchRollback.integration.test.ts',
       // Enrollment-key cleanup sweep real-DB test (#2775 live-bootstrap-token
       // exemption): imports `__tests__/integration/setup` (real postgres pool
       // + autoMigrate) and lives in src/jobs/ outside the

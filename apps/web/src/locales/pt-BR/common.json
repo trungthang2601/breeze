@@ -32,6 +32,9 @@
     "networkMonitor": "Rede",
     "jobs": "Jobs",
     "flows": "Fluxos",
+    "previewTag": "Prévia",
+    "automations": "Automações",
+    "automationsSections": "Seções de automações",
     "monitoring": "Monitoramento",
     "networkDiscovery": "Descoberta de Rede",
     "edr": "EDR",
@@ -804,6 +807,7 @@
         "devices": "Dispositivos",
         "scripts": "Scripts",
         "alerts": "Alertas",
+        "pages": "Páginas",
         "users": "Usuários",
         "settings": "Configurações",
         "recent-devices": "Dispositivos recentes",
@@ -823,7 +827,9 @@
         "wispHome": "Abrir o Wisp",
         "wispHomeDescription": "Ir para a sua página inicial do Wisp"
       },
-      "numberHint": "{{mod}}1–9 para abrir"
+      "numberHint": "{{mod}}1–9 para abrir",
+      "thisCustomerOnly": "Somente este cliente",
+      "partnerWide": "Todo o parceiro"
     },
     "notifications": {
       "title": "Notificações",
@@ -835,6 +841,8 @@
       "unread_other": "{{count}} não lidas",
       "markAllRead": "Marcar todas como lidas",
       "markAllUnread": "Marcar todas como não lidas",
+      "muteSound": "Silenciar som de aprovações",
+      "unmuteSound": "Ativar som de aprovações",
       "confirmClear": "Confirmar limpeza",
       "clearAll": "Limpar tudo",
       "loading": "Carregando notificações…",
@@ -910,12 +918,13 @@
       "queue": {
         "next": "Próximo chamado",
         "previous": "Chamado anterior",
-        "open": "Abrir o chamado em página completa",
+        "open": "Abrir o chamado (após resolver: o próximo sugerido)",
         "toggleBulk": "Adicionar à seleção em massa ou remover dela",
         "assignMe": "Atribuir a mim",
         "reply": "Escrever uma resposta",
         "internal": "Escrever uma nota interna",
-        "resolve": "Resolver com uma nota"
+        "resolve": "Resolver com uma nota",
+        "back": "Voltar para a fila"
       }
     }
   },
@@ -1461,6 +1470,10 @@
           "deviceOnline": {
             "description": "Acionado quando um dispositivo conecta.",
             "label": "Dispositivo online"
+          },
+          "deviceReinstallSuspected": {
+            "description": "Acionado quando um dispositivo recém-registrado parece ser uma reinstalação de um registro de dispositivo existente e inativo.",
+            "label": "Possível reinstalação de dispositivo"
           },
           "deviceReinstalled": {
             "description": "Acionado quando uma máquina reinstalada é vinculada novamente ao registro de dispositivo existente.",
@@ -2408,6 +2421,8 @@
           "closed": "fechado"
         },
         "viewInSource": "Ver em {{source}}",
+        "disconnectedIntegration": "Integração desconectada",
+        "disconnectedIntegrationTooltip": "Sincronizado de uma integração que não está mais conectada",
         "promoteFromEdr": "Promover a partir da visualização de EDR",
         "pagination": "Página {{page}} de {{totalPages}} ({{total}} no total)",
         "previous": "Anterior",
@@ -2466,6 +2481,7 @@
           "invalidTimeRange": "A hora inicial deve ser anterior à hora final.",
           "searchFailed": "Falha ao pesquisar logs",
           "saveFailed": "Falha ao salvar consulta",
+          "savedQueriesFailed": "Não foi possível carregar as consultas salvas.",
           "noRowsExport": "Não há linhas para exportar."
         },
         "savePrompt": "Nome desta consulta salva:",
@@ -2485,10 +2501,14 @@
         },
         "searchFleetLogs": "Pesquisar Logs da Frota",
         "saveQuery": "Salvar Consulta",
+        "usingSavedFilters": "Esta pesquisa usa os filtros salvos.",
+        "customSearch": "Pesquisa personalizada",
+        "savedQueries": "Consultas salvas",
         "exportCsv": "Exportar CSV",
         "resultsTitle": "Resultados da Pesquisa",
         "loading": "Carregando...",
         "resultsCount": "{{shown}} exibido(s) de {{total}} no total",
+        "resultsCountWithoutTotal": "{{shown}} exibidos",
         "table": {
           "timestamp": "Data/hora",
           "level": "Nível",
@@ -2498,6 +2518,7 @@
         "unknownSite": "Local desconhecido",
         "empty": "Nenhum log correspondeu aos filtros atuais.",
         "pageCount": "Página {{page}} de {{totalPages}}",
+        "currentPage": "Página {{page}}",
         "previous": "Anterior"
       }
     },
@@ -2845,6 +2866,27 @@
         "admin": "Administração",
         "ai": "Agentes de IA"
       }
+    },
+    "mcpToolListMode": {
+      "label": "Lista de ferramentas MCP",
+      "inherit": "Herdar (padrão da implantação: {{mode}})",
+      "full": "Completa",
+      "progressive": "Progressiva",
+      "mixed": "Vários valores",
+      "effective": "Exibida agora: {{mode}} — {{source}}",
+      "effectiveUnsaved": "Será exibida: {{mode}} — {{source}}",
+      "sourceKey": "definida nesta chave",
+      "sourceConnection": "definida nesta conexão",
+      "sourceDeploymentDefault": "padrão da implantação",
+      "hint": "A lista completa exibe todas as ferramentas. A progressiva exibe um pequeno núcleo mais a busca de ferramentas, para clientes que não têm busca de ferramentas própria. Ela altera o que é listado, nunca o que é permitido.",
+      "perKey": "Definida por chave. As organizações não podem substituí-la.",
+      "perConnection": "Definida por conexão. As organizações não podem substituí-la.",
+      "allConnections": "Aplica-se a todas as suas conexões ativas com este aplicativo, em todos os parceiros.",
+      "mixedHelp": "Suas conexões com este aplicativo têm valores diferentes. Escolha um para aplicar a todas.",
+      "save": "Salvar lista de ferramentas",
+      "saving": "Salvando…",
+      "saved": "Lista de ferramentas MCP salva",
+      "saveFailed": "Não foi possível salvar a lista de ferramentas MCP"
     }
   },
   "whatsNew": {

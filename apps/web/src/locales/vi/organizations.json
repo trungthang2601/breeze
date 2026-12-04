@@ -436,6 +436,7 @@
         "publishing": "Đang công bố…",
         "cancel": "Hủy",
         "success": "Đã công bố trang Trung tâm Tin cậy.",
+        "successPending": "Published. The public page will update within a minute.",
         "failed": "Không thể công bố trang Trung tâm Tin cậy.",
         "disabledNoWrite": "Bạn cần có quyền chỉnh sửa tổ chức để công bố.",
         "disabledSlug": "Sửa địa chỉ trang trước khi công bố."
@@ -472,6 +473,7 @@
       },
       "errors": {
         "revisionMismatch": "Trang này đã thay đổi kể từ khi bạn tải. Hãy tải lại và thử lại.",
+        "templateChanged": "Your partner's Trust Center template changed since you loaded this page. Reload and publish again.",
         "authorizationRequired": "Ghi nhận người ủy quyền xuất bản.",
         "mfaRequired": "Việc xuất bản yêu cầu xác thực đa yếu tố. Hãy bật MFA trong cài đặt bảo mật hồ sơ của bạn, sau đó thử lại.",
         "trustProbation": "Việc xuất bản sẽ mở ra khi tài khoản của bạn được tin cậy.",

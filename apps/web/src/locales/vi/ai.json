@@ -20,6 +20,32 @@
     "urgentWarning": "Còn lại dưới 30 giây. Yêu cầu này sẽ bị từ chối tự động.",
     "progressLabel": "Thời gian còn lại trước khi tự động từ chối",
     "showParameters": "Hiển thị tham số",
+    "ticketComment": {
+      "publicTo": "Customer-visible reply to {{recipient}}",
+      "publicNoRecipient": "Customer-visible reply (emails the requester)",
+      "publicNoEmail": "Customer-visible reply (no requester email on file, so no email is sent)",
+      "internal": "Internal note (not visible to the customer)",
+      "editReplaces": "Replaces the text of an existing comment with:",
+      "deleteNotice": "An existing comment on this ticket will be deleted."
+    },
+    "memory": {
+      "heading": "Wisp will remember",
+      "subjectKey": "Key: {{key}} (replaces any earlier memory with this key)",
+      "moreInParameters": "More fields are only under Show parameters.",
+      "scope": {
+        "user": "Only you",
+        "org": "This customer",
+        "partner": "Your whole MSP"
+      },
+      "types": {
+        "preference": "Preference",
+        "standing_instruction": "Standing instruction",
+        "fact": "Fact",
+        "decision": "Decision",
+        "concern_outcome": "Concern outcome",
+        "work_summary": "Work summary"
+      }
+    },
     "approve": "Phê duyệt",
     "reject": "Từ chối",
     "approveVerify": "Xác minh & Phê duyệt",
@@ -35,6 +61,8 @@
     "expired": "Yêu cầu đã hết hạn trước khi được quyết định.",
     "notSoleApprover": "Cần có người phê duyệt khác — bạn không thể tự phê duyệt yêu cầu của chính mình.",
     "siteCeiling": "Phê duyệt này cấp quyền trên toàn tổ chức. Quyền của bạn chỉ giới hạn ở các chi nhánh cụ thể, do đó cần người phê duyệt khác quyết định.",
+    "mfaRequired": "Approving this action needs a second factor. Sign out and sign in again with your second factor, or approve it on the Approvals page with a code from your authenticator app.",
+    "codeRejected": "That code was not accepted. Each code works once, so wait for the next code from your authenticator app and try again.",
     "approverScopeRequired": "This approval affects every organization under the partner, so it needs a partner-level approver with access to all organizations.",
     "noApproverDevice": "Tự phê duyệt yêu cầu đòi hỏi Touch ID / Windows Hello.",
     "freshFactorRequired": "Kiểm tra này cần xác nhận passkey mới (Touch ID, Windows Hello hoặc khóa phần cứng) dành riêng cho lần phê duyệt này. Thử lại.",
@@ -61,6 +89,7 @@
   "aiChatMessages": {
     "title": "Breeze AI",
     "description": "Hỏi về thiết bị, cảnh báo, số liệu hoặc khắc phục sự cố.",
+    "stopped": "Stopped",
     "unknownTool": "Công cụ không rõ",
     "toolResult": "Kết quả công cụ",
     "unattendedRelease": "Được xem xét bởi bộ đánh giá tập lệnh AI và phát hành mà không cần thẻ phê duyệt.",
@@ -313,8 +342,10 @@
     "noLimit": "Không giới hạn",
     "messagesPerMinute": "Tin nhắn/phút cho mỗi người dùng",
     "messagesPerHour": "Tin nhắn/giờ cho mỗi tổ chức",
-    "retentionDays": "Lưu giữ bản ghi (ngày)",
+    "retentionDays": "Client AI transcript retention (days)",
     "keepForever": "Giữ vĩnh viễn",
+    "retentionScope": "Applies to client AI (AI for Office) conversations. Blank keeps them forever. Technician AI conversations have their own window.",
+    "retentionTechnicianLink": "Technician AI retention settings",
     "brandingDescription": "Hiển thị ở chân trang tiện ích bổ sung: \"Được quản lý bởi nhà cung cấp IT của bạn\" — móc nối thương hiệu riêng (đặc tả §11).",
     "displayName": "Tên hiển thị",
     "mspNamePlaceholder": "Tên MSP của bạn",
@@ -508,6 +539,8 @@
     "createTicket": "Tạo phiếu hỗ trợ"
   },
   "scriptProposal": {
+    "unavailable": "Đề xuất này không còn khả dụng. Có thể nó đã được quyết định, đã hết hạn hoặc thuộc về tổ chức khác.",
+    "loadFailed": "Không thể tải đề xuất này. Vui lòng thử lại sau giây lát.",
     "title": "Script do AI tạo",
     "goal": "Mục tiêu",
     "expectedEffect": "Hiệu quả mong đợi",
@@ -594,7 +627,12 @@
       "waitingForApprover": "Waiting for an approver"
     },
     "continue": "Continue",
-    "continueMessage": "Continue troubleshooting run {{runId}}."
+    "continueMessage": "Continue troubleshooting run {{runId}}.",
+    "chainStep": "Step {{step}} of this investigation",
+    "goal": "Goal: {{goal}}",
+    "findings": "Findings: {{count}}",
+    "findingsHigh": "({{count}} high)",
+    "files": "Files:"
   },
   "aiModelPicker": {
     "chooseModel": "Chọn một mô hình",
@@ -646,6 +684,10 @@
   "buyCredits": {
     "link": "Mua tín dụng"
   },
+  "sessionClosed": {
+    "message": "This conversation was closed somewhere else, so your message was not sent. It's still in the box below. Start a new session to continue.",
+    "startNew": "Start a new session"
+  },
   "wisp": {
     "title": "Wisp",
     "turnLimitRolled": "Cuộc trò chuyện này đã đạt giới hạn lượt, vì vậy Wisp đã mở một phiên mới trên chủ đề này. Gửi lại tin nhắn của bạn.",
@@ -662,7 +704,7 @@
       "explain": "Wisp hoạt động trong giới hạn quyền hạn của bạn. Xác nhận đó là bạn để tiếp tục.",
       "code": "Mã xác thực",
       "passkey": "Bạn sẽ xác nhận bằng khóa thông hành (passkey).",
-      "noFactor": "Wisp cần khóa thông hành hoặc ứng dụng xác thực. Hãy thiết lập trong hồ sơ của bạn trước.",
+      "noFactor": "Wisp needs a passkey or an authenticator app. Set one up in <profileLink>your profile</profileLink> first.",
       "noOrg": "Hãy chọn một tổ chức ở tiêu đề trước.",
       "confirm": "Xác nhận",
       "cancel": "Hủy",
@@ -693,7 +735,14 @@
       "widening": "Bạn có thể làm nhiều hơn mức quyền này cho phép — hãy làm mới quyền để Wisp tiếp tục theo kịp.",
       "refreshKeepsTerms": "Cuộc trò chuyện này giữ các điều khoản quyền trước đó. Bắt đầu cuộc trò chuyện mới để sử dụng quyền đã làm mới.",
       "startNewConversation": "Bắt đầu cuộc trò chuyện mới",
-      "dismissNote": "Bỏ qua"
+      "dismissNote": "Bỏ qua",
+      "menu": {
+        "label": "More actions",
+        "openHome": "Open Wisp home",
+        "settings": "Budget & check-ins…",
+        "refresh": "Refresh grant…",
+        "revoke": "Turn off Wisp…"
+      }
     },
     "settings": {
       "title": "Hạn mức và kiểm tra",
@@ -770,7 +819,14 @@
       "raise": "Tăng hạn mức hôm nay",
       "atCeiling": "Hạn mức hôm nay đã đạt giới hạn của gói.",
       "seePlans": "Xem các gói",
-      "label": "Chi tiêu Wisp hôm nay"
+      "label": "Chi tiêu Wisp hôm nay",
+      "allAiMonth": "All AI this month: {{amount}}",
+      "allAiMessages": "{{formatted}} msgs",
+      "allAiMessages_one": "{{formatted}} msg",
+      "allAiMessages_other": "{{formatted}} msgs"
+    },
+    "notice": {
+      "creditsExhausted": "You're out of AI credits."
     },
     "pause": "Tạm dừng Wisp",
     "resume": "Tiếp tục",
@@ -887,8 +943,9 @@
       "close": "Đóng"
     },
     "sidebar": {
-      "openHome": "Mở trong Wisp",
-      "meetWisp": "Giới thiệu về Wisp"
+      "meetWisp": "Giới thiệu về Wisp",
+      "handedOff": "This conversation is open on the page.",
+      "handedOffAction": "Continue on the page"
     },
     "partnerSwitch": {
       "description": "Cho phép kỹ thuật viên ủy quyền công việc cho Wisp. Tắt tính năng này sẽ tạm dừng mọi ủy quyền đang chạy ở lần kiểm tra tiếp theo và chặn các ủy quyền mới; không có gì bị xóa và bật lại sẽ tiếp tục những gì đã tạm dừng.",
@@ -916,6 +973,12 @@
       "runNow": "Run now",
       "runNowMessage": "Go ahead with the check-in",
       "scheduledAt": "Wisp will check back at {{time}}",
+      "waitingFor": {
+        "deviceOnline": "Waiting for the device to come online · gives up {{time}}",
+        "scriptFinished": "Waiting for the script to finish · gives up {{time}}",
+        "commandFinished": "Waiting for the command to finish · gives up {{time}}",
+        "runSettled": "Waiting for the run to finish · gives up {{time}}"
+      },
       "cancel": "Cancel check-in",
       "cancelled": "Check-in cancelled",
       "cancelFailed": "Could not cancel the check-in."
@@ -962,6 +1025,7 @@
         "queued": "Queued",
         "running": "Running",
         "awaiting_approval": "Awaiting approval",
+        "no_approvals_pending": "Nothing waiting on approval",
         "completed": "Completed",
         "failed": "Failed"
       }
@@ -1055,5 +1119,39 @@
     "feedbackGivenUseful": "Bạn đã đánh dấu đây là hữu ích",
     "feedbackGivenNotUseful": "Bạn đã đánh dấu đây là không hữu ích",
     "feedbackSaved": "Cảm ơn. Wisp sẽ ghi nhớ điều đó."
+  },
+  "transcriptRetention": {
+    "removedOn": "Transcript removed by retention on {{date}}",
+    "removedLabel": "Removed by retention",
+    "removedHelp": "The messages, title and tool details were removed under the transcript retention window. Cost, model and turn count are kept.",
+    "preview": {
+      "counting": "Counting conversations older than this window…",
+      "unavailable": "Could not count the conversations older than this window.",
+      "noneEnforced": "No conversations are due for removal under this window.",
+      "nonePending": "No conversations are due for removal under this window. Retention enforcement is off, so nothing is removed yet.",
+      "orgPending_one": "{{display}} conversation is due for removal under this window. Nothing is removed yet: retention enforcement is off, and its messages will be removed once enforcement is turned on.",
+      "orgPending_other": "{{display}} conversations are due for removal under this window. Nothing is removed yet: retention enforcement is off, and their messages will be removed once enforcement is turned on.",
+      "orgEnforced_one": "{{display}} conversation is due for removal under this window; its messages will be removed in the next nightly run.",
+      "orgEnforced_other": "{{display}} conversations are due for removal under this window; their messages will be removed in the next nightly run.",
+      "partnerPending_one": "{{display}} conversation across your organizations is due for removal under this window. Nothing is removed yet: retention enforcement is off, and its messages will be removed once enforcement is turned on.",
+      "partnerPending_other": "{{display}} conversations across your organizations are due for removal under this window. Nothing is removed yet: retention enforcement is off, and their messages will be removed once enforcement is turned on.",
+      "partnerEnforced_one": "{{display}} conversation across your organizations is due for removal under this window; its messages will be removed in the next nightly run.",
+      "partnerEnforced_other": "{{display}} conversations across your organizations are due for removal under this window; their messages will be removed in the next nightly run."
+    }
+  },
+  "aiErrorBanner": {
+    "timedOut": "This response timed out",
+    "disconnected": "The connection was interrupted before the response finished.",
+    "tryAgain": "Try again",
+    "conversationGone": "This conversation is no longer available. Start a new chat to continue."
+  },
+  "aiNotifications": {
+    "responseReady": "Response ready",
+    "needsApproval": "Needs your approval",
+    "needsInput": "Needs your input",
+    "failed": "Response failed",
+    "enable": "Notify me when a response is ready",
+    "disable": "Turn off Breeze AI notifications",
+    "blocked": "Notifications are blocked for this site. Allow them in your browser settings."
   }
 }
