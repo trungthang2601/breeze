@@ -2568,27 +2568,12 @@ export interface FileEgressConfigUpdate {
 // agent context's breeze_current_partner_id() make partner-wide rows visible
 // without escaping to a system context (mirrors the monitoring W03 pattern; the
 // deprecated runOutsideDbContext escape is deliberately NOT used).
+//
+// ONE statement: this runs on every heartbeat, and the device -> org -> partner
+// lookup is joined in rather than read separately (agentHotPathQueryBudget pins
+// the heartbeat's statement count). An org without a partner never matches the
+// partner-wide branch, since partner_id = NULL is never true.
 export async function buildFileEgressConfigUpdate(deviceId: string): Promise<FileEgressConfigUpdate | null> {
-  const [device] = await db
-    .select({ orgId: devices.orgId })
-    .from(devices)
-    .where(eq(devices.id, deviceId))
-    .limit(1);
-  if (!device) return null;
-
-  const [org] = await db
-    .select({ partnerId: organizations.partnerId })
-    .from(organizations)
-    .where(eq(organizations.id, device.orgId))
-    .limit(1);
-
-  const ownershipCondition = org?.partnerId
-    ? or(
-        eq(fileEgressPolicies.orgId, device.orgId),
-        and(isNull(fileEgressPolicies.orgId), eq(fileEgressPolicies.partnerId, org.partnerId))
-      )
-    : eq(fileEgressPolicies.orgId, device.orgId);
-
   const rows = await db
     .select({
       orgId: fileEgressPolicies.orgId,
@@ -2601,7 +2586,15 @@ export async function buildFileEgressConfigUpdate(deviceId: string): Promise<Fil
       minFileSizeBytes: fileEgressPolicies.minFileSizeBytes,
     })
     .from(fileEgressPolicies)
-    .where(and(eq(fileEgressPolicies.isActive, true), ownershipCondition));
+    .innerJoin(devices, eq(devices.id, deviceId))
+    .innerJoin(organizations, eq(organizations.id, devices.orgId))
+    .where(and(
+      eq(fileEgressPolicies.isActive, true),
+      or(
+        eq(fileEgressPolicies.orgId, devices.orgId),
+        and(isNull(fileEgressPolicies.orgId), eq(fileEgressPolicies.partnerId, organizations.partnerId)),
+      ),
+    ));
 
   if (rows.length === 0) return null;
 

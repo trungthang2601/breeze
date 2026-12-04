@@ -204,9 +204,10 @@ const COLD_TX = 7;
 // compliance rules (bucket compliancePolicyProbe), one statement inside the
 // probe's existing savepoint, on a probe cache miss only: cold 53 -> 54,
 // caches-miss 23 -> 24; warm, steady and configured unchanged.
+// Fork: +1 for the file-egress policy read (buildFileEgressConfigUpdate) on caches-miss and configured beats; cold already has headroom.
 const COLD_STATEMENTS = 54;
-const CACHES_MISS_STATEMENTS = 24;
-const CONFIGURED_STEADY_STATEMENTS = 24;
+const CACHES_MISS_STATEMENTS = 25;
+const CONFIGURED_STEADY_STATEMENTS = 25;
 
 // Statement buckets (#8053 W1a-1). Each later lever asserts on its own bucket,
 // so a regression names itself instead of showing up as "statements 31 > 26".
@@ -542,7 +543,8 @@ const HOT_ROUTE_BUDGETS: Record<string, Budget> = {
   // policy read (bucket workloadInventoryPolicy) on a workload cache miss.
   // #4618: 20 -> 21 for the single containment episode lookup.
   // #7268: 21 -> 22 for the claim's revalidation prepare read (bucket revalidationPrepare).
-  'POST /agents/:id/heartbeat': { transactions: 3, statements: 22 },
+  // Fork: +1 on every policy-resolving beat for the file-egress policy read (buildFileEgressConfigUpdate). 22 -> 23.
+  'POST /agents/:id/heartbeat': { transactions: 3, statements: 23 },
   'GET /agents/:id/unifi-collectors': { transactions: 1, statements: 4 },
   'POST /agents/:id/process-sample': { transactions: 2, statements: 8 },
   'PUT /agents/:id/security/status': { transactions: 2, statements: 10 },
@@ -869,7 +871,8 @@ describe('agent hot-path DB budget (#8053) — real PostgreSQL', () => {
     expect(steady.transactions).toBe(ROUTE_ONLY_STEADY_HEARTBEAT_TX);
     // #4618: 15 -> 16 for the containment episode lookup.
     // #7268: 16 -> 17 for the claim's revalidation prepare read.
-    expect(steady.statements).toBeLessThanOrEqual(17);
+    // Fork: +1 on every policy-resolving beat for the file-egress policy read (buildFileEgressConfigUpdate). 17 -> 18.
+    expect(steady.statements).toBeLessThanOrEqual(18);
     expect(steady.buckets.workloadInventoryPolicy).toBe(1);
     expect(warm.buckets.workloadInventoryPolicy).toBe(0);
     expect(warm.transactions).toBe(2);
@@ -1102,7 +1105,8 @@ describe('agent hot-path DB budget (#8053) — real PostgreSQL', () => {
     // 16 -> 17: #8190's workload-inventory policy read (workload cache miss).
     // #4618: 17 -> 18 for the containment episode lookup.
     // #7268: 18 -> 19 for the claim's revalidation prepare read.
-    expect(steady.statements).toBeLessThanOrEqual(19);
+    // Fork: +1 on every policy-resolving beat for the file-egress policy read (buildFileEgressConfigUpdate). 19 -> 20.
+    expect(steady.statements).toBeLessThanOrEqual(20);
   });
 
   // Both guards assert the same invariant from two directions: a REAL SQL error
@@ -1415,7 +1419,8 @@ describe('agent hot-path DB budget (#8053) — real PostgreSQL', () => {
     // 14 -> 15: #8190's workload-inventory policy read (workload cache miss).
     // #4618: 15 -> 16 for the containment episode lookup.
     // #7268: 16 -> 17 for the claim's revalidation prepare read.
-    expect(steady.statements).toBeLessThanOrEqual(17);
+    // Fork: +1 on every policy-resolving beat for the file-egress policy read (buildFileEgressConfigUpdate). 17 -> 18.
+    expect(steady.statements).toBeLessThanOrEqual(18);
   });
 
   runDb('cross-tenant assignments forged onto this device never reach its heartbeat (#8142)', async () => {

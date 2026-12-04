@@ -58,6 +58,10 @@ const runDb = it.runIf(!!process.env.DATABASE_URL);
 const TYPE = 'endpoint_management_review' as const;
 const DUE = '2026-10-31';
 const AS_OF = new Date('2026-10-31T05:18:00Z');
+// Fork: the report's trend window is measured from the wall-clock generatedAt
+// (deliverableAutoEvidence), so a fixed rollup date ages out of the 30-day
+// window. Two days before the real now keeps the trend point inside it.
+const ROLLUP_DATE = new Date(Date.now() - 2 * 86_400_000).toISOString().slice(0, 10);
 const system = <T>(fn: () => Promise<T>, label = 'endpointManagement.integration') =>
   runOutsideDbContext(() => withSystemDbAccessContext(fn, label));
 
@@ -228,7 +232,7 @@ describe('endpoint management evidence on real Postgres (#5784 W03)', () => {
     const device = await createDevice({ orgId: t.orgId, siteId: t.siteAId });
     await seedIntuneDevice(t.orgId, { breezeDeviceId: device.id });
     await getTestDb().insert(m365PostureRollups).values({
-      orgId: t.orgId, tenantId: t.m365TenantId, rollupDate: '2026-10-29',
+      orgId: t.orgId, tenantId: t.m365TenantId, rollupDate: ROLLUP_DATE,
       devicesTotal: 1, devicesCompliant: 1, devicesNoncompliant: 0, devicesInGrace: 0, devicesUnknown: 0,
     });
     await getTestDb().insert(m365LicenseSkus).values({
@@ -265,7 +269,7 @@ describe('endpoint management evidence on real Postgres (#5784 W03)', () => {
     const summary = (runs[0]!.result as { summary?: EndpointManagementSummary }).summary!;
     expect(summary.enrolment?.intuneDevices).toBe(1);
     expect(summary.compliance?.byState).toMatchObject({ compliant: 1 });
-    expect(summary.compliance?.trend?.[0]).toMatchObject({ date: '2026-10-29', compliant: 1 });
+    expect(summary.compliance?.trend?.[0]).toMatchObject({ date: ROLLUP_DATE, compliant: 1 });
     expect(summary.licences?.[0]).toMatchObject({ skuPartNumber: 'SPE_E3', consumedUnits: 4 });
     expect(summary.historyCaveat).toBeTruthy();
 
