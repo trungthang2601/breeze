@@ -5,9 +5,19 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { test } from 'node:test';
+import { test as nodeTest } from 'node:test';
 import { buildInstallCommands } from '../apps/web/src/lib/installCommands.ts';
 import { generateWindowsInstallScript } from '../apps/api/src/services/windowsInstallScript.ts';
+
+// Fork: the Windows install command downloads the signed agent from the API's
+// download route and installs the trust cert / watchdog / user helper itself; it
+// does not run upstream's install.ps1 bootstrap (that needs the agent-versions
+// catalog this fork leaves empty). Every test below drives the install.ps1
+// one-liner, so they only apply while buildInstallCommands produces it.
+const usesInstallPs1 = buildInstallCommands({
+  apiUrl: 'https://rmm.example.test', ghBase: 'https://rmm.example.test', token: 't',
+}).windows.includes('/api/v1/agents/install.ps1');
+const test = usesInstallPs1 ? nodeTest : nodeTest.skip;
 
 const powershell = process.env.BREEZE_POWERSHELL || (process.platform === 'win32' ? 'powershell.exe' : 'pwsh');
 const environment = Object.fromEntries(Object.entries(process.env).filter(([name]) => name.toLowerCase() !== 'psmodulepath'));
