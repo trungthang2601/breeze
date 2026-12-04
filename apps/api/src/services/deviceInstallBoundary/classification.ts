@@ -211,6 +211,7 @@ export const INSTALL_BOUNDARY_CLASSIFICATION: Readonly<Record<string, InstallBou
   endpoint_conversations: handled('sessions', 'live chats close (device_reinstalled)'),
   endpoint_message_deliveries: handled('sessions', 'undelivered or displayed messages are superseded'),
   endpoint_message_receipts: history('message receipts'),
+  file_egress_events: history('file egress telemetry (fork)'),
   fix_outcomes: history('settled by the outcome watcher once its command is cancelled'),
   fleet_finding_devices: history('fleet finding membership, reconciled'),
   group_membership_log: history('membership log'),
