@@ -3,7 +3,7 @@ import { isSupportedLocale, SUPPORTED_LOCALES } from './locale';
 
 describe('SUPPORTED_LOCALES', () => {
   it('lists every supported runtime locale', () => {
-    expect(SUPPORTED_LOCALES).toHaveLength(8);
+    expect(SUPPORTED_LOCALES).toHaveLength(9); // 8 upstream + fork vi
     expect(SUPPORTED_LOCALES).toContain('en');
     expect(SUPPORTED_LOCALES).toContain('tr-TR');
   });

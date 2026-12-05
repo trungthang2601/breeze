@@ -85,6 +85,7 @@
     "eventTypes": {
       "deviceOnline": "Thiết bị Trực tuyến",
       "deviceOffline": "Thiết bị Ngoại tuyến",
+      "deviceEnrolled": "Device enrolled",
       "alertTriggered": "Cảnh báo được Kích hoạt",
       "alertResolved": "Cảnh báo đã Giải quyết",
       "scriptCompleted": "Script Hoàn thành",
@@ -184,7 +185,7 @@
       "value": "Giá trị",
       "selectScript": "Chọn một script...",
       "selectChannel": "Chọn kênh...",
-      "alertMessage": "Nội dung cảnh báo",
+      "alertMessage": "Alert message...",
       "selectSoftware": "Chọn phần mềm..."
     },
     "sections": {
@@ -680,6 +681,7 @@
     "output": {
       "emptyMarker": "(trống)",
       "noOutput": "Không có đầu ra",
+      "purged": "Output removed after the retention window ({{date}})",
       "title": "Đầu ra",
       "stdout": "Đầu ra chuẩn (stdout)",
       "stderr": "Lỗi chuẩn (stderr)"
@@ -1222,6 +1224,7 @@
       "notSecret": "\"{{key}}\" không phải là bí mật. Hãy chọn biến bí mật, hoặc chuyển nguồn sang \"Từ biến\".",
       "notSecretRow": "Không phải bí mật — sử dụng \"Từ biến\"",
       "secretHint": "Chỉ được truyền dưới dạng biến môi trường {{env}} — không bao giờ được ghi vào tập lệnh. Yêu cầu thực thi ở ngữ cảnh hệ thống và tác nhân hỗ trợ truyền bí mật an toàn.",
+      "secretRequiredHelp": "Unchecked: when this secret is not defined for the device's organization, the script still runs and {{env}} is not set. A secret that exists but cannot be read still fails the run.",
       "hint": "Được phân giải cho mọi thiết bị đích khi tập lệnh chạy — không ai bị hỏi."
     },
     "securityReview": {

@@ -192,7 +192,8 @@
     "aiTasks": "Tác vụ AI",
     "aiTask": "Tác vụ AI",
     "settingsAi": "Cài đặt AI",
-    "settingsFlowLimits": "Giới hạn luồng"
+    "settingsFlowLimits": "Giới hạn luồng",
+    "ticketsImport": "Import Tickets"
   },
   "layout": {
     "metaDescription": "Breeze RMM - Giám sát và Quản lý Từ xa",

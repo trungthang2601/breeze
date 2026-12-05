@@ -785,6 +785,18 @@ func startAgent(cfg *config.Config) (*agentComponents, error) {
 		repairStartupPermissions(cfg.SupportMode, sessionbroker.EnsureIPCGroup, config.FixConfigPermissions)
 	})
 
+	// #8318 — finish a reattach a previous process confirmed but did not
+	// finish swapping, before anything below reads the identity or the
+	// credentials. Never in support mode: a Quick Support client takes no
+	// part in a reattach.
+	if !cfg.SupportMode {
+		reattached, err := finishConfirmedRebindAtStartup(cfg)
+		if err != nil {
+			return nil, err
+		}
+		cfg = reattached
+	}
+
 	// Record this process's live PID immediately, before any startup step that
 	// can wedge (e.g. the mTLS renewal network call below). Otherwise a wedge
 	// leaves agent.state holding a prior run's dead PID, and the watchdog reads
@@ -1043,11 +1055,20 @@ func startAgent(cfg *config.Config) (*agentComponents, error) {
 	// value.
 	shipperServerURL.Bind(hb.ServerURL)
 
-	// Log agent start audit event (nil-safe: Log() is a no-op on nil receiver)
-	hb.AuditLog().Log(audit.EventAgentStart, "", map[string]any{
+	// Log agent start audit event (nil-safe: a no-op returning "" on a nil
+	// receiver). Every agent version writes this entry with its version; its
+	// hash is this process's start token for the pending-restart record.
+	startToken := hb.AuditLog().LogEntry(audit.EventAgentStart, "", map[string]any{
 		"version": version,
 		"agentId": cfg.AgentID,
 	})
+
+	// A restart this agent had scheduled before it last stopped is re-armed
+	// before the first heartbeat, so the console never sees it disappear
+	// (#12827). Never in a support session: it schedules no restarts.
+	if !cfg.SupportMode {
+		hb.RestorePendingReboot(startToken)
+	}
 
 	go hb.Start()
 
@@ -1112,15 +1133,10 @@ func startAgent(cfg *config.Config) (*agentComponents, error) {
 	} else if cfg.WorkspaceIndex.Enabled != nil && !*cfg.WorkspaceIndex.Enabled {
 		log.Debug("workspace indexing disabled by local configuration")
 	} else {
-		workspaceClient := workspaceindex.NewClient(workspaceindex.ClientConfig{
-			// URL provider, not a copied string — see the UniFi collector
-			// wiring above (#2423).
-			ServerURL:    hb.ServerURL,
-			EndpointBase: cfg.WorkspaceIndex.EndpointBase,
-			AuthToken:    secureToken,
-			HTTPClient:   newUnifiAPIClient(secureToken, tlsCfg),
-			AuthMonitor:  authMon,
-		})
+		// URL provider, not a copied string — see the UniFi collector wiring
+		// above (#2423). The agent ID builds the default base (#12690).
+		workspaceClient := workspaceindex.NewClient(workspaceIndexClientConfig(
+			cfg, hb.ServerURL, secureToken, newUnifiAPIClient(secureToken, tlsCfg), authMon))
 		var workspaceIndexCtx context.Context
 		workspaceIndexCtx, workspaceIndexCancel = context.WithCancel(context.Background())
 		workspaceIndexDeps := workspaceindex.Deps{Client: workspaceClient}
@@ -1493,6 +1509,17 @@ func gateEnrollResponseBackup(backup string) error {
 		return nil
 	}
 	return hostpolicy.AllowedURL(backup)
+}
+
+// enrollSecurityCapabilities is what an enrollment declares (#8318): the
+// rebind protocol, since a new install is exactly the device a reinstall
+// reattach makes the source. A Quick Support client declares nothing: a
+// disposable install must never become an existing device's identity.
+func enrollSecurityCapabilities(cfg *config.Config) *api.EnrollSecurityCapabilities {
+	if cfg.SupportMode {
+		return nil
+	}
+	return &api.EnrollSecurityCapabilities{RebindProtocolVersion: heartbeat.RebindProtocolVersion}
 }
 
 // applyEnrollResponseIdentity copies the identity/credential fields an
@@ -1885,6 +1912,7 @@ func enrollWithConfig(cfg *config.Config, cfgFile, enrollmentKey, secret string)
 	}
 
 	enrollReq := &api.EnrollRequest{
+		SecurityCapabilities:   enrollSecurityCapabilities(cfg),
 		EnrollmentKey:          enrollmentKey,
 		EnrollmentSecret:       secret,
 		Hostname:               systemInfo.Hostname,
@@ -1910,6 +1938,7 @@ func enrollWithConfig(cfg *config.Config, cfgFile, enrollmentKey, secret string)
 			MotherboardProduct:      hardwareInfo.MotherboardProduct,
 			MotherboardVersion:      hardwareInfo.MotherboardVersion,
 			BIOSVersion:             hardwareInfo.BIOSVersion,
+			SystemUUID:              hardwareInfo.SystemUUID,
 		},
 	}
 
@@ -2170,11 +2199,24 @@ func runUserHelper() {
 }
 
 func runDesktopHelper() {
+	if runtime.GOOS == "linux" {
+		runLinuxDesktopHelper() // linux_desktop_helper.go
+		return
+	}
 	runHelperProcess("desktop helper", desktopHelperRole(), desktopContext, ipc.HelperBinaryDesktopHelper)
 }
 
 func desktopHelperRole() ipc.HelperRole {
-	if runtime.GOOS == "darwin" {
+	return desktopHelperRoleFor(runtime.GOOS)
+}
+
+// desktopHelperRoleFor is the desktop helper's role on goos. On macOS and
+// Linux it runs as the logged-in user (on Linux the broker admits a user-role
+// desktop helper only with a spawn ticket, #12117); on Windows it is the
+// SYSTEM helper in the user's session.
+func desktopHelperRoleFor(goos string) ipc.HelperRole {
+	switch goos {
+	case "darwin", "linux":
 		return ipc.HelperRoleUser
 	}
 	return ipc.HelperRoleSystem
@@ -2203,6 +2245,14 @@ func openHelperPanicFile(path string) (*os.File, error) {
 }
 
 func runHelperProcess(name string, role ipc.HelperRole, context, binaryKind string) {
+	runHelperProcessWith(name, role, context, binaryKind, nil)
+}
+
+// runHelperProcessWith is runHelperProcess with an optional Linux desktop
+// helper launch environment. With one, the helper dials the socket the agent
+// named, authenticates once with the spawn ticket, and exits when that
+// connection ends instead of reconnecting (#12117).
+func runHelperProcessWith(name string, role ipc.HelperRole, context, binaryKind string, linuxDesktop *userhelper.LinuxDesktopEnv) {
 	// Detach any inherited console immediately. This runs at the top of
 	// every helper role — user-helper, desktop-helper, and any future
 	// helper subcommand routed through runHelperProcess — because all of
@@ -2273,6 +2323,9 @@ func runHelperProcess(name string, role ipc.HelperRole, context, binaryKind stri
 	socketPath := ipc.DefaultSocketPath()
 	if cfg.IPCSocketPath != "" {
 		socketPath = cfg.IPCSocketPath
+	}
+	if linuxDesktop != nil {
+		socketPath = linuxDesktop.SocketPath
 	}
 
 	// Ship helper logs to the API under the same agent identity.
@@ -2399,6 +2452,10 @@ func runHelperProcess(name string, role ipc.HelperRole, context, binaryKind stri
 	// The helper is the same build as the agent: its prompt renderer
 	// version is the agent version (#10190 AuthRequest.rendererVersion).
 	userhelper.SetRendererVersion(version)
+	if linuxDesktop != nil {
+		runLinuxDesktopHelperClient(name, linuxDesktop, context, done)
+		return
+	}
 	sup := &userhelper.Supervisor{
 		Name: name,
 		Policy: userhelper.ReconnectPolicy{

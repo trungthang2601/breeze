@@ -100,7 +100,13 @@ export async function getRequestDatabaseRole(): Promise<RequestDatabaseRole> {
     rows = await client`
       SELECT current_user AS "currentUser",
              rolsuper AS "isSuperuser",
-             rolbypassrls AS "bypassesRls"
+             rolbypassrls AS "bypassesRls",
+             -- 'SET' on 16+: a membership granted WITH SET FALSE is still
+             -- 'MEMBER' but cannot SET ROLE (#11929).
+             (SELECT CASE WHEN current_setting('server_version_num')::int >= 160000
+                          THEN pg_has_role(current_user, a.oid, 'SET')
+                          ELSE pg_has_role(current_user, a.oid, 'MEMBER') END
+                FROM pg_roles a WHERE a.rolname = 'breeze_audit_admin') AS "auditAdminMember"
       FROM pg_roles
       WHERE rolname = current_user
     `;
@@ -1239,6 +1245,52 @@ export function getCurrentDbAccessContext(): DbAccessContext | undefined {
   return dbContextMetaStorage.getStore();
 }
 
+// Keyed by the outermost context's deferral list: one list per outermost
+// context, shared by joined inner contexts and savepoints, and new for every
+// top-level transaction. The WeakMap lets a settled context's memos go.
+const dbContextMemos = new WeakMap<AfterContextExitTask[], Map<symbol, Map<string, unknown>>>();
+
+/**
+ * A map that belongs to the OUTERMOST DB context in this async
+ * scope: one request transaction, or one job's system context. Joined inner
+ * contexts and savepoints see the same map; any other top-level context (the
+ * next request, or a nested escalation opened through runOutsideDbContext)
+ * gets a new one; outside any context this returns undefined. Use it to
+ * memoise a lookup within one request, never as a cache across requests.
+ *
+ * `namespace` keeps unrelated callers apart. A caller that changes the state
+ * its memo describes, inside the same context, must clear its own map.
+ *
+ * WHAT MAY BE STORED: only values that are the same for every caller scope.
+ * The scope can change inside one outermost context (withResolvedDbAccessContext
+ * starts in system scope and narrows to the tenant on the same context), and
+ * both phases share this map. So a memoised value must never depend on the
+ * caller's org, partner, site or user, and must never be rows read under RLS:
+ * that would hand one scope's answer to another. Put anything scope-dependent
+ * in the key, or do not memoise it here. Use a module-private `Symbol()` as the
+ * namespace, never `Symbol.for`, so two features cannot collide.
+ *
+ * The map is released when the settled context is garbage collected, not at the
+ * moment the context exits: a continuation that outlives the request can still
+ * read it, but it is that same request's map.
+ */
+export function getDbContextMemo<V>(namespace: symbol): Map<string, V> | undefined {
+  if (!dbContextStorage.getStore()) return undefined;
+  const owner = afterContextExitStorage.getStore();
+  if (!owner) return undefined;
+  let byNamespace = dbContextMemos.get(owner);
+  if (!byNamespace) {
+    byNamespace = new Map();
+    dbContextMemos.set(owner, byNamespace);
+  }
+  let memo = byNamespace.get(namespace);
+  if (!memo) {
+    memo = new Map();
+    byNamespace.set(namespace, memo);
+  }
+  return memo as Map<string, V>;
+}
+
 export type RunOutsideDbContextFn = <T>(fn: () => T) => T;
 
 /**
@@ -1438,14 +1490,44 @@ export function shouldReportHeldContextSite(key: string): boolean {
   return true;
 }
 
-export function assertOutsideHeldDbContext(operation: string): void {
-  if (!hasDbAccessContext()) {
+/**
+ * True while this async scope's OUTERMOST context still holds its pooled
+ * connection, even inside `runOutsideDbContext`. That helper only re-routes
+ * new queries to the pool; the transaction that opened the context, and its
+ * connection, stay open until the context's callback returns. The permit store
+ * is the one runOutsideDbContext deliberately leaves in place, and a permit is
+ * released when its transaction settles, so work that outlives the context
+ * (deferred tasks, fire-and-forget promises) reads false here.
+ */
+export function isPooledConnectionHeld(): boolean {
+  if (hasDbAccessContext()) return true;
+  const slot = poolSlotStorage.getStore();
+  return slot !== undefined && !slot.released;
+}
+
+export interface AssertOutsideHeldDbContextOptions {
+  /**
+   * Also report when the caller sits inside `runOutsideDbContext` while an
+   * outer context still holds its connection. Use it for waits on another
+   * host, where runOutsideDbContext moves the queries but not the held
+   * connection.
+   */
+  includeOuterTransaction?: boolean;
+}
+
+export function assertOutsideHeldDbContext(operation: string, options: AssertOutsideHeldDbContextOptions = {}): void {
+  const inContext = hasDbAccessContext();
+  if (!inContext && !(options.includeOuterTransaction && isPooledConnectionHeld())) {
     return;
   }
-  const message =
-    `${operation} ran inside a held withDbAccessContext transaction — it pins a pooled `
-    + `connection idle-in-transaction across slow work (#1105). Move it after the context `
-    + `closes or wrap it in runOutsideDbContext().`;
+  const message = inContext
+    ? `${operation} ran inside a held withDbAccessContext transaction — it pins a pooled `
+      + `connection idle-in-transaction across slow work (#1105). Move it after the context `
+      + `closes or wrap it in runOutsideDbContext().`
+    : `${operation} ran inside runOutsideDbContext while an outer withDbAccessContext `
+      + `transaction still holds its pooled connection (#1105). runOutsideDbContext does not `
+      + `release that connection: run the work after the outer context closes, or let the `
+      + `route own its DB context (SELF_MANAGED_DB_CONTEXT_ROUTES).`;
   if (STRICT_TRIPWIRE_VALUES.has((process.env.DB_CONTEXT_TRIPWIRE_STRICT ?? '').trim().toLowerCase())) {
     throw new Error(message);
   }

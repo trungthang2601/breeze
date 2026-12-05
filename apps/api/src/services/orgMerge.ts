@@ -696,8 +696,9 @@ export async function fenceLoser(loser: OrgMergeCandidate): Promise<void> {
   try {
     // Live sockets are authorized once at upgrade and never re-checked, so the
     // status flip alone leaves an established agent writing under the loser for
-    // the whole merge. Same `disconnectAgent` mechanism routes/devices/moveOrg.ts
-    // uses after a cross-org device move, applied to every loser device.
+    // the whole merge. Every loser device's socket is evicted on whichever
+    // instance holds it, once this small transaction commits (#4142); the
+    // eviction is not awaited, and the fence drain below covers its latency.
     await dbModule.runOutsideDbContext(() =>
       dbModule.withSystemDbAccessContext(() =>
         disconnectLiveAgentSocketsForOrgIds([loser.id], 'organization merge in progress'),
@@ -794,8 +795,7 @@ async function bumpLoserAuthEpochs(loserOrgId: string): Promise<number> {
  * rejects a surviving session on its very next request; this call just makes
  * the cutoff immediate rather than one-request-late.
  *
- * Dynamically imported, matching `tenantLifecycle.disconnectLiveAgentSocketsForOrgIds`:
- * a static service -> routes edge risks an import cycle.
+ * Dynamically imported: a static service -> routes edge risks an import cycle.
  */
 async function purgeLoserPortalSessions(loserOrgId: string): Promise<number> {
   try {
@@ -1468,6 +1468,14 @@ export async function executeOrgMerge(input: ExecuteOrgMergeInput): Promise<OrgM
         // a verified domain keeps its verification across the merge (same
         // partner, same customer). Transaction-local; ends with Phase B. If
         // Phase B ever splits into two transactions, set it in each.
+        // #12490: the same flag defers the configuration-assignment owner
+        // check to COMMIT. The walk moves configuration_policies and their
+        // site/group/device targets in separate statements, so an org-owned
+        // policy and its target sit in different orgs between them. The
+        // config_policy_assignment_owner_row_check constraint triggers
+        // re-validate every moved row at commit, after runPostPassFixups has
+        // re-pointed organization-level assignments (migration
+        // 2027-01-29-120000-config-assignment-owner-check-deferred-in-org-merge.sql).
         // orgMergeGucContract.test.ts pins that only this file sets it.
         await dbModule.db.execute(sql`SELECT set_config('breeze.org_merge', 'on', true)`);
         await lockPortalEntraOrgMappings([loser.id, survivor.id]);

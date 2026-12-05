@@ -389,6 +389,8 @@
     "unknown": "Không xác định"
   },
   "securityHuntressIncidentList": {
+    "disconnectedIntegration": "Disconnected integration",
+    "disconnectedIntegrationTooltip": "Synced from an integration that is no longer connected",
     "actions": "Thao tác",
     "all": "tất cả",
     "allSeverities": "Tất cả mức độ",
@@ -524,6 +526,8 @@
     "thisAccessHasBeenRecordedInThe": "Truy cập này đã được ghi lại trong nhật ký kiểm toán."
   },
   "securityS1ThreatList": {
+    "disconnectedIntegration": "Disconnected integration",
+    "disconnectedIntegrationTooltip": "Synced from an integration that is no longer connected",
     "actions": "Thao tác",
     "active": "Đang hoạt động",
     "all": "tất cả",
@@ -1655,15 +1659,18 @@
       },
       "dnsfilter": {
         "label": "DNSFilter",
-        "helpText": "Khóa API từ cài đặt tài khoản DNSFilter; ID tài khoản chỉ bắt buộc cho phạm vi đa khách thuê.",
+        "helpText": "API key from your DNSFilter account settings. Organization ID is optional: leave it blank to use the key's own organization. Policy ID is the DNSFilter policy Breeze adds blocked and allowed domains to; it is needed for DNS policies.",
         "apiKeyPlaceholder": "dnsfilter-api-key",
-        "accountIdPlaceholder": "để trống cho đơn khách thuê"
+        "organizationIdPlaceholder": "leave blank for the key's own organization",
+        "policyIdPlaceholder": "needed for block and allow lists"
       },
       "pihole": {
         "label": "Pi-hole",
         "helpText": "Điểm cuối API Pi-hole + khóa API. Sử dụng tên máy chủ có thể định tuyến qua LAN.",
         "apiKeyPlaceholder": "khóa api pi-hole từ /admin",
-        "apiEndpointPlaceholder": "http://pihole.local"
+        "apiEndpointPlaceholder": "http://pihole.local",
+        "versionHelp": "Pick the major version your Pi-hole runs. v6 signs in with an app password.",
+        "appPasswordPlaceholder": "app password from Settings → Web interface / API"
       },
       "adguardHome": {
         "label": "AdGuard Home",
@@ -1681,11 +1688,14 @@
       "apiSecret": "Bí mật API",
       "apiToken": "Mã thông báo API",
       "organizationId": "ID tổ chức",
+      "organizationIdOptional": "Organization ID (optional)",
+      "policyIdOptional": "Policy ID (optional)",
       "accountId": "ID tài khoản",
-      "accountIdOptional": "ID tài khoản (tùy chọn)",
       "apiEndpoint": "Điểm cuối API",
       "httpBasicUsername": "Tên người dùng HTTP Basic",
-      "httpBasicPassword": "Mật khẩu HTTP Basic"
+      "httpBasicPassword": "Mật khẩu HTTP Basic",
+      "piholeVersion": "Pi-hole version",
+      "appPassword": "App password"
     },
     "placeholders": {
       "displayName": "ví dụ: Acme HQ Gateway",
@@ -1700,6 +1710,10 @@
       "createFailed": "Không thể tạo tích hợp",
       "createSuccess": "Đã thêm tích hợp {{provider}} \"{{name}}\"",
       "networkError": "Lỗi mạng"
+    },
+    "piholeVersions": {
+      "v5": "Pi-hole v5 (legacy admin API)",
+      "v6": "Pi-hole v6 (session API)"
     }
   },
   "dnsSecurityAddDnsPolicyModal": {
@@ -1832,6 +1846,19 @@
       "label": "Lưu lượng truy cập được phép",
       "helpOff": "Chỉ các truy vấn bị chặn và chuyển hướng mới được lưu trữ. Truy vấn được phép thường chiếm gần như toàn bộ lưu lượng, và nhà cung cấp DNS của bạn sẽ giữ chúng trong báo cáo riêng của họ.",
       "helpOn": "Truy vấn được phép cũng được lưu trữ, thường tạo ra số dòng nhiều hơn khoảng 100 lần. Tắt tính năng này sau đó sẽ không xóa các truy vấn được phép đã lưu trữ; thời hạn lưu giữ sẽ xóa chúng."
+    },
+    "piholeVersion": {
+      "label": "Pi-hole version",
+      "v5": "Pi-hole v5 (legacy admin API)",
+      "v6": "Pi-hole v6 (session API)",
+      "help": "Changes how Breeze talks to this Pi-hole. For v6, re-create the integration with an app password if the stored key is a v5 token."
+    },
+    "dnsfilter": {
+      "organizationIdLabel": "DNSFilter organization ID",
+      "organizationIdHelp": "A whole number. Leave empty to use the API key's own organization.",
+      "policyIdLabel": "DNSFilter policy ID",
+      "policyIdHelp": "The DNSFilter policy whose block and allow lists Breeze edits. Needed for DNS policies on this integration.",
+      "invalidId": "Enter a whole number, or leave it empty."
     }
   },
   "dnsSecurityDnsSecurityPoliciesTab": {

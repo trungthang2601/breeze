@@ -1,218 +1,243 @@
 /**
- * Observation Retention Worker
+ * Observation retention (#11737): agent health and software inventory
+ * observation history. REPORT-ONLY per target until its own
+ * `<NAME>_RETENTION_ENFORCE=true` (see `retentionTarget.ts`).
  *
- * Daily prune of the two append-only evidence tables that had no retention at
- * all and grew without bound:
+ * WHAT GROWS
+ * ----------
+ * Both tables are append-only evidence streams with no other exit than a
+ * device or tenant cascade:
  *
- *   - agent_health_observations       (one row per agent health report)
- *   - software_inventory_observations (one row per inventory report, with the
- *                                      full item list as jsonb)
+ *  - `agent_health_observations`: one row per agent heartbeat (60 s), so about
+ *    1,440 rows per device per day.
+ *  - `software_inventory_observations`: one row per inventory report (15 min),
+ *    each carrying the device's full item list as jsonb, so about 96 wide rows
+ *    per device per day.
  *
- * Only the CURRENT observation of each device is read by the product: health
- * through device_agent_health_latest, inventory through
- * device_software_inventory_state (latest / latest accepted / visible), and the
- * row lineage through software_inventory.observation_id and
- * device_vulnerabilities.resolved_observation_id. A row past the window is
- * deleted only when none of those still points at it, so:
+ * WHAT READS THEM
+ * ---------------
+ * Every reader takes one row per device through a pointer, never a range of
+ * history (checked 2026-11, #11737 PR body lists each call site):
  *
- *   - a device that stopped reporting keeps its last health and inventory
- *     however old they are (the latest FK on device_agent_health_latest is
- *     ON DELETE CASCADE — deleting a pointed-to row would erase the device's
- *     current health);
- *   - the observation behind the current software_inventory rows and every
- *     vulnerability-resolution proof is kept (those FKs are ON DELETE SET NULL
- *     and would silently drop the lineage).
+ *  - Health: `routes/devices/health.ts` and the AI device inventory tool join
+ *    `device_agent_health_latest.observation_id`. That FK is ON DELETE
+ *    CASCADE, so deleting the row it points at would delete the projection.
+ *  - Software: ingest (`softwareInventoryObservations.ts`) reads the rows
+ *    `device_software_inventory_state` points at (latest, latest accepted,
+ *    visible) to order reports and carry expected sources; vulnerability
+ *    correlation reads latest accepted. `software_inventory.observation_id` and
+ *    `device_vulnerabilities.resolved_observation_id` keep lineage. All of these
+ *    FKs are ON DELETE SET NULL.
  *
- * The tables' immutability triggers guard UPDATE only; DELETE is granted to
- * breeze_app and allowed by the org-isolation DELETE policy (system scope here).
+ * Default windows: 30 days for health (one row per device per minute, and no
+ * reader looks past the latest row), 90 days for software inventory.
  *
- * Windows: AGENT_HEALTH_OBSERVATION_RETENTION_DAYS and
- * SOFTWARE_INVENTORY_OBSERVATION_RETENTION_DAYS (default 30, clamped to
- * 1..3650). Batch bounds: OBSERVATION_RETENTION_BATCH_SIZE /
- * OBSERVATION_RETENTION_MAX_BATCHES. Deleted rows free space for reuse inside
- * the table; returning it to the filesystem needs a one-off VACUUM FULL.
+ * So each predicate ages a row by `received_at` (server receipt time; the
+ * agent's `observed_at` clock is not trusted for this) and never selects a row
+ * another table still points at. No FK action ever fires from this job: it
+ * writes nothing outside its own two tables.
+ *
+ * SCHEDULE AND SIZE
+ * -----------------
+ * Hourly, not nightly: the insert rate is continuous and high, and an hourly
+ * run deletes about one hour of crossing rows in a few batches instead of one
+ * long nightly sweep. Default capacity per run is 1,000,000 health rows
+ * (5,000 x 200; a fleet of ~16,000 devices at one row per minute) and 50,000
+ * software rows (500 x 100, each carrying a TOASTed item list; ~12,500 devices
+ * at one report per 15 minutes). Larger fleets raise _MAX_BATCHES. A backlog
+ * drains over successive runs, each batch in its own short system transaction.
+ *
+ * `*_received_at_idx` (migration 2027-01-24-230000) serves the age scan; the
+ * pointer probes use existing primary keys and partial indexes.
+ *
+ * A payload can reshape batches and turn enforcement OFF (`forceReport`). It
+ * can never set a window or turn enforcement on: those are operator env only.
+ *
+ * No DB context wrapper: each batch opens its own system context
+ * (`retentionBatch.ts`), so no batch holds a long transaction.
  */
 
-import { Queue, Worker, Job } from 'bullmq';
+import { Queue, Worker, type Job } from 'bullmq';
 import { sql } from 'drizzle-orm';
+
 import { getBullMQConnection } from '../services/redis';
-import { recordRetentionRun } from '../services/retentionMetrics';
-import { captureException } from '../services/sentry';
+import { parsePositiveIntEnv, resolveRetentionDays, retentionEnforceFromEnv } from './retentionBatch';
+import {
+  runRetentionTargets,
+  type RetentionKnobs,
+  type RetentionTarget,
+  type RetentionTargetResult,
+} from './retentionTarget';
 import { jobSchedule } from './scheduleRegistry';
 import { attachWorkerObservability } from './workerObservability';
-import {
-  parsePositiveIntEnv,
-  pruneInCtidBatches,
-  resolveRetentionDays,
-  warnOnRetentionBacklog,
-} from './retentionBatch';
 
 const LOG_PREFIX = '[ObservationRetention]';
 const QUEUE_NAME = 'observation-retention';
-const MAX_RETENTION_DAYS = 3650;
-const DEFAULT_AGENT_HEALTH_DAYS = resolveRetentionDays(
-  process.env.AGENT_HEALTH_OBSERVATION_RETENTION_DAYS, 30, MAX_RETENTION_DAYS, LOG_PREFIX,
-);
-const DEFAULT_SOFTWARE_INVENTORY_DAYS = resolveRetentionDays(
-  process.env.SOFTWARE_INVENTORY_OBSERVATION_RETENTION_DAYS, 30, MAX_RETENTION_DAYS, LOG_PREFIX,
-);
-const BATCH_SIZE = parsePositiveIntEnv(LOG_PREFIX, 'OBSERVATION_RETENTION_BATCH_SIZE', 5000);
-const MAX_BATCHES = parsePositiveIntEnv(LOG_PREFIX, 'OBSERVATION_RETENTION_MAX_BATCHES', 200);
+const LABEL = 'observationRetention';
+const MAX_RETENTION_DAYS = 365;
 
-const DAY_MS = 24 * 60 * 60 * 1000;
+export const AGENT_HEALTH_OBSERVATION_RETENTION_TARGET: RetentionTarget = {
+  metricName: 'agent_health_observation_retention',
+  table: 'agent_health_observations',
+  action: { kind: 'delete' },
+  // The bare outer name is required (retentionBatch selects FROM it unaliased).
+  where: (cutoffIso) => sql`agent_health_observations.received_at < ${cutoffIso}::timestamptz
+    AND NOT EXISTS (
+      SELECT 1 FROM device_agent_health_latest latest
+      WHERE latest.device_id = agent_health_observations.device_id
+        AND latest.observation_id = agent_health_observations.id
+    )`,
+};
+
+export const SOFTWARE_INVENTORY_OBSERVATION_RETENTION_TARGET: RetentionTarget = {
+  metricName: 'software_inventory_observation_retention',
+  table: 'software_inventory_observations',
+  action: { kind: 'delete' },
+  // A NULL pointer makes its IN arm NULL, never true, so it shields nothing.
+  where: (cutoffIso) => sql`software_inventory_observations.received_at < ${cutoffIso}::timestamptz
+    AND NOT EXISTS (
+      SELECT 1 FROM device_software_inventory_state state
+      WHERE state.device_id = software_inventory_observations.device_id
+        AND software_inventory_observations.id IN (
+          state.latest_observation_id,
+          state.latest_accepted_observation_id,
+          state.visible_observation_id
+        )
+    )
+    AND NOT EXISTS (
+      SELECT 1 FROM software_inventory si WHERE si.observation_id = software_inventory_observations.id
+    )
+    AND NOT EXISTS (
+      SELECT 1 FROM device_vulnerabilities dv WHERE dv.resolved_observation_id = software_inventory_observations.id
+    )`,
+};
+
+export interface ObservationRetentionEntry {
+  target: RetentionTarget;
+  knobs: RetentionKnobs;
+  /** Named in the target's REPORT-ONLY log line. */
+  enforceVar: string;
+  maxRetentionDays: number;
+}
+
+// Env names are literals at each call site so `system/connections/envScan.ts`
+// sees them; never build one from a prefix.
+const ENTRIES: ReadonlyArray<ObservationRetentionEntry> = [
+  {
+    target: AGENT_HEALTH_OBSERVATION_RETENTION_TARGET,
+    enforceVar: 'AGENT_HEALTH_OBSERVATION_RETENTION_ENFORCE',
+    maxRetentionDays: MAX_RETENTION_DAYS,
+    knobs: {
+      retentionDays: resolveRetentionDays(
+        process.env.AGENT_HEALTH_OBSERVATION_RETENTION_DAYS, 30, MAX_RETENTION_DAYS, LOG_PREFIX,
+      ),
+      batchSize: parsePositiveIntEnv(LOG_PREFIX, 'AGENT_HEALTH_OBSERVATION_RETENTION_BATCH_SIZE', 5000),
+      maxBatches: parsePositiveIntEnv(LOG_PREFIX, 'AGENT_HEALTH_OBSERVATION_RETENTION_MAX_BATCHES', 200),
+      enforce: retentionEnforceFromEnv(LOG_PREFIX, 'AGENT_HEALTH_OBSERVATION_RETENTION_ENFORCE', false),
+    },
+  },
+  {
+    target: SOFTWARE_INVENTORY_OBSERVATION_RETENTION_TARGET,
+    enforceVar: 'SOFTWARE_INVENTORY_OBSERVATION_RETENTION_ENFORCE',
+    maxRetentionDays: MAX_RETENTION_DAYS,
+    knobs: {
+      retentionDays: resolveRetentionDays(
+        process.env.SOFTWARE_INVENTORY_OBSERVATION_RETENTION_DAYS, 90, MAX_RETENTION_DAYS, LOG_PREFIX,
+      ),
+      batchSize: parsePositiveIntEnv(LOG_PREFIX, 'SOFTWARE_INVENTORY_OBSERVATION_RETENTION_BATCH_SIZE', 500),
+      maxBatches: parsePositiveIntEnv(LOG_PREFIX, 'SOFTWARE_INVENTORY_OBSERVATION_RETENTION_MAX_BATCHES', 100),
+      enforce: retentionEnforceFromEnv(LOG_PREFIX, 'SOFTWARE_INVENTORY_OBSERVATION_RETENTION_ENFORCE', false),
+    },
+  },
+];
+
+export interface ObservationRetentionJobData {
+  /** Applies to every target this run; unset keeps each target's own size. */
+  batchSize?: number;
+  maxBatches?: number;
+  /** The only payload switch: it can turn enforcement OFF, never on. */
+  forceReport?: boolean;
+}
+
+/** Thrown after every target ran, when one or more of them failed. */
+export class ObservationRetentionTargetsFailedError extends Error {
+  constructor(readonly tables: readonly string[]) {
+    super(`${LOG_PREFIX} ${tables.length} retention target(s) failed: ${tables.join(', ')}`);
+    this.name = 'ObservationRetentionTargetsFailedError';
+  }
+}
 
 let retentionQueue: Queue | null = null;
+let retentionWorker: Worker<ObservationRetentionJobData> | null = null;
 
 export function getObservationRetentionQueue(): Queue {
   if (!retentionQueue) {
-    retentionQueue = new Queue(QUEUE_NAME, {
-      connection: getBullMQConnection()
-    });
+    retentionQueue = new Queue(QUEUE_NAME, { connection: getBullMQConnection() });
   }
   return retentionQueue;
 }
 
-interface RetentionJobData {
-  agentHealthDays?: number;
-  softwareInventoryDays?: number;
-  batchSize?: number;
-  maxBatches?: number;
+export async function runObservationRetention(
+  job: ObservationRetentionJobData = {},
+): Promise<RetentionTargetResult[]> {
+  const results: RetentionTargetResult[] = [];
+  const failed: string[] = [];
+  // One target per runRetentionTargets call, so each log line names that
+  // target's own enforce variable. A target that throws is captured and marked
+  // incomplete on its own metric there, and the next target still runs.
+  for (const entry of ENTRIES) {
+    const knobs: RetentionKnobs = {
+      retentionDays: entry.knobs.retentionDays,
+      batchSize: Math.max(1, Math.trunc(job.batchSize ?? entry.knobs.batchSize)),
+      maxBatches: Math.max(1, Math.trunc(job.maxBatches ?? entry.knobs.maxBatches)),
+      enforce: entry.knobs.enforce && job.forceReport !== true,
+    };
+    const [r] = await runRetentionTargets(
+      [{ target: entry.target, knobs }],
+      { logPrefix: LOG_PREFIX, label: LABEL, enforceVar: entry.enforceVar },
+    );
+    if (!r || 'error' in r) failed.push(entry.target.table);
+    else results.push(r);
+  }
+  if (failed.length > 0) throw new ObservationRetentionTargetsFailedError(failed);
+  return results;
 }
 
-function cutoffIso(days: number): string {
-  // postgres-js does not coerce JS Date in template-literal params; pass an ISO string.
-  return new Date(Date.now() - days * DAY_MS).toISOString();
-}
-
-/** Old agent health rows that are not any device's current health. */
-export function agentHealthPrunePredicate(cutoff: string) {
-  return sql`received_at < ${cutoff}
-    AND NOT EXISTS (
-      SELECT 1 FROM device_agent_health_latest latest
-      WHERE latest.observation_id = agent_health_observations.id
-    )`;
-}
-
-/** Old inventory rows that no state pointer, inventory row or resolution proof references. */
-export function softwareInventoryPrunePredicate(cutoff: string) {
-  return sql`received_at < ${cutoff}
-    AND NOT EXISTS (
-      SELECT 1 FROM device_software_inventory_state st
-      WHERE st.latest_observation_id = software_inventory_observations.id
-         OR st.latest_accepted_observation_id = software_inventory_observations.id
-         OR st.visible_observation_id = software_inventory_observations.id
-    )
-    AND NOT EXISTS (
-      SELECT 1 FROM software_inventory si
-      WHERE si.observation_id = software_inventory_observations.id
-    )
-    AND NOT EXISTS (
-      SELECT 1 FROM device_vulnerabilities dv
-      WHERE dv.resolved_observation_id = software_inventory_observations.id
-    )`;
-}
-
-export function createObservationRetentionWorker(): Worker<RetentionJobData> {
-  return new Worker<RetentionJobData>(
+export function createObservationRetentionWorker(): Worker<ObservationRetentionJobData> {
+  return new Worker<ObservationRetentionJobData>(
     QUEUE_NAME,
-    // No context wrapper here: pruneInCtidBatches opens one per batch, so that
-    // each batch commits and releases its locks (see retentionBatch.ts).
-    async (job: Job<RetentionJobData>) => {
-      const startTime = Date.now();
-      const agentHealthDays = resolveRetentionDays(job.data.agentHealthDays, DEFAULT_AGENT_HEALTH_DAYS, MAX_RETENTION_DAYS);
-      const softwareInventoryDays = resolveRetentionDays(
-        job.data.softwareInventoryDays, DEFAULT_SOFTWARE_INVENTORY_DAYS, MAX_RETENTION_DAYS,
-      );
-      const batchSize = Math.max(1, job.data.batchSize ?? BATCH_SIZE);
-      const maxBatches = Math.max(1, job.data.maxBatches ?? MAX_BATCHES);
-
-      const health = await pruneInCtidBatches({
-        table: 'agent_health_observations',
-        where: agentHealthPrunePredicate(cutoffIso(agentHealthDays)),
-        batchSize,
-        maxBatches,
-        label: 'observationRetention.agentHealth',
-      });
-      warnOnRetentionBacklog(LOG_PREFIX, 'agent_health_observations', health);
-      recordRetentionRun('agent_health_observation_retention', {
-        rowsDeleted: health.deleted,
-        incomplete: health.hasMore,
-      });
-
-      const inventory = await pruneInCtidBatches({
-        table: 'software_inventory_observations',
-        where: softwareInventoryPrunePredicate(cutoffIso(softwareInventoryDays)),
-        batchSize,
-        maxBatches,
-        label: 'observationRetention.softwareInventory',
-      });
-      warnOnRetentionBacklog(LOG_PREFIX, 'software_inventory_observations', inventory);
-      recordRetentionRun('software_inventory_observation_retention', {
-        rowsDeleted: inventory.deleted,
-        incomplete: inventory.hasMore,
-      });
-
-      const durationMs = Date.now() - startTime;
-      console.log(
-        `${LOG_PREFIX} Pruned ${health.deleted} agent health observations older than ${agentHealthDays} days `
-        + `(batches=${health.batches}) and ${inventory.deleted} software inventory observations older than `
-        + `${softwareInventoryDays} days (batches=${inventory.batches}) in ${durationMs}ms`,
-      );
-
-      return {
-        durationMs,
-        agentHealth: { ...health, retentionDays: agentHealthDays },
-        softwareInventory: { ...inventory, retentionDays: softwareInventoryDays },
-      };
-    },
-    {
-      connection: getBullMQConnection(),
-      concurrency: 1
-    }
+    // No context wrapper: each batch opens its own (see retentionBatch.ts).
+    async (job: Job<ObservationRetentionJobData>) => runObservationRetention(job.data ?? {}),
+    { connection: getBullMQConnection(), concurrency: 1 },
   );
 }
-
-let retentionWorker: Worker<RetentionJobData> | null = null;
 
 export async function initializeObservationRetention(): Promise<void> {
   try {
     retentionWorker = createObservationRetentionWorker();
+    // attachWorkerObservability owns the 'error' and 'failed' listeners (log +
+    // one Sentry capture each). No local listeners: they would report every
+    // failure twice. A failed target is also captured once by
+    // runRetentionTargets, tagged with its table; the job-level capture of
+    // ObservationRetentionTargetsFailedError is the per-run summary.
     attachWorkerObservability(retentionWorker, 'observationRetention');
 
-    retentionWorker.on('error', (error) => {
-      console.error(`${LOG_PREFIX} Worker error:`, error);
-      captureException(error);
-    });
-
-    retentionWorker.on('failed', (job, err) => {
-      console.error(`${LOG_PREFIX} job ${job?.id} failed:`, err);
-      captureException(err);
-    });
-
-    const queue = getObservationRetentionQueue();
-
-    const existingJobs = await queue.getRepeatableJobs();
-    for (const job of existingJobs) {
-      await queue.removeRepeatableByKey(job.key);
-    }
-
-    await queue.add(
-      'cleanup',
+    // Hourly registry slot — NOT `every: 1h` (epoch-anchored). The payload is
+    // empty: each target uses its own env-resolved batch shape.
+    await getObservationRetentionQueue().upsertJobScheduler(
+      QUEUE_NAME,
+      { pattern: jobSchedule('observation-retention') },
       {
-        agentHealthDays: DEFAULT_AGENT_HEALTH_DAYS,
-        softwareInventoryDays: DEFAULT_SOFTWARE_INVENTORY_DAYS,
-        batchSize: BATCH_SIZE,
-        maxBatches: MAX_BATCHES,
+        name: 'sweep',
+        data: {},
+        opts: { removeOnComplete: { count: 5 }, removeOnFail: { count: 10 } },
       },
-      {
-        // Daily at a registry-allocated slot (see jobs/scheduleRegistry.ts).
-        repeat: { pattern: jobSchedule('observation-retention') },
-        removeOnComplete: { count: 5 },
-        removeOnFail: { count: 10 }
-      }
     );
 
-    console.log(`${LOG_PREFIX} Retention worker initialized`);
+    const enforcing = ENTRIES.filter((e) => e.knobs.enforce).map((e) => e.target.table);
+    console.log(
+      `${LOG_PREFIX} Retention worker initialized (${enforcing.length === 0 ? 'all targets report-only' : `ENFORCING: ${enforcing.join(', ')}`})`,
+    );
   } catch (error) {
     console.error(`${LOG_PREFIX} Failed to initialize:`, error);
     throw error;
@@ -232,8 +257,5 @@ export async function shutdownObservationRetention(): Promise<void> {
 
 export const __testOnly = {
   QUEUE_NAME,
-  DEFAULT_AGENT_HEALTH_DAYS,
-  DEFAULT_SOFTWARE_INVENTORY_DAYS,
-  BATCH_SIZE,
-  MAX_BATCHES,
+  ENTRIES,
 };

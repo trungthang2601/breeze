@@ -73,7 +73,7 @@
     "columns": {
       "approval": "Phê duyệt",
       "host": "Máy chủ",
-      "lastSeen": "Lần cuối thấy"
+      "lastSeen": "Last seen"
     },
     "description": "Xem lại các tài sản được phát hiện trong môi trường của bạn.",
     "empty": "Chưa có tài sản nào được khám phá.",
@@ -383,8 +383,8 @@
     },
     "alertsSummary": "Cảnh báo: {{alerts}}",
     "columns": {
-      "knownDevices": "Thiết bị đã biết",
-      "lastScan": "Lần quét cuối",
+      "knownDevices": "Known devices",
+      "lastScan": "Last scan",
       "schedule": "Lịch chạy",
       "subnet": "Dải mạng con"
     },

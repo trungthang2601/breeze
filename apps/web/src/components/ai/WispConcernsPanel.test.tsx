@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { installAstroClientRouterStandIn } from '../../__tests__/astroClientRouterStandIn';
 
 const api = vi.hoisted(() => ({
   listWispConcerns: vi.fn(),
@@ -53,6 +54,19 @@ describe('WispConcernsPanel', () => {
     const [a, b] = screen.getAllByTestId('wisp-concern-row');
     expect(a!.textContent).toContain('quiet until');
     expect(b!.textContent).toContain('digest only');
+  });
+
+  it('hides the "quiet until" line once the concern is resolved or dismissed', async () => {
+    const recipient = { snoozedUntil: new Date(Date.now() + 3600_000).toISOString(), digestOnly: false };
+    await mountWith([
+      concern('r', 'high', { status: 'resolved', recipient }),
+      concern('d', 'medium', { status: 'dismissed', recipient }),
+      concern('s', 'low', { status: 'snoozed', recipient }),
+    ]);
+    const rows = Object.fromEntries(screen.getAllByTestId('wisp-concern-row').map((r) => [r.getAttribute('data-concern-id'), r]));
+    expect(rows.r!.textContent).not.toContain('quiet until');
+    expect(rows.d!.textContent).not.toContain('quiet until');
+    expect(rows.s!.textContent).toContain('quiet until');
   });
 
   it('#concern=<id> expands that row', async () => {
@@ -192,6 +206,23 @@ describe('WispConcernsPanel', () => {
     await mountWith([concern('a', 'high', { approvalIntentId: 'int-1' }), concern('b', 'low')]);
     expect(screen.getByTestId('wisp-concern-approval-a').getAttribute('href')).toBe('/approvals#intent-int-1');
     expect(screen.queryByTestId('wisp-concern-approval-b')).toBeNull();
+  });
+
+  it('#12476: clicking the approval link while on /approvals fires hashchange', async () => {
+    window.history.pushState({}, '', '/approvals#intent-other');
+    const standIn = installAstroClientRouterStandIn();
+    const onHashChange = vi.fn();
+    window.addEventListener('hashchange', onHashChange);
+    try {
+      await mountWith([concern('a', 'high', { approvalIntentId: 'int-1' })]);
+      fireEvent.click(screen.getByTestId('wisp-concern-approval-a'));
+      expect(window.location.hash).toBe('#intent-int-1');
+      await waitFor(() => expect(onHashChange).toHaveBeenCalledTimes(1));
+    } finally {
+      window.removeEventListener('hashchange', onHashChange);
+      standIn.uninstall();
+      window.history.pushState({}, '', '/');
+    }
   });
 
   describe('W06 T16 nudge feedback (w00 A34)', () => {
