@@ -204,8 +204,8 @@ const COLD_TX = 7;
 // compliance rules (bucket compliancePolicyProbe), one statement inside the
 // probe's existing savepoint, on a probe cache miss only: cold 53 -> 54,
 // caches-miss 23 -> 24; warm, steady and configured unchanged.
-// Fork: +1 for the file-egress policy read (buildFileEgressConfigUpdate) on caches-miss and configured beats; cold already has headroom.
-const COLD_STATEMENTS = 54;
+// Fork: +1 on every policy-resolving beat for the file-egress policy read (buildFileEgressConfigUpdate): cold 54 -> 55, caches-miss 24 -> 25, configured 24 -> 25.
+const COLD_STATEMENTS = 55;
 const CACHES_MISS_STATEMENTS = 25;
 const CONFIGURED_STEADY_STATEMENTS = 25;
 
@@ -878,7 +878,8 @@ describe('agent hot-path DB budget (#8053) — real PostgreSQL', () => {
     expect(warm.transactions).toBe(2);
     // #4618: 14 -> 15 for the containment episode lookup.
     // #7268: 15 -> 16 for the claim's revalidation prepare read.
-    expect(warm.statements).toBeLessThanOrEqual(16);
+    // Fork: +1 on every policy-resolving beat for the file-egress policy read (buildFileEgressConfigUpdate). 16 -> 17.
+    expect(warm.statements).toBeLessThanOrEqual(17);
     // #7268: exactly one prepare read per claim, on every beat shape.
     for (const beat of [cold, warm, steady]) expect(beat.buckets.revalidationPrepare).toBe(1);
     expect(cold.transactions).toBeLessThanOrEqual(COLD_TX);
