@@ -480,7 +480,7 @@
       "explanation": "Đường đi định tuyến được quan sát từ một nguồn tại một thời điểm. Đây không phải là kết nối topology.",
       "reached": "Đã đến đích",
       "notReached": "Không đến được đích",
-      "hop": "Hop {{ttl}}",
+      "hop": "Chặng {{ttl}}",
       "unknownHop": "Không rõ (không có phản hồi)",
       "unreachable": "Không thể truy cập do {{address}} báo cáo",
       "unsupported": "Nguồn không hỗ trợ",
@@ -637,7 +637,7 @@
     "mac": "MAC",
     "vendor": "Hãng",
     "os": "HĐH",
-    "gateway": "Gateway",
+    "gateway": "Cổng mặc định",
     "networks": "Mạng",
     "lastSeen": "lần cuối thấy lúc {{when}}",
     "presence": {

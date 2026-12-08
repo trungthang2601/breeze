@@ -380,15 +380,15 @@
         "mrr_renewals": "MRR & gia hạn",
         "quote_win_rate": "Tỷ lệ chốt báo giá",
         "client_profitability": "Lợi nhuận khách hàng",
-        "ticket_sla_performance": "SLA performance",
+        "ticket_sla_performance": "Hiệu suất SLA",
         "backup_status": "Trạng thái sao lưu"
       },
       "threatDetection": {
         "breezeDevices": "Thiết bị do Breeze quản lý",
         "carriedIn": "Mang sang, vẫn mở",
         "coverage": "Giới hạn của báo cáo này",
-        "devicesWithAgent": "Managed devices with a detection agent",
-        "devicesWithoutAgent": "Managed devices with no detection agent",
+        "devicesWithAgent": "Thiết bị được quản lý có agent phát hiện",
+        "devicesWithoutAgent": "Thiết bị được quản lý chưa có agent phát hiện",
         "notMeasured": "N/A",
         "opened": "Phát hiện được nêu",
         "resolved": "Phát hiện đã giải quyết"
@@ -412,26 +412,26 @@
         "staleEnrolments": "Đăng ký cũ"
       },
       "slaPerformance": {
-        "priority": "Priority",
-        "ticketsOpened": "Tickets opened",
-        "firstResponse": "First response",
-        "resolution": "Resolution",
-        "target": "Target",
-        "measured": "Measured",
-        "withinSla": "% within SLA",
-        "median": "Median",
-        "mean": "Mean",
-        "varies": "varies",
-        "breaches": "Breaches",
-        "breachCount_one": "{{count}} breach",
-        "breachCount_other": "{{count}} breaches",
-        "unavailable": "This run’s SLA summary could not be read, so it cannot be shown here. Generate the report again.",
-        "notes": "What this measures",
+        "priority": "Mức ưu tiên",
+        "ticketsOpened": "Phiếu hỗ trợ đã mở",
+        "firstResponse": "Phản hồi đầu tiên",
+        "resolution": "Giải quyết",
+        "target": "Mục tiêu",
+        "measured": "Đã đo",
+        "withinSla": "% trong SLA",
+        "median": "Trung vị",
+        "mean": "Trung bình",
+        "varies": "thay đổi",
+        "breaches": "Vi phạm",
+        "breachCount_one": "{{count}} vi phạm",
+        "breachCount_other": "{{count}} vi phạm",
+        "unavailable": "Không thể đọc bản tóm tắt SLA của lần chạy này nên không thể hiển thị ở đây. Hãy tạo lại báo cáo.",
+        "notes": "Chỉ số này đo gì",
         "priorities": {
-          "urgent": "Urgent",
-          "high": "High",
-          "normal": "Normal",
-          "low": "Low"
+          "urgent": "Khẩn cấp",
+          "high": "Cao",
+          "normal": "Bình thường",
+          "low": "Thấp"
         }
       },
       "identityAccess": {
@@ -510,7 +510,7 @@
         "mrr_renewals": "MRR & gia hạn",
         "quote_win_rate": "Tỷ lệ chốt báo giá",
         "client_profitability": "Lợi nhuận khách hàng",
-        "ticket_sla_performance": "SLA performance",
+        "ticket_sla_performance": "Hiệu suất SLA",
         "backup_status": "Trạng thái sao lưu"
       },
       "runsTable": {
@@ -857,7 +857,7 @@
           "os": "HĐH",
           "owner": "Chủ sở hữu",
           "patch_level": "Phiên bản Agent",
-          "product_number": "Product Number",
+          "product_number": "Mã sản phẩm",
           "serial": "Số sê-ri",
           "site": "Chi nhánh",
           "status": "Trạng thái",
@@ -1096,7 +1096,7 @@
         "mrr_renewals": "MRR & gia hạn",
         "quote_win_rate": "Tỷ lệ thắng báo giá",
         "client_profitability": "Khả năng sinh lời của khách hàng",
-        "ticket_sla_performance": "SLA performance",
+        "ticket_sla_performance": "Hiệu suất SLA",
         "backup_status": "Trạng thái sao lưu"
       },
       "schedules": {
@@ -1179,8 +1179,8 @@
           "description": "Tỷ lệ báo giá đã gửi được chốt thành công, tính trên mỗi cơ hội để báo giá được sửa đổi và gửi lại chỉ tính một lần. Tỷ lệ chính chỉ bao gồm các cơ hội đã chốt, đi kèm số lượng vẫn đang mở. Giá trị trước thuế, một bộ cho mỗi tiền tệ, không quy đổi."
         },
         "ticket_sla_performance": {
-          "name": "SLA performance",
-          "description": "Customer-ready response and resolution times against SLA, by priority, with breaches."
+          "name": "Hiệu suất SLA",
+          "description": "Thời gian phản hồi và giải quyết so với SLA theo mức ưu tiên, kèm các vi phạm, sẵn sàng gửi khách hàng."
         },
         "client_profitability": {
           "name": "Khả năng sinh lời của khách hàng",
@@ -1341,10 +1341,10 @@
       "createReport": "Tạo báo cáo"
     },
     "ticketSlaPerformanceOptions": {
-      "includeSubjects": "Include ticket subjects",
-      "includeSubjectsHelp": "Delivered reports are visible to every portal user of this organization. Leave off unless every user may see every ticket subject.",
-      "cancel": "Cancel",
-      "createReport": "Create report"
+      "includeSubjects": "Bao gồm tiêu đề phiếu hỗ trợ",
+      "includeSubjectsHelp": "Mọi người dùng portal của tổ chức này đều xem được báo cáo đã gửi. Hãy để tắt trừ khi mọi người dùng đều được phép xem tiêu đề của mọi phiếu hỗ trợ.",
+      "cancel": "Hủy",
+      "createReport": "Tạo báo cáo"
     },
     "clientProfitabilityOptions": {
       "groupBy": "Nhóm theo",

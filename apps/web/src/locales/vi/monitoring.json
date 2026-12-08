@@ -44,40 +44,40 @@
     }
   },
   "lifecycle": {
-    "autoResolveOn": "On",
-    "autoResolveOff": "Off",
-    "rearmLabel": "Re-arm",
-    "rearmNewEvidence": "New evidence",
-    "rearmAfterDelay": "After N minutes",
-    "rearmAfterMinutes_one": "After {{count}} minute",
-    "rearmAfterMinutes_other": "After {{count}} minutes",
-    "rearmDelayLabel": "Re-arm after (minutes)",
-    "rearmHelp": "New evidence: only an event the closed alert has not seen re-opens it. After N minutes: older events can also re-open it once N minutes have passed since it closed.",
-    "inheritOption": "Inherit ({{value}}, {{source}})",
-    "inheritOptionPlain": "Inherit",
+    "autoResolveOn": "Bật",
+    "autoResolveOff": "Tắt",
+    "rearmLabel": "Kích hoạt lại",
+    "rearmNewEvidence": "Bằng chứng mới",
+    "rearmAfterDelay": "Sau N phút",
+    "rearmAfterMinutes_one": "Sau {{count}} phút",
+    "rearmAfterMinutes_other": "Sau {{count}} phút",
+    "rearmDelayLabel": "Kích hoạt lại sau (phút)",
+    "rearmHelp": "Bằng chứng mới: chỉ sự kiện mà cảnh báo đã đóng chưa thấy mới mở lại cảnh báo. Sau N phút: các sự kiện cũ hơn cũng có thể mở lại cảnh báo khi đã qua N phút kể từ lúc đóng.",
+    "inheritOption": "Kế thừa ({{value}}, {{source}})",
+    "inheritOptionPlain": "Kế thừa",
     "sources": {
-      "org": "Org default",
-      "partner": "Partner default",
-      "builtin": "Built-in default"
+      "org": "Mặc định của tổ chức",
+      "partner": "Mặc định của đối tác",
+      "builtin": "Mặc định tích hợp sẵn"
     },
     "errors": {
-      "cooldown": "Enter a whole number from 0 to 1440.",
-      "cooldownOrInherit": "Enter a whole number from 0 to 1440, or leave it blank to inherit.",
-      "rearmDelay": "Enter a whole number of minutes from 1 to 1440."
+      "cooldown": "Nhập số nguyên từ 0 đến 1440.",
+      "cooldownOrInherit": "Nhập số nguyên từ 0 đến 1440, hoặc để trống để kế thừa.",
+      "rearmDelay": "Nhập số phút nguyên từ 1 đến 1440."
     }
   },
   "lifecycleDefaults": {
-    "title": "Lifecycle defaults",
-    "descriptionPartner": "The default for every organization's monitors. An organization can override it, and a monitor's own setting beats both.",
-    "descriptionOrg": "Overrides the partner default for this organization. Leave a field blank to inherit it. A monitor's own setting beats this.",
-    "readOnly": "You do not have permission to change the partner default.",
-    "saved": "Lifecycle defaults saved",
-    "saveAction": "Save defaults",
-    "overrideCount_one": "{{count}} monitor overrides this",
-    "overrideCount_other": "{{count}} monitors override this",
+    "title": "Mặc định vòng đời",
+    "descriptionPartner": "Mặc định cho các monitor của mọi tổ chức. Tổ chức có thể ghi đè, và cài đặt riêng của monitor được ưu tiên hơn cả hai.",
+    "descriptionOrg": "Ghi đè mặc định của đối tác cho tổ chức này. Để trống một trường để kế thừa. Cài đặt riêng của monitor được ưu tiên hơn mục này.",
+    "readOnly": "Bạn không có quyền thay đổi mặc định của đối tác.",
+    "saved": "Đã lưu mặc định vòng đời",
+    "saveAction": "Lưu mặc định",
+    "overrideCount_one": "{{count}} monitor ghi đè mục này",
+    "overrideCount_other": "{{count}} monitor ghi đè mục này",
     "errors": {
-      "load": "Could not load the lifecycle defaults.",
-      "save": "Could not save the lifecycle defaults."
+      "load": "Không thể tải mặc định vòng đời.",
+      "save": "Không thể lưu mặc định vòng đời."
     }
   },
   "editor": {
@@ -90,7 +90,7 @@
     },
     "sections": {
       "watch": "Nội dung theo dõi",
-      "lifecycle": "Alert lifecycle",
+      "lifecycle": "Vòng đời cảnh báo",
       "respond": "Phản hồi",
       "notify": "Thông báo",
       "escalate": "Leo thang cho con người",
@@ -98,14 +98,14 @@
     },
     "lifecycle": {
       "overrides": {
-        "org": "This monitor overrides the org default ({{value}})",
-        "partner": "This monitor overrides the partner default ({{value}})",
-        "builtin": "This monitor overrides the built-in default ({{value}})",
-        "unknown": "This monitor overrides the inherited default."
+        "org": "Monitor này ghi đè mặc định của tổ chức ({{value}})",
+        "partner": "Monitor này ghi đè mặc định của đối tác ({{value}})",
+        "builtin": "Monitor này ghi đè mặc định tích hợp sẵn ({{value}})",
+        "unknown": "Monitor này ghi đè mặc định được kế thừa."
       },
-      "partnerWideHint": "An organization with its own default uses that instead of the inherited value shown here.",
-      "inheritedUnavailable": "Could not load the inherited values. You can still save.",
-      "windowWarning": "The event window ({{window}} min) is shorter than the cooldown ({{cooldown}} min). A new event during the cooldown can age out of the window before the alert re-opens."
+      "partnerWideHint": "Tổ chức có mặc định riêng sẽ dùng mặc định đó thay vì giá trị kế thừa hiển thị ở đây.",
+      "inheritedUnavailable": "Không thể tải các giá trị kế thừa. Bạn vẫn có thể lưu.",
+      "windowWarning": "Cửa sổ sự kiện ({{window}} phút) ngắn hơn thời gian chờ ({{cooldown}} phút). Sự kiện mới trong thời gian chờ có thể bị đẩy ra khỏi cửa sổ trước khi cảnh báo mở lại."
     },
     "tabs": {
       "settings": "Cài đặt",
@@ -225,17 +225,17 @@
     "psaBoardReadOnly": "Phiếu cảnh báo chuyển đến bảng PSA #{{id}}",
     "psaBoardUnavailable": "Không thể tải bảng PSA, vì vậy tính năng ghi đè bảng tạm thời không khả dụng.",
     "clearsWhen": {
-      "title": "Clears when",
-      "hint": "Clears only on an event logged after the alert's trigger event.",
-      "noneHint": "No recovery condition is set, so the alert clears once the trigger stops matching.",
-      "add": "Add a recovery condition",
-      "removeCondition": "Remove",
-      "keepCustom": "Keep the custom condition",
-      "customTitle": "Custom recovery condition (API)",
-      "customHint": "This condition was set through the API and can't be edited here. Saving keeps it as it is.",
-      "replaceCustom": "Replace",
-      "invalid": "One of the recovery condition's values isn't valid.",
-      "customUnusable": "This condition can't be evaluated, so this monitor's alerts won't auto-resolve. Replace it to fix this."
+      "title": "Xóa khi",
+      "hint": "Chỉ xóa khi có sự kiện được ghi sau sự kiện kích hoạt của cảnh báo.",
+      "noneHint": "Chưa đặt điều kiện phục hồi, nên cảnh báo sẽ được xóa khi điều kiện kích hoạt không còn khớp.",
+      "add": "Thêm điều kiện phục hồi",
+      "removeCondition": "Gỡ bỏ",
+      "keepCustom": "Giữ điều kiện tùy chỉnh",
+      "customTitle": "Điều kiện phục hồi tùy chỉnh (API)",
+      "customHint": "Điều kiện này được đặt qua API và không thể sửa ở đây. Lưu sẽ giữ nguyên điều kiện.",
+      "replaceCustom": "Thay thế",
+      "invalid": "Một trong các giá trị của điều kiện phục hồi không hợp lệ.",
+      "customUnusable": "Không thể đánh giá điều kiện này, nên cảnh báo của monitor này sẽ không tự động xử lý. Hãy thay thế để khắc phục."
     }
   },
   "kinds": {
@@ -253,7 +253,7 @@
     "bandwidth": "Băng thông",
     "disk_io": "I/O ổ đĩa",
     "network_errors": "Lỗi mạng",
-    "antivirus": "Antivirus",
+    "antivirus": "Phần mềm diệt virus",
     "software_presence": "Sự hiện diện của phần mềm",
     "backup_continuity": "Tính liên tục của bản sao lưu",
     "script": "Kiểm tra tập lệnh",

@@ -428,7 +428,7 @@
         "indexableSuffix": ", và các công cụ tìm kiếm có thể lập chỉ mục trang này",
         "attestationCheckbox": "Khách hàng đã ủy quyền công bố trang này",
         "authorizedBy": "Ủy quyền bởi (tên, vai trò)",
-        "authorizedByPlaceholder": "Jane Doe, COO",
+        "authorizedByPlaceholder": "Nguyễn Văn A, COO",
         "recorded": "Được ủy quyền bởi {{name}} vào {{date}}",
         "change": "Thay đổi",
         "partnerHomeNote": "Đây là trang riêng của đối tác nên không cần sự ủy quyền của khách hàng.",
@@ -436,7 +436,7 @@
         "publishing": "Đang công bố…",
         "cancel": "Hủy",
         "success": "Đã công bố trang Trung tâm Tin cậy.",
-        "successPending": "Published. The public page will update within a minute.",
+        "successPending": "Đã xuất bản. Trang công khai sẽ cập nhật trong vòng một phút.",
         "failed": "Không thể công bố trang Trung tâm Tin cậy.",
         "disabledNoWrite": "Bạn cần có quyền chỉnh sửa tổ chức để công bố.",
         "disabledSlug": "Sửa địa chỉ trang trước khi công bố."
@@ -473,7 +473,7 @@
       },
       "errors": {
         "revisionMismatch": "Trang này đã thay đổi kể từ khi bạn tải. Hãy tải lại và thử lại.",
-        "templateChanged": "Your partner's Trust Center template changed since you loaded this page. Reload and publish again.",
+        "templateChanged": "Mẫu Trust Center của đối tác đã thay đổi kể từ khi bạn tải trang này. Hãy tải lại và xuất bản lại.",
         "authorizationRequired": "Ghi nhận người ủy quyền xuất bản.",
         "mfaRequired": "Việc xuất bản yêu cầu xác thực đa yếu tố. Hãy bật MFA trong cài đặt bảo mật hồ sơ của bạn, sau đó thử lại.",
         "trustProbation": "Việc xuất bản sẽ mở ra khi tài khoản của bạn được tin cậy.",
@@ -518,7 +518,7 @@
         "websiteInvalid": "Nhập đầy đủ địa chỉ https://.",
         "save": "Lưu nội dung",
         "saved": "Đã lưu nội dung.",
-        "saveFailed": "Could not save the content."
+        "saveFailed": "Không thể lưu nội dung."
       },
       "documents": {
         "visibilityLabel": "Ai có thể tải xuống",

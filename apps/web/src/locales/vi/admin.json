@@ -234,7 +234,7 @@
     "thirdPartyCatalog": {
       "title": "Danh mục gói bên thứ ba",
       "description": "Siêu dữ liệu do Breeze tuyển chọn cho phần mềm bên thứ ba được phát hiện bởi winget trên các tác nhân.",
-      "scopeNote": "This catalog only supplies a friendly name, vendor, category and default severity for a third-party patch that a device reports. It does not decide which apps are updated, and apps that are not listed here still appear in Patches. Updates come from a configuration policy's patch sources, an update ring, and what winget, Chocolatey or Homebrew reports on the device. Per-user winget installs are detected but never upgraded.",
+      "scopeNote": "Danh mục này chỉ cung cấp tên hiển thị, nhà cung cấp, danh mục và mức độ nghiêm trọng mặc định cho bản vá bên thứ ba mà thiết bị báo cáo. Nó không quyết định ứng dụng nào được cập nhật, và các ứng dụng không có trong danh sách này vẫn xuất hiện trong mục Bản vá. Bản cập nhật đến từ nguồn bản vá của chính sách cấu hình, vòng cập nhật và những gì winget, Chocolatey hoặc Homebrew báo cáo trên thiết bị. Các bản cài winget theo người dùng được phát hiện nhưng không bao giờ được nâng cấp.",
       "totalEntries": "Tổng số mục:",
       "refresh": "Làm mới",
       "addPackage": "Thêm gói",
@@ -624,7 +624,7 @@
         "label": "Phần hệ thống",
         "connections": "Kết nối",
         "deprecations": "Tính năng sắp bỏ",
-        "health": "Health"
+        "health": "Tình trạng"
       },
       "connections": {
         "enabledMeaning": "Đã bật nghĩa là đã cấu hình. Breeze không liên hệ dịch vụ để kiểm tra phản hồi.",
@@ -724,54 +724,54 @@
         "retry": "Thử lại"
       },
       "health": {
-        "coverage": "Shared background work only: queue counts and scheduled-job heartbeats, read from Redis. This tab shows no overall verdict. Per-process and per-host health is at /health/ready and in the monitoring overlay.",
-        "loading": "Loading background-work status…",
-        "refresh": "Refresh",
-        "never": "never",
+        "coverage": "Chỉ các tác vụ nền dùng chung: số lượng hàng đợi và heartbeat của tác vụ định kỳ, đọc từ Redis. Tab này không đưa ra đánh giá tổng thể. Tình trạng theo tiến trình và theo máy chủ có tại /health/ready và trong lớp giám sát.",
+        "loading": "Đang tải trạng thái tác vụ nền…",
+        "refresh": "Làm mới",
+        "never": "chưa bao giờ",
         "errors": {
-          "load": "Could not load background-work status."
+          "load": "Không thể tải trạng thái tác vụ nền."
         },
         "status": {
-          "operational": "Operational",
-          "degraded": "Degraded",
-          "unavailable": "Unavailable",
-          "unknown": "Unknown",
-          "disabled": "Disabled"
+          "operational": "Hoạt động",
+          "degraded": "Suy giảm",
+          "unavailable": "Không khả dụng",
+          "unknown": "Không rõ",
+          "disabled": "Đã tắt"
         },
         "detail": {
-          "redis_unavailable": "Redis is unavailable, so this could not be read.",
-          "read_failed": "The read failed.",
-          "timeout": "The read timed out.",
-          "stale": "The last heartbeat is older than expected.",
-          "missing": "No heartbeat has been recorded.",
-          "no_threshold": "Counts only. No health threshold is defined for this queue yet."
+          "redis_unavailable": "Redis không khả dụng nên không thể đọc mục này.",
+          "read_failed": "Đọc thất bại.",
+          "timeout": "Đọc quá thời gian chờ.",
+          "stale": "Heartbeat gần nhất cũ hơn dự kiến.",
+          "missing": "Chưa ghi nhận heartbeat nào.",
+          "no_threshold": "Chỉ có số lượng. Chưa có ngưỡng tình trạng nào được định nghĩa cho hàng đợi này."
         },
         "queues": {
-          "title": "Queues",
-          "description": "Pending work in each shared queue. Counts are not a health verdict.",
+          "title": "Hàng đợi",
+          "description": "Công việc đang chờ trong mỗi hàng đợi dùng chung. Số lượng không phải là đánh giá tình trạng.",
           "items": {
-            "connection-health-reconcile": "Connection health reconciler",
-            "connection-health-digest": "Connection health digest",
-            "alerts": "Alerts",
-            "event-dispatch": "Event dispatch"
+            "connection-health-reconcile": "Bộ đối soát tình trạng kết nối",
+            "connection-health-digest": "Bản tổng hợp tình trạng kết nối",
+            "alerts": "Cảnh báo",
+            "event-dispatch": "Phân phối sự kiện"
           },
           "counts": {
-            "waiting": "Waiting",
-            "prioritized": "Prioritized",
-            "delayed": "Delayed",
-            "active": "Active"
+            "waiting": "Đang chờ",
+            "prioritized": "Ưu tiên",
+            "delayed": "Trì hoãn",
+            "active": "Đang chạy"
           }
         },
         "jobs": {
-          "title": "Scheduled jobs",
-          "description": "Last recorded run of each connection-health job.",
+          "title": "Tác vụ định kỳ",
+          "description": "Lần chạy được ghi nhận gần nhất của mỗi tác vụ tình trạng kết nối.",
           "items": {
-            "reconcile": "Connection health reconciler",
-            "digest": "Connection health digest"
+            "reconcile": "Bộ đối soát tình trạng kết nối",
+            "digest": "Bản tổng hợp tình trạng kết nối"
           },
-          "kind": "Connection check: {{kind}}",
-          "lastRun": "Last run: {{when}}",
-          "failureStreak": "Failure streak: {{count}}"
+          "kind": "Kiểm tra kết nối: {{kind}}",
+          "lastRun": "Lần chạy gần nhất: {{when}}",
+          "failureStreak": "Chuỗi lỗi liên tiếp: {{count}}"
         }
       }
     },
@@ -969,10 +969,10 @@
       "automation.create": "Đã tạo tự động hóa",
       "automation.update": "Đã cập nhật tự động hóa",
       "automation.delete": "Đã xóa tự động hóa",
-      "unifi.controller.register": "Registered UniFi controller",
-      "unifi.controller.remove": "Removed UniFi controller",
-      "unifi.site.map": "Mapped UniFi site",
-      "unifi.site.unmap": "Unmapped UniFi site"
+      "unifi.controller.register": "Đã đăng ký UniFi controller",
+      "unifi.controller.remove": "Đã gỡ UniFi controller",
+      "unifi.site.map": "Đã ánh xạ site UniFi",
+      "unifi.site.unmap": "Đã bỏ ánh xạ site UniFi"
     },
     "resourceTypes": {
       "abuse_signal": "Tín hiệu lạm dụng",
@@ -1051,7 +1051,7 @@
       "client_ai_usage": "Mức sử dụng AI của khách hàng",
       "config_policy_alert_rules": "Quy tắc cảnh báo chính sách",
       "config_policy_automations": "Tự động hóa chính sách",
-      "config_policy_feature_link": "Policy feature link",
+      "config_policy_feature_link": "Liên kết tính năng chính sách",
       "config_policy_monitoring_watches": "Theo dõi giám sát chính sách",
       "configuration_policy": "Chính sách cấu hình",
       "contact": "Liên hệ",
@@ -1059,7 +1059,7 @@
       "contract_document": "Tài liệu hợp đồng",
       "contract_template": "Mẫu hợp đồng",
       "custom_field": "Trường tùy chỉnh",
-      "customer_email_domain": "Customer email domain",
+      "customer_email_domain": "Tên miền email khách hàng",
       "deployment": "Triển khai",
       "deployment_invite": "Lời mời triển khai",
       "deployment_target": "Mục tiêu triển khai",
@@ -1098,7 +1098,7 @@
       "google_workspace_connection": "Kết nối Google Workspace",
       "huntress_integration": "Tích hợp Huntress",
       "huntress_org_mapping": "Ánh xạ tổ chức Huntress",
-      "hyperv_vm": "Hyper-V VM",
+      "hyperv_vm": "Máy ảo Hyper-V",
       "incident": "Sự cố",
       "installer_bootstrap_token": "Mã khởiBootstrap trình cài đặt",
       "integration": "Tích hợp",
@@ -1155,10 +1155,10 @@
       "platform_admin": "Quản trị viên nền tảng",
       "plugin": "Plugin",
       "policy": "Chính sách",
-      "portal_access_request": "Portal access request",
+      "portal_access_request": "Yêu cầu truy cập cổng thông tin",
       "portal_auth": "Đăng nhập cổng thông tin",
-      "portal_directory_run": "Portal directory run",
-      "portal_scim_token": "Portal provisioning token",
+      "portal_directory_run": "Lần chạy thư mục cổng thông tin",
+      "portal_scim_token": "Token cấp phát cổng thông tin",
       "portal_user": "Người dùng cổng thông tin",
       "psa_connection": "Kết nối PSA",
       "psa_ticket_mapping": "Ánh xạ phiếu hỗ trợ PSA",
@@ -1191,8 +1191,8 @@
       "sensitive_data_finding": "Kết quả tìm kiếm dữ liệu nhạy cảm",
       "sensitive_data_policy": "Chính sách dữ liệu nhạy cảm",
       "sensitive_data_scan": "Quét dữ liệu nhạy cảm",
-      "service_catalog": "Service catalog",
-      "service_catalog_item": "Service catalog item",
+      "service_catalog": "Danh mục dịch vụ",
+      "service_catalog_item": "Mục danh mục dịch vụ",
       "service_principal": "Service principal",
       "site": "Chi nhánh",
       "sla_definition": "Định nghĩa SLA",
@@ -1214,8 +1214,8 @@
       "ticket_customer_email_domain": "Miền khách hàng của phiếu hỗ trợ",
       "ticket_email_inbound": "Email phiếu hỗ trợ đến",
       "ticket_form": "Biểu mẫu phiếu hỗ trợ",
-      "ticket_import_run": "Ticket import run",
-      "ticket_import_source": "Ticket import source",
+      "ticket_import_run": "Lần nhập phiếu hỗ trợ",
+      "ticket_import_source": "Nguồn nhập phiếu hỗ trợ",
       "ticket_mailbox_connection": "Hộp thư phiếu hỗ trợ",
       "ticket_priority_settings": "Cài đặt ưu tiên phiếu hỗ trợ",
       "ticket_response_template": "Mẫu phản hồi phiếu hỗ trợ",
@@ -1244,7 +1244,7 @@
       "tunnel_allowlist": "Danh sách cho phép đường hầm",
       "tunnel_session": "Phiên đường hầm",
       "unifi_collector": "UniFi controller",
-      "unifi_site_mapping": "UniFi site mapping",
+      "unifi_site_mapping": "Ánh xạ site UniFi",
       "update_ring": "Vòng cập nhật",
       "user": "Người dùng",
       "user_risk_policy": "Chính sách rủi ro người dùng",
@@ -1413,7 +1413,7 @@
       "selectedActivity": "Hoạt động của {{user}}",
       "totalActions": "Tổng số hành động",
       "topAction": "Hành động hàng đầu",
-      "notApplicable": "n/a",
+      "notApplicable": "không áp dụng",
       "occurrences": "{{count}} lần",
       "occurrences_one": "{{count}} lần",
       "occurrences_other": "{{count}} lần",

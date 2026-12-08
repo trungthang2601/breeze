@@ -32,9 +32,9 @@
     "networkMonitor": "Mạng",
     "jobs": "Tác vụ",
     "flows": "Quy trình",
-    "previewTag": "Preview",
-    "automations": "Automations",
-    "automationsSections": "Automations sections",
+    "previewTag": "Xem trước",
+    "automations": "Tự động hóa",
+    "automationsSections": "Các mục tự động hóa",
     "monitoring": "Giám sát",
     "networkDiscovery": "Phát hiện mạng",
     "edr": "EDR",
@@ -807,7 +807,7 @@
         "devices": "Thiết bị",
         "scripts": "Tập lệnh",
         "alerts": "Cảnh báo",
-        "pages": "Pages",
+        "pages": "Trang",
         "users": "Người dùng",
         "settings": "Cài đặt",
         "recent-devices": "Thiết bị gần đây",
@@ -828,8 +828,8 @@
         "wispHomeDescription": "Đi tới trang chủ Wisp của bạn"
       },
       "numberHint": "{{mod}}1–9 để mở",
-      "thisCustomerOnly": "This customer only",
-      "partnerWide": "Partner-wide"
+      "thisCustomerOnly": "Chỉ khách hàng này",
+      "partnerWide": "Toàn đối tác"
     },
     "notifications": {
       "title": "Thông báo",
@@ -841,8 +841,8 @@
       "unread_other": "{{count}} chưa đọc",
       "markAllRead": "Đánh dấu tất cả đã đọc",
       "markAllUnread": "Đánh dấu tất cả chưa đọc",
-      "muteSound": "Mute approval sound",
-      "unmuteSound": "Unmute approval sound",
+      "muteSound": "Tắt âm báo phê duyệt",
+      "unmuteSound": "Bật âm báo phê duyệt",
       "confirmClear": "Xác nhận xóa",
       "clearAll": "Xóa tất cả",
       "loading": "Đang tải thông báo…",
@@ -913,18 +913,18 @@
       "charKeysOn": "Phím tắt ký tự đang bật.",
       "charKeysOff": "Phím tắt ký tự đang tắt. Chỉ phím tắt Ctrl/Cmd hoạt động.",
       "charKeysManage": "Thay đổi trong cài đặt hồ sơ",
-      "queueTitle": "Tickets queue",
-      "queueHint": "On the Tickets page, outside a text field.",
+      "queueTitle": "Hàng đợi phiếu hỗ trợ",
+      "queueHint": "Trên trang Phiếu hỗ trợ, khi không ở trong ô nhập văn bản.",
       "queue": {
-        "next": "Next ticket",
-        "previous": "Previous ticket",
-        "open": "Open the ticket (after a resolve: the offered next one)",
-        "toggleBulk": "Add to or remove from the bulk selection",
-        "assignMe": "Assign to me",
-        "reply": "Write a reply",
-        "internal": "Write an internal note",
-        "resolve": "Resolve with a note",
-        "back": "Back to the queue"
+        "next": "Phiếu tiếp theo",
+        "previous": "Phiếu trước",
+        "open": "Mở phiếu (sau khi giải quyết: phiếu tiếp theo được đề xuất)",
+        "toggleBulk": "Thêm vào hoặc bỏ khỏi lựa chọn hàng loạt",
+        "assignMe": "Giao cho tôi",
+        "reply": "Viết phản hồi",
+        "internal": "Viết ghi chú nội bộ",
+        "resolve": "Giải quyết kèm ghi chú",
+        "back": "Quay lại hàng đợi"
       }
     }
   },
@@ -1207,7 +1207,7 @@
         },
         "defaultSubmitLabel": "Lưu kết nối",
         "fields": {
-          "apiKey": "API key",
+          "apiKey": "Khóa API",
           "apiToken": "API token hoặc key",
           "clientId": "Client ID",
           "clientSecret": "Client Secret",
@@ -1472,8 +1472,8 @@
             "label": "Thiết bị trực tuyến"
           },
           "deviceReinstallSuspected": {
-            "description": "Triggered when a newly enrolled device looks like a reinstall of an existing, silent device record.",
-            "label": "Possible Device Reinstall"
+            "description": "Kích hoạt khi một thiết bị mới đăng ký có vẻ là bản cài lại của một bản ghi thiết bị hiện có đã im lặng.",
+            "label": "Có thể thiết bị đã cài lại"
           },
           "deviceReinstalled": {
             "description": "Kích hoạt khi một máy tính cài lại được gắn kết lại với bản ghi thiết bị hiện có.",
@@ -1617,7 +1617,7 @@
           "url": "URL"
         },
         "moreEvents": "+{{count}} mục khác",
-        "notAvailable": "N/A",
+        "notAvailable": "Không có",
         "searchPlaceholder": "Tìm theo tên hoặc URL",
         "successCount": "{{count}} thành công",
         "title": "Webhook",
@@ -2057,7 +2057,7 @@
         "paused": "Đã tạm dừng",
         "everyInterval": "mỗi {{interval}}",
         "lastPolled": "Đã thăm dò lần cuối {{time}}",
-        "configureMonitoring": "Configure monitoring",
+        "configureMonitoring": "Cấu hình giám sát",
         "pauseSnmpPolling": "Tạm dừng thăm dò SNMP",
         "resumeSnmpPolling": "Tiếp tục thăm dò SNMP",
         "disableSnmpMonitoring": "Tắt giám sát SNMP",
@@ -2081,7 +2081,7 @@
         },
         "ip": "IP",
         "snmp": "SNMP",
-        "networkChecks": "Network checks",
+        "networkChecks": "Kiểm tra mạng",
         "emptyAssets": "Không tìm thấy tài sản.",
         "lastSeen": "Hoạt động lần cuối {{time}}",
         "activeRatio": "{{active}}/{{total}} hoạt động",
@@ -2421,8 +2421,8 @@
           "closed": "đã đóng"
         },
         "viewInSource": "Xem trong {{source}}",
-        "disconnectedIntegration": "Disconnected integration",
-        "disconnectedIntegrationTooltip": "Synced from an integration that is no longer connected",
+        "disconnectedIntegration": "Tích hợp đã ngắt kết nối",
+        "disconnectedIntegrationTooltip": "Được đồng bộ từ một tích hợp không còn kết nối",
         "promoteFromEdr": "Nâng cấp từ chế độ xem EDR",
         "pagination": "Trang {{page}} / {{totalPages}} (tổng số {{total}})",
         "previous": "Trang trước",
@@ -2481,7 +2481,7 @@
           "invalidTimeRange": "Thời gian bắt đầu phải trước thời gian kết thúc.",
           "searchFailed": "Không thể tìm kiếm nhật ký",
           "saveFailed": "Không thể lưu truy vấn",
-          "savedQueriesFailed": "Could not load saved queries.",
+          "savedQueriesFailed": "Không thể tải các truy vấn đã lưu.",
           "noRowsExport": "Không có hàng nào để xuất."
         },
         "savePrompt": "Đặt tên cho truy vấn đã lưu này:",
@@ -2501,14 +2501,14 @@
         },
         "searchFleetLogs": "Tìm kiếm nhật ký hệ thống",
         "saveQuery": "Lưu truy vấn",
-        "savedQueries": "Saved queries",
-        "customSearch": "Custom search",
-        "usingSavedFilters": "This search uses the stored filters.",
+        "savedQueries": "Truy vấn đã lưu",
+        "customSearch": "Tìm kiếm tùy chỉnh",
+        "usingSavedFilters": "Tìm kiếm này dùng các bộ lọc đã lưu.",
         "exportCsv": "Xuất CSV",
         "resultsTitle": "Kết quả tìm kiếm",
         "loading": "Đang tải...",
         "resultsCount": "Hiển thị {{shown}} trên tổng số {{total}}",
-        "resultsCountWithoutTotal": "{{shown}} shown",
+        "resultsCountWithoutTotal": "Đang hiển thị {{shown}}",
         "table": {
           "timestamp": "Dấu thời gian",
           "level": "Mức",
@@ -2518,7 +2518,7 @@
         "unknownSite": "Chi nhánh không xác định",
         "empty": "Không có nhật ký nào khớp với bộ lọc hiện tại.",
         "pageCount": "Trang {{page}} / {{totalPages}}",
-        "currentPage": "Page {{page}}",
+        "currentPage": "Trang {{page}}",
         "previous": "Trang trước"
       }
     },
@@ -2868,25 +2868,25 @@
       }
     },
     "mcpToolListMode": {
-      "label": "MCP tool list",
-      "inherit": "Inherit (deployment default: {{mode}})",
-      "full": "Full",
-      "progressive": "Progressive",
-      "mixed": "Multiple values",
-      "effective": "Shown now: {{mode}} — {{source}}",
-      "effectiveUnsaved": "Will show: {{mode}} — {{source}}",
-      "sourceKey": "set on this key",
-      "sourceConnection": "set on this connection",
-      "sourceDeploymentDefault": "deployment default",
-      "hint": "Full lists every tool. Progressive lists a small core plus tool search, for clients that have no tool search of their own. It changes what is listed, never what is allowed.",
-      "perKey": "Set per key. Organizations cannot override it.",
-      "perConnection": "Set per connection. Organizations cannot override it.",
-      "allConnections": "Applies to all of your active connections to this app, across all partners.",
-      "mixedHelp": "Your connections to this app have different values. Choose one to apply to all of them.",
-      "save": "Save tool list",
-      "saving": "Saving…",
-      "saved": "MCP tool list saved",
-      "saveFailed": "Could not save the MCP tool list"
+      "label": "Danh sách công cụ MCP",
+      "inherit": "Kế thừa (mặc định triển khai: {{mode}})",
+      "full": "Đầy đủ",
+      "progressive": "Lũy tiến",
+      "mixed": "Nhiều giá trị",
+      "effective": "Đang hiển thị: {{mode}} — {{source}}",
+      "effectiveUnsaved": "Sẽ hiển thị: {{mode}} — {{source}}",
+      "sourceKey": "đặt trên khóa này",
+      "sourceConnection": "đặt trên kết nối này",
+      "sourceDeploymentDefault": "mặc định triển khai",
+      "hint": "Đầy đủ liệt kê mọi công cụ. Lũy tiến liệt kê một nhóm lõi nhỏ cùng công cụ tìm kiếm công cụ, dành cho các client không có tính năng tìm kiếm công cụ riêng. Tùy chọn này chỉ thay đổi những gì được liệt kê, không bao giờ thay đổi những gì được phép.",
+      "perKey": "Đặt theo từng khóa. Tổ chức không thể ghi đè.",
+      "perConnection": "Đặt theo từng kết nối. Tổ chức không thể ghi đè.",
+      "allConnections": "Áp dụng cho mọi kết nối đang hoạt động của bạn tới ứng dụng này, trên tất cả đối tác.",
+      "mixedHelp": "Các kết nối của bạn tới ứng dụng này có giá trị khác nhau. Chọn một giá trị để áp dụng cho tất cả.",
+      "save": "Lưu danh sách công cụ",
+      "saving": "Đang lưu…",
+      "saved": "Đã lưu danh sách công cụ MCP",
+      "saveFailed": "Không thể lưu danh sách công cụ MCP"
     }
   },
   "whatsNew": {
@@ -2922,7 +2922,7 @@
     "overridingWithValue": "Ghi đè {{source}} ({{value}})"
   },
   "inheritChoice": {
-    "inherit": "Inherit — {{value}} ({{source}})"
+    "inherit": "Kế thừa — {{value}} ({{source}})"
   },
   "fixMemoryPage": {
     "title": "Khắc phục bộ nhớ",
