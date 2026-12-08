@@ -835,6 +835,30 @@ describe('portal directory deprovisioning, end to end (W8 Task 9)', () => {
     expect(await admin().select().from(portalDirectoryActions).where(eq(portalDirectoryActions.orgId, f.orgId))).toEqual([]);
   });
 
+  it('recover re-enqueues only applying runs untouched for 15 min, on real Postgres', async () => { // fork: Date bound fix
+    enforce();
+    const f = await seedEntraOrg(1);
+    const now = new Date();
+    const run = (createdAt: Date, decidedAt: Date | null) => ({
+      orgId: f.orgId, source: 'entra' as const, snapshotKey: randomUUID(), snapshotAt: createdAt,
+      outcome: 'evaluated' as const, mode: 'enforce' as const, disposition: 'applying' as const, createdAt, decidedAt,
+    });
+    const [stale, freshlyDecided, fresh] = await admin().insert(portalDirectoryRuns).values([
+      run(new Date(now.getTime() - 2 * HOUR), null),
+      run(new Date(now.getTime() - 2 * HOUR), new Date(now.getTime() - 60_000)),
+      run(new Date(now.getTime() - 60_000), null),
+    ]).returning({ id: portalDirectoryRuns.id });
+    vi.mocked(enqueueApplyRun).mockClear();
+
+    const out = await processPortalDirectoryJob({ name: 'recover', data: {} }, now);
+
+    expect(out).toMatchObject({ status: 'ok' });
+    const enqueued = vi.mocked(enqueueApplyRun).mock.calls.map(([runId]) => runId);
+    expect(enqueued).toContain(stale!.id);
+    expect(enqueued).not.toContain(freshlyDecided!.id);
+    expect(enqueued).not.toContain(fresh!.id);
+  });
+
   it('MSP disable and reactivate through the portal-users route keep disabled_by consistent with status', async () => { // security-review follow-up
     const { base, send } = await routeFixture();
     const f = await seedEntraOrg(2, base);
