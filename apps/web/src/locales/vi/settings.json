@@ -124,14 +124,14 @@
     "retentionKeepForever": "Lưu vĩnh viễn",
     "retentionBreezeDefault": "Mặc định của Breeze: {{days}} ngày",
     "partnerRetentionHelp": "Chọn thời gian lưu trữ kết quả của công cụ AI hoặc giữ lại vĩnh viễn. Kết quả cũ hơn sẽ được thay thế bằng đánh dấu trong đợt chạy hàng đêm.",
-    "transcriptLabel": "Keep technician AI conversations for (days)",
-    "transcriptHelp": "Once retention enforcement is on, older conversations lose their messages, titles and tool details in the nightly run; the session record keeps its cost, model and turn count. Flagged conversations are kept. Blank inherits.",
-    "transcriptAuditNote": "Audit log entries about a technician session, including tool inputs, follow the audit retention window, not this one.",
-    "transcriptClientNote": "Client AI (AI for Office) conversations have their own window.",
-    "transcriptClientLink": "Client AI retention settings",
-    "transcriptAboveCeiling": "Your partner keeps technician AI conversations for at most {{days}} days.",
-    "partnerTranscriptHelp": "Choose how long technician AI conversations are kept, or keep them forever. Organizations can only shorten this. Once retention enforcement is on, older conversations lose their messages, titles and tool details in the nightly run.",
-    "invalidDays": "Enter a whole number of days."
+    "transcriptLabel": "Giữ hội thoại AI của kỹ thuật viên trong (ngày)",
+    "transcriptHelp": "Khi bật thực thi lưu giữ, các hội thoại cũ hơn sẽ bị xóa tin nhắn, tiêu đề và chi tiết công cụ trong lần chạy hằng đêm; bản ghi phiên vẫn giữ chi phí, mô hình và số lượt. Hội thoại được gắn cờ sẽ được giữ lại. Để trống để kế thừa.",
+    "transcriptAuditNote": "Các mục nhật ký kiểm tra về một phiên kỹ thuật viên, bao gồm đầu vào công cụ, tuân theo thời hạn lưu giữ nhật ký kiểm tra, không phải thời hạn này.",
+    "transcriptClientNote": "Hội thoại AI khách hàng (AI cho Office) có thời hạn riêng.",
+    "transcriptClientLink": "Cài đặt lưu giữ AI khách hàng",
+    "transcriptAboveCeiling": "Đối tác của bạn giữ hội thoại AI của kỹ thuật viên tối đa {{days}} ngày.",
+    "partnerTranscriptHelp": "Chọn thời gian giữ hội thoại AI của kỹ thuật viên, hoặc giữ vĩnh viễn. Các tổ chức chỉ có thể rút ngắn thời gian này. Khi bật thực thi lưu giữ, các hội thoại cũ hơn sẽ bị xóa tin nhắn, tiêu đề và chi tiết công cụ trong lần chạy hằng đêm.",
+    "invalidDays": "Nhập số ngày là số nguyên."
   },
   "partnerServicePrincipals": {
     "title": "Service principal",
@@ -274,17 +274,17 @@
     }
   },
   "partnerAiBudgets": {
-    "aiAccess": "AI for all organizations",
+    "aiAccess": "AI cho mọi tổ chức",
     "aiAccessOptions": {
-      "notSet": "Not set, each organization decides",
-      "on": "On for every organization",
-      "off": "Off for every organization"
+      "notSet": "Chưa đặt, mỗi tổ chức tự quyết định",
+      "on": "Bật cho mọi tổ chức",
+      "off": "Tắt cho mọi tổ chức"
     },
-    "aiAccessHelp": "This is the AI on/off switch for your clients, not a budget setting. When set, it replaces each organization's own AI switch. The budget fields below apply either way.",
-    "offWarning": "AI is off for every organization under this partner. Chat, the helper, Office add-ins, AI agents and enrichment are refused until you change this.",
-    "offConfirmTitle": "Turn off AI for every organization?",
-    "offConfirmMessage": "Every organization under this partner loses AI: chat, the helper, Office add-ins, AI agents and enrichment are refused, and organizations can't turn it back on themselves. Nothing changes until you save.",
-    "offConfirmAction": "Turn off AI",
+    "aiAccessHelp": "Đây là công tắc bật/tắt AI cho khách hàng của bạn, không phải cài đặt ngân sách. Khi được đặt, nó thay thế công tắc AI riêng của từng tổ chức. Các trường ngân sách bên dưới vẫn áp dụng trong cả hai trường hợp.",
+    "offWarning": "AI đang tắt cho mọi tổ chức thuộc đối tác này. Chat, trợ lý helper, Office add-in, AI agent và làm giàu dữ liệu đều bị từ chối cho đến khi bạn thay đổi cài đặt này.",
+    "offConfirmTitle": "Tắt AI cho mọi tổ chức?",
+    "offConfirmMessage": "Mọi tổ chức thuộc đối tác này sẽ mất AI: chat, trợ lý helper, Office add-in, AI agent và làm giàu dữ liệu đều bị từ chối, và các tổ chức không thể tự bật lại. Không có gì thay đổi cho đến khi bạn lưu.",
+    "offConfirmAction": "Tắt AI",
     "monthlyBudget": "Ngân sách hàng tháng ($)",
     "dailyBudget": "Ngân sách hàng ngày ($)",
     "approvalMode": "Chế độ phê duyệt",
@@ -528,7 +528,7 @@
         "failed": "Xác minh thất bại",
         "failedWithSummary": "Xác minh thất bại: {{summary}}",
         "stale": "Xác minh lại: điểm cuối đã đổi",
-        "invalid": "Verification record unreadable: verify again"
+        "invalid": "Không đọc được bản ghi xác minh: hãy xác minh lại"
       },
       "setPriceToEnable": "Đặt giá để bật",
       "manual": {
@@ -598,78 +598,78 @@
       "verify": "Xác minh",
       "verifyQueued": "Đã xếp hàng kiểm tra mô hình",
       "verifyFailed": "Không thể xếp hàng kiểm tra mô hình.",
-      "verifyGatewayHint": "Runs a tool-calling test against your endpoint. See the cost note above.",
+      "verifyGatewayHint": "Chạy thử gọi công cụ trên endpoint của bạn. Xem ghi chú chi phí ở trên.",
       "remove": "Xóa mô hình",
       "removeTitle": "Xóa mô hình này?",
       "removeMessage": "“{{model}}” sẽ bị xóa khỏi kết nối này. Lịch sử sử dụng và chi phí trước đây được giữ lại. Bạn có thể thêm lại sau.",
       "removed": "Đã xóa mô hình",
       "removeFailed": "Không thể xóa mô hình. Vui lòng thử lại.",
       "tools": {
-        "title": "Tools and context",
-        "partnerOnly": "Set by the partner on the model. Organizations choose models; they cannot override this.",
-        "profileLabel": "Tool profile",
+        "title": "Công cụ và ngữ cảnh",
+        "partnerOnly": "Do đối tác đặt trên mô hình. Các tổ chức chọn mô hình; họ không thể ghi đè cài đặt này.",
+        "profileLabel": "Hồ sơ công cụ",
         "profile": {
-          "auto": "Auto (fit the context window)",
-          "full": "Full (every tool)",
-          "standard": "Standard",
-          "minimal": "Minimal (read-only)",
-          "custom": "Custom"
+          "auto": "Tự động (vừa với cửa sổ ngữ cảnh)",
+          "full": "Đầy đủ (mọi công cụ)",
+          "standard": "Tiêu chuẩn",
+          "minimal": "Tối thiểu (chỉ đọc)",
+          "custom": "Tùy chỉnh"
         },
         "profileHint": {
-          "auto": "Breeze picks the largest profile that fits the model's known context window. While the window is unknown, every tool stays available.",
-          "full": "Every tool each feature offers today.",
-          "standard": "Everyday helpdesk tools and a shorter prompt (about 40 tools in chat, fewer in the helper, script builder and Office).",
-          "minimal": "About a dozen read-only tools and a short prompt, for small local models.",
-          "custom": "Only the tool areas and tools you list, on every feature that uses this model."
+          "auto": "Breeze chọn hồ sơ lớn nhất vừa với cửa sổ ngữ cảnh đã biết của mô hình. Khi chưa biết cửa sổ, mọi công cụ vẫn khả dụng.",
+          "full": "Mọi công cụ mà mỗi tính năng hiện cung cấp.",
+          "standard": "Các công cụ helpdesk thường dùng và prompt ngắn hơn (khoảng 40 công cụ trong chat, ít hơn trong helper, trình tạo script và Office).",
+          "minimal": "Khoảng một chục công cụ chỉ đọc và prompt ngắn, dành cho mô hình cục bộ nhỏ.",
+          "custom": "Chỉ các nhóm công cụ và công cụ bạn liệt kê, trên mọi tính năng dùng mô hình này."
         },
-        "appliesWhen": "When a change alters what a feature uses, open conversations on this model restart their AI session on the next message and ask the user to send it again.",
-        "domainsLabel": "Tool areas",
-        "domainCore": "Core context tools",
-        "toolsLabel": "Individual tools",
-        "toolsHint": "Tool names, separated by commas or new lines. Breeze checks every name when you save.",
-        "droppedTools": "These tools no longer exist and are ignored: {{tools}}.",
-        "underpowered": "This change would take away tools a feature using this model needs:",
+        "appliesWhen": "Khi một thay đổi làm khác những gì tính năng sử dụng, các hội thoại đang mở trên mô hình này sẽ khởi động lại phiên AI ở tin nhắn tiếp theo và yêu cầu người dùng gửi lại.",
+        "domainsLabel": "Nhóm công cụ",
+        "domainCore": "Công cụ ngữ cảnh cốt lõi",
+        "toolsLabel": "Công cụ riêng lẻ",
+        "toolsHint": "Tên công cụ, phân cách bằng dấu phẩy hoặc xuống dòng. Breeze kiểm tra mọi tên khi bạn lưu.",
+        "droppedTools": "Các công cụ này không còn tồn tại và bị bỏ qua: {{tools}}.",
+        "underpowered": "Thay đổi này sẽ lấy đi công cụ mà một tính năng dùng mô hình này cần:",
         "underpoweredSurface": "{{surface}}: {{tools}}",
-        "capacityUnknown": "Capacity unknown: nothing is constrained. Auto keeps every tool until the endpoint lists or reports a context window, or you set one below.",
-        "windowNotLearned": "Breeze learns context windows only on your own OpenAI-compatible endpoints, so Auto keeps every tool on this model.",
-        "windowKnown": "Context window: {{tokens}} tokens ({{source}}).",
+        "capacityUnknown": "Chưa rõ dung lượng: không có gì bị giới hạn. Tự động giữ mọi công cụ cho đến khi endpoint liệt kê hoặc báo cáo cửa sổ ngữ cảnh, hoặc bạn đặt giá trị bên dưới.",
+        "windowNotLearned": "Breeze chỉ học cửa sổ ngữ cảnh trên endpoint tương thích OpenAI của riêng bạn, nên Tự động giữ mọi công cụ trên mô hình này.",
+        "windowKnown": "Cửa sổ ngữ cảnh: {{tokens}} token ({{source}}).",
         "windowSource": {
-          "override": "set here",
-          "discovered": "listed by the endpoint"
+          "override": "đặt tại đây",
+          "discovered": "do endpoint liệt kê"
         },
-        "windowObserved": "Context window: {{tokens}} tokens (reported by the endpoint {{age}}).",
-        "observedStale": "The endpoint last reported {{tokens}} tokens {{age}}. A later endpoint setup or the model listing has replaced that report, so it no longer limits anything.",
-        "overrideLabel": "Context window override (tokens)",
-        "overrideHint": "For models on your own OpenAI-compatible endpoint only. Leave blank to use what the endpoint lists or reports. New conversations use a changed value; open ones keep their current limit unless the profile they use changes.",
-        "surfacesTitle": "What each feature uses now",
+        "windowObserved": "Cửa sổ ngữ cảnh: {{tokens}} token (do endpoint báo cáo {{age}}).",
+        "observedStale": "Endpoint báo cáo lần cuối {{tokens}} token {{age}}. Một lần thiết lập endpoint sau đó hoặc danh sách mô hình đã thay thế báo cáo đó, nên nó không còn giới hạn gì.",
+        "overrideLabel": "Ghi đè cửa sổ ngữ cảnh (token)",
+        "overrideHint": "Chỉ dành cho mô hình trên endpoint tương thích OpenAI của riêng bạn. Để trống để dùng giá trị endpoint liệt kê hoặc báo cáo. Hội thoại mới dùng giá trị đã thay đổi; hội thoại đang mở giữ giới hạn hiện tại trừ khi hồ sơ chúng dùng thay đổi.",
+        "surfacesTitle": "Những gì mỗi tính năng đang dùng",
         "reason": {
-          "explicit": "chosen here",
-          "auto_window": "auto, from the context window",
-          "auto_unknown_window": "auto, window unknown",
-          "auto_unmeasured": "auto; this feature is not narrowed yet"
+          "explicit": "chọn tại đây",
+          "auto_window": "tự động, theo cửa sổ ngữ cảnh",
+          "auto_unknown_window": "tự động, chưa rõ cửa sổ",
+          "auto_unmeasured": "tự động; tính năng này chưa được thu hẹp"
         },
-        "missingRequired": "Refuses this model: it would lack {{tools}}.",
-        "tooSmall": "Window too small",
-        "tooSmallHint": "No profile fits this window, so this feature refuses the model.",
-        "fitSuggestion": "At {{tokens}} tokens, Auto would pick {{profile}} here; this profile may not fit.",
+        "missingRequired": "Từ chối mô hình này: sẽ thiếu {{tools}}.",
+        "tooSmall": "Cửa sổ quá nhỏ",
+        "tooSmallHint": "Không hồ sơ nào vừa với cửa sổ này, nên tính năng này từ chối mô hình.",
+        "fitSuggestion": "Với {{tokens}} token, Tự động sẽ chọn {{profile}} ở đây; hồ sơ này có thể không vừa.",
         "readiness": {
-          "tokens": "{{tokens}} prompt tokens",
-          "passed": "Tool round trip passed.",
-          "failed": "Tool round trip failed, so this feature refuses the model. {{summary}}",
-          "inconclusive": "Inconclusive: the endpoint failed, not the model. Nothing is refused. {{summary}}",
-          "stale": "Out of date: the endpoint or tool profile changed since. Re-verify to check again.",
-          "absent": "No tool round trip yet. Verify runs one for each feature this model is assigned to.",
-          "absentVerified": "Verified (basic). Re-verify to check a real tool round trip on {{surface}}.",
-          "officeNotChecked": "Not checked: Verify does not run an Office round trip."
+          "tokens": "{{tokens}} token prompt",
+          "passed": "Vòng gọi công cụ thành công.",
+          "failed": "Vòng gọi công cụ thất bại, nên tính năng này từ chối mô hình. {{summary}}",
+          "inconclusive": "Không kết luận được: lỗi do endpoint, không phải mô hình. Không có gì bị từ chối. {{summary}}",
+          "stale": "Đã lỗi thời: endpoint hoặc hồ sơ công cụ đã thay đổi từ đó. Hãy xác minh lại để kiểm tra.",
+          "absent": "Chưa có vòng gọi công cụ nào. Xác minh sẽ chạy một vòng cho mỗi tính năng được gán mô hình này.",
+          "absentVerified": "Đã xác minh (cơ bản). Xác minh lại để kiểm tra vòng gọi công cụ thực trên {{surface}}.",
+          "officeNotChecked": "Chưa kiểm tra: Xác minh không chạy vòng gọi cho Office."
         },
-        "verifyCost": "Verify sends real requests to your endpoint, billed by your provider: a basic check, then one tool round trip for each feature this model is assigned to. A round trip can take up to 4 model turns, each resending the whole prompt: on chat with the Full profile one request is about 128,000 tokens, so one chat check can approach 500,000.",
-        "invalidCustom": "Choose at least one tool area or tool for a custom profile.",
-        "invalidWindow": "Enter a whole number of tokens from {{min}} to {{max}}, or leave it blank.",
-        "ageMinutes": "{{n}} min ago",
-        "ageHours": "{{n}} h ago",
-        "ageDays": "{{n}} d ago",
-        "missingRequiredTroubleshooting": "Device troubleshooting runs refuse this model: they would lack {{tools}}. Other agent runs are not affected.",
-        "underpoweredTooSmall": "{{surface}}: no tool profile fits this context window"
+        "verifyCost": "Xác minh gửi yêu cầu thực tới endpoint của bạn, do nhà cung cấp tính phí: một lần kiểm tra cơ bản, sau đó một vòng gọi công cụ cho mỗi tính năng được gán mô hình này. Một vòng có thể mất tới 4 lượt mô hình, mỗi lượt gửi lại toàn bộ prompt: với chat dùng hồ sơ Đầy đủ, một yêu cầu khoảng 128.000 token, nên một lần kiểm tra chat có thể gần 500.000.",
+        "invalidCustom": "Chọn ít nhất một nhóm công cụ hoặc công cụ cho hồ sơ tùy chỉnh.",
+        "invalidWindow": "Nhập số token nguyên từ {{min}} đến {{max}}, hoặc để trống.",
+        "ageMinutes": "{{n}} phút trước",
+        "ageHours": "{{n}} giờ trước",
+        "ageDays": "{{n}} ngày trước",
+        "missingRequiredTroubleshooting": "Các lần chạy khắc phục sự cố thiết bị từ chối mô hình này: chúng sẽ thiếu {{tools}}. Các lần chạy agent khác không bị ảnh hưởng.",
+        "underpoweredTooSmall": "{{surface}}: không hồ sơ công cụ nào vừa với cửa sổ ngữ cảnh này"
       }
     },
     "defaults": {
@@ -782,13 +782,13 @@
         "model": "Mô hình",
         "surface": "Tính năng",
         "prompt_profile": "Họ mô hình",
-        "tool_profile": "Tool profile"
+        "tool_profile": "Hồ sơ công cụ"
       },
       "columns": {
         "conversations": "Hội thoại",
         "costPerConversation": "Chi phí / hội thoại",
         "refusalRate": "Tỷ lệ từ chối",
-        "refusedToolBatches": "Unusable tool calls",
+        "refusedToolBatches": "Lệnh gọi công cụ không dùng được",
         "failoverRate": "Tỷ lệ chuyển dự phòng",
         "flagRate": "Tỷ lệ gắn cờ",
         "leftRate": "Đã chuyển sang mô hình khác",
@@ -799,7 +799,7 @@
         "conversations": "Phiên trò chuyện và tác vụ có lượt gọi mô hình cuối cùng trong khoảng thời gian này nằm ở hàng này.",
         "costPerConversation": "Chi phí trung bình trên hàng này cho mỗi hội thoại sử dụng nó.",
         "refusalRate": "Số lượt gọi mà mô hình từ chối, tính trên mỗi lượt gọi.",
-        "refusedToolBatches": "Model calls in a turn where the model asked to run a tool in a form Breeze could not use (a tool it was not offered, or inputs that did not match), per call. Nothing was run.",
+        "refusedToolBatches": "Số lệnh gọi mô hình trong một lượt mà mô hình yêu cầu chạy công cụ theo dạng Breeze không dùng được (công cụ không được cung cấp, hoặc đầu vào không khớp), tính theo lệnh gọi. Không có gì được chạy.",
         "failoverRate": "Số lượt chuyển sang mô hình dự phòng do mô hình này gặp lỗi hoặc không khả dụng.",
         "flagRate": "Các phiên mà người dùng đã gắn cờ. Các cờ tự động sau lỗi công cụ được tính riêng.",
         "leftRate": "Hội thoại đã chuyển sang mô hình khác hoặc tiếp tục trong một phiên mới trên mô hình khác.",
@@ -813,10 +813,10 @@
         "generic": "Mô hình khác"
       },
       "toolProfiles": {
-        "full": "Full",
-        "standard": "Standard",
-        "minimal": "Minimal",
-        "custom": "Custom"
+        "full": "Đầy đủ",
+        "standard": "Tiêu chuẩn",
+        "minimal": "Tối thiểu",
+        "custom": "Tùy chỉnh"
       },
       "unrecorded": "Chưa ghi nhận",
       "unattributed": "Không quy cho mô hình nào",
@@ -830,8 +830,8 @@
       "leftBreakdown": "{{switched}} đã chuyển, {{continued}} đã tiếp tục",
       "resolvedCount_one": "{{count}} đã giải quyết",
       "resolvedCount_other": "{{count}} đã giải quyết",
-      "refusedToolBatchCount_one": "{{count}} refused",
-      "refusedToolBatchCount_other": "{{count}} refused",
+      "refusedToolBatchCount_one": "{{count}} bị từ chối",
+      "refusedToolBatchCount_other": "{{count}} bị từ chối",
       "loading": "Đang tải chất lượng…",
       "empty": "Không có lượt gọi mô hình nào trong khoảng thời gian này.",
       "error": "Không thể tải chế độ xem chất lượng.",
@@ -948,7 +948,7 @@
     "emailSignatureDescription": "Được đính kèm vào email đề xuất gửi cho khách hàng của bạn.",
     "placeholders": {
       "company": "Acme MSP",
-      "contactName": "John Smith",
+      "contactName": "Nguyễn Văn A",
       "email": "contact@example.com",
       "phone": "+1 (555) 123-4567",
       "website": "https://example.com",
@@ -1014,7 +1014,7 @@
     "noLogo": "Không có logo",
     "uploadImage": "Tải ảnh lên",
     "imageHelp": "PNG, JPEG hoặc WebP, tối đa 400 KB sau khi mã hóa; ảnh lớn sẽ được thu nhỏ xuống 800 px.",
-    "logoLowRes": "This logo is {{width}} × {{height}} px. Reports, quotes and invoices print it up to about 2.5 in (64 mm) wide, so it will look soft in print. Upload a version at least 600 px on its long side.",
+    "logoLowRes": "Logo này có kích thước {{width}} × {{height}} px. Báo cáo, báo giá và hóa đơn in logo rộng tới khoảng 2,5 in (64 mm), nên logo sẽ bị mờ khi in. Hãy tải lên phiên bản có cạnh dài ít nhất 600 px.",
     "invalidSavedLogo": "Dữ liệu logo đã lưu không hợp lệ. Hãy xóa hoặc tải lên logo mới.",
     "pasteUrl": "Hoặc dán URL hình ảnh",
     "customCss": "CSS tùy chỉnh",
@@ -1222,8 +1222,8 @@
         "description": "Thiết bị khách và kỹ thuật viên được phê duyệt theo địa chỉ MAC"
       },
       "customerPortal": {
-        "label": "Customer portal",
-        "description": "Default sign-in and registration rules for your customers' portals, and access requests waiting for a decision"
+        "label": "Cổng khách hàng",
+        "description": "Quy tắc đăng nhập và đăng ký mặc định cho cổng của khách hàng, và các yêu cầu truy cập đang chờ quyết định"
       }
     },
     "saved": "Đã lưu cài đặt đối tác",
@@ -1293,7 +1293,7 @@
       "badge": {
         "locks": "Khóa tổ chức",
         "locksConditional": "Khóa tổ chức khi được bật",
-        "locksWhenSet": "Locks orgs when set",
+        "locksWhenSet": "Khóa tổ chức khi được đặt",
         "overridable": "Tổ chức có thể ghi đè",
         "overridableCap": "Tổ chức có thể ghi đè, tối đa {{limit}}",
         "partnerOnly": "Trên toàn đối tác"
@@ -1301,7 +1301,7 @@
       "badgeHelp": {
         "locks": "Khi được đặt, mọi tổ chức đều sử dụng giá trị của bạn. Giá trị riêng của tổ chức sẽ bị bỏ qua.",
         "locksConditional": "Khi bật, mọi tổ chức sử dụng giá trị của bạn thay vì giá trị của chính họ. Khi tắt, các tổ chức sử dụng giá trị riêng.",
-        "locksWhenSet": "Once you set a value, every organization uses it and its own value is ignored. While empty, each organization configures its own.",
+        "locksWhenSet": "Khi bạn đặt giá trị, mọi tổ chức sẽ dùng giá trị đó và giá trị riêng của tổ chức bị bỏ qua. Khi để trống, mỗi tổ chức tự cấu hình.",
         "overridable": "Giá trị của bạn là mặc định. Tổ chức tự đặt giá trị sẽ sử dụng giá trị đó thay thế.",
         "overridableCap": "Giá trị của bạn là mặc định. Tổ chức có thể tự đặt giá trị, tối đa {{limit}}.",
         "partnerOnly": "Các tổ chức không có cài đặt riêng. Giá trị của bạn áp dụng cho tất cả."
@@ -1837,20 +1837,20 @@
     "scopeMailbox": "Giới hạn phạm vi hộp thư này (Chính sách Truy cập Ứng dụng)",
     "reauthRequired": "Quản trị viên cần đồng thuận lại trước khi quá trình lấy thư và trả lời của Microsoft 365 tiếp tục.",
     "pollFailing": "{{failures}} lần kiểm tra gần đây nhất của hộp thư này đã thất bại với lỗi Microsoft 365 tạm thời. Breeze tiếp tục thử lại; thư mới sẽ được nhận khi Microsoft 365 phản hồi trở lại.",
-    "baselineRunning": "Reading this inbox to set a starting point. Mail already in it will not be imported; only mail received after you connected becomes tickets.",
-    "baselineSkipped_one": "{{count}} message already in this inbox will not be imported. Only mail received after you connected becomes tickets.",
-    "baselineSkipped_other": "{{count}} messages already in this inbox will not be imported. Only mail received after you connected becomes tickets.",
+    "baselineRunning": "Đang đọc hộp thư này để đặt điểm bắt đầu. Thư đã có sẵn sẽ không được nhập; chỉ thư nhận sau khi bạn kết nối mới trở thành phiếu hỗ trợ.",
+    "baselineSkipped_one": "{{count}} thư đã có trong hộp thư này sẽ không được nhập. Chỉ thư nhận sau khi bạn kết nối mới trở thành phiếu hỗ trợ.",
+    "baselineSkipped_other": "{{count}} thư đã có trong hộp thư này sẽ không được nhập. Chỉ thư nhận sau khi bạn kết nối mới trở thành phiếu hỗ trợ.",
     "retest": "Kiểm tra lại",
-    "gatewayTitle": "Mail gateway (optional)",
-    "gatewayHint": "If mail reaches this mailbox through an inline gateway such as Avanan, Mimecast, Proofpoint or Barracuda, Microsoft's own check may fail legitimate mail. List the gateway's ARC sealing domain, the d= value in the ARC-Seal header of a message it delivered, and Breeze uses the gateway's verdict instead. Leave this empty if you have no gateway.",
-    "gatewayWarning": "Only add a gateway that all of this tenant's inbound mail is forced through: first restrict inbound delivery in Exchange to the gateway with a connector. Otherwise Breeze can't tell mail the gateway delivered from mail sent directly to Exchange.",
-    "gatewayLabel": "Trusted ARC sealing domains",
+    "gatewayTitle": "Cổng thư (không bắt buộc)",
+    "gatewayHint": "Nếu thư đến hộp thư này qua một cổng nội tuyến như Avanan, Mimecast, Proofpoint hoặc Barracuda, kiểm tra của chính Microsoft có thể đánh trượt thư hợp lệ. Hãy liệt kê tên miền niêm phong ARC của cổng, tức giá trị d= trong header ARC-Seal của một thư do cổng chuyển đến, và Breeze sẽ dùng kết luận của cổng thay thế. Để trống nếu bạn không có cổng.",
+    "gatewayWarning": "Chỉ thêm cổng mà mọi thư đến của tenant này bắt buộc phải đi qua: trước tiên hãy giới hạn việc nhận thư đến trong Exchange chỉ từ cổng bằng một connector. Nếu không, Breeze không thể phân biệt thư do cổng chuyển đến với thư gửi thẳng tới Exchange.",
+    "gatewayLabel": "Tên miền niêm phong ARC tin cậy",
     "gatewayPlaceholder": "gateway.example.com",
-    "gatewaySave": "Save gateway list",
-    "gatewaySaved": "Mail gateway list saved",
-    "gatewaySaveFailed": "Could not save the mail gateway list.",
-    "gatewayInvalid": "\"{{value}}\" is not a domain name.",
-    "gatewayTooMany": "Enter at most {{max}} domains.",
+    "gatewaySave": "Lưu danh sách cổng",
+    "gatewaySaved": "Đã lưu danh sách cổng thư",
+    "gatewaySaveFailed": "Không thể lưu danh sách cổng thư.",
+    "gatewayInvalid": "\"{{value}}\" không phải là tên miền.",
+    "gatewayTooMany": "Nhập tối đa {{max}} tên miền.",
     "reconnect": "Kết nối lại",
     "disconnect": "Ngắt kết nối",
     "empty": "Chưa kết nối hộp thư nào.",
@@ -1949,7 +1949,7 @@
       "save": "Không thể lưu chính sách bảo mật phê duyệt.",
       "unavailable": "Không có chính sách khả dụng."
     },
-    "scopeNote": "These settings apply to every organization under your partner account."
+    "scopeNote": "Các cài đặt này áp dụng cho mọi tổ chức thuộc tài khoản đối tác của bạn."
   },
   "orgAuditRetentionSettings": {
     "title": "Thời gian lưu trữ nhật ký kiểm toán",
@@ -1972,25 +1972,25 @@
     "issues": {
       "range": "Nhập số nguyên từ 1 đến 3650 ngày."
     },
-    "aiStubsHelp": "AI conversations emptied by transcript retention keep a stripped session record (cost, model, turn count) until their last activity is older than this window. An organization with no saved audit retention policy keeps those records."
+    "aiStubsHelp": "Các hội thoại AI bị xóa nội dung do lưu giữ bản ghi vẫn giữ một bản ghi phiên rút gọn (chi phí, mô hình, số lượt) cho đến khi hoạt động cuối cùng cũ hơn thời hạn này. Tổ chức chưa lưu chính sách lưu giữ nhật ký kiểm tra sẽ giữ các bản ghi đó."
   },
   "orgBrandingEditor": {
     "title": "Nhận diện thương hiệu",
     "description": "Tùy chỉnh trải nghiệm cổng thông tin cho {{organization}}.",
     "save": "Lưu thương hiệu",
     "saved": "Đã lưu cài đặt thương hiệu.",
-    "saveError": "Failed to save branding.",
+    "saveError": "Không thể lưu thương hiệu.",
     "managedByPartner": "Quản lý bởi đối tác",
     "logo": {
       "title": "Logo",
       "previewAlt": "Xem trước logo tổ chức",
       "uploadNew": "Tải lên logo mới",
       "selected": "Đã chọn: {{name}}",
-      "help": "Shown in this organization's customer portal and on its quotes, invoices and reports. Leave empty to use the partner's logo.",
-      "inheritedSource": "Partner logo",
-      "remove": "Remove",
-      "loadError": "Could not load the saved logo. Uploading is disabled until this loads.",
-      "legacyNotice": "This logo was saved earlier but was never shown to customers. Save to start using it, or remove it."
+      "help": "Hiển thị trong cổng khách hàng của tổ chức này và trên báo giá, hóa đơn và báo cáo của tổ chức. Để trống để dùng logo của đối tác.",
+      "inheritedSource": "Logo đối tác",
+      "remove": "Gỡ bỏ",
+      "loadError": "Không thể tải logo đã lưu. Tải lên bị tắt cho đến khi tải xong.",
+      "legacyNotice": "Logo này đã được lưu trước đây nhưng chưa từng hiển thị cho khách hàng. Lưu để bắt đầu sử dụng, hoặc gỡ bỏ."
     },
     "colors": {
       "primary": "Màu chính",
@@ -1999,9 +1999,9 @@
       "primaryHelp": "Màu điểm nhấn trên báo giá, hóa đơn và tài liệu khách hàng khác của tổ chức này. Để trống để sử dụng màu thương hiệu của đối tác.",
       "primaryInvalid": "Nhập mã màu hex như #2563eb.",
       "primaryLoadError": "Không thể tải màu chính đã lưu. Tính năng chỉnh sửa bị vô hiệu hóa cho đến khi tải xong.",
-      "secondaryInheritedSource": "Partner secondary color",
-      "secondaryHelp": "Heading color on this organization's quote PDFs, when dark enough to read, and accent color on its report PDFs. Leave blank to use the partner's secondary color.",
-      "secondaryLoadError": "Could not load the saved secondary color. Editing is disabled until this loads."
+      "secondaryInheritedSource": "Màu phụ của đối tác",
+      "secondaryHelp": "Màu tiêu đề trên PDF báo giá của tổ chức này, khi đủ tối để đọc, và màu nhấn trên PDF báo cáo. Để trống để dùng màu phụ của đối tác.",
+      "secondaryLoadError": "Không thể tải màu phụ đã lưu. Chỉnh sửa bị tắt cho đến khi tải xong."
     },
     "customCss": {
       "title": "CSS tùy chỉnh (nâng cao)",
@@ -2379,14 +2379,14 @@
       "title": "Màu chủ đạo cổng thông tin",
       "description": "Màu của các nút và liên kết trong cổng thông tin khách hàng của bạn. Màu trạng thái không bao giờ thay đổi.",
       "options": {
-        "spruce": "Spruce",
-        "ink": "Ink",
-        "oxblood": "Oxblood",
-        "navy": "Navy",
-        "plum": "Plum",
-        "bronze": "Bronze",
-        "teal": "Teal",
-        "forest": "Forest"
+        "spruce": "Xanh vân sam",
+        "ink": "Mực",
+        "oxblood": "Đỏ huyết dụ",
+        "navy": "Xanh hải quân",
+        "plum": "Tím mận",
+        "bronze": "Đồng",
+        "teal": "Xanh mòng két",
+        "forest": "Xanh rừng"
       }
     },
     "support": {
@@ -2421,7 +2421,7 @@
       "resend": "Gửi lại",
       "reactivate": "Kích hoạt lại",
       "sendInvite": "Gửi lời mời",
-      "grantBrowserAccess": "Give browser access"
+      "grantBrowserAccess": "Cấp quyền truy cập trình duyệt"
     },
     "fields": {
       "nameOptional": "Tên (tùy chọn)",
@@ -2444,7 +2444,7 @@
       "reactivated": "Đã kích hoạt lại người dùng",
       "disabled": "Đã vô hiệu hóa người dùng",
       "removed": "Đã xóa người dùng",
-      "browserAccessGranted": "Browser access granted"
+      "browserAccessGranted": "Đã cấp quyền truy cập trình duyệt"
     },
     "errors": {
       "load": "Không thể tải người dùng cổng thông tin.",
@@ -2453,9 +2453,9 @@
       "invalidEmail": "Nhập địa chỉ email hợp lệ"
     },
     "badges": {
-      "noBrowserAccess": "No browser access",
-      "microsoft": "Microsoft sign-in",
-      "google": "Google sign-in"
+      "noBrowserAccess": "Không có quyền truy cập trình duyệt",
+      "microsoft": "Đăng nhập Microsoft",
+      "google": "Đăng nhập Google"
     }
   },
   "orgRemoteAccessSettings": {
@@ -2495,9 +2495,9 @@
       "refreshing": "Đang làm mới...",
       "empty": "(Không có đường hầm hoạt động)",
       "close": "Đóng đường hầm",
-      "durationHoursMinutes": "{{hours}}h {{minutes}}m",
-      "durationMinutesSeconds": "{{minutes}}m {{seconds}}s",
-      "durationSeconds": "{{seconds}}s",
+      "durationHoursMinutes": "{{hours}} giờ {{minutes}} phút",
+      "durationMinutesSeconds": "{{minutes}} phút {{seconds}} giây",
+      "durationSeconds": "{{seconds}} giây",
       "types": {
         "vnc": "VNC",
         "proxy": "PROXY"
@@ -2853,7 +2853,7 @@
       "helpdesk": "Tiếp nhận phiếu hỗ trợ và đề xuất phản hồi cùng các bước tiếp theo.",
       "designer": "Đọc toàn bộ thiết bị và viết thiết kế giám sát hợp lý để kỹ thuật viên phê duyệt.",
       "research": "Tích hợp sẵn. Nghiên cứu một sự cố trên một thiết bị khi kỹ thuật viên yêu cầu và đề xuất các bản sửa lỗi an toàn. Không bao giờ chạy bất kỳ lệnh nào.",
-      "troubleshoot": "Built in. Works one device in the background when Wisp hands it off. Every change it wants is a request a person approves.",
+      "troubleshoot": "Tích hợp sẵn. Xử lý một thiết bị ở chế độ nền khi Wisp chuyển giao. Mọi thay đổi nó muốn thực hiện đều là yêu cầu do một người phê duyệt.",
       "researchLink": "Mở bộ nhớ sửa lỗi",
       "designerLink": "Mở thiết kế thiết bị"
     },
@@ -2949,7 +2949,7 @@
         "not_in_partner_baseline": "không có trong cơ sở đối tác",
         "run_script_not_allowed": "Chạy tập lệnh không được phép đối với tác nhân này"
       },
-      "circuitOpen": "This agent's circuit breaker is open for this organization, so no run was started. Reset it from the agent's row to run again."
+      "circuitOpen": "Cầu dao ngắt mạch của agent này đang mở cho tổ chức này, nên không có lần chạy nào được bắt đầu. Đặt lại từ hàng của agent để chạy lại."
     },
     "actions": {
       "add": "Tác nhân mới",
@@ -3004,7 +3004,7 @@
       "helpdesk": "Hỗ trợ kỹ thuật",
       "designer": "Trình thiết kế đội thiết bị",
       "research": "Nghiên cứu khắc phục",
-      "troubleshoot": "Device troubleshooting"
+      "troubleshoot": "Khắc phục sự cố thiết bị"
     },
     "modes": {
       "off": "Tắt",
@@ -3076,7 +3076,7 @@
       "enabledCreateHint": "Tác vụ mới được tạo ở trạng thái tắt. Hãy xem lại danh sách công cụ cho phép và giới hạn bên dưới, sau đó bật khi bạn muốn tác vụ bắt đầu chạy.",
       "actKeysCleared": "Quyền ở chế độ thực thi được giữ lại nhưng sẽ không được lưu trừ khi tác vụ này chuyển về Chế độ thực thi.",
       "recipientRoleNoMembers": "không có thành viên hoạt động",
-      "enabledHintNoMode": "When this is off, the agent does not run."
+      "enabledHintNoMode": "Khi tắt, agent sẽ không chạy."
     },
     "policyKeys": {
       "tools": {
@@ -3273,7 +3273,7 @@
           "blocked_by_source": "Đã bị loại trừ bởi nguồn cập nhật của chính sách",
           "held_by_deferral": "Đang bị giữ lại bởi cửa sổ hoãn",
           "blocked_by_category": "Đã bị loại trừ bởi quy tắc danh mục của vòng",
-          "managed_by_vendor_updates": "Managed by Vendor updates",
+          "managed_by_vendor_updates": "Được quản lý bởi cập nhật của nhà cung cấp",
           "blocked_by_app_rule": "Bị chặn bởi quy tắc ứng dụng",
           "blocked_by_feature_update_policy": "Đã bị loại trừ bởi chính sách cập nhật tính năng Windows của vòng",
           "awaiting_manual_approval": "Đang chờ phê duyệt thủ công",
@@ -3355,7 +3355,7 @@
           "summary": "Tóm tắt",
           "computeCost": "Tính toán",
           "computeEstimated": "(ước tính)",
-          "scope": "Scope"
+          "scope": "Phạm vi"
         },
         "flags": {
           "budgetExceeded": "Vượt quá ngân sách",
@@ -3443,22 +3443,22 @@
           "loading": "Đang tải ngân sách…"
         },
         "scope": {
-          "org_one": "Whole organization ({{count}} device as of launch)",
-          "org_other": "Whole organization ({{count}} devices as of launch)",
-          "site_one": "Site {{name}} ({{count}} device as of launch)",
-          "site_other": "Site {{name}} ({{count}} devices as of launch)",
-          "siteUnnamed_one": "One site ({{count}} device as of launch)",
-          "siteUnnamed_other": "One site ({{count}} devices as of launch)",
-          "devices_one": "{{count}} selected device",
-          "devices_other": "{{count}} selected devices"
+          "org_one": "Toàn bộ tổ chức ({{count}} thiết bị tại thời điểm khởi chạy)",
+          "org_other": "Toàn bộ tổ chức ({{count}} thiết bị tại thời điểm khởi chạy)",
+          "site_one": "Chi nhánh {{name}} ({{count}} thiết bị tại thời điểm khởi chạy)",
+          "site_other": "Chi nhánh {{name}} ({{count}} thiết bị tại thời điểm khởi chạy)",
+          "siteUnnamed_one": "Một chi nhánh ({{count}} thiết bị tại thời điểm khởi chạy)",
+          "siteUnnamed_other": "Một chi nhánh ({{count}} thiết bị tại thời điểm khởi chạy)",
+          "devices_one": "{{count}} thiết bị đã chọn",
+          "devices_other": "{{count}} thiết bị đã chọn"
         },
         "chain": {
-          "title": "This investigation",
-          "description": "Each step continued from an earlier one and could use the files earlier steps produced.",
-          "step": "Step {{step}}",
-          "current": "This run",
-          "open": "Open run",
-          "noGoal": "No goal recorded"
+          "title": "Cuộc điều tra này",
+          "description": "Mỗi bước tiếp nối từ bước trước và có thể dùng các tệp do các bước trước tạo ra.",
+          "step": "Bước {{step}}",
+          "current": "Lần chạy này",
+          "open": "Mở lần chạy",
+          "noGoal": "Không ghi nhận mục tiêu"
         }
       },
       "triage": {
@@ -3830,7 +3830,7 @@
         "assign_security_training": "Giao đào tạo bảo mật",
         "browse_device_event_log": "Xem nhật ký sự kiện của thiết bị",
         "browse_snapshots": "Bản chụp sao lưu",
-        "cancel_check_in": "Cancel a Wisp check-in",
+        "cancel_check_in": "Hủy một lần check-in của Wisp",
         "cancel_script_execution": "Hủy chạy tập lệnh",
         "capture_agent_pprof": "Thu thập chẩn đoán agent",
         "collect_evidence": "Thu thập bằng chứng sự cố",
@@ -3859,8 +3859,8 @@
         "get_active_users": "Người dùng hoạt động",
         "get_ai_agent_run": "Chi tiết chạy AI agent",
         "get_alert_correlations": "Tương quan cảnh báo",
-        "get_audit_retention": "Read audit-log retention",
-        "get_backup_health": "Backup health",
+        "get_audit_retention": "Đọc thời hạn lưu giữ nhật ký kiểm tra",
+        "get_backup_health": "Tình trạng sao lưu",
         "get_backup_status": "Trạng thái sao lưu",
         "get_browser_security": "Bảo mật trình duyệt",
         "get_catalog_item": "Tra cứu mục danh mục",
@@ -3943,16 +3943,16 @@
         "get_user_experience_metrics": "Số liệu trải nghiệm người dùng",
         "get_vault_status": "Trạng thái kho lưu trữ",
         "get_vm_restore_estimate": "Ước tính khôi phục VM",
-        "get_vss_status": "VSS writer status",
+        "get_vss_status": "Trạng thái VSS writer",
         "get_vulnerability_report": "Báo cáo lỗ hổng",
         "instant_boot_vm": "Khởi động nhanh bản sao lưu thành VM",
         "link_entity": "Liên kết mục với luồng Wisp",
         "list_ai_agent_runs": "Tác vụ AI chạy",
         "list_ai_agent_schedules": "Lịch chạy tác vụ AI",
         "list_ai_agents": "Danh sách tác vụ AI",
-        "list_bmr_recoveries": "Bare-metal recoveries",
+        "list_bmr_recoveries": "Khôi phục bare-metal",
         "list_business_calendars": "Lịch giờ làm việc",
-        "list_check_ins": "Wisp check-ins",
+        "list_check_ins": "Các lần check-in của Wisp",
         "list_concerns": "Vấn đề Wisp",
         "list_configuration_policies": "Danh sách chính sách cấu hình",
         "list_contracts": "Danh sách hợp đồng",
@@ -3995,7 +3995,7 @@
         "manage_automations": "Quản lý tự động hóa",
         "manage_backup_configs": "Quản lý cấu hình sao lưu",
         "manage_backup_profiles": "Quản lý cấu hình sao lưu",
-        "manage_backup_verification": "Backup verification",
+        "manage_backup_verification": "Xác minh sao lưu",
         "manage_billing_catalog": "Quản lý biểu giá thanh toán",
         "manage_billing_profiles": "Quản lý bảng giá cước",
         "manage_billing_settings": "Quản lý cài đặt thanh toán",
@@ -4089,7 +4089,7 @@
         "raise_concern": "Nêu vấn đề Wisp",
         "read_artifact": "Đọc kết quả đã lưu",
         "recall": "Bộ nhớ Wisp",
-        "registry_operations": "Windows registry",
+        "registry_operations": "Registry Windows",
         "reliability_feedback": "Phản hồi điểm độ tin cậy",
         "remediate_sensitive_data": "Xử lý dữ liệu nhạy cảm",
         "remediate_software_violation": "Xử lý vi phạm phần mềm",
@@ -4109,7 +4109,7 @@
         "run_script": "Chạy tập lệnh",
         "s1_isolate_device": "SentinelOne: cách ly thiết bị",
         "s1_threat_action": "Hành động mối đe dọa SentinelOne",
-        "schedule_check_in": "Schedule a Wisp check-in",
+        "schedule_check_in": "Lên lịch check-in của Wisp",
         "search_agent_logs": "Tìm kiếm nhật ký agent",
         "search_catalog": "Tìm kiếm danh mục sản phẩm",
         "search_documentation": "Tìm kiếm tài liệu",
@@ -4245,8 +4245,8 @@
           "history": "Lịch sử chỉ số SNMP"
         },
         "list_bmr_recoveries": {
-          "get": "Bare-metal recovery details",
-          "list": "List bare-metal recoveries"
+          "get": "Chi tiết khôi phục bare-metal",
+          "list": "Liệt kê các lần khôi phục bare-metal"
         },
         "manage_accounting_sync": {
           "customers": "Liệt kê khách hàng kế toán",
@@ -4304,10 +4304,10 @@
           "update": "Cập nhật hồ sơ sao lưu"
         },
         "manage_backup_verification": {
-          "health": "Verification health",
-          "list": "List backup verifications",
-          "readiness": "Recovery readiness",
-          "run": "Run a backup verification"
+          "health": "Tình trạng xác minh",
+          "list": "Liệt kê các lần xác minh sao lưu",
+          "readiness": "Mức sẵn sàng khôi phục",
+          "run": "Chạy xác minh sao lưu"
         },
         "manage_billing_catalog": {
           "archive_item": "Lưu trữ mục bảng giá",
@@ -5125,24 +5125,24 @@
       }
     },
     "circuit": {
-      "badge": "Circuit open",
-      "openedSince": "Paused in {{org}} since {{at}}.",
-      "opened": "Paused in {{org}}.",
-      "reason": "Why: {{reason}}",
-      "reset": "Reset",
+      "badge": "Cầu dao đang mở",
+      "openedSince": "Tạm dừng trong {{org}} từ {{at}}.",
+      "opened": "Tạm dừng trong {{org}}.",
+      "reason": "Lý do: {{reason}}",
+      "reset": "Đặt lại",
       "dialog": {
-        "title": "Reset the circuit breaker?",
-        "message": "{{agent}} will run again in {{org}}. If what made it fail is not fixed, it pauses again after the same number of failures.",
-        "reasonLabel": "Reason (saved to the audit log)",
-        "reasonPlaceholder": "For example: the model gateway is back up",
-        "confirm": "Reset circuit"
+        "title": "Đặt lại cầu dao ngắt mạch?",
+        "message": "{{agent}} sẽ chạy lại trong {{org}}. Nếu nguyên nhân gây lỗi chưa được khắc phục, nó sẽ tạm dừng lại sau cùng số lần lỗi đó.",
+        "reasonLabel": "Lý do (lưu vào nhật ký kiểm tra)",
+        "reasonPlaceholder": "Ví dụ: cổng mô hình đã hoạt động trở lại",
+        "confirm": "Đặt lại cầu dao"
       },
       "toasts": {
-        "reset": "Circuit reset. The agent can run again.",
-        "resetFailed": "Could not reset the circuit."
+        "reset": "Đã đặt lại cầu dao. Agent có thể chạy lại.",
+        "resetFailed": "Không thể đặt lại cầu dao."
       },
       "errors": {
-        "mfaRequired": "Resetting a circuit needs a session signed in with two-factor authentication. Sign in again with your second factor."
+        "mfaRequired": "Đặt lại cầu dao cần một phiên đăng nhập bằng xác thực hai yếu tố. Hãy đăng nhập lại với yếu tố thứ hai."
       }
     }
   },
@@ -5275,7 +5275,7 @@
     "deviceRevoked": "Đã thu hồi thiết bị",
     "deviceRenamed": "Đã đổi tên thiết bị",
     "approvalSecurity": "Bảo mật phê duyệt",
-    "theseDevicesCanConfirmHighRiskApprovalsPrivilegedAccessA": "These devices can confirm high-risk approvals (privileged access, AI actions) with a biometric. Your phone registers itself automatically when you sign in to the Breeze mobile app; you can also register this browser with Windows Hello or Touch ID. Approving a high-risk or critical request needs one of these devices unless your partner's approval policy turns that off. Other approvals work without one.",
+    "theseDevicesCanConfirmHighRiskApprovalsPrivilegedAccessA": "Các thiết bị này có thể xác nhận phê duyệt rủi ro cao (truy cập đặc quyền, hành động AI) bằng sinh trắc học. Điện thoại của bạn tự đăng ký khi bạn đăng nhập ứng dụng di động Breeze; bạn cũng có thể đăng ký trình duyệt này bằng Windows Hello hoặc Touch ID. Phê duyệt yêu cầu rủi ro cao hoặc nghiêm trọng cần một trong các thiết bị này, trừ khi chính sách phê duyệt của đối tác tắt yêu cầu đó. Các phê duyệt khác không cần.",
     "loadingApproverDevices": "Đang tải thiết bị phê duyệt…",
     "tryAgain": "Thử lại",
     "noApproverDevicesRegisteredYetSignInToTheBreezeMobileApp": "Chưa có thiết bị phê duyệt nào được đăng ký. Hãy đăng nhập vào ứng dụng di động Breeze trên điện thoại và thiết bị sẽ tự động xuất hiện ở đây, hoặc đăng ký trình duyệt này bên dưới để phê duyệt bằng sinh trắc học.",
@@ -5313,18 +5313,18 @@
     "pendingActivatesOnFirstApproval": "Đang chờ — kích hoạt khi phê duyệt lần đầu",
     "sessionExpiredReloadAndTryAgain": "Phiên đã hết hạn — tải lại trang và thử lại.",
     "registrationCancelled": "Quá trình đăng ký đã bị hủy.",
-    "ssoVerificationExpired": "Your identity provider verification has expired or was already used. Verify again to register this device.",
-    "signInOptionsChanged": "Your sign-in options changed. Reload the page and try again."
+    "ssoVerificationExpired": "Xác minh từ nhà cung cấp danh tính đã hết hạn hoặc đã được sử dụng. Hãy xác minh lại để đăng ký thiết bị này.",
+    "signInOptionsChanged": "Tùy chọn đăng nhập của bạn đã thay đổi. Tải lại trang và thử lại."
   },
   "stepUpPrompt": {
     "youWillConfirmWithYourPasskey": "Bạn sẽ xác nhận bằng khóa thông hành (Touch ID / Windows Hello) khi đăng ký.",
     "authenticatorCode": "Mã xác thực",
     "confirmYourPassword": "Xác nhận mật khẩu của bạn",
-    "switchToAuthenticatorCode": "Use authenticator app instead",
-    "usePasskeyInstead": "Use your passkey instead",
-    "ssoVerifyFirst": "This account signs in through your identity provider and has no password. Verify with your provider first, then register this device.",
-    "ssoVerifyButton": "Verify with your identity provider",
-    "ssoVerified": "Identity verified. Register this device within 5 minutes."
+    "switchToAuthenticatorCode": "Dùng ứng dụng xác thực thay thế",
+    "usePasskeyInstead": "Dùng passkey thay thế",
+    "ssoVerifyFirst": "Tài khoản này đăng nhập qua nhà cung cấp danh tính và không có mật khẩu. Hãy xác minh với nhà cung cấp trước, rồi đăng ký thiết bị này.",
+    "ssoVerifyButton": "Xác minh với nhà cung cấp danh tính",
+    "ssoVerified": "Đã xác minh danh tính. Hãy đăng ký thiết bị này trong vòng 5 phút."
   },
   "cannedResponsesCard": {
     "cannedResponses": "Câu trả lời mẫu",
@@ -5584,11 +5584,11 @@
     "networkErrorDuringRevoke": "Lỗi mạng trong quá trình thu hồi",
     "revoking": "Đang thu hồi…",
     "revoke": "Thu hồi",
-    "toolListFull": "Tool list: Full",
-    "toolListProgressive": "Tool list: Progressive",
-    "toolListDefault": "Tool list: deployment default",
-    "toolListMixed": "Tool list: varies by connection",
-    "toolListHint": "Each person sets this for their own connection under Account → Connected apps."
+    "toolListFull": "Danh sách công cụ: Đầy đủ",
+    "toolListProgressive": "Danh sách công cụ: Lũy tiến",
+    "toolListDefault": "Danh sách công cụ: mặc định triển khai",
+    "toolListMixed": "Danh sách công cụ: khác nhau theo kết nối",
+    "toolListHint": "Mỗi người tự đặt giá trị này cho kết nối của mình tại Tài khoản → Ứng dụng đã kết nối."
   },
   "mFASettings": {
     "done": "Hoàn tất",
@@ -5673,20 +5673,20 @@
     "ssoReauthProofExpired": "Xác thực từ nhà cung cấp danh tính của bạn đã hết hạn. Xác thực lại để hoàn tất thiết lập ứng dụng xác thực.",
     "ssoReauthManageHint": "Tài khoản này đăng nhập qua nhà cung cấp danh tính và không có mật khẩu. Xác thực với nhà cung cấp để xác nhận thay đổi này.",
     "ssoReauthManageVerified": "Đã xác thực danh tính với nhà cung cấp. Hoàn tất bước bên dưới để xác nhận thay đổi này.",
-    "notSetUp": "Not set up",
-    "notAvailable": "Not available",
-    "backup": "Backup",
-    "addBackup": "Add backup",
-    "totpBackupAddHint": "Add an authenticator app as a backup, so you can still sign in if your passkey isn't available.",
-    "totpPolicyDisallowed": "Your organization's policy doesn't allow authenticator apps.",
-    "totpBackupActiveHint": "Use a code from your authenticator app if your passkey isn't available.",
-    "totpBackupVerifyNote": "When you press Verify, you'll confirm with your passkey.",
-    "confirmBackupButton": "Verify and add backup",
-    "removeTotpTitle": "Remove authenticator app",
-    "removeTotpBackupDescription": "You'll keep signing in with your passkey. Your recovery codes stay the same.",
-    "removeTotpPrimaryDescription": "Your passkey becomes your primary sign-in method. Your recovery codes stay the same.",
-    "removeTotpConfirmWithPasskey": "You'll confirm with your passkey.",
-    "removing": "Removing..."
+    "notSetUp": "Chưa thiết lập",
+    "notAvailable": "Không khả dụng",
+    "backup": "Dự phòng",
+    "addBackup": "Thêm phương thức dự phòng",
+    "totpBackupAddHint": "Thêm ứng dụng xác thực làm phương thức dự phòng để bạn vẫn đăng nhập được khi không dùng được passkey.",
+    "totpPolicyDisallowed": "Chính sách của tổ chức bạn không cho phép ứng dụng xác thực.",
+    "totpBackupActiveHint": "Dùng mã từ ứng dụng xác thực nếu không dùng được passkey.",
+    "totpBackupVerifyNote": "Khi bạn nhấn Xác minh, bạn sẽ xác nhận bằng passkey.",
+    "confirmBackupButton": "Xác minh và thêm dự phòng",
+    "removeTotpTitle": "Gỡ ứng dụng xác thực",
+    "removeTotpBackupDescription": "Bạn sẽ tiếp tục đăng nhập bằng passkey. Mã khôi phục của bạn giữ nguyên.",
+    "removeTotpPrimaryDescription": "Passkey sẽ trở thành phương thức đăng nhập chính của bạn. Mã khôi phục của bạn giữ nguyên.",
+    "removeTotpConfirmWithPasskey": "Bạn sẽ xác nhận bằng passkey.",
+    "removing": "Đang gỡ..."
   },
   "pax8CatalogDrawer": {
     "importFromPax8": "Nhập từ Pax8",
@@ -5701,17 +5701,17 @@
     "factorProofLabel": "Mã MFA hoặc mã khôi phục hiện tại",
     "passkeyRecoveryCodeHint": "Nhập mã khôi phục chưa sử dụng.",
     "recoveryCode": "Mã khôi phục",
-    "nameIsRequired": "Name is required.",
-    "nameMustBeAtMost255Characters": "Name must be at most 255 characters",
+    "nameIsRequired": "Tên là bắt buộc.",
+    "nameMustBeAtMost255Characters": "Tên tối đa 255 ký tự",
     "loadingProfile": "Đang tải hồ sơ...",
     "profileSettings": "Cài đặt hồ sơ",
     "manageYourAccountSettingsAndSecurityPreferences": "Quản lý cài đặt tài khoản và tùy chọn bảo mật của bạn.",
     "profileInformation": "Thông tin hồ sơ",
     "updateYourPersonalDetails": "Cập nhật thông tin cá nhân của bạn.",
     "avatar": "Ảnh đại diện",
-    "changePicture": "Change picture",
-    "undoAvatarChange": "Undo",
-    "pictureRemovalPending": "Picture removal pending",
+    "changePicture": "Đổi ảnh",
+    "undoAvatarChange": "Hoàn tác",
+    "pictureRemovalPending": "Đang chờ gỡ ảnh",
     "cancel": "Hủy",
     "name": "Tên",
     "yourName": "Tên của bạn",
@@ -5734,7 +5734,7 @@
     "failedToFetchUserData": "Không thể lấy dữ liệu người dùng",
     "failedToLoadProfileData": "Không thể tải dữ liệu hồ sơ",
     "profileUpdatedSuccessfully": "Đã cập nhật hồ sơ thành công",
-    "avatarSavedButNameUpdateFailed": "Picture change saved, but your name could not be updated: {{error}}",
+    "avatarSavedButNameUpdateFailed": "Đã lưu thay đổi ảnh, nhưng không thể cập nhật tên của bạn: {{error}}",
     "passwordChangedSuccessfully": "Đã thay đổi mật khẩu thành công",
     "multiFactorAuthenticationEnabledSuccessfully": "Đã bật xác thực đa yếu tố thành công",
     "multiFactorAuthenticationDisabled": "Đã tắt xác thực đa yếu tố",
@@ -5812,12 +5812,12 @@
     "verifyWithIdpToDeletePasskey": "Tài khoản này không có mật khẩu. Vui lòng xác thực với nhà cung cấp định danh trước khi xóa passkey.",
     "deletePasskeySsoReauth": "Xác thực danh tính để xóa passkey",
     "deletePasskeySsoVerified": "Đã xác thực danh tính. Chọn Xóa trên passkey bạn muốn gỡ bỏ.",
-    "authenticatorBackupAdded": "Authenticator app added as a backup. Your recovery codes haven't changed",
-    "authenticatorAppRemoved": "Authenticator app removed. You'll sign in with your passkey",
-    "authenticatorCodeRejectedWaitForNext": "That code wasn't accepted. Each code works only once, so if you just used it, wait for the next code from your authenticator app.",
-    "passkeyConfirmationCanceled": "Passkey confirmation was canceled or timed out.",
-    "passkeyProofRejected": "Your passkey couldn't be verified. Please try again.",
-    "failedToRemoveAuthenticatorApp": "Failed to remove the authenticator app"
+    "authenticatorBackupAdded": "Đã thêm ứng dụng xác thực làm phương thức dự phòng. Mã khôi phục của bạn không thay đổi",
+    "authenticatorAppRemoved": "Đã gỡ ứng dụng xác thực. Bạn sẽ đăng nhập bằng passkey",
+    "authenticatorCodeRejectedWaitForNext": "Mã đó không được chấp nhận. Mỗi mã chỉ dùng được một lần, nên nếu bạn vừa dùng nó, hãy chờ mã tiếp theo từ ứng dụng xác thực.",
+    "passkeyConfirmationCanceled": "Xác nhận passkey đã bị hủy hoặc hết thời gian.",
+    "passkeyProofRejected": "Không thể xác minh passkey của bạn. Vui lòng thử lại.",
+    "failedToRemoveAuthenticatorApp": "Không thể gỡ ứng dụng xác thực"
   },
   "roleManager": {
     "roles": "Vai trò",
@@ -6311,7 +6311,7 @@
     "cancel": "Hủy",
     "responseMinutes": "phản hồi {{count}}p",
     "resolveMinutes": "xử lý {{count}}p",
-    "hourlyRate": "{{rate}}/h",
+    "hourlyRate": "{{rate}}/giờ",
     "categoryCreated": "Đã tạo danh mục \"{{name}}\"",
     "moveUp": "Di chuyển {{name}} lên",
     "moveDown": "Di chuyển {{name}} xuống",
@@ -6569,8 +6569,8 @@
       "generalDescription": "Hồ sơ và mặc định",
       "contacts": "Liên hệ",
       "contactsDescription": "Người liên hệ tại khách hàng này, theo chi nhánh hoặc toàn tổ chức",
-      "domains": "Domains",
-      "domainsDescription": "Customer email domains and proof of ownership",
+      "domains": "Tên miền",
+      "domainsDescription": "Tên miền email của khách hàng và bằng chứng sở hữu",
       "contracts": "Hợp đồng",
       "contractsDescription": "Thỏa thuận định kỳ",
       "billing": "Thanh toán",
@@ -7086,7 +7086,7 @@
         "pam_evidence": "Tổ chức sắp bị hợp nhất có lịch sử truy cập đặc quyền (PAM) và việc chuyển lịch sử PAM giữa các tổ chức chưa được bật trên hệ thống này. Hãy hợp nhất theo hướng ngược lại, hoặc không hợp nhất các tổ chức này.",
         "payment_in_flight": "Thanh toán cho tổ chức sắp bị hợp nhất vẫn đang xử lý. Vui lòng đợi hoàn tất rồi thử hợp nhất lại.",
         "lineage_depth": "Các tổ chức này đã được hợp nhất quá nhiều lần, và thao tác này sẽ vượt quá giới hạn độ sâu lịch sử hợp nhất tối đa.",
-        "entra_tenant_conflict": "The organization being merged away has a proven Microsoft tenant, and the surviving organization is also linked to a Microsoft tenant. Remove one of the tenant links, then try the merge again."
+        "entra_tenant_conflict": "Tổ chức bị gộp có một tenant Microsoft đã được xác minh, và tổ chức được giữ lại cũng đã liên kết với một tenant Microsoft. Hãy gỡ một trong hai liên kết tenant, rồi thử gộp lại."
       }
     },
     "archive": {
@@ -7261,52 +7261,52 @@
   },
   "customerDomainsCard": {
     "title": "Miền email khách hàng",
-    "managedPerOrg": "Domains are managed per organization. Open an organization to add, verify, move or remove its domains.",
-    "emptySummary": "No customer email domains yet. Add them under each organization's Domains tab.",
+    "managedPerOrg": "Tên miền được quản lý theo từng tổ chức. Mở một tổ chức để thêm, xác minh, di chuyển hoặc gỡ tên miền của tổ chức đó.",
+    "emptySummary": "Chưa có tên miền email khách hàng nào. Hãy thêm trong tab Tên miền của từng tổ chức.",
     "errors": {
       "load": "Không tải được ánh xạ miền khách hàng."
     },
     "columns": {
       "domain": "Miền",
-      "status": "Status"
+      "status": "Trạng thái"
     },
     "actions": {
-      "manage": "Manage"
+      "manage": "Quản lý"
     }
   },
   "orgDomains": {
-    "title": "Domains",
-    "description": "Email domains that belong to this customer. A declared domain routes inbound email to this organization. A verified domain is proof that the customer owns it, which features such as portal self-registration rely on.",
-    "forbidden": "Managing customer domains requires an admin role with access to every organization.",
-    "partnerOnly": "Customer domains are managed by your service provider.",
-    "checkingAccess": "Checking access…",
-    "empty": "No domains yet. Add the customer's email domain below.",
-    "neverChecked": "Never",
-    "notCurrent": "The evidence behind this verification no longer checks out. The daily re-check will clear it unless it passes again.",
-    "inactiveSuspended": "Inactive: not used for mail routing or sign-in until it is turned back on.",
-    "stale": "The list may be out of date: it could not be reloaded after your change.",
+    "title": "Tên miền",
+    "description": "Các tên miền email thuộc về khách hàng này. Tên miền đã khai báo sẽ định tuyến email đến tới tổ chức này. Tên miền đã xác minh là bằng chứng khách hàng sở hữu nó, điều mà các tính năng như tự đăng ký cổng dựa vào.",
+    "forbidden": "Quản lý tên miền khách hàng cần vai trò quản trị có quyền truy cập mọi tổ chức.",
+    "partnerOnly": "Tên miền khách hàng do nhà cung cấp dịch vụ của bạn quản lý.",
+    "checkingAccess": "Đang kiểm tra quyền truy cập…",
+    "empty": "Chưa có tên miền nào. Hãy thêm tên miền email của khách hàng bên dưới.",
+    "neverChecked": "Chưa bao giờ",
+    "notCurrent": "Bằng chứng cho lần xác minh này không còn hợp lệ. Lần kiểm tra lại hằng ngày sẽ xóa xác minh trừ khi nó đạt lại.",
+    "inactiveSuspended": "Không hoạt động: không dùng để định tuyến thư hoặc đăng nhập cho đến khi được bật lại.",
+    "stale": "Danh sách có thể đã lỗi thời: không thể tải lại sau thay đổi của bạn.",
     "columns": {
-      "domain": "Domain",
-      "status": "Status",
-      "lastChecked": "Last checked",
-      "autoCreateContact": "Auto-create contact"
+      "domain": "Tên miền",
+      "status": "Trạng thái",
+      "lastChecked": "Kiểm tra lần cuối",
+      "autoCreateContact": "Tự động tạo liên hệ"
     },
     "aria": {
-      "active": "{{domain}} is active",
-      "autoCreateContact": "Auto-create contacts for {{domain}}",
-      "verify": "Verification for {{domain}}",
-      "move": "Move {{domain}}",
-      "delete": "Delete {{domain}}"
+      "active": "{{domain}} đang hoạt động",
+      "autoCreateContact": "Tự động tạo liên hệ cho {{domain}}",
+      "verify": "Xác minh cho {{domain}}",
+      "move": "Di chuyển {{domain}}",
+      "delete": "Xóa {{domain}}"
     },
     "states": {
-      "declared": "Declared — mail routing only",
-      "pending_dns": "Pending DNS",
-      "verified": "Verified · {{method}}"
+      "declared": "Đã khai báo — chỉ định tuyến thư",
+      "pending_dns": "Đang chờ DNS",
+      "verified": "Đã xác minh · {{method}}"
     },
     "methods": {
-      "dns_txt": "DNS TXT record",
-      "entra_tenant": "Microsoft (the organization's proven Entra tenant)",
-      "google_directory": "Google Workspace directory"
+      "dns_txt": "Bản ghi DNS TXT",
+      "entra_tenant": "Microsoft (tenant Entra đã xác minh của tổ chức)",
+      "google_directory": "Thư mục Google Workspace"
     },
     "methodsShort": {
       "dns_txt": "DNS",
@@ -7315,112 +7315,112 @@
     },
     "methodUnavailable": {
       "entra_tenant": {
-        "tenant_not_proven": "The organization's Microsoft tenant is not proven yet.",
-        "connection_missing": "Needs a Microsoft 365 connection for the proven tenant. Connect Microsoft 365 for this organization, or use DNS.",
-        "not_enabled": "Microsoft verification is not available on this server."
+        "tenant_not_proven": "Tenant Microsoft của tổ chức chưa được xác minh.",
+        "connection_missing": "Cần kết nối Microsoft 365 cho tenant đã xác minh. Hãy kết nối Microsoft 365 cho tổ chức này, hoặc dùng DNS.",
+        "not_enabled": "Xác minh qua Microsoft không khả dụng trên máy chủ này."
       },
       "google_directory": {
-        "connection_missing": "Needs a Google Workspace connection for this organization.",
-        "not_enabled": "Google Workspace is not enabled on this server."
+        "connection_missing": "Cần kết nối Google Workspace cho tổ chức này.",
+        "not_enabled": "Google Workspace chưa được bật trên máy chủ này."
       }
     },
     "cleared": {
-      "record_missing": "Verification lost: the DNS record was not found.",
-      "not_in_directory": "Verification lost: the domain is no longer in the directory.",
-      "tenant_not_proven": "Verification lost: the Microsoft tenant is no longer proven.",
-      "connection_missing": "Verification lost: the directory connection was removed.",
-      "stale": "Verification lost: it could not be re-checked for 7 days.",
-      "repointed": "Verification lost: the domain was moved to another organization.",
-      "msp_removed": "Verification removed.",
-      "displaced": "Verification lost: the domain was verified by another organization."
+      "record_missing": "Mất xác minh: không tìm thấy bản ghi DNS.",
+      "not_in_directory": "Mất xác minh: tên miền không còn trong thư mục.",
+      "tenant_not_proven": "Mất xác minh: tenant Microsoft không còn được xác minh.",
+      "connection_missing": "Mất xác minh: kết nối thư mục đã bị gỡ.",
+      "stale": "Mất xác minh: không thể kiểm tra lại trong 7 ngày.",
+      "repointed": "Mất xác minh: tên miền đã được chuyển sang tổ chức khác.",
+      "msp_removed": "Đã gỡ xác minh.",
+      "displaced": "Mất xác minh: tên miền đã được một tổ chức khác xác minh."
     },
     "checkReasons": {
-      "record_missing": "The DNS record was not found. DNS changes can take a while to appear; check again later.",
-      "not_in_directory": "The domain is not a verified domain in the directory.",
-      "tenant_not_proven": "The organization's Microsoft tenant is not proven.",
-      "connection_missing": "The organization has no matching directory connection.",
-      "dns_error": "DNS could not be queried. Try again later.",
-      "timeout": "The check timed out. Try again later.",
-      "graph_unavailable": "Microsoft 365 could not be reached. Try again later.",
-      "graph_tenant_mismatch": "Microsoft 365 answered for a different tenant than the proven one.",
-      "google_scope_missing": "The Google Workspace delegation grant is missing the scope {{scope}}. Add it in the Google Admin console, then check again.",
-      "google_access_denied": "Google Workspace refused access. Check the admin email and the delegation grant.",
-      "google_unavailable": "Google Workspace could not be reached. Try again later.",
-      "unknown": "The check did not pass."
+      "record_missing": "Không tìm thấy bản ghi DNS. Thay đổi DNS có thể mất một lúc để có hiệu lực; hãy kiểm tra lại sau.",
+      "not_in_directory": "Tên miền không phải là tên miền đã xác minh trong thư mục.",
+      "tenant_not_proven": "Tenant Microsoft của tổ chức chưa được xác minh.",
+      "connection_missing": "Tổ chức không có kết nối thư mục phù hợp.",
+      "dns_error": "Không thể truy vấn DNS. Hãy thử lại sau.",
+      "timeout": "Kiểm tra đã hết thời gian. Hãy thử lại sau.",
+      "graph_unavailable": "Không thể kết nối Microsoft 365. Hãy thử lại sau.",
+      "graph_tenant_mismatch": "Microsoft 365 trả lời cho một tenant khác với tenant đã xác minh.",
+      "google_scope_missing": "Quyền ủy quyền Google Workspace thiếu scope {{scope}}. Hãy thêm trong Google Admin console, rồi kiểm tra lại.",
+      "google_access_denied": "Google Workspace từ chối truy cập. Hãy kiểm tra email quản trị và quyền ủy quyền.",
+      "google_unavailable": "Không thể kết nối Google Workspace. Hãy thử lại sau.",
+      "unknown": "Kiểm tra không đạt."
     },
     "verifyErrors": {
-      "CUSTOMER_DOMAIN_NOT_FOUND": "This domain is no longer in this organization. Reload the page.",
-      "DOMAIN_VERIFIED_ELSEWHERE": "This domain is verified for another organization. Its owner must remove the other verification (DNS record or directory connection) first.",
-      "DOMAIN_VERIFICATION_CONFLICT_RETRY": "The domain's verification changed while this check ran. Check again.",
-      "DOMAIN_INACTIVE": "Turn the domain on before verifying it.",
-      "DOMAIN_DNS_NOT_STARTED": "Get the DNS record first.",
-      "DOMAIN_ALREADY_VERIFIED": "This domain is verified by another method. Remove that verification first."
+      "CUSTOMER_DOMAIN_NOT_FOUND": "Tên miền này không còn thuộc tổ chức này. Hãy tải lại trang.",
+      "DOMAIN_VERIFIED_ELSEWHERE": "Tên miền này đã được xác minh cho một tổ chức khác. Chủ sở hữu phải gỡ xác minh kia (bản ghi DNS hoặc kết nối thư mục) trước.",
+      "DOMAIN_VERIFICATION_CONFLICT_RETRY": "Xác minh của tên miền đã thay đổi trong lúc kiểm tra. Hãy kiểm tra lại.",
+      "DOMAIN_INACTIVE": "Hãy bật tên miền trước khi xác minh.",
+      "DOMAIN_DNS_NOT_STARTED": "Hãy lấy bản ghi DNS trước.",
+      "DOMAIN_ALREADY_VERIFIED": "Tên miền này đã được xác minh bằng phương thức khác. Hãy gỡ xác minh đó trước."
     },
     "verify": {
-      "methodLegend": "Verification method",
-      "panelTitle": "Verify {{domain}}",
-      "methodLocked": "To switch methods, remove the current verification first.",
-      "openPortalTab": "Prove the tenant under Portal › Sign-in & registration.",
-      "dnsStartHint": "Get a TXT record for the customer's DNS admin to publish.",
-      "startDns": "Get DNS record",
-      "starting": "Getting record…",
-      "dnsInstructions": "Ask the customer's DNS admin to add this TXT record, then check it.",
-      "recordName": "Record name (host)",
-      "recordValue": "Record value",
-      "copy": "Copy",
-      "copied": "Copied",
-      "googleScopeHint": "The organization's Google Workspace delegation grant must include {{scope}}.",
-      "inactive": "This domain is turned off. Turn it on to verify it.",
-      "verify": "Verify",
-      "checkNow": "Check now",
-      "checking": "Checking…",
-      "resultFailed": "Not verified. {{reason}}",
-      "resultUnavailable": "The check could not finish. {{reason}}",
-      "removeVerification": "Remove verification",
-      "removeTitle": "Remove verification for {{domain}}?",
-      "removeMessage": "The domain stays on this organization for mail routing. Features that rely on verified domains, such as self-registration, stop trusting it until it is verified again."
+      "methodLegend": "Phương thức xác minh",
+      "panelTitle": "Xác minh {{domain}}",
+      "methodLocked": "Để đổi phương thức, hãy gỡ xác minh hiện tại trước.",
+      "openPortalTab": "Xác minh tenant tại Cổng thông tin › Đăng nhập & đăng ký.",
+      "dnsStartHint": "Lấy bản ghi TXT để quản trị viên DNS của khách hàng công bố.",
+      "startDns": "Lấy bản ghi DNS",
+      "starting": "Đang lấy bản ghi…",
+      "dnsInstructions": "Yêu cầu quản trị viên DNS của khách hàng thêm bản ghi TXT này, rồi kiểm tra.",
+      "recordName": "Tên bản ghi (host)",
+      "recordValue": "Giá trị bản ghi",
+      "copy": "Sao chép",
+      "copied": "Đã sao chép",
+      "googleScopeHint": "Quyền ủy quyền Google Workspace của tổ chức phải bao gồm {{scope}}.",
+      "inactive": "Tên miền này đang tắt. Hãy bật để xác minh.",
+      "verify": "Xác minh",
+      "checkNow": "Kiểm tra ngay",
+      "checking": "Đang kiểm tra…",
+      "resultFailed": "Chưa xác minh. {{reason}}",
+      "resultUnavailable": "Không thể hoàn tất kiểm tra. {{reason}}",
+      "removeVerification": "Gỡ xác minh",
+      "removeTitle": "Gỡ xác minh cho {{domain}}?",
+      "removeMessage": "Tên miền vẫn thuộc tổ chức này để định tuyến thư. Các tính năng dựa vào tên miền đã xác minh, như tự đăng ký, sẽ ngừng tin cậy nó cho đến khi được xác minh lại."
     },
     "actions": {
-      "verify": "Verify",
-      "manageVerification": "Verification",
-      "move": "Move"
+      "verify": "Xác minh",
+      "manageVerification": "Xác minh",
+      "move": "Di chuyển"
     },
     "add": {
-      "label": "Add a domain",
+      "label": "Thêm tên miền",
       "placeholder": "contoso.com",
-      "submit": "Add domain"
+      "submit": "Thêm tên miền"
     },
     "move": {
-      "title": "Move {{domain}} to another organization?",
-      "message": "Inbound email from this domain will route to the organization you choose.",
-      "messageVerified": "The domain will lose its verification. The new organization must verify it again, and a DNS record must be published again with a new value.",
-      "targetLabel": "Organization",
-      "targetPlaceholder": "Select an organization…",
-      "orgsFailed": "Organizations failed to load. Close this and try again."
+      "title": "Chuyển {{domain}} sang tổ chức khác?",
+      "message": "Email đến từ tên miền này sẽ được định tuyến tới tổ chức bạn chọn.",
+      "messageVerified": "Tên miền sẽ mất xác minh. Tổ chức mới phải xác minh lại, và phải công bố lại bản ghi DNS với giá trị mới.",
+      "targetLabel": "Tổ chức",
+      "targetPlaceholder": "Chọn một tổ chức…",
+      "orgsFailed": "Không thể tải danh sách tổ chức. Hãy đóng và thử lại."
     },
     "delete": {
-      "title": "Delete {{domain}}?",
-      "message": "Inbound email from this domain will no longer route to this organization.",
-      "messageVerified": "Inbound email from this domain will no longer route to this organization, and its verification is removed."
+      "title": "Xóa {{domain}}?",
+      "message": "Email đến từ tên miền này sẽ không còn được định tuyến tới tổ chức này.",
+      "messageVerified": "Email đến từ tên miền này sẽ không còn được định tuyến tới tổ chức này, và xác minh của nó bị gỡ."
     },
     "toasts": {
-      "added": "{{domain}} added",
-      "saved": "{{domain}} saved",
-      "deleted": "{{domain}} deleted",
-      "moved": "{{domain}} moved to {{org}}",
-      "verified": "{{domain}} verified",
-      "verificationRemoved": "Verification removed for {{domain}}",
-      "copyFailed": "Could not copy. Select the text and copy it manually."
+      "added": "Đã thêm {{domain}}",
+      "saved": "Đã lưu {{domain}}",
+      "deleted": "Đã xóa {{domain}}",
+      "moved": "Đã chuyển {{domain}} sang {{org}}",
+      "verified": "Đã xác minh {{domain}}",
+      "verificationRemoved": "Đã gỡ xác minh cho {{domain}}",
+      "copyFailed": "Không thể sao chép. Hãy chọn văn bản và sao chép thủ công."
     },
     "errors": {
-      "load": "Domains failed to load.",
-      "save": "Could not save the domain. Retry.",
-      "delete": "Could not delete the domain. Retry.",
-      "add": "Could not add the domain. Retry.",
-      "alreadyMapped": "This domain is already added to an organization in your account.",
-      "startDns": "Could not get the DNS record. Retry.",
-      "check": "Could not run the check. Retry.",
-      "removeVerification": "Could not remove the verification. Retry."
+      "load": "Không thể tải danh sách tên miền.",
+      "save": "Không thể lưu tên miền. Hãy thử lại.",
+      "delete": "Không thể xóa tên miền. Hãy thử lại.",
+      "add": "Không thể thêm tên miền. Hãy thử lại.",
+      "alreadyMapped": "Tên miền này đã được thêm vào một tổ chức trong tài khoản của bạn.",
+      "startDns": "Không lấy được bản ghi DNS. Hãy thử lại.",
+      "check": "Không chạy được kiểm tra. Hãy thử lại.",
+      "removeVerification": "Không gỡ được xác minh. Hãy thử lại."
     }
   },
   "customFieldsPage": {
@@ -7574,7 +7574,7 @@
       "role": "Vai trò"
     },
     "placeholders": {
-      "name": "Jane Smith",
+      "name": "Nguyễn Văn A",
       "email": "name@company.com",
       "role": "Chọn vai trò"
     },
@@ -7981,42 +7981,42 @@
       "delete": "Không thể xóa liên hệ."
     },
     "portal": {
-      "column": "Portal",
+      "column": "Cổng thông tin",
       "status": {
-        "none": "No access",
-        "invited": "Invited",
-        "active": "Active",
-        "disabled": "Disabled",
-        "requested": "Requested"
+        "none": "Không có quyền truy cập",
+        "invited": "Đã mời",
+        "active": "Đang hoạt động",
+        "disabled": "Đã tắt",
+        "requested": "Đã yêu cầu"
       },
       "actions": {
-        "give": "Give portal access",
-        "resend": "Resend invite",
-        "bulkGive": "Give portal access ({{count}})",
-        "selectAll": "Select all contacts on this page",
-        "selectRow": "Select {{name}}"
+        "give": "Cấp quyền truy cập cổng",
+        "resend": "Gửi lại lời mời",
+        "bulkGive": "Cấp quyền truy cập cổng ({{count}})",
+        "selectAll": "Chọn tất cả liên hệ trên trang này",
+        "selectRow": "Chọn {{name}}"
       },
       "form": {
-        "giveAccess": "Give portal access (sends an invite to this email address)",
-        "needsEmail": "Add an email address to give portal access."
+        "giveAccess": "Cấp quyền truy cập cổng (gửi lời mời đến địa chỉ email này)",
+        "needsEmail": "Thêm địa chỉ email để cấp quyền truy cập cổng."
       },
       "toasts": {
-        "invited": "Portal invite sent",
-        "inviteEmailFailed": "Portal login created, but the invite email could not be sent. Use Resend invite.",
-        "bulkSummary": "Portal access: {{details}}",
-        "resendEmailFailed": "The invite email could not be sent. Try Resend invite again later."
+        "invited": "Đã gửi lời mời vào cổng",
+        "inviteEmailFailed": "Đã tạo tài khoản đăng nhập cổng nhưng không gửi được email mời. Hãy dùng Gửi lại lời mời.",
+        "bulkSummary": "Quyền truy cập cổng: {{details}}",
+        "resendEmailFailed": "Không gửi được email mời. Hãy thử Gửi lại lời mời sau."
       },
       "outcomes": {
-        "invited": "Invited: {{count}}",
-        "already_has_access": "Already has access: {{count}}",
-        "no_email": "No email address: {{count}}",
-        "email_bound_to_other_contact": "Email used by another contact: {{count}}",
-        "duplicate_email_in_batch": "Duplicate email in selection: {{count}}",
-        "emailNotSent": "Invite emails not sent: {{count}}"
+        "invited": "Đã mời: {{count}}",
+        "already_has_access": "Đã có quyền truy cập: {{count}}",
+        "no_email": "Không có địa chỉ email: {{count}}",
+        "email_bound_to_other_contact": "Email đã được liên hệ khác dùng: {{count}}",
+        "duplicate_email_in_batch": "Email trùng trong lựa chọn: {{count}}",
+        "emailNotSent": "Email mời chưa gửi được: {{count}}"
       },
       "errors": {
-        "invite": "Could not give portal access.",
-        "bulkInvite": "Could not give portal access to the selected contacts."
+        "invite": "Không thể cấp quyền truy cập cổng.",
+        "bulkInvite": "Không thể cấp quyền truy cập cổng cho các liên hệ đã chọn."
       }
     }
   },
@@ -8099,15 +8099,15 @@
     "loading": "Đang tải…",
     "loadFailed": "Không thể tải cài đặt soạn thảo tập lệnh.",
     "mcpCeiling": {
-      "title": "MCP unattended script runs",
-      "description": "The highest reviewed risk at which an MCP principal listed in MCP_UNATTENDED_TIER3_PRINCIPALS may run an AI-proposed script without a human approval, up to Medium. The run must also pass the unattended script lane's rules for the device's organization: its opt-in, allowed touch classes, protected resources, circuit breaker and hourly cap. Above the ceiling, every run needs approval.",
-      "label": "Run without approval up to",
+      "title": "Chạy script MCP không giám sát",
+      "description": "Mức rủi ro đã đánh giá cao nhất mà một principal MCP được liệt kê trong MCP_UNATTENDED_TIER3_PRINCIPALS có thể chạy script do AI đề xuất mà không cần người phê duyệt, tối đa là Trung bình. Lượt chạy cũng phải đáp ứng các quy tắc của luồng script không giám sát cho tổ chức của thiết bị: chọn tham gia, các loại tác động được phép, tài nguyên được bảo vệ, cơ chế ngắt mạch và giới hạn theo giờ. Vượt quá ngưỡng này, mọi lượt chạy đều cần phê duyệt.",
+      "label": "Chạy không cần phê duyệt đến mức",
       "options": {
-        "none": "Never (always require approval)",
-        "low": "Low",
-        "medium": "Medium"
+        "none": "Không bao giờ (luôn yêu cầu phê duyệt)",
+        "low": "Thấp",
+        "medium": "Trung bình"
       },
-      "stepUpBody": "Raising this ceiling needs a fresh security check. Confirm, then select Save again."
+      "stepUpBody": "Nâng ngưỡng này cần kiểm tra bảo mật lại. Hãy xác nhận, rồi chọn Lưu lần nữa."
     }
   },
   "orgAiBudgetSettings": {
@@ -8208,7 +8208,7 @@
     "range": "Chọn từ {{min}} đến {{max}} phút.",
     "description": "Thời gian một lượt chạy Breeze AI trực tiếp đợi ai đó phê duyệt hành động bị chặn (Cấp 2/3) trước khi từ bỏ.",
     "notForUnattendedNote": "Tính năng này không dành cho công việc qua đêm hoặc chạy tự động — các tác vụ dài hạn sẽ đi qua hàng đợi Phê duyệt, có thời hạn riêng.",
-    "modeDescription": "How Breeze AI asks before running gated actions in a conversation. Applies whether or not any spending cap is set."
+    "modeDescription": "Cách Breeze AI hỏi trước khi chạy các thao tác cần kiểm soát trong cuộc hội thoại. Áp dụng dù có đặt giới hạn chi tiêu hay không."
   },
   "orgAiApprovalTimeout": {
     "title": "Thời gian chờ phê duyệt AI",
@@ -8357,10 +8357,10 @@
     "heading": "Gói & tính năng",
     "description": "Gói của bạn bao gồm những gì. Các tính năng bị khóa vẫn hiển thị để bạn biết bản nâng cấp có thêm gì.",
     "currentPlan": "Gói hiện tại",
-    "changePlan": "Change plan",
-    "enrollmentPaused": "New device enrollment is paused: {{active}} of {{limit}} devices.",
-    "enrollmentPausedNoCounts": "New device enrollment is paused because your account has reached its device limit.",
-    "enrollmentPausedChangePlan": "Change your plan to add more.",
+    "changePlan": "Đổi gói",
+    "enrollmentPaused": "Đăng ký thiết bị mới đang tạm dừng: {{active}}/{{limit}} thiết bị.",
+    "enrollmentPausedNoCounts": "Đăng ký thiết bị mới đang tạm dừng vì tài khoản của bạn đã đạt giới hạn thiết bị.",
+    "enrollmentPausedChangePlan": "Đổi gói để thêm thiết bị.",
     "plans": {
       "free": "Miễn phí",
       "starter": "Khởi đầu",
@@ -8566,7 +8566,7 @@
       "updated": "Đã cập nhật",
       "actions": "Hành động"
     },
-    "expired": "Expired",
+    "expired": "Đã hết hạn",
     "statusValue": {
       "unconfirmed": "Chưa xác nhận",
       "confirmed": "Đã xác nhận",
@@ -8596,460 +8596,460 @@
     "pickUser": "Chọn một kỹ thuật viên",
     "pickPrompt": "Chọn một mục ở trên để xem bộ nhớ.",
     "showContent": "Hiển thị nội dung",
-    "subjectFallback": "Standing instruction",
+    "subjectFallback": "Chỉ dẫn thường trực",
     "hideContent": "Ẩn nội dung",
     "conversationUnavailable": "Cuộc trò chuyện này không còn khả dụng.",
     "usersLoadFailed": "Không thể tải danh sách kỹ thuật viên."
   },
   "orgAiApprovalMode": {
-    "title": "AI approval mode",
-    "description": "How Breeze AI asks before running gated (Tier 2/3) actions in this organization. Applies whether or not any spending cap is set.",
-    "save": "Save"
+    "title": "Chế độ phê duyệt AI",
+    "description": "Cách Breeze AI hỏi trước khi chạy các thao tác cần kiểm soát (Tier 2/3) trong tổ chức này. Áp dụng dù có đặt giới hạn chi tiêu hay không.",
+    "save": "Lưu"
   },
   "portalAccessPolicy": {
-    "title": "Sign-in & registration",
-    "orgDescription": "How people at this organization sign in to the customer portal, and how new people get browser access. A field left on Inherit follows your partner default.",
-    "partnerDescription": "The default for every customer organization. Each organization can override any field on its Customer Portal tab.",
-    "loading": "Loading sign-in settings…",
-    "readOnly": "You can view these settings but not change them. Changing the partner default needs full partner access.",
-    "save": "Save sign-in settings",
+    "title": "Đăng nhập & đăng ký",
+    "orgDescription": "Cách người dùng tại tổ chức này đăng nhập cổng khách hàng và cách người mới được cấp quyền truy cập qua trình duyệt. Trường để Kế thừa sẽ theo mặc định của đối tác.",
+    "partnerDescription": "Mặc định cho mọi tổ chức khách hàng. Mỗi tổ chức có thể ghi đè bất kỳ trường nào trong tab Cổng khách hàng của mình.",
+    "loading": "Đang tải cài đặt đăng nhập…",
+    "readOnly": "Bạn có thể xem nhưng không thể thay đổi các cài đặt này. Thay đổi mặc định của đối tác cần toàn quyền đối tác.",
+    "save": "Lưu cài đặt đăng nhập",
     "sources": {
-      "partner": "Partner default",
-      "default": "Breeze default"
+      "partner": "Mặc định của đối tác",
+      "default": "Mặc định của Breeze"
     },
     "signIn": {
-      "title": "How people sign in"
+      "title": "Cách người dùng đăng nhập"
     },
     "newPeople": {
-      "title": "How new people get browser access"
+      "title": "Cách người mới được truy cập qua trình duyệt"
     },
     "options": {
-      "on": "On",
-      "off": "Off"
+      "on": "Bật",
+      "off": "Tắt"
     },
     "microsoft": {
-      "label": "Microsoft sign-in"
+      "label": "Đăng nhập bằng Microsoft"
     },
     "google": {
-      "label": "Google sign-in",
-      "domainNotVerified": "Verify one of this organization's domains under Organization › Domains before turning on Google sign-in.",
+      "label": "Đăng nhập bằng Google",
+      "domainNotVerified": "Hãy xác minh một tên miền của tổ chức này trong Tổ chức › Tên miền trước khi bật đăng nhập bằng Google.",
       "domains": {
-        "verified": "Verified domains: {{domains}}",
-        "none": "No verified domain —",
-        "verify": "verify one under Organization › Domains",
-        "partner": "On wherever a domain is verified"
+        "verified": "Tên miền đã xác minh: {{domains}}",
+        "none": "Chưa có tên miền đã xác minh —",
+        "verify": "xác minh một tên miền trong Tổ chức › Tên miền",
+        "partner": "Bật ở mọi nơi có tên miền đã xác minh"
       }
     },
     "password": {
-      "label": "Password sign-in",
-      "allowed": "Allowed",
-      "ssoOnly": "Off — Microsoft/Google only",
-      "ssoOnlyMicrosoft": "Off — Microsoft only",
-      "ssoOnlyGoogle": "Off — Google only",
-      "ssoOnlyNeedsSso": "Available once Microsoft or Google sign-in is turned on.",
-      "ssoOnlyNeedsSsoMicrosoft": "Available once Microsoft sign-in is turned on.",
-      "ssoOnlyNeedsSsoGoogle": "Available once Google sign-in is turned on."
+      "label": "Đăng nhập bằng mật khẩu",
+      "allowed": "Cho phép",
+      "ssoOnly": "Tắt — chỉ Microsoft/Google",
+      "ssoOnlyMicrosoft": "Tắt — chỉ Microsoft",
+      "ssoOnlyGoogle": "Tắt — chỉ Google",
+      "ssoOnlyNeedsSso": "Khả dụng khi đã bật đăng nhập bằng Microsoft hoặc Google.",
+      "ssoOnlyNeedsSsoMicrosoft": "Khả dụng khi đã bật đăng nhập bằng Microsoft.",
+      "ssoOnlyNeedsSsoGoogle": "Khả dụng khi đã bật đăng nhập bằng Google."
     },
-    "fallback": "Password sign-in is on because no Microsoft or Google sign-in is enabled.",
-    "fallbackMicrosoft": "Password sign-in is on because Microsoft sign-in is not enabled.",
-    "fallbackGoogle": "Password sign-in is on because Google sign-in is not enabled.",
+    "fallback": "Đăng nhập bằng mật khẩu đang bật vì chưa bật đăng nhập bằng Microsoft hoặc Google.",
+    "fallbackMicrosoft": "Đăng nhập bằng mật khẩu đang bật vì chưa bật đăng nhập bằng Microsoft.",
+    "fallbackGoogle": "Đăng nhập bằng mật khẩu đang bật vì chưa bật đăng nhập bằng Google.",
     "invites": {
-      "label": "Invites from the MSP",
-      "value": "Always on"
+      "label": "Lời mời từ MSP",
+      "value": "Luôn bật"
     },
     "selfRegistration": {
-      "label": "Self-registration",
-      "off": "Off",
-      "approval": "Needs approval",
-      "instant": "Instant",
-      "noVerifiedDomain": "No verified domain: nobody can register until you verify one.",
-      "verifyDomain": "Verify a domain"
+      "label": "Tự đăng ký",
+      "off": "Tắt",
+      "approval": "Cần phê duyệt",
+      "instant": "Ngay lập tức",
+      "noVerifiedDomain": "Chưa có tên miền đã xác minh: không ai đăng ký được cho đến khi bạn xác minh một tên miền.",
+      "verifyDomain": "Xác minh tên miền"
     },
     "ssoNewPerson": {
-      "label": "First Microsoft / Google sign-in",
-      "labelMicrosoft": "First Microsoft sign-in",
-      "labelGoogle": "First Google sign-in",
-      "invitedOnly": "Invited people only",
-      "approval": "Needs approval",
-      "instant": "Instant"
+      "label": "Lần đầu đăng nhập Microsoft / Google",
+      "labelMicrosoft": "Lần đầu đăng nhập Microsoft",
+      "labelGoogle": "Lần đầu đăng nhập Google",
+      "invitedOnly": "Chỉ người được mời",
+      "approval": "Cần phê duyệt",
+      "instant": "Ngay lập tức"
     },
-    "requests": "Requests ({{count}})",
+    "requests": "Yêu cầu ({{count}})",
     "errors": {
-      "load": "Couldn't load sign-in settings.",
-      "save": "Couldn't save sign-in settings.",
-      "methodUnavailable": "This sign-in method isn't available on this Breeze deployment yet.",
-      "ssoOnlyNeedsSso": "Turn on Microsoft or Google sign-in before turning off password sign-in.",
-      "ssoOnlyNeedsSsoMicrosoft": "Turn on Microsoft sign-in before turning off password sign-in.",
-      "ssoOnlyNeedsSsoGoogle": "Turn on Google sign-in before turning off password sign-in.",
-      "tenantNotProven": "Prove this organization's Microsoft tenant before turning on Microsoft sign-in.",
-      "sessionHours": "Enter a whole number of hours from 1 to 168."
+      "load": "Không tải được cài đặt đăng nhập.",
+      "save": "Không lưu được cài đặt đăng nhập.",
+      "methodUnavailable": "Phương thức đăng nhập này chưa khả dụng trên bản triển khai Breeze này.",
+      "ssoOnlyNeedsSso": "Hãy bật đăng nhập bằng Microsoft hoặc Google trước khi tắt đăng nhập bằng mật khẩu.",
+      "ssoOnlyNeedsSsoMicrosoft": "Hãy bật đăng nhập bằng Microsoft trước khi tắt đăng nhập bằng mật khẩu.",
+      "ssoOnlyNeedsSsoGoogle": "Hãy bật đăng nhập bằng Google trước khi tắt đăng nhập bằng mật khẩu.",
+      "tenantNotProven": "Hãy chứng minh tenant Microsoft của tổ chức này trước khi bật đăng nhập bằng Microsoft.",
+      "sessionHours": "Nhập số giờ nguyên từ 1 đến 168."
     },
     "toasts": {
-      "saved": "Sign-in settings saved."
+      "saved": "Đã lưu cài đặt đăng nhập."
     },
     "sessionHours": {
-      "label": "Microsoft / Google session length (hours)",
-      "labelMicrosoft": "Microsoft session length (hours)",
-      "labelGoogle": "Google session length (hours)",
-      "help": "Microsoft and Google sign-ins end after this many hours, however active the person is. From 1 to 168.",
-      "helpMicrosoft": "Microsoft sign-ins end after this many hours, however active the person is. From 1 to 168.",
-      "helpGoogle": "Google sign-ins end after this many hours, however active the person is. From 1 to 168."
+      "label": "Thời lượng phiên Microsoft / Google (giờ)",
+      "labelMicrosoft": "Thời lượng phiên Microsoft (giờ)",
+      "labelGoogle": "Thời lượng phiên Google (giờ)",
+      "help": "Phiên đăng nhập Microsoft và Google kết thúc sau số giờ này, dù người dùng hoạt động thế nào. Từ 1 đến 168.",
+      "helpMicrosoft": "Phiên đăng nhập Microsoft kết thúc sau số giờ này, dù người dùng hoạt động thế nào. Từ 1 đến 168.",
+      "helpGoogle": "Phiên đăng nhập Google kết thúc sau số giờ này, dù người dùng hoạt động thế nào. Từ 1 đến 168."
     },
     "entraTenant": {
-      "title": "Microsoft tenant",
-      "loading": "Loading the Microsoft tenant…",
-      "loadError": "Couldn't load the Microsoft tenant.",
+      "title": "Tenant Microsoft",
+      "loading": "Đang tải tenant Microsoft…",
+      "loadError": "Không tải được tenant Microsoft.",
       "status": {
-        "none": "No Microsoft tenant is linked yet. Microsoft sign-in stays off for this organization until its tenant is proven.",
-        "unproven": "Tenant {{tenantId}} is linked but not proven. Microsoft sign-in stays off for this organization until it is.",
-        "proven": "Tenant {{tenantId}} proven {{date}} via {{method}}."
+        "none": "Chưa liên kết tenant Microsoft nào. Đăng nhập bằng Microsoft vẫn tắt cho tổ chức này cho đến khi tenant được chứng minh.",
+        "unproven": "Tenant {{tenantId}} đã liên kết nhưng chưa được chứng minh. Đăng nhập bằng Microsoft vẫn tắt cho tổ chức này cho đến khi được chứng minh.",
+        "proven": "Tenant {{tenantId}} đã được chứng minh {{date}} qua {{method}}."
       },
       "via": {
-        "m365_connection": "the Microsoft 365 connection",
-        "proof_run": "an admin sign-in"
+        "m365_connection": "kết nối Microsoft 365",
+        "proof_run": "một lần đăng nhập của quản trị viên"
       },
-      "proveConnection": "Use Microsoft 365 connection (tenant {{tenantId}})",
-      "tenantLabel": "Tenant ID or domain",
-      "tenantHelp": "Create a link and send it to a Global Administrator or Privileged Role Administrator of the customer's tenant. The link works for 72 hours.",
-      "createLink": "Create proof link",
-      "linkLabel": "Proof link",
-      "linkExpires": "Expires {{date}}. Works only for tenant {{tenantId}}.",
-      "consentLabel": "Admin consent link",
-      "consentHelp": "The tenant's admin opens this once so everyone at the organization can sign in.",
-      "copy": "Copy",
-      "copied": "Copied",
-      "remove": "Remove tenant link",
+      "proveConnection": "Dùng kết nối Microsoft 365 (tenant {{tenantId}})",
+      "tenantLabel": "ID tenant hoặc tên miền",
+      "tenantHelp": "Tạo liên kết và gửi cho Global Administrator hoặc Privileged Role Administrator của tenant khách hàng. Liên kết có hiệu lực trong 72 giờ.",
+      "createLink": "Tạo liên kết chứng minh",
+      "linkLabel": "Liên kết chứng minh",
+      "linkExpires": "Hết hạn {{date}}. Chỉ dùng được cho tenant {{tenantId}}.",
+      "consentLabel": "Liên kết đồng ý của quản trị viên",
+      "consentHelp": "Quản trị viên của tenant mở liên kết này một lần để mọi người trong tổ chức có thể đăng nhập.",
+      "copy": "Sao chép",
+      "copied": "Đã sao chép",
+      "remove": "Gỡ liên kết tenant",
       "removeConfirm": {
-        "title": "Remove the Microsoft tenant link?",
-        "message": "Microsoft sign-in stops for this organization and its Microsoft sessions end. This also removes the organization's AI for Office tenant mapping, so AI for Office stops working here until a tenant is linked again."
+        "title": "Gỡ liên kết tenant Microsoft?",
+        "message": "Đăng nhập bằng Microsoft sẽ dừng cho tổ chức này và các phiên Microsoft của tổ chức sẽ kết thúc. Thao tác này cũng gỡ ánh xạ tenant AI for Office của tổ chức, nên AI for Office sẽ ngừng hoạt động ở đây cho đến khi liên kết lại tenant."
       },
       "toasts": {
-        "proven": "Microsoft tenant proven.",
-        "linkCreated": "Proof link created.",
-        "removed": "Microsoft tenant link removed.",
-        "copyFailed": "Couldn't copy the link. Select it and copy it yourself."
+        "proven": "Đã chứng minh tenant Microsoft.",
+        "linkCreated": "Đã tạo liên kết chứng minh.",
+        "removed": "Đã gỡ liên kết tenant Microsoft.",
+        "copyFailed": "Không sao chép được liên kết. Hãy chọn và tự sao chép."
       },
       "errors": {
-        "prove": "Couldn't prove the tenant from the Microsoft 365 connection.",
-        "createLink": "Couldn't create the proof link.",
-        "remove": "Couldn't remove the tenant link.",
-        "provenElsewhere": "This Microsoft tenant is already proven for another organization. Only a proof link completed by the tenant's admin can move it.",
-        "orgHasOtherTenant": "This organization is linked to a different Microsoft tenant. Remove that link first.",
-        "noVerifiedConnection": "This organization has no Microsoft 365 connection whose tenant was verified by an admin sign-in.",
-        "hintRequired": "Enter the customer's Microsoft tenant ID or one of its verified domains.",
-        "hintInvalid": "That isn't a Microsoft tenant ID or a domain verified by a Microsoft tenant.",
-        "hintLookupFailed": "Couldn't reach Microsoft to look up that domain. Try again, or enter the tenant ID.",
-        "protectedOrg": "This organization can't be linked to a Microsoft tenant."
+        "prove": "Không chứng minh được tenant từ kết nối Microsoft 365.",
+        "createLink": "Không tạo được liên kết chứng minh.",
+        "remove": "Không gỡ được liên kết tenant.",
+        "provenElsewhere": "Tenant Microsoft này đã được chứng minh cho một tổ chức khác. Chỉ liên kết chứng minh do quản trị viên của tenant hoàn tất mới có thể chuyển nó.",
+        "orgHasOtherTenant": "Tổ chức này đã liên kết với một tenant Microsoft khác. Hãy gỡ liên kết đó trước.",
+        "noVerifiedConnection": "Tổ chức này không có kết nối Microsoft 365 nào có tenant được xác minh qua lần đăng nhập của quản trị viên.",
+        "hintRequired": "Nhập ID tenant Microsoft của khách hàng hoặc một tên miền đã xác minh của tenant đó.",
+        "hintInvalid": "Đó không phải là ID tenant Microsoft hoặc tên miền đã được tenant Microsoft xác minh.",
+        "hintLookupFailed": "Không kết nối được Microsoft để tra cứu tên miền đó. Hãy thử lại hoặc nhập ID tenant.",
+        "protectedOrg": "Không thể liên kết tổ chức này với tenant Microsoft."
       }
     },
     "passwordFallbackNotice": {
-      "title": "Portal sign-in fell back to password",
-      "body": "Microsoft sign-in is off for this organization's portal, so its users sign in with a password until the tenant is proven again.",
+      "title": "Đăng nhập cổng đã chuyển về mật khẩu",
+      "body": "Đăng nhập bằng Microsoft đang tắt cho cổng của tổ chức này, nên người dùng đăng nhập bằng mật khẩu cho đến khi tenant được chứng minh lại.",
       "tenant": "(Tenant {{tenantId}}.)",
       "causes": {
-        "tenant_removed": "The Microsoft tenant link was removed on {{date}}.",
-        "ai_for_office_mapping_removed": "The AI for Office tenant mapping, which held the proof, was removed on {{date}}.",
-        "ai_for_office_mapping_changed": "The AI for Office tenant mapping was changed to another tenant on {{date}}, which cleared the proof.",
-        "tenant_displaced": "Another organization proved this Microsoft tenant on {{date}}.",
-        "unknown": "The Microsoft tenant proof was lost on {{date}}."
+        "tenant_removed": "Liên kết tenant Microsoft đã bị gỡ vào {{date}}.",
+        "ai_for_office_mapping_removed": "Ánh xạ tenant AI for Office, nơi lưu bằng chứng, đã bị gỡ vào {{date}}.",
+        "ai_for_office_mapping_changed": "Ánh xạ tenant AI for Office đã được đổi sang tenant khác vào {{date}}, làm mất bằng chứng.",
+        "tenant_displaced": "Một tổ chức khác đã chứng minh tenant Microsoft này vào {{date}}.",
+        "unknown": "Bằng chứng tenant Microsoft đã bị mất vào {{date}}."
       },
-      "rerun": "Re-run the tenant proof",
-      "dismiss": "Dismiss",
+      "rerun": "Chạy lại chứng minh tenant",
+      "dismiss": "Bỏ qua",
       "toasts": {
-        "dismissed": "Notice dismissed."
+        "dismissed": "Đã bỏ qua thông báo."
       },
       "errors": {
-        "dismiss": "Couldn't dismiss the notice."
+        "dismiss": "Không bỏ qua được thông báo."
       }
     },
     "ssoOnlyConfirm": {
-      "title": "Turn off password sign-in?",
-      "intro": "Saving turns off password sign-in for the organizations below.",
-      "partnerIntro": "Saving this partner default turns off password sign-in for these organizations. Each organization's page lists the accounts that can't sign in yet.",
-      "explain": "People already connected to Microsoft lose their password and are signed out. People without a Microsoft connection can't sign in until they accept a Microsoft sign-in invite.",
-      "explainGoogle": "People already connected to Google lose their password and are signed out. People without a Google connection can't sign in until they accept a Google sign-in invite.",
-      "explainBoth": "People already connected to Microsoft or Google lose their password and are signed out. People without a Microsoft or Google connection can't sign in until they accept a sign-in invite.",
+      "title": "Tắt đăng nhập bằng mật khẩu?",
+      "intro": "Khi lưu, đăng nhập bằng mật khẩu sẽ bị tắt cho các tổ chức dưới đây.",
+      "partnerIntro": "Lưu mặc định đối tác này sẽ tắt đăng nhập bằng mật khẩu cho các tổ chức này. Trang của mỗi tổ chức liệt kê các tài khoản chưa thể đăng nhập.",
+      "explain": "Người đã kết nối với Microsoft sẽ mất mật khẩu và bị đăng xuất. Người chưa kết nối Microsoft không thể đăng nhập cho đến khi chấp nhận lời mời đăng nhập bằng Microsoft.",
+      "explainGoogle": "Người đã kết nối với Google sẽ mất mật khẩu và bị đăng xuất. Người chưa kết nối Google không thể đăng nhập cho đến khi chấp nhận lời mời đăng nhập bằng Google.",
+      "explainBoth": "Người đã kết nối với Microsoft hoặc Google sẽ mất mật khẩu và bị đăng xuất. Người chưa kết nối Microsoft hoặc Google không thể đăng nhập cho đến khi chấp nhận lời mời đăng nhập.",
       "columns": {
-        "org": "Organization",
-        "passwordsToClear": "Passwords removed",
-        "strandedTotal": "Can't sign in yet"
+        "org": "Tổ chức",
+        "passwordsToClear": "Mật khẩu bị xóa",
+        "strandedTotal": "Chưa thể đăng nhập"
       },
-      "openOrg": "Open",
-      "strandedTitle": "Can't sign in yet",
-      "strandedMore": "and {{count}} more",
-      "strandedLoadError": "Couldn't load the names of these accounts.",
-      "sendInvites": "Send Microsoft sign-in invites to these accounts after saving",
-      "sendInvitesGoogle": "Send Google sign-in invites to these accounts after saving",
-      "sendInvitesBoth": "Send sign-in invites to these accounts after saving",
-      "confirm": "Turn off password sign-in",
-      "changed": "The impact changed since you opened this. Review the new numbers."
+      "openOrg": "Mở",
+      "strandedTitle": "Chưa thể đăng nhập",
+      "strandedMore": "và {{count}} tài khoản khác",
+      "strandedLoadError": "Không tải được tên của các tài khoản này.",
+      "sendInvites": "Gửi lời mời đăng nhập bằng Microsoft đến các tài khoản này sau khi lưu",
+      "sendInvitesGoogle": "Gửi lời mời đăng nhập bằng Google đến các tài khoản này sau khi lưu",
+      "sendInvitesBoth": "Gửi lời mời đăng nhập đến các tài khoản này sau khi lưu",
+      "confirm": "Tắt đăng nhập bằng mật khẩu",
+      "changed": "Mức ảnh hưởng đã thay đổi từ khi bạn mở hộp thoại này. Hãy xem lại số liệu mới."
     },
     "stranded": {
-      "title": "Can't sign in yet ({{count}})",
-      "description": "These accounts have no Microsoft connection, so they can't sign in while password sign-in is off. Send each one a Microsoft sign-in invite.",
-      "descriptionGoogle": "These accounts have no Google connection, so they can't sign in while password sign-in is off. Send each one a Google sign-in invite.",
-      "descriptionBoth": "These accounts have no Microsoft or Google connection, so they can't sign in while password sign-in is off. Send each one a sign-in invite.",
-      "loadError": "Couldn't load the accounts that can't sign in.",
-      "invite": "Send Microsoft sign-in invite",
-      "inviteGoogle": "Send Google sign-in invite",
-      "inviteBoth": "Send sign-in invite",
-      "inviteAll": "Invite all",
-      "more": "Showing {{shown}} of {{count}}.",
+      "title": "Chưa thể đăng nhập ({{count}})",
+      "description": "Các tài khoản này chưa kết nối Microsoft nên không thể đăng nhập khi đăng nhập bằng mật khẩu bị tắt. Hãy gửi cho từng tài khoản lời mời đăng nhập bằng Microsoft.",
+      "descriptionGoogle": "Các tài khoản này chưa kết nối Google nên không thể đăng nhập khi đăng nhập bằng mật khẩu bị tắt. Hãy gửi cho từng tài khoản lời mời đăng nhập bằng Google.",
+      "descriptionBoth": "Các tài khoản này chưa kết nối Microsoft hoặc Google nên không thể đăng nhập khi đăng nhập bằng mật khẩu bị tắt. Hãy gửi cho từng tài khoản lời mời đăng nhập.",
+      "loadError": "Không tải được các tài khoản chưa thể đăng nhập.",
+      "invite": "Gửi lời mời đăng nhập bằng Microsoft",
+      "inviteGoogle": "Gửi lời mời đăng nhập bằng Google",
+      "inviteBoth": "Gửi lời mời đăng nhập",
+      "inviteAll": "Mời tất cả",
+      "more": "Đang hiển thị {{shown}}/{{count}}.",
       "toasts": {
-        "invited": "Sent {{count}} Microsoft sign-in invite(s).",
-        "invitedGoogle": "Sent {{count}} Google sign-in invite(s).",
-        "invitedBoth": "Sent {{count}} sign-in invite(s).",
-        "partial": "Sent {{invited}} of {{total}} Microsoft sign-in invites. The rest were already connected or couldn't be invited.",
-        "partialGoogle": "Sent {{invited}} of {{total}} Google sign-in invites. The rest were already connected or couldn't be invited.",
-        "partialBoth": "Sent {{invited}} of {{total}} sign-in invites. The rest were already connected or couldn't be invited.",
-        "emailFailed": "{{count}} account(s) moved to invited, but their invite email couldn't be sent. Use Resend on the portal users list."
+        "invited": "Đã gửi {{count}} lời mời đăng nhập bằng Microsoft.",
+        "invitedGoogle": "Đã gửi {{count}} lời mời đăng nhập bằng Google.",
+        "invitedBoth": "Đã gửi {{count}} lời mời đăng nhập.",
+        "partial": "Đã gửi {{invited}}/{{total}} lời mời đăng nhập bằng Microsoft. Số còn lại đã kết nối hoặc không thể mời.",
+        "partialGoogle": "Đã gửi {{invited}}/{{total}} lời mời đăng nhập bằng Google. Số còn lại đã kết nối hoặc không thể mời.",
+        "partialBoth": "Đã gửi {{invited}}/{{total}} lời mời đăng nhập. Số còn lại đã kết nối hoặc không thể mời.",
+        "emailFailed": "{{count}} tài khoản đã chuyển sang trạng thái đã mời nhưng không gửi được email mời. Hãy dùng Gửi lại trong danh sách người dùng cổng."
       },
       "errors": {
-        "invite": "Couldn't send Microsoft sign-in invites.",
-        "inviteGoogle": "Couldn't send Google sign-in invites.",
-        "inviteBoth": "Couldn't send sign-in invites.",
-        "unavailable": "Microsoft sign-in isn't available for this organization, so there is nothing to invite with.",
-        "unavailableGoogle": "Google sign-in isn't available for this organization, so there is nothing to invite with.",
-        "unavailableBoth": "Neither Microsoft nor Google sign-in is on for this organization, so there is nothing to invite with."
+        "invite": "Không gửi được lời mời đăng nhập bằng Microsoft.",
+        "inviteGoogle": "Không gửi được lời mời đăng nhập bằng Google.",
+        "inviteBoth": "Không gửi được lời mời đăng nhập.",
+        "unavailable": "Đăng nhập bằng Microsoft không khả dụng cho tổ chức này nên không có gì để mời.",
+        "unavailableGoogle": "Đăng nhập bằng Google không khả dụng cho tổ chức này nên không có gì để mời.",
+        "unavailableBoth": "Cả đăng nhập bằng Microsoft và Google đều chưa bật cho tổ chức này nên không có gì để mời."
       }
     },
     "domains": {
-      "label": "Domains",
-      "none": "No domains yet",
-      "manage": "Manage in Organization › Domains",
-      "loadFailed": "Domains could not be loaded."
+      "label": "Tên miền",
+      "none": "Chưa có tên miền",
+      "manage": "Quản lý trong Tổ chức › Tên miền",
+      "loadFailed": "Không tải được tên miền."
     }
   },
   "portalAccessRequests": {
-    "title": "Access requests",
-    "description": "People waiting for access to this organization's portal. Approve to give them access, or deny to dismiss the request.",
+    "title": "Yêu cầu truy cập",
+    "description": "Những người đang chờ truy cập cổng của tổ chức này. Phê duyệt để cấp quyền, hoặc từ chối để bỏ yêu cầu.",
     "columns": {
-      "person": "Person",
-      "source": "How they asked",
-      "requested": "Requested"
+      "person": "Người dùng",
+      "source": "Cách yêu cầu",
+      "requested": "Thời điểm yêu cầu"
     },
     "sources": {
-      "self": "Self-registration",
-      "entra": "Microsoft sign-in",
-      "google": "Google sign-in",
+      "self": "Tự đăng ký",
+      "entra": "Đăng nhập bằng Microsoft",
+      "google": "Đăng nhập bằng Google",
       "googleWithDomain": "Google · {{domain}}",
-      "addin_user": "AI for Office add-in"
+      "addin_user": "Add-in AI for Office"
     },
-    "selectAll": "Select all requests",
-    "selectOne": "Select the request from {{email}}",
-    "accountExists": "Already has an account — Deny to dismiss",
-    "domainUnverified": "Domain no longer verified",
-    "domainUnverifiedReason": "Approve is unavailable: invite this person directly if they should have access.",
+    "selectAll": "Chọn tất cả yêu cầu",
+    "selectOne": "Chọn yêu cầu từ {{email}}",
+    "accountExists": "Đã có tài khoản — Từ chối để bỏ qua",
+    "domainUnverified": "Tên miền không còn được xác minh",
+    "domainUnverifiedReason": "Không thể phê duyệt: hãy mời trực tiếp người này nếu họ cần có quyền truy cập.",
     "actions": {
-      "approve": "Approve",
-      "deny": "Deny",
-      "approveSelected": "Approve selected ({{count}})",
-      "denySelected": "Deny selected ({{count}})"
+      "approve": "Phê duyệt",
+      "deny": "Từ chối",
+      "approveSelected": "Phê duyệt mục đã chọn ({{count}})",
+      "denySelected": "Từ chối mục đã chọn ({{count}})"
     },
     "results": {
-      "accountExists": "Already has an account",
-      "notPending": "No longer pending",
-      "notFound": "Request not found",
-      "identityLinked": "Sign-in already linked to another account",
-      "failed": "Couldn't decide this request",
-      "entraTenantNotProven": "This organization's Microsoft tenant is no longer proven",
-      "domainNotVerified": "Email domain no longer verified",
-      "googleDomainNotVerified": "Google Workspace domain no longer verified"
+      "accountExists": "Đã có tài khoản",
+      "notPending": "Không còn chờ xử lý",
+      "notFound": "Không tìm thấy yêu cầu",
+      "identityLinked": "Thông tin đăng nhập đã liên kết với tài khoản khác",
+      "failed": "Không thể xử lý yêu cầu này",
+      "entraTenantNotProven": "Tenant Microsoft của tổ chức này không còn được chứng minh",
+      "domainNotVerified": "Tên miền email không còn được xác minh",
+      "googleDomainNotVerified": "Tên miền Google Workspace không còn được xác minh"
     },
     "denyDialog": {
-      "title": "Deny access request",
-      "message": "Deny the request from {{email}}? They get an email saying it was not approved.",
-      "bulkMessage_one": "Deny {{count}} request? The person gets an email saying it was not approved.",
-      "bulkMessage_other": "Deny {{count}} requests? Each person gets an email saying it was not approved."
+      "title": "Từ chối yêu cầu truy cập",
+      "message": "Từ chối yêu cầu từ {{email}}? Họ sẽ nhận email thông báo yêu cầu không được phê duyệt.",
+      "bulkMessage_one": "Từ chối {{count}} yêu cầu? Người gửi sẽ nhận email thông báo yêu cầu không được phê duyệt.",
+      "bulkMessage_other": "Từ chối {{count}} yêu cầu? Mỗi người sẽ nhận email thông báo yêu cầu không được phê duyệt."
     },
     "toasts": {
-      "approved": "Approved access for {{email}}.",
-      "denied": "Denied the request from {{email}}.",
-      "bulkDone_one": "{{count}} request decided.",
-      "bulkDone_other": "{{count}} requests decided.",
-      "bulkPartial": "{{succeeded}} of {{total}} requests decided. The others are marked in the list."
+      "approved": "Đã phê duyệt quyền truy cập cho {{email}}.",
+      "denied": "Đã từ chối yêu cầu từ {{email}}.",
+      "bulkDone_one": "Đã xử lý {{count}} yêu cầu.",
+      "bulkDone_other": "Đã xử lý {{count}} yêu cầu.",
+      "bulkPartial": "Đã xử lý {{succeeded}}/{{total}} yêu cầu. Các yêu cầu còn lại được đánh dấu trong danh sách."
     },
     "errors": {
-      "load": "Couldn't load access requests.",
-      "action": "Couldn't update the access request.",
-      "bulk": "Couldn't decide the selected requests.",
-      "domainNotVerified": "This person's email domain is no longer verified for this organization. Invite them directly if they should have access.",
-      "googleDomainNotVerified": "This request's Google Workspace domain is no longer verified for this organization. Verify it again or invite the person directly."
+      "load": "Không tải được yêu cầu truy cập.",
+      "action": "Không cập nhật được yêu cầu truy cập.",
+      "bulk": "Không xử lý được các yêu cầu đã chọn.",
+      "domainNotVerified": "Tên miền email của người này không còn được xác minh cho tổ chức này. Hãy mời trực tiếp nếu họ cần có quyền truy cập.",
+      "googleDomainNotVerified": "Tên miền Google Workspace của yêu cầu này không còn được xác minh cho tổ chức này. Hãy xác minh lại hoặc mời trực tiếp người này."
     },
     "summary": {
-      "title": "Pending access requests",
-      "description": "Requests waiting in your customer organizations. Open an organization to approve or deny them.",
-      "empty": "No pending requests",
-      "orgPending_one": "{{count}} pending",
-      "orgPending_other": "{{count}} pending",
-      "review": "Review requests",
-      "loadError": "Couldn't load pending access requests."
+      "title": "Yêu cầu truy cập đang chờ",
+      "description": "Các yêu cầu đang chờ trong các tổ chức khách hàng của bạn. Mở một tổ chức để phê duyệt hoặc từ chối.",
+      "empty": "Không có yêu cầu đang chờ",
+      "orgPending_one": "{{count}} đang chờ",
+      "orgPending_other": "{{count}} đang chờ",
+      "review": "Xem xét yêu cầu",
+      "loadError": "Không tải được yêu cầu truy cập đang chờ."
     },
-    "refreshFailed": "Couldn't refresh the access requests, so this list may be out of date.",
-    "more": "Showing the first {{count}} requests. Decide these to see the rest."
+    "refreshFailed": "Không làm mới được yêu cầu truy cập, nên danh sách này có thể đã cũ.",
+    "more": "Đang hiển thị {{count}} yêu cầu đầu tiên. Xử lý các yêu cầu này để xem phần còn lại."
   },
   "portalDirectory": {
-    "title": "Directory deprovisioning",
-    "descriptionMicrosoft": "When your customer disables or deletes someone in Microsoft Entra, that person's Microsoft sign-in is turned off here. Only complete directory reads count.",
-    "descriptionGoogle": "When your customer suspends or deletes someone in Google Workspace, that person's Google sign-in is turned off here. Only complete directory reads count.",
-    "descriptionBoth": "When your customer disables, suspends or deletes someone in Microsoft Entra or Google Workspace, that person's directory sign-in is turned off here. Only complete directory reads count.",
-    "loading": "Loading directory deprovisioning…",
-    "empty": "No one is flagged by the directory.",
+    "title": "Thu hồi quyền theo thư mục",
+    "descriptionMicrosoft": "Khi khách hàng vô hiệu hóa hoặc xóa một người trong Microsoft Entra, đăng nhập bằng Microsoft của người đó sẽ bị tắt tại đây. Chỉ tính các lần đọc thư mục hoàn chỉnh.",
+    "descriptionGoogle": "Khi khách hàng tạm ngưng hoặc xóa một người trong Google Workspace, đăng nhập bằng Google của người đó sẽ bị tắt tại đây. Chỉ tính các lần đọc thư mục hoàn chỉnh.",
+    "descriptionBoth": "Khi khách hàng vô hiệu hóa, tạm ngưng hoặc xóa một người trong Microsoft Entra hoặc Google Workspace, đăng nhập qua thư mục của người đó sẽ bị tắt tại đây. Chỉ tính các lần đọc thư mục hoàn chỉnh.",
+    "loading": "Đang tải thu hồi quyền theo thư mục…",
+    "empty": "Không có ai bị thư mục gắn cờ.",
     "mode": {
-      "report": "Report only: nobody is disabled automatically yet. The list below shows what would happen.",
-      "enforce": "On: people the directory disables or removes lose their directory sign-in. The first batch for each directory waits for your decision."
+      "report": "Chỉ báo cáo: chưa ai bị vô hiệu hóa tự động. Danh sách dưới đây cho thấy điều sẽ xảy ra.",
+      "enforce": "Bật: người bị thư mục vô hiệu hóa hoặc xóa sẽ mất đăng nhập qua thư mục. Đợt đầu tiên của mỗi thư mục sẽ chờ bạn quyết định."
     },
     "sources": {
       "entra": "Microsoft",
       "google": "Google"
     },
     "source": {
-      "never": "No directory read yet.",
-      "lastRead": "Last read {{when}}",
-      "evaluated_one": "Read completely: {{count}} person in the directory.",
-      "evaluated_other": "Read completely: {{count}} people in the directory.",
-      "suspectShrink": "The directory shrank sharply since the previous read, so nothing changed. A second read has to confirm it first.",
-      "nothingChanged": "Nothing changed.",
-      "tenantLink": "Prove your Microsoft tenant"
+      "never": "Chưa đọc thư mục lần nào.",
+      "lastRead": "Lần đọc gần nhất {{when}}",
+      "evaluated_one": "Đã đọc đầy đủ: {{count}} người trong thư mục.",
+      "evaluated_other": "Đã đọc đầy đủ: {{count}} người trong thư mục.",
+      "suspectShrink": "Thư mục đã giảm mạnh so với lần đọc trước nên không có gì thay đổi. Cần một lần đọc thứ hai để xác nhận trước.",
+      "nothingChanged": "Không có gì thay đổi.",
+      "tenantLink": "Chứng minh tenant Microsoft của bạn"
     },
     "runReasons": {
-      "tenant_not_proven": "This organization's Microsoft tenant is not proven.",
-      "tenant_mismatch": "The Microsoft 365 connection reads a different tenant than the one proven for this organization.",
-      "connection_inactive": "The directory connection is not active.",
-      "org_inactive": "This organization or its partner is not active.",
-      "sync_incomplete": "The last directory read was incomplete, so nothing changed.",
-      "directory_too_large": "This directory is larger than the sync limit; deprovisioning is unavailable. Use SCIM provisioning instead when it is available.",
-      "scope_missing": "The Google connection's domain-wide delegation is missing the admin.directory.user scope.",
-      "access_denied": "Google refused access to the directory.",
-      "unavailable": "The directory could not be reached.",
-      "connection_invalid": "The Google connection's credentials could not be used.",
-      "admin_not_admin": "The Google connection's admin account is no longer an active admin.",
-      "mixed_customer": "The Google listing mixed users from another Workspace.",
-      "malformed": "The directory returned users it could not read.",
-      "unknown": "The read was not used."
+      "tenant_not_proven": "Tenant Microsoft của tổ chức này chưa được chứng minh.",
+      "tenant_mismatch": "Kết nối Microsoft 365 đọc một tenant khác với tenant đã được chứng minh cho tổ chức này.",
+      "connection_inactive": "Kết nối thư mục không hoạt động.",
+      "org_inactive": "Tổ chức này hoặc đối tác của nó không hoạt động.",
+      "sync_incomplete": "Lần đọc thư mục gần nhất chưa hoàn chỉnh nên không có gì thay đổi.",
+      "directory_too_large": "Thư mục này lớn hơn giới hạn đồng bộ; không thể thu hồi quyền. Hãy dùng cấp phát SCIM khi có sẵn.",
+      "scope_missing": "Ủy quyền toàn miền của kết nối Google thiếu scope admin.directory.user.",
+      "access_denied": "Google đã từ chối truy cập thư mục.",
+      "unavailable": "Không kết nối được thư mục.",
+      "connection_invalid": "Không dùng được thông tin xác thực của kết nối Google.",
+      "admin_not_admin": "Tài khoản quản trị của kết nối Google không còn là quản trị viên đang hoạt động.",
+      "mixed_customer": "Danh sách Google lẫn người dùng từ một Workspace khác.",
+      "malformed": "Thư mục trả về người dùng không đọc được.",
+      "unknown": "Lần đọc không được sử dụng."
     },
     "holdReasons": {
-      "first_enforcement": "first time for this directory",
-      "threshold": "more people than usual"
+      "first_enforcement": "lần đầu với thư mục này",
+      "threshold": "nhiều người hơn bình thường"
     },
     "held": {
-      "summary_one": "{{source}}: {{count}} person is waiting for your decision.",
-      "summary_other": "{{source}}: {{count}} people are waiting for your decision.",
-      "because": "Held: {{reason}}.",
-      "apply": "Apply",
-      "dismiss": "Dismiss"
+      "summary_one": "{{source}}: {{count}} người đang chờ bạn quyết định.",
+      "summary_other": "{{source}}: {{count}} người đang chờ bạn quyết định.",
+      "because": "Tạm giữ: {{reason}}.",
+      "apply": "Áp dụng",
+      "dismiss": "Bỏ qua"
     },
     "confirm": {
-      "applyTitle": "Turn off these sign-ins?",
-      "applyMessage_one": "This turns off the directory sign-in of {{count}} person, and disables their account when they have no other way to sign in. Held: {{reason}}. You can restore each one from the users list.",
-      "applyMessage_other": "This turns off the directory sign-in of {{count}} people, and disables each account that has no other way to sign in. Held: {{reason}}. You can restore each one from the users list.",
-      "dismissTitle": "Dismiss this batch?",
-      "dismissMessage_one": "Nobody changes. {{count}} person stays exempt until a newer directory read shows them enabled. Held: {{reason}}.",
-      "dismissMessage_other": "Nobody changes. {{count}} people stay exempt until a newer directory read shows them enabled. Held: {{reason}}."
+      "applyTitle": "Tắt các đăng nhập này?",
+      "applyMessage_one": "Thao tác này tắt đăng nhập qua thư mục của {{count}} người và vô hiệu hóa tài khoản nếu họ không có cách đăng nhập nào khác. Tạm giữ: {{reason}}. Bạn có thể khôi phục từng người từ danh sách người dùng.",
+      "applyMessage_other": "Thao tác này tắt đăng nhập qua thư mục của {{count}} người và vô hiệu hóa từng tài khoản không có cách đăng nhập nào khác. Tạm giữ: {{reason}}. Bạn có thể khôi phục từng người từ danh sách người dùng.",
+      "dismissTitle": "Bỏ qua đợt này?",
+      "dismissMessage_one": "Không có gì thay đổi. {{count}} người vẫn được miễn cho đến khi một lần đọc thư mục mới hơn cho thấy họ được bật lại. Tạm giữ: {{reason}}.",
+      "dismissMessage_other": "Không có gì thay đổi. {{count}} người vẫn được miễn cho đến khi một lần đọc thư mục mới hơn cho thấy họ được bật lại. Tạm giữ: {{reason}}."
     },
     "columns": {
-      "person": "Person",
-      "provider": "Directory",
-      "reason": "What the directory says",
-      "effect": "Effect"
+      "person": "Người dùng",
+      "provider": "Thư mục",
+      "reason": "Thông tin từ thư mục",
+      "effect": "Tác động"
     },
     "actionReasons": {
-      "account_disabled": "Disabled in the directory",
-      "absent": "Removed from the directory",
-      "suspended": "Suspended in the directory",
-      "archived": "Archived in the directory"
+      "account_disabled": "Bị vô hiệu hóa trong thư mục",
+      "absent": "Bị xóa khỏi thư mục",
+      "suspended": "Bị tạm ngưng trong thư mục",
+      "archived": "Bị lưu trữ trong thư mục"
     },
     "effects": {
-      "identity_and_account": "Disables the account",
-      "identityEntra": "Turns off Microsoft sign-in only",
-      "identityGoogle": "Turns off Google sign-in only"
+      "identity_and_account": "Vô hiệu hóa tài khoản",
+      "identityEntra": "Chỉ tắt đăng nhập bằng Microsoft",
+      "identityGoogle": "Chỉ tắt đăng nhập bằng Google"
     },
     "tags": {
-      "keepsPassword": "Keeps password access",
-      "rearmed": "Restored or dismissed by your team; the directory still reports this person disabled"
+      "keepsPassword": "Giữ quyền đăng nhập bằng mật khẩu",
+      "rearmed": "Đã được nhóm của bạn khôi phục hoặc bỏ qua; thư mục vẫn báo người này bị vô hiệu hóa"
     },
     "blockers": {
-      "entra_directory": "Microsoft directory",
-      "google_directory": "Google directory",
-      "scim": "SCIM provisioning",
-      "msp": "your team",
-      "unknown": "another source"
+      "entra_directory": "Thư mục Microsoft",
+      "google_directory": "Thư mục Google",
+      "scim": "Cấp phát SCIM",
+      "msp": "nhóm của bạn",
+      "unknown": "nguồn khác"
     },
     "users": {
-      "disabledEntra": "Microsoft sign-in disabled by {{blockers}}",
-      "disabledGoogle": "Google sign-in disabled by {{blockers}}",
-      "restore": "Restore",
-      "remove": "Remove sign-in",
+      "disabledEntra": "Đăng nhập bằng Microsoft bị tắt bởi {{blockers}}",
+      "disabledGoogle": "Đăng nhập bằng Google bị tắt bởi {{blockers}}",
+      "restore": "Khôi phục",
+      "remove": "Gỡ phương thức đăng nhập",
       "disabledBy": {
-        "msp": "Disabled by your team",
-        "directory": "Disabled by directory",
-        "scim": "Disabled by SCIM provisioning"
+        "msp": "Bị nhóm của bạn vô hiệu hóa",
+        "directory": "Bị thư mục vô hiệu hóa",
+        "scim": "Bị cấp phát SCIM vô hiệu hóa"
       }
     },
     "restore": {
-      "title": "Restore this sign-in method?",
-      "message": "Turns {{provider}} sign-in back on for {{email}} and clears every block on it: {{blockers}}.",
-      "rearmNote": "The directory will not turn it off again until a newer directory read shows this person enabled.",
-      "reactivate": "Also re-enable the account",
-      "confirmMsp": "Your team disabled this account. I want to re-enable it."
+      "title": "Khôi phục phương thức đăng nhập này?",
+      "message": "Bật lại đăng nhập bằng {{provider}} cho {{email}} và xóa mọi chặn trên đó: {{blockers}}.",
+      "rearmNote": "Thư mục sẽ không tắt lại cho đến khi một lần đọc thư mục mới hơn cho thấy người này được bật.",
+      "reactivate": "Đồng thời kích hoạt lại tài khoản",
+      "confirmMsp": "Nhóm của bạn đã vô hiệu hóa tài khoản này. Tôi muốn kích hoạt lại."
     },
     "remove": {
-      "title": "Remove this sign-in method?",
-      "message": "Removes the disabled {{provider}} sign-in from {{email}}. Use this when the person was deleted and recreated in the directory. If it was their only sign-in method, reactivate the account and send an invite."
+      "title": "Gỡ phương thức đăng nhập này?",
+      "message": "Gỡ phương thức đăng nhập {{provider}} đã bị tắt khỏi {{email}}. Dùng khi người này đã bị xóa và tạo lại trong thư mục. Nếu đó là phương thức đăng nhập duy nhất của họ, hãy kích hoạt lại tài khoản và gửi lời mời."
     },
     "toasts": {
-      "applying": "Applying the batch. Changes appear here shortly.",
-      "dismissed": "Batch dismissed",
-      "restored": "Sign-in method restored",
-      "removed": "Sign-in method removed"
+      "applying": "Đang áp dụng đợt này. Các thay đổi sẽ sớm hiển thị ở đây.",
+      "dismissed": "Đã bỏ qua đợt này",
+      "restored": "Đã khôi phục phương thức đăng nhập",
+      "removed": "Đã gỡ phương thức đăng nhập"
     },
     "errors": {
-      "load": "Couldn't load directory deprovisioning.",
-      "decide": "Couldn't save your decision.",
-      "stale": "This batch changed since you opened it. Review the refreshed list and try again.",
-      "notHeld": "This batch is no longer waiting for a decision.",
-      "enforcementOff": "Deprovisioning is in report-only mode on this server, so there is nothing to apply."
+      "load": "Không tải được thu hồi quyền theo thư mục.",
+      "decide": "Không lưu được quyết định của bạn.",
+      "stale": "Đợt này đã thay đổi từ khi bạn mở. Hãy xem lại danh sách đã làm mới và thử lại.",
+      "notHeld": "Đợt này không còn chờ quyết định.",
+      "enforcementOff": "Thu hồi quyền đang ở chế độ chỉ báo cáo trên máy chủ này nên không có gì để áp dụng."
     }
   },
   "portalScim": {
-    "title": "Microsoft Entra provisioning (SCIM)",
-    "description": "Let the customer's Entra tenant create portal accounts for the people assigned to the Breeze Portal app, and disable them when they leave.",
-    "loading": "Loading provisioning…",
-    "retry": "Try again",
-    "refreshFailed": "Couldn't refresh. What you see may be out of date.",
-    "needsTenant": "Prove this organization's Microsoft tenant above before you set up provisioning.",
+    "title": "Cấp phát Microsoft Entra (SCIM)",
+    "description": "Cho phép tenant Entra của khách hàng tạo tài khoản cổng cho những người được gán vào ứng dụng Breeze Portal, và vô hiệu hóa khi họ rời đi.",
+    "loading": "Đang tải cấp phát…",
+    "retry": "Thử lại",
+    "refreshFailed": "Không làm mới được. Thông tin hiển thị có thể đã cũ.",
+    "needsTenant": "Hãy chứng minh tenant Microsoft của tổ chức này ở trên trước khi thiết lập cấp phát.",
     "tenantUrl": "Tenant URL",
-    "noBaseUrl": "The API's public address is not configured, so the Tenant URL can't be shown. Ask your administrator to set PUBLIC_API_URL.",
-    "counts": "{{provisioned}} provisioned · {{deactivated}} deactivated by the directory",
-    "secretOnce": "Copy this token now and paste it into the Entra app's Secret Token field. It won't be shown again.",
+    "noBaseUrl": "Địa chỉ công khai của API chưa được cấu hình nên không thể hiển thị Tenant URL. Hãy nhờ quản trị viên đặt PUBLIC_API_URL.",
+    "counts": "{{provisioned}} đã cấp phát · {{deactivated}} bị thư mục vô hiệu hóa",
+    "secretOnce": "Sao chép token này ngay và dán vào trường Secret Token của ứng dụng Entra. Token sẽ không được hiển thị lại.",
     "secretToken": "Secret token",
-    "secretDone": "I've copied it",
-    "lastUsed": "Last used {{date}}",
-    "neverUsed": "Not used yet",
-    "notWorking": "Not working: this organization's proven tenant has changed",
-    "revoke": "Revoke",
-    "label": "Token name",
-    "create": "Create provisioning token",
-    "createSubmit": "Create",
-    "cancel": "Cancel",
-    "copy": "Copy",
-    "copied": "Copied",
-    "copyFailed": "Couldn't copy to the clipboard.",
+    "secretDone": "Tôi đã sao chép",
+    "lastUsed": "Dùng lần cuối {{date}}",
+    "neverUsed": "Chưa dùng",
+    "notWorking": "Không hoạt động: tenant đã chứng minh của tổ chức này đã thay đổi",
+    "revoke": "Thu hồi",
+    "label": "Tên token",
+    "create": "Tạo token cấp phát",
+    "createSubmit": "Tạo",
+    "cancel": "Hủy",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "copyFailed": "Không sao chép được vào bộ nhớ tạm.",
     "revokeConfirm": {
-      "title": "Revoke this provisioning token?",
-      "message": "Entra stops provisioning with \"{{label}}\" immediately. People already provisioned keep their accounts."
+      "title": "Thu hồi token cấp phát này?",
+      "message": "Entra sẽ ngừng cấp phát bằng \"{{label}}\" ngay lập tức. Những người đã được cấp phát vẫn giữ tài khoản."
     },
     "toasts": {
-      "created": "Provisioning token created.",
-      "revoked": "Provisioning token revoked."
+      "created": "Đã tạo token cấp phát.",
+      "revoked": "Đã thu hồi token cấp phát."
     },
     "errors": {
-      "load": "Couldn't load provisioning.",
-      "create": "Couldn't create the provisioning token.",
-      "revoke": "Couldn't revoke the provisioning token.",
-      "tenantNotProven": "Prove this organization's Microsoft tenant before you create a provisioning token.",
-      "limit": "This organization already has two active provisioning tokens. Revoke one first.",
-      "notFound": "That provisioning token no longer exists."
+      "load": "Không tải được cấp phát.",
+      "create": "Không tạo được token cấp phát.",
+      "revoke": "Không thu hồi được token cấp phát.",
+      "tenantNotProven": "Hãy chứng minh tenant Microsoft của tổ chức này trước khi tạo token cấp phát.",
+      "limit": "Tổ chức này đã có hai token cấp phát đang hoạt động. Hãy thu hồi một token trước.",
+      "notFound": "Token cấp phát đó không còn tồn tại."
     }
   }
 }

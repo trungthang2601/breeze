@@ -35,12 +35,12 @@
   "PARTNER_GROUP_READ_ONLY": "Nhóm thiết bị toàn đối tác này không thể thay đổi ở đây",
   "PARTNER_GROUP_FILTER_UNSUPPORTED": "Không thể sử dụng nhóm thiết bị toàn đối tác trong bộ lọc nhóm và bộ lọc của chúng không được tham chiếu nhóm hoặc tổ chức",
   "SCAN_ALREADY_QUEUED": "Đã có sẵn một lượt quét trong hàng đợi cho thiết bị này.",
-  "PORTAL_INVITE_CONTACT_NOT_FOUND": "That contact no longer exists or is not available to you.",
-  "PORTAL_INVITE_CONTACT_NO_EMAIL": "This contact has no email address. Add one first.",
-  "PORTAL_INVITE_EMAIL_MISMATCH": "The invite email must match the contact's email address.",
-  "PORTAL_INVITE_CONTACT_CONFLICT": "This email address already has a portal login linked to a different contact. Unlink it first.",
-  "PORTAL_INVITE_LOGIN_EMAIL_DIFFERS": "This contact's portal login uses a different email address. Update the contact's email or unlink the login first.",
-  "PORTAL_INVITE_ALREADY_ACTIVE": "This person already has an active portal login.",
-  "PORTAL_INVITE_USER_DISABLED": "This person's portal login is disabled. Re-enable it instead of inviting again.",
-  "PORTAL_INVITE_EXTERNAL_IDENTITY": "This email belongs to a Microsoft Entra sign-in only. A browser portal invite cannot be sent for it."
+  "PORTAL_INVITE_CONTACT_NOT_FOUND": "Liên hệ đó không còn tồn tại hoặc không khả dụng với bạn.",
+  "PORTAL_INVITE_CONTACT_NO_EMAIL": "Liên hệ này chưa có địa chỉ email. Hãy thêm trước.",
+  "PORTAL_INVITE_EMAIL_MISMATCH": "Email mời phải khớp với địa chỉ email của liên hệ.",
+  "PORTAL_INVITE_CONTACT_CONFLICT": "Địa chỉ email này đã có tài khoản cổng thông tin liên kết với một liên hệ khác. Hãy hủy liên kết trước.",
+  "PORTAL_INVITE_LOGIN_EMAIL_DIFFERS": "Tài khoản cổng thông tin của liên hệ này dùng địa chỉ email khác. Hãy cập nhật email của liên hệ hoặc hủy liên kết tài khoản trước.",
+  "PORTAL_INVITE_ALREADY_ACTIVE": "Người này đã có tài khoản cổng thông tin đang hoạt động.",
+  "PORTAL_INVITE_USER_DISABLED": "Tài khoản cổng thông tin của người này đã bị tắt. Hãy bật lại thay vì mời lại.",
+  "PORTAL_INVITE_EXTERNAL_IDENTITY": "Email này chỉ dùng để đăng nhập Microsoft Entra. Không thể gửi lời mời cổng thông tin qua trình duyệt cho email này."
 }

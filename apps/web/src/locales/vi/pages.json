@@ -11,7 +11,7 @@
     "accountTestApproval": "Phê duyệt thử nghiệm",
     "adminAccountDeletionRequestsDetail": "Yêu cầu xóa tài khoản",
     "adminAccountDeletionRequests": "Yêu cầu xóa tài khoản",
-    "adminAiKillSwitch": "AI Kill Switch",
+    "adminAiKillSwitch": "Công tắc ngắt AI",
     "adminConnectedApps": "Ứng dụng đã kết nối (quản trị viên)",
     "adminLlmProviderCatalog": "Danh mục nhà cung cấp LLM",
     "adminQuarantined": "Thiết bị bị cách ly",
@@ -80,7 +80,7 @@
     "dashboard": "Tổng quan",
     "integrations": "Tích hợp",
     "integrationsPsa": "Tích hợp PSA",
-    "integrationsWebhooks": "Webhooks",
+    "integrationsWebhooks": "Webhook",
     "login": "Đăng nhập",
     "logs": "Nhật ký",
     "monitoring": "Mạng",
@@ -193,7 +193,7 @@
     "aiTask": "Tác vụ AI",
     "settingsAi": "Cài đặt AI",
     "settingsFlowLimits": "Giới hạn luồng",
-    "ticketsImport": "Import Tickets"
+    "ticketsImport": "Nhập phiếu hỗ trợ"
   },
   "layout": {
     "metaDescription": "Breeze RMM - Giám sát và Quản lý Từ xa",

@@ -86,8 +86,8 @@
     "checklistProgress": "{{done}}/{{total}} bước",
     "checklistTitle": "Danh sách kiểm tra: đã hoàn thành {{done}} trên {{total}} bước",
     "merged": "Đã hợp nhất",
-    "ageTitle": "Opened {{created}} · Updated {{updated}}",
-    "imported": "Imported"
+    "ageTitle": "Mở {{created}} · Cập nhật {{updated}}",
+    "imported": "Đã nhập"
   },
   "ticketArchivedList": {
     "emptyTitle": "Không có phiếu hỗ trợ đã lưu trữ.",
@@ -139,25 +139,25 @@
       "remove": "Xóa tệp",
       "tooMany": "Bạn có thể đính kèm tối đa {{max}} tệp vào một bình luận.",
       "tooLarge": "{{name}} lớn hơn 10 MB.",
-      "rejectedType": "{{name}} was not attached: only JPEG, PNG, WebP images and PDFs are supported.",
-      "rejectedEmpty": "{{name}} was not attached: the file is empty.",
-      "sentWithoutAttachmentReply_one": "Reply posted, but the attachment could not be added. Retry or remove it.",
-      "sentWithoutAttachmentNote_one": "Note posted, but the attachment could not be added. Retry or remove it.",
-      "sentWithoutAttachmentReply_other": "Reply posted, but {{count}} attachments could not be added. Retry or remove them.",
-      "sentWithoutAttachmentNote_other": "Note posted, but {{count}} attachments could not be added. Retry or remove them.",
-      "rejectedTicketDeleted": "{{name}} was not attached: this ticket was deleted.",
-      "rejectedTicketMerged": "{{name}} was not attached: this ticket was merged into another ticket.",
-      "rejectedNotFound": "{{name}} was not attached: the ticket could not be found.",
-      "rejectedMalformed": "{{name}} was not attached: the upload was malformed. Try attaching it again.",
-      "openMergedTicket": "Open merged ticket",
-      "notKept_one": "1 attachment was not kept with this draft ({{names}}). Attach it again, or dismiss to send without it.",
-      "notKept_other": "{{count}} attachments were not kept with this draft ({{names}}). Attach them again, or dismiss to send without them.",
-      "notKeptDismiss": "Dismiss"
+      "rejectedType": "Không đính kèm {{name}}: chỉ hỗ trợ ảnh JPEG, PNG, WebP và PDF.",
+      "rejectedEmpty": "Không đính kèm {{name}}: tệp trống.",
+      "sentWithoutAttachmentReply_one": "Đã gửi phản hồi, nhưng không thể thêm tệp đính kèm. Hãy thử lại hoặc xóa nó.",
+      "sentWithoutAttachmentNote_one": "Đã đăng ghi chú, nhưng không thể thêm tệp đính kèm. Hãy thử lại hoặc xóa nó.",
+      "sentWithoutAttachmentReply_other": "Đã gửi phản hồi, nhưng không thể thêm {{count}} tệp đính kèm. Hãy thử lại hoặc xóa chúng.",
+      "sentWithoutAttachmentNote_other": "Đã đăng ghi chú, nhưng không thể thêm {{count}} tệp đính kèm. Hãy thử lại hoặc xóa chúng.",
+      "rejectedTicketDeleted": "Không đính kèm {{name}}: phiếu này đã bị xóa.",
+      "rejectedTicketMerged": "Không đính kèm {{name}}: phiếu này đã được gộp vào phiếu khác.",
+      "rejectedNotFound": "Không đính kèm {{name}}: không tìm thấy phiếu.",
+      "rejectedMalformed": "Không đính kèm {{name}}: tệp tải lên bị lỗi định dạng. Hãy thử đính kèm lại.",
+      "openMergedTicket": "Mở phiếu đã gộp",
+      "notKept_one": "1 tệp đính kèm không được giữ trong bản nháp này ({{names}}). Hãy đính kèm lại, hoặc bỏ qua để gửi mà không có nó.",
+      "notKept_other": "{{count}} tệp đính kèm không được giữ trong bản nháp này ({{names}}). Hãy đính kèm lại, hoặc bỏ qua để gửi mà không có chúng.",
+      "notKeptDismiss": "Bỏ qua"
     },
-    "modeLabel": "Comment visibility",
+    "modeLabel": "Phạm vi hiển thị bình luận",
     "recipient": {
-      "emails": "Emails {{recipient}}",
-      "none": "No requester email on file. The reply is saved to the ticket and nobody is emailed."
+      "emails": "Gửi email tới {{recipient}}",
+      "none": "Không có email người yêu cầu. Phản hồi được lưu vào phiếu và không ai nhận email."
     }
   },
   "ticketFeed": {
@@ -379,7 +379,7 @@
       "triage": "Thứ tự xử lý",
       "newest": "Mới nhất trước",
       "oldest": "Cũ nhất trước",
-      "updated": "Recently updated",
+      "updated": "Cập nhật gần đây",
       "due": "Hạn chót"
     },
     "priority": {
@@ -437,19 +437,19 @@
     "filterByType": "Lọc theo loại",
     "allTypes": "Tất cả loại",
     "showMerged": "Hiển thị đã gộp",
-    "shortcutsButton": "Shortcuts",
+    "shortcutsButton": "Phím tắt",
     "announce": {
-      "ticket": "{{number}} {{subject}}, {{priority}} priority",
-      "ticketWithSla": "{{number}} {{subject}}, {{priority}} priority, {{sla}}",
+      "ticket": "{{number}} {{subject}}, ưu tiên {{priority}}",
+      "ticketWithSla": "{{number}} {{subject}}, ưu tiên {{priority}}, {{sla}}",
       "sla": {
-        "ok": "SLA {{relative}} left",
-        "atRisk": "SLA at risk, {{relative}} left",
-        "paused": "SLA paused, {{relative}} left",
-        "breached": "SLA breached"
+        "ok": "SLA còn {{relative}}",
+        "atRisk": "SLA có nguy cơ, còn {{relative}}",
+        "paused": "SLA tạm dừng, còn {{relative}}",
+        "breached": "Vi phạm SLA"
       }
     },
-    "importTickets": "Import tickets",
-    "importedOnly": "Imported only"
+    "importTickets": "Nhập phiếu hỗ trợ",
+    "importedOnly": "Chỉ phiếu đã nhập"
   },
   "ticketWorkbench": {
     "notFound": "Không tìm thấy phiếu. Có thể phiếu đã bị xóa hoặc bạn không có quyền truy cập.",
@@ -524,17 +524,17 @@
       "pickerLabel": "Phiếu hỗ trợ đích",
       "searchPlaceholder": "Tìm theo số hoặc tiêu đề",
       "pickerHint": "Chỉ liệt kê các phiếu hỗ trợ đang mở trong tổ chức này, từ cũ nhất.",
-      "pickerHintAll": "Open, resolved and closed tickets in this organization are listed, oldest first.",
-      "includeClosed": "Include resolved and closed tickets",
-      "reopenFirst": "{{number}} is closed. Reopen it before merging into it, so replies to it keep threading correctly.",
-      "reopen": "Reopen {{number}}",
-      "reopening": "Reopening…",
-      "reopened": "Reopened {{number}}.",
-      "reopenFailed": "Could not reopen the ticket.",
+      "pickerHintAll": "Liệt kê các phiếu đang mở, đã giải quyết và đã đóng trong tổ chức này, cũ nhất trước.",
+      "includeClosed": "Bao gồm phiếu đã giải quyết và đã đóng",
+      "reopenFirst": "{{number}} đã đóng. Hãy mở lại trước khi gộp vào nó, để các phản hồi vẫn nối đúng luồng.",
+      "reopen": "Mở lại {{number}}",
+      "reopening": "Đang mở lại…",
+      "reopened": "Đã mở lại {{number}}.",
+      "reopenFailed": "Không thể mở lại phiếu.",
       "loading": "Đang tải phiếu hỗ trợ…",
       "candidatesFailed": "Không thể tải phiếu hỗ trợ. Đóng hộp thoại và thử lại.",
       "noCandidates": "Không có phiếu hỗ trợ mở nào khác trong tổ chức này.",
-      "noCandidatesAll": "No other tickets in this organization.",
+      "noCandidatesAll": "Không có phiếu nào khác trong tổ chức này.",
       "previewLoading": "Đang kiểm tra việc gộp…",
       "previewFailed": "Không thể kiểm tra việc gộp này. Chọn lại phiếu hỗ trợ để thử lại.",
       "side": {
@@ -886,61 +886,61 @@
     }
   },
   "ticketFocus": {
-    "navLabel": "Ticket navigation",
-    "backTo": "Back to {{tab}}",
-    "position": "{{index}} of {{total}}",
-    "previous": "Previous ticket",
-    "next": "Next ticket",
-    "more": "More actions",
-    "sections": "Ticket sections",
+    "navLabel": "Điều hướng phiếu",
+    "backTo": "Quay lại {{tab}}",
+    "position": "{{index}}/{{total}}",
+    "previous": "Phiếu trước",
+    "next": "Phiếu tiếp theo",
+    "more": "Thao tác khác",
+    "sections": "Các phần của phiếu",
     "tabs": {
-      "conversation": "Conversation",
-      "details": "Details"
+      "conversation": "Hội thoại",
+      "details": "Chi tiết"
     },
-    "descriptionAria": "Request from {{author}}",
-    "invoiceDialogTitle": "Some work was not invoiced",
+    "descriptionAria": "Yêu cầu từ {{author}}",
+    "invoiceDialogTitle": "Một số công việc chưa được lập hóa đơn",
     "nextOffer": {
-      "label": "Next",
-      "open": "Open",
-      "openAria": "Open {{number}} {{subject}}",
-      "atRisk": "At risk · {{relative}} left",
-      "noSla": "No SLA"
+      "label": "Tiếp",
+      "open": "Mở",
+      "openAria": "Mở {{number}} {{subject}}",
+      "atRisk": "Có nguy cơ · còn {{relative}}",
+      "noSla": "Không có SLA"
     },
     "requester": {
-      "noEmail": "No email on file"
+      "noEmail": "Không có email"
     },
     "endpoint": {
-      "noDevice": "No device linked",
-      "lastSeen": "last seen {{ago}}",
-      "loading": "Loading the device",
-      "loadFailed": "The device's live state could not load.",
-      "os": "Operating system",
-      "signedIn": "Signed in",
-      "nobodySignedIn": "No one signed in",
-      "lastUser": "Last user {{user}}",
-      "activeAlerts": "Active alerts",
-      "noAlerts": "No active alerts",
-      "alertsFailed": "Alerts could not load.",
-      "untitledAlert": "Untitled alert",
-      "userSignedIn": "{{user}} signed in",
-      "alertCount": "{{count}} alerts",
-      "alertCount_one": "{{count}} alert",
-      "alertCount_other": "{{count}} alerts",
-      "openDetails": "{{device}}: open the device details"
+      "noDevice": "Chưa liên kết thiết bị",
+      "lastSeen": "thấy lần cuối {{ago}}",
+      "loading": "Đang tải thiết bị",
+      "loadFailed": "Không thể tải trạng thái trực tiếp của thiết bị.",
+      "os": "Hệ điều hành",
+      "signedIn": "Đã đăng nhập",
+      "nobodySignedIn": "Không ai đăng nhập",
+      "lastUser": "Người dùng cuối {{user}}",
+      "activeAlerts": "Cảnh báo đang hoạt động",
+      "noAlerts": "Không có cảnh báo đang hoạt động",
+      "alertsFailed": "Không thể tải cảnh báo.",
+      "untitledAlert": "Cảnh báo không tiêu đề",
+      "userSignedIn": "{{user}} đã đăng nhập",
+      "alertCount": "{{count}} cảnh báo",
+      "alertCount_one": "{{count}} cảnh báo",
+      "alertCount_other": "{{count}} cảnh báo",
+      "openDetails": "{{device}}: mở chi tiết thiết bị"
     },
     "details": {
-      "properties": "Properties",
-      "logged": "{{time}} logged",
-      "partCount": "{{count}} parts",
-      "partCount_one": "{{count}} part",
-      "partCount_other": "{{count}} parts",
-      "pendingApprovals": "{{count}} pending",
-      "pendingApprovals_one": "{{count}} pending",
-      "pendingApprovals_other": "{{count}} pending",
-      "linkCount": "{{count}} linked",
-      "linkCount_one": "{{count}} linked",
-      "linkCount_other": "{{count}} linked",
-      "approvals": "Approvals"
+      "properties": "Thuộc tính",
+      "logged": "Đã ghi nhận {{time}}",
+      "partCount": "{{count}} linh kiện",
+      "partCount_one": "{{count}} linh kiện",
+      "partCount_other": "{{count}} linh kiện",
+      "pendingApprovals": "{{count}} đang chờ",
+      "pendingApprovals_one": "{{count}} đang chờ",
+      "pendingApprovals_other": "{{count}} đang chờ",
+      "linkCount": "{{count}} đã liên kết",
+      "linkCount_one": "{{count}} đã liên kết",
+      "linkCount_other": "{{count}} đã liên kết",
+      "approvals": "Phê duyệt"
     }
   }
 }

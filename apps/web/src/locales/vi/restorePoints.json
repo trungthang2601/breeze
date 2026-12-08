@@ -15,7 +15,7 @@
     "verificationFailed": "Không thể xác minh",
     "failed": "Thất bại — {{message}}",
     "failedNoMessage": "Thất bại",
-    "interrupted": "Unknown — the agent stopped before it could report this restore point",
+    "interrupted": "Không rõ — agent đã dừng trước khi kịp báo cáo điểm khôi phục này",
     "unknown": "Kết quả không được nhận dạng bởi phiên bản console này"
   },
   "list": {

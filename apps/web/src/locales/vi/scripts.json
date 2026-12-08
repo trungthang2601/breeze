@@ -85,7 +85,7 @@
     "eventTypes": {
       "deviceOnline": "Thiết bị Trực tuyến",
       "deviceOffline": "Thiết bị Ngoại tuyến",
-      "deviceEnrolled": "Device enrolled",
+      "deviceEnrolled": "Thiết bị đã đăng ký",
       "alertTriggered": "Cảnh báo được Kích hoạt",
       "alertResolved": "Cảnh báo đã Giải quyết",
       "scriptCompleted": "Script Hoàn thành",
@@ -185,7 +185,7 @@
       "value": "Giá trị",
       "selectScript": "Chọn một script...",
       "selectChannel": "Chọn kênh...",
-      "alertMessage": "Alert message...",
+      "alertMessage": "Nội dung cảnh báo...",
       "selectSoftware": "Chọn phần mềm..."
     },
     "sections": {
@@ -681,7 +681,7 @@
     "output": {
       "emptyMarker": "(trống)",
       "noOutput": "Không có đầu ra",
-      "purged": "Output removed after the retention window ({{date}})",
+      "purged": "Đầu ra đã bị xóa sau thời hạn lưu giữ ({{date}})",
       "title": "Đầu ra",
       "stdout": "Đầu ra chuẩn (stdout)",
       "stderr": "Lỗi chuẩn (stderr)"
@@ -1224,7 +1224,7 @@
       "notSecret": "\"{{key}}\" không phải là bí mật. Hãy chọn biến bí mật, hoặc chuyển nguồn sang \"Từ biến\".",
       "notSecretRow": "Không phải bí mật — sử dụng \"Từ biến\"",
       "secretHint": "Chỉ được truyền dưới dạng biến môi trường {{env}} — không bao giờ được ghi vào tập lệnh. Yêu cầu thực thi ở ngữ cảnh hệ thống và tác nhân hỗ trợ truyền bí mật an toàn.",
-      "secretRequiredHelp": "Unchecked: when this secret is not defined for the device's organization, the script still runs and {{env}} is not set. A secret that exists but cannot be read still fails the run.",
+      "secretRequiredHelp": "Không chọn: khi bí mật này chưa được định nghĩa cho tổ chức của thiết bị, script vẫn chạy và {{env}} không được đặt. Bí mật đã tồn tại nhưng không đọc được thì lần chạy vẫn thất bại.",
       "hint": "Được phân giải cho mọi thiết bị đích khi tập lệnh chạy — không ai bị hỏi."
     },
     "securityReview": {
@@ -1556,21 +1556,21 @@
     "riskMedium": "Trung bình",
     "riskHigh": "Cao",
     "riskCritical": "Nghiêm trọng",
-    "reviewInApprovals": "Review in Approvals",
+    "reviewInApprovals": "Xem xét trong Phê duyệt",
     "status": {
-      "proposed": "Awaiting review",
-      "scan_rejected": "Rejected by the security scan",
-      "review_failed": "AI review failed",
-      "reviewed": "Reviewed",
-      "approved": "Approved",
-      "rejected": "Rejected",
-      "changes_requested": "Changes requested",
-      "expired": "Expired",
-      "superseded": "Superseded",
-      "executed": "Executed",
-      "verified": "Verified",
-      "verification_failed": "Verification failed",
-      "promoted": "Saved to library"
+      "proposed": "Đang chờ xem xét",
+      "scan_rejected": "Bị quét bảo mật từ chối",
+      "review_failed": "AI xem xét thất bại",
+      "reviewed": "Đã xem xét",
+      "approved": "Đã phê duyệt",
+      "rejected": "Đã từ chối",
+      "changes_requested": "Yêu cầu chỉnh sửa",
+      "expired": "Đã hết hạn",
+      "superseded": "Đã bị thay thế",
+      "executed": "Đã thực thi",
+      "verified": "Đã xác minh",
+      "verification_failed": "Xác minh thất bại",
+      "promoted": "Đã lưu vào thư viện"
     }
   }
 }

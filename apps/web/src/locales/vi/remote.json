@@ -50,7 +50,7 @@
       "securityPolicy": "Khởi chạy từ xa bị chặn bởi chính sách bảo mật",
       "server": "Khởi chạy từ xa thất bại: lỗi máy chủ. Vui lòng liên hệ quản trị viên.",
       "vncTunnelFailed": "Không thể mở đường hầm VNC",
-      "providerUnavailable": "That remote tool is no longer available for this device. Refresh and try again."
+      "providerUnavailable": "Công cụ truy cập từ xa đó không còn khả dụng cho thiết bị này. Hãy làm mới và thử lại."
     },
     "fallback": {
       "linuxFirstRun": "Trên Linux, hãy đặt tệp tải xuống thành tệp thực thi (chmod +x) và chạy một lần. Thao tác đó sẽ đăng ký trình xem để các phiên tự động mở từ lần sau trở đi.",
@@ -62,7 +62,7 @@
     "launcherSkip": {
       "configError": "Không thể phân giải công cụ từ xa do đối tác cấu hình (lỗi cấu hình). Quay lại sử dụng màn hình từ xa tích hợp sẵn.",
       "emptyUrlTemplate": "Công cụ từ xa do đối tác cấu hình chưa được đặt mẫu URL. Quay lại sử dụng màn hình từ xa tích hợp sẵn.",
-      "missingIdentifier": "This device is missing the per-device identifier the partner-configured remote tool needs (e.g. the RustDesk peer ID). Falling back to built-in remote desktop. Set the identifier in the device’s Details tab → Custom Fields.",
+      "missingIdentifier": "Thiết bị này thiếu mã định danh riêng mà công cụ truy cập từ xa do đối tác cấu hình yêu cầu (vd: RustDesk peer ID). Đang chuyển sang màn hình từ xa tích hợp sẵn. Hãy đặt mã định danh trong tab Chi tiết của thiết bị → Trường tùy chỉnh.",
       "providerDisabled": "Công cụ từ xa do đối tác cấu hình cho thiết bị này hiện đang bị vô hiệu hóa. Quay lại sử dụng màn hình từ xa tích hợp sẵn."
     },
     "launching": "Đang khởi chạy...",
@@ -105,7 +105,7 @@
       "missingEntitlement": "Màn hình đăng nhập bị chặn cho đến khi quyền Apple yêu cầu được phê duyệt",
       "missingPermission": "Vẫn thiếu các quyền macOS cần thiết để truy cập màn hình không cần giám sát",
       "noDisplaySession": "Không có phiên đồ họa hoạt động — vui lòng đăng nhập qua RDP hoặc bảng điều khiển trước",
-      "remoteAccessPermission": "Remote desktop needs the Remote Access permission (remote:access), which your role doesn't include. Ask an administrator to add it to your role.",
+      "remoteAccessPermission": "Màn hình từ xa cần quyền Truy cập từ xa (remote:access) mà vai trò của bạn không có. Hãy nhờ quản trị viên thêm quyền này vào vai trò của bạn.",
       "unsupportedOs": "macOS chặn đầu vào bàn phím và chuột từ xa ở cửa sổ đăng nhập, do đó Màn hình Từ xa không thể điều khiển máy Mac này tại đó. Bật VNC Relay trong chính sách cấu hình của thiết bị để kết nối tại màn hình đăng nhập.",
       "virtualDisplay": "Không có màn hình khả dụng nào cho máy Mac này. Bật VNC Relay để kết nối qua macOS Screen Sharing.",
       "waylandUnsupported": "Đây là màn hình Wayland — màn hình từ xa cần agent mới hơn",
@@ -114,11 +114,11 @@
     },
     "opensNewWindow": "(mở trong cửa sổ mới)",
     "split": {
-      "builtInViewer": "Built-in viewer",
-      "connectWith": "Connect with {{name}}",
-      "connectWithBuiltIn": "Connect with the built-in viewer",
-      "menuLabel": "Choose how to connect",
-      "opensInBrowser": "Opens in a new browser tab"
+      "builtInViewer": "Trình xem tích hợp",
+      "connectWith": "Kết nối bằng {{name}}",
+      "connectWithBuiltIn": "Kết nối bằng trình xem tích hợp",
+      "menuLabel": "Chọn cách kết nối",
+      "opensInBrowser": "Mở trong tab trình duyệt mới"
     }
   },
   "connectVncButton": {
@@ -148,7 +148,7 @@
     "headingSingle": "Xóa {{name}}?",
     "itemCount": "Số lượng Mục",
     "moveToTrash": "Chuyển vào Thùng rác",
-    "recycleBinNotice": "Moving to the trash keeps items recoverable. Permanent deletion cannot be undone.",
+    "recycleBinNotice": "Chuyển vào thùng rác vẫn cho phép khôi phục các mục. Xóa vĩnh viễn thì không thể hoàn tác.",
     "totalSize": "Tổng cộng: {{size}}",
     "itemCount_one": "{{count}} mục",
     "itemCount_other": "{{count}} mục"
@@ -162,7 +162,7 @@
     "dateRange": "Khoảng Thời gian",
     "detailsTitle": "Tiêu đề Chi tiết",
     "eventCount": "Số lượng Sự kiện",
-    "eventIdPlaceholder": "e.g., 7036",
+    "eventIdPlaceholder": "vd: 7036",
     "eventLogs": "Nhật ký Sự kiện",
     "eventsTitle": "Sự kiện {{name}}",
     "fields": {
@@ -190,9 +190,9 @@
     },
     "logTitle": "Log {{name}}",
     "lookupEventId": "Tra cứu ID Sự kiện",
-    "noEvents": "No event logs available.",
-    "noHandler": "No event logs available. Connect a query handler to fetch events from this device.",
-    "noMatches": "No events found. Try adjusting your filters.",
+    "noEvents": "Không có nhật ký sự kiện.",
+    "noHandler": "Không có nhật ký sự kiện. Hãy kết nối trình xử lý truy vấn để lấy sự kiện từ thiết bị này.",
+    "noMatches": "Không tìm thấy sự kiện. Hãy thử điều chỉnh bộ lọc.",
     "page": "Trang {{current}} / {{total}}",
     "ranges": {
       "allTime": "Tất cả thời gian",
@@ -202,7 +202,7 @@
       "lastHour": "1 giờ qua"
     },
     "recordId": "ID Bản ghi: {{id}}",
-    "searchPlaceholder": "Search events...",
+    "searchPlaceholder": "Tìm kiếm sự kiện...",
     "showing": "Hiển thị {{start}} đến {{end}} của {{total}}",
     "time": {
       "daysAgo": "{{count}} ngày trước",
@@ -218,7 +218,7 @@
       "copy": "Sao chép",
       "delete": "Xóa",
       "download": "Tải xuống",
-      "mkdir": "New folder",
+      "mkdir": "Thư mục mới",
       "move": "Di chuyển",
       "purge": "Dọn dẹp",
       "restore": "Khôi phục",
@@ -227,14 +227,14 @@
     "clearActivity": "Xóa hoạt động",
     "clear": "Xóa",
     "empty": "Trống",
-    "hideActivity": "Hide activity",
-    "operationFailed": "Operation failed",
+    "hideActivity": "Ẩn hoạt động",
+    "operationFailed": "Thao tác thất bại",
     "results": {
       "failed": "Thất bại",
       "success": "Thành công",
       "unverified": "Chưa xác thực"
     },
-    "showActivity": "Show activity",
+    "showActivity": "Hiện hoạt động",
     "time": {
       "daysAgo": "{{count}} ngày trước",
       "hoursAgo": "{{count}} giờ trước",
@@ -242,10 +242,10 @@
       "minutesAgo": "{{count}} phút trước"
     },
     "title": "Hoạt động Tệp",
-    "unverifiedHint": "Device didn't respond in time — refresh to verify"
+    "unverifiedHint": "Thiết bị không phản hồi kịp — hãy làm mới để kiểm tra"
   },
   "fileManager": {
-    "absolutePathHint": "Enter an absolute folder path",
+    "absolutePathHint": "Nhập đường dẫn thư mục tuyệt đối",
     "activeCount": "{{count}} đang hoạt động",
     "activity": "Hoạt động",
     "cancelled": "Đã hủy",
@@ -261,7 +261,7 @@
     "emptyDirectory": "Thư mục Trống",
     "errors": {
       "copy": "Không thể sao chép",
-      "createFolder": "Failed to create folder",
+      "createFolder": "Không thể tạo thư mục",
       "delete": "Không thể xóa",
       "download": "Không thể tải xuống",
       "downloadTooLarge": "Tệp quá lớn để tải xuống ({{size}}). Trình duyệt tệp hỗ trợ truyền tệp tối đa {{max}}.",
@@ -276,22 +276,22 @@
       "uploadTimeout": "Quá thời gian tải lên sau 2 phút. Tệp có thể đã được ghi vào thiết bị — hãy làm mới để xác minh.",
       "uploadTooLarge": "Tệp quá lớn để tải lên ({{size}}). Trình duyệt tệp hỗ trợ truyền tệp tối đa {{max}}."
     },
-    "folderPath": "Folder path",
+    "folderPath": "Đường dẫn thư mục",
     "freeOf": "{{free}} trống trong tổng số {{total}}",
-    "goUp": "Go up",
+    "goUp": "Lên cấp trên",
     "home": "Trang chủ",
     "modified": "Đã sửa đổi",
     "moveTo": "Di chuyển Đến",
     "newFolder": {
-      "action": "New folder",
-      "title": "New folder",
-      "nameLabel": "Folder name",
-      "location": "Will be created in {{path}}",
-      "created": "Created folder {{name}}",
-      "invalidName": "Folder names can't contain path separators or characters this device's file system doesn't allow.",
-      "nameExists": "A file or folder with this name already exists here."
+      "action": "Thư mục mới",
+      "title": "Thư mục mới",
+      "nameLabel": "Tên thư mục",
+      "location": "Sẽ được tạo trong {{path}}",
+      "created": "Đã tạo thư mục {{name}}",
+      "invalidName": "Tên thư mục không được chứa dấu phân cách đường dẫn hoặc ký tự mà hệ thống tệp của thiết bị này không cho phép.",
+      "nameExists": "Đã có tệp hoặc thư mục cùng tên ở đây."
     },
-    "openFolder": "Open folder",
+    "openFolder": "Mở thư mục",
     "selectedCount": "Số lượng Đã chọn",
     "size": "Kích thước",
     "title": "Trình quản lý Tệp",
@@ -304,7 +304,7 @@
     "errors": {
       "loadDirectory": "Không thể tải thư mục"
     },
-    "goUp": "Go up",
+    "goUp": "Lên cấp trên",
     "noSubdirectories": "Không có Thư mục con",
     "selectFolder": "Chọn Thư mục",
     "selectedFolder": "Thư mục Đã chọn"
@@ -334,7 +334,7 @@
     "noMatches": "Không khớp",
     "processMemory": "Bộ nhớ Tiến trình",
     "processes": "Tiến trình",
-    "searchPlaceholder": "Search by name or PID...",
+    "searchPlaceholder": "Tìm theo tên hoặc PID...",
     "showing": "Hiển thị {{shown}} / {{total}} tiến trình",
     "status": {
       "idle": "Nhàn rỗi",
@@ -347,7 +347,7 @@
     "totalCpu": "Tổng CPU",
     "pid": "PID",
     "cpu": "CPU",
-    "monitorThis": "Monitor this"
+    "monitorThis": "Giám sát mục này"
   },
   "proxyTunnelPage": {
     "errors": {
@@ -367,7 +367,7 @@
     },
     "openInNewTab": "Mở trong Tab Mới",
     "preparingConnection": "Đang chuẩn bị kết nối proxy…",
-    "proxiedService": "Proxied service",
+    "proxiedService": "Dịch vụ được proxy",
     "reconnectSelfSigned": "Kết nối lại cho phép chứng chỉ tự ký",
     "sessionExpired": {
       "title": "Phiên đã hết hạn",
@@ -386,7 +386,7 @@
     "tunnelId": "ID Đường hầm"
   },
   "registryEditor": {
-    "copyPath": "Copy path",
+    "copyPath": "Sao chép đường dẫn",
     "data": "Dữ liệu",
     "decimal": "Thập phân",
     "deleteKey": "Xóa Khóa",
@@ -396,12 +396,12 @@
     "device": "Thiết bị: {{id}}",
     "editValue": "Sửa Giá trị",
     "enterDecimalValue": "Nhập Giá trị Thập phân",
-    "enterHexBytes": "Enter hex bytes separated by spaces (e.g., 00 01 02 03)",
+    "enterHexBytes": "Nhập các byte hex cách nhau bằng dấu cách (vd: 00 01 02 03)",
     "enterHexValue": "Nhập Giá trị Hex",
-    "enterKeyName": "Enter key name",
-    "enterStringValue": "Enter string value",
-    "enterStrings": "Enter each string on a new line",
-    "enterValueName": "Enter value name",
+    "enterKeyName": "Nhập tên khóa",
+    "enterStringValue": "Nhập giá trị chuỗi",
+    "enterStrings": "Nhập mỗi chuỗi trên một dòng",
+    "enterValueName": "Nhập tên giá trị",
     "errors": {
       "createKey": "Không thể tạo khóa registry",
       "createKeyDetail": "Không thể tạo khóa registry: {{message}}",
@@ -432,19 +432,19 @@
     "noValues": "Không Có Giá Trị",
     "parentPath": "Đường dẫn Cha",
     "root": "Gốc",
-    "searchPlaceholder": "Search values...",
+    "searchPlaceholder": "Tìm kiếm giá trị...",
     "title": "Trình Chỉnh Sửa Registry",
     "value": "Giá trị",
     "valueCount": "Số lượng Giá trị",
     "valueData": "Dữ liệu Giá trị",
     "valueName": "Tên Giá trị",
-    "valueNotSet": "(value not set)",
+    "valueNotSet": "(chưa đặt giá trị)",
     "valueCount_one": "{{count}} giá trị",
     "valueCount_other": "{{count}} giá trị"
   },
   "remoteDeviceLauncherPage": {
     "action": "Hành động",
-    "backToRemoteAccess": "Back to Remote Access",
+    "backToRemoteAccess": "Quay lại Truy cập từ xa",
     "errors": {
       "loadDevices": "Không thể tải danh sách thiết bị"
     },
@@ -461,21 +461,21 @@
         "title": "Bắt đầu Phiên Terminal"
       }
     },
-    "noOnlineDevices": "No online devices are available.",
-    "noSearchMatches": "No devices match your search.",
+    "noOnlineDevices": "Không có thiết bị trực tuyến nào.",
+    "noSearchMatches": "Không có thiết bị nào khớp với tìm kiếm.",
     "openDeviceList": "Mở Danh Sách Thiết Bị",
     "os": "HĐH",
-    "searchPlaceholder": "Search online devices..."
+    "searchPlaceholder": "Tìm kiếm thiết bị trực tuyến..."
   },
   "remoteFilesPage": {
     "breadcrumbs": {
       "devices": "Thiết bị",
       "fileManager": "Trình Quản Lý Tệp"
     },
-    "deviceNotFoundDescription": "The device you're looking for doesn't exist or you don't have access to it.",
-    "deviceNotFoundTitle": "Device not found",
+    "deviceNotFoundDescription": "Thiết bị bạn tìm không tồn tại hoặc bạn không có quyền truy cập.",
+    "deviceNotFoundTitle": "Không tìm thấy thiết bị",
     "deviceOfflineDescription": "Thiết bị hiện đang {{status}}. Truy cập tệp từ xa chỉ khả dụng khi thiết bị trực tuyến.",
-    "deviceOfflineTitle": "Device is offline",
+    "deviceOfflineTitle": "Thiết bị đang ngoại tuyến",
     "errorTitle": "Tiêu đề Lỗi",
     "errors": {
       "deviceNotFound": "Không tìm thấy thiết bị",
@@ -488,7 +488,7 @@
   "remoteTerminal": {
     "connectedBang": "Đã kết nối!",
     "connectingTo": "Đang kết nối tới {{hostname}}...",
-    "copySelection": "Copy selection",
+    "copySelection": "Sao chép vùng chọn",
     "disconnect": "Ngắt kết nối",
     "errorMessage": "Lỗi: {{message}}",
     "errors": {
@@ -496,7 +496,7 @@
       "connection": "Lỗi kết nối",
       "createSession": "Không thể tạo phiên",
       "createTicket": "Không thể tạo vé kết nối",
-      "endSession": "Failed to end the session",
+      "endSession": "Không thể kết thúc phiên",
       "failed": "Kết nối thất bại",
       "initialize": "Không thể khởi tạo",
       "invalidTicket": "Phản hồi vé kết nối không hợp lệ",
@@ -505,7 +505,7 @@
     "exitFullscreen": "Thoát toàn màn hình",
     "fullscreen": "Toàn màn hình",
     "reconnect": "Kết nối lại",
-    "sessionEnded": "Session ended",
+    "sessionEnded": "Phiên đã kết thúc",
     "status": {
       "connected": "Đã kết nối",
       "connecting": "Đang kết nối...",
@@ -516,8 +516,8 @@
     "welcome": "Xin chào"
   },
   "remoteTerminalPage": {
-    "deviceNotFoundDescription": "The device you're looking for doesn't exist or you don't have access to it.",
-    "deviceNotFoundTitle": "Device not found",
+    "deviceNotFoundDescription": "Thiết bị bạn tìm không tồn tại hoặc bạn không có quyền truy cập.",
+    "deviceNotFoundTitle": "Không tìm thấy thiết bị",
     "errorTitle": "Tiêu đề Lỗi",
     "errors": {
       "deviceNotFound": "Không tìm thấy thiết bị",
@@ -574,7 +574,7 @@
       "start": "Bắt đầu",
       "stop": "Dừng"
     },
-    "adjustSearch": "Try adjusting your search query",
+    "adjustSearch": "Hãy thử điều chỉnh từ khóa tìm kiếm",
     "arguments": "Tham số",
     "author": "Tác giả",
     "deviceId": "ID thiết bị: {{id}}",
@@ -593,10 +593,10 @@
     "notLoaded": "Chưa có tác vụ định lịch nào được tải cho thiết bị này",
     "programScript": "Chương trình/script",
     "runAs": "Chạy với tư cách",
-    "runNow": "Run now",
+    "runNow": "Chạy ngay",
     "searchPlaceholder": "Tìm kiếm tác vụ...",
     "startIn": "Bắt đầu trong",
-    "startProgram": "Start a program",
+    "startProgram": "Khởi chạy chương trình",
     "status": {
       "disabled": "Đã vô hiệu hóa",
       "queued": "Đang đợi",
@@ -643,9 +643,9 @@
       "stop": "Dừng"
     },
     "actionBlocked": "Hành động bị chặn",
-    "adjustHint": "Try adjusting your search or filters.",
-    "agentRestartConfirm": "Restarting the Breeze agent will briefly disconnect this device from Breeze. Continue?",
-    "agentStopBlocked": "The Breeze agent can't be stopped from here — stopping it would cut off remote management of this device.",
+    "adjustHint": "Hãy thử điều chỉnh tìm kiếm hoặc bộ lọc.",
+    "agentRestartConfirm": "Khởi động lại agent Breeze sẽ khiến thiết bị này tạm ngắt kết nối khỏi Breeze. Tiếp tục?",
+    "agentStopBlocked": "Không thể dừng agent Breeze từ đây — dừng agent sẽ cắt quyền quản lý từ xa thiết bị này.",
     "allStatus": "Tất cả trạng thái",
     "cannotStopAgent": "Không thể dừng Agent",
     "changeStartupType": "Thay đổi kiểu khởi động",
@@ -656,13 +656,13 @@
     "executablePath": "Đường dẫn tệp thực thi",
     "loading": "Đang tải",
     "noDescription": "Không có mô tả",
-    "noServicesAvailable": "No services available",
-    "noServicesFound": "No services found",
+    "noServicesAvailable": "Không có dịch vụ nào",
+    "noServicesFound": "Không tìm thấy dịch vụ",
     "ok": "OK",
     "page": "Trang {{current}} / {{total}}",
     "refreshHint": "Thử làm mới để kiểm tra dịch vụ.",
     "restartService": "Khởi động lại dịch vụ",
-    "searchPlaceholder": "Search services...",
+    "searchPlaceholder": "Tìm kiếm dịch vụ...",
     "serviceConfirm": "Bạn có chắc chắn muốn {{action}} dịch vụ {{service}} không?",
     "showing": "Hiển thị {{start}} - {{end}} trong tổng số {{total}}",
     "startService": "Khởi động dịch vụ",
@@ -676,7 +676,7 @@
     "title": "Tiêu đề",
     "windowsOnlyDescription": "Trình quản lý dịch vụ chỉ khả dụng trên thiết bị Windows. {{device}} đang chạy {{os}}.",
     "windowsOnlyTitle": "Chỉ dành cho Windows",
-    "monitorThis": "Monitor this"
+    "monitorThis": "Giám sát mục này"
   },
   "sessionHistory": {
     "columns": {
@@ -698,7 +698,7 @@
     },
     "noSessions": "Không có phiên nào",
     "page": "Trang {{current}} / {{total}}",
-    "searchPlaceholder": "Search by device or user...",
+    "searchPlaceholder": "Tìm theo thiết bị hoặc người dùng...",
     "showing": "Hiển thị {{start}} - {{end}} trong tổng số {{total}}",
     "stats": {
       "averageDuration": "Thời lượng trung bình",
@@ -722,22 +722,22 @@
       "fileTransfer": "Truyền tệp",
       "terminal": "Terminal"
     },
-    "viewDetails": "View details",
+    "viewDetails": "Xem chi tiết",
     "yesterdayAt": "Hôm qua lúc {{time}}",
     "endReasons": {
-      "endedByUser": "Ended by the user",
-      "operatorEnded": "Ended by a technician",
-      "viewerClosed": "Viewer closed",
-      "connectionLost": "Connection to the viewer lost",
-      "peerDisconnected": "Connection closed",
-      "neverConnected": "Never connected",
-      "superseded": "Replaced by a newer session",
-      "captureFailed": "Screen capture stopped",
-      "startFailed": "Failed to start",
-      "consentDenied": "Consent declined",
-      "accessRevoked": "Access revoked",
-      "maxDuration": "Maximum session duration reached",
-      "deviceRemoved": "Device removed or reinstalled"
+      "endedByUser": "Người dùng đã kết thúc",
+      "operatorEnded": "Kỹ thuật viên đã kết thúc",
+      "viewerClosed": "Đã đóng trình xem",
+      "connectionLost": "Mất kết nối với trình xem",
+      "peerDisconnected": "Kết nối đã đóng",
+      "neverConnected": "Chưa từng kết nối",
+      "superseded": "Được thay bằng phiên mới hơn",
+      "captureFailed": "Đã dừng chụp màn hình",
+      "startFailed": "Không thể khởi động",
+      "consentDenied": "Đã từ chối đồng ý",
+      "accessRevoked": "Đã thu hồi quyền truy cập",
+      "maxDuration": "Đã đạt thời lượng phiên tối đa",
+      "deviceRemoved": "Thiết bị đã bị gỡ hoặc cài lại"
     }
   },
   "sessionHistoryPage": {
@@ -756,7 +756,7 @@
       "userId": "ID người dùng",
       "os": "HĐH",
       "email": "Email",
-      "error": "Error"
+      "error": "Lỗi"
     },
     "sections": {
       "recording": "Bản ghi",
@@ -780,7 +780,7 @@
     "deletePermanently": "Xóa vĩnh viễn",
     "deleteSelected": "Xóa vĩnh viễn ({{count}})",
     "empty": "Trống",
-    "emptyConfirm": "Empty the entire trash? All items will be permanently deleted. This cannot be undone.",
+    "emptyConfirm": "Dọn sạch toàn bộ thùng rác? Tất cả các mục sẽ bị xóa vĩnh viễn. Không thể hoàn tác.",
     "emptyTrash": "Dọn sạch thùng rác",
     "errors": {
       "empty": "Không thể làm trống",
@@ -799,13 +799,13 @@
   "vncViewer": {
     "connect": "Kết nối",
     "credentials": {
-      "macDescription": "The Mac is using Apple Remote Desktop authentication. Enter a macOS user account with Screen Sharing access (the user's login name and password).",
+      "macDescription": "Máy Mac đang dùng xác thực Apple Remote Desktop. Hãy nhập tài khoản người dùng macOS có quyền Screen Sharing (tên đăng nhập và mật khẩu của người dùng).",
       "macLoginRequired": "Yêu cầu đăng nhập Mac",
       "macPassword": "Mật khẩu Mac",
-      "macUsername": "macOS username",
+      "macUsername": "Tên người dùng macOS",
       "password": "Mật khẩu",
       "passwordRequired": "Yêu cầu mật khẩu",
-      "vncDescription": "Enter the password set in System Settings > General > Sharing > Screen Sharing > Computer Settings."
+      "vncDescription": "Nhập mật khẩu đã đặt trong System Settings > General > Sharing > Screen Sharing > Computer Settings."
     },
     "disconnect": "Ngắt kết nối",
     "errors": {
@@ -827,7 +827,7 @@
       "error": "Lỗi",
       "passwordRequired": "Yêu cầu mật khẩu"
     },
-    "syncClipboard": "Sync clipboard to remote",
+    "syncClipboard": "Đồng bộ clipboard sang máy từ xa",
     "tunnel": "Đường hầm {{id}}"
   },
   "vncViewerPage": {
@@ -856,24 +856,24 @@
     },
     "code": {
       "heading": "Đọc mã này cho người bạn đang hỗ trợ",
-      "visibleWhilePending": "The code stays here until the person uses it or it expires. It works only once.",
+      "visibleWhilePending": "Mã sẽ hiển thị ở đây cho đến khi người dùng sử dụng hoặc mã hết hạn. Mã chỉ dùng được một lần.",
       "expires": "Hết hạn lúc {{time}}",
-      "expiresIn": "Expires in {{time}}",
-      "expired": "This code has expired. Generate a new code to keep using this session.",
+      "expiresIn": "Hết hạn sau {{time}}",
+      "expired": "Mã này đã hết hạn. Hãy tạo mã mới để tiếp tục dùng phiên này.",
       "instructions": "Gửi liên kết cho họ, sau đó yêu cầu họ chạy ứng dụng đã tải xuống và nhập mã.",
       "copyCode": "Sao chép mã",
       "copyLink": "Sao chép liên kết tải xuống",
       "copiedCode": "Đã sao chép mã vào khay nhớ tạm",
       "copiedLink": "Đã sao chép liên kết tải xuống vào khay nhớ tạm",
       "copyFailed": "Không thể sao chép vào khay nhớ tạm",
-      "newCode": "New code",
-      "newCodeSubmitting": "Generating code…",
-      "newCodeSuccess": "New code generated. The previous code no longer works.",
-      "newCodeError": "Could not generate a new code"
+      "newCode": "Mã mới",
+      "newCodeSubmitting": "Đang tạo mã…",
+      "newCodeSuccess": "Đã tạo mã mới. Mã trước đó không còn hiệu lực.",
+      "newCodeError": "Không thể tạo mã mới"
     },
     "detail": {
       "heading": "Chi tiết phiên",
-      "noCode": "No code is shown for this session. Generate a new code if the person still needs one.",
+      "noCode": "Không có mã nào hiển thị cho phiên này. Hãy tạo mã mới nếu người dùng vẫn cần.",
       "attribution": "Tham chiếu",
       "close": "Đóng chi tiết phiên"
     },
@@ -918,7 +918,7 @@
     "duration": {
       "minutes_one": "{{count}} phút",
       "minutes_other": "{{count}} phút",
-      "hoursMinutes": "{{hours}} h {{minutes}} min",
+      "hoursMinutes": "{{hours}} giờ {{minutes}} phút",
       "lessThanMinute": "chưa đến một phút",
       "hours_one": "{{count}} giờ",
       "hours_other": "{{count}} giờ"

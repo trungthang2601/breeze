@@ -91,7 +91,7 @@
     "ruleCount_one": "{{count}} quy tắc",
     "ruleCount_other": "{{count}} quy tắc",
     "t": "T{{tier}}",
-    "tier": "Tier",
+    "tier": "Cấp",
     "tool": "Công cụ",
     "window": "Khoảng thời gian"
   },
@@ -113,7 +113,7 @@
   "aiRiskTierOverviewMatrix": {
     "filterTools": "Lọc công cụ...",
     "guardrailTierMatrix": "Ma trận Tier rào cản",
-    "tier": "Tier {{tier}}",
+    "tier": "Cấp {{tier}}",
     "toolCount": "{{count}} công cụ",
     "toolCount_one": "{{count}} công cụ",
     "toolCount_other": "{{count}} công cụ"
@@ -389,8 +389,8 @@
     "unknown": "Không xác định"
   },
   "securityHuntressIncidentList": {
-    "disconnectedIntegration": "Disconnected integration",
-    "disconnectedIntegrationTooltip": "Synced from an integration that is no longer connected",
+    "disconnectedIntegration": "Tích hợp đã ngắt kết nối",
+    "disconnectedIntegrationTooltip": "Được đồng bộ từ một tích hợp không còn kết nối",
     "actions": "Thao tác",
     "all": "tất cả",
     "allSeverities": "Tất cả mức độ",
@@ -526,8 +526,8 @@
     "thisAccessHasBeenRecordedInThe": "Truy cập này đã được ghi lại trong nhật ký kiểm toán."
   },
   "securityS1ThreatList": {
-    "disconnectedIntegration": "Disconnected integration",
-    "disconnectedIntegrationTooltip": "Synced from an integration that is no longer connected",
+    "disconnectedIntegration": "Tích hợp đã ngắt kết nối",
+    "disconnectedIntegrationTooltip": "Được đồng bộ từ một tích hợp không còn kết nối",
     "actions": "Thao tác",
     "active": "Đang hoạt động",
     "all": "tất cả",
@@ -1659,24 +1659,24 @@
       },
       "dnsfilter": {
         "label": "DNSFilter",
-        "helpText": "API key from your DNSFilter account settings. Organization ID is optional: leave it blank to use the key's own organization. Policy ID is the DNSFilter policy Breeze adds blocked and allowed domains to; it is needed for DNS policies.",
+        "helpText": "Khóa API lấy từ cài đặt tài khoản DNSFilter. ID tổ chức là tùy chọn: để trống để dùng tổ chức của chính khóa đó. ID chính sách là chính sách DNSFilter mà Breeze thêm các tên miền bị chặn và được phép vào; cần thiết cho chính sách DNS.",
         "apiKeyPlaceholder": "dnsfilter-api-key",
-        "organizationIdPlaceholder": "leave blank for the key's own organization",
-        "policyIdPlaceholder": "needed for block and allow lists"
+        "organizationIdPlaceholder": "để trống để dùng tổ chức của chính khóa",
+        "policyIdPlaceholder": "cần cho danh sách chặn và cho phép"
       },
       "pihole": {
         "label": "Pi-hole",
         "helpText": "Điểm cuối API Pi-hole + khóa API. Sử dụng tên máy chủ có thể định tuyến qua LAN.",
         "apiKeyPlaceholder": "khóa api pi-hole từ /admin",
         "apiEndpointPlaceholder": "http://pihole.local",
-        "versionHelp": "Pick the major version your Pi-hole runs. v6 signs in with an app password.",
-        "appPasswordPlaceholder": "app password from Settings → Web interface / API"
+        "versionHelp": "Chọn phiên bản chính mà Pi-hole của bạn đang chạy. v6 đăng nhập bằng mật khẩu ứng dụng.",
+        "appPasswordPlaceholder": "mật khẩu ứng dụng từ Settings → Web interface / API"
       },
       "adguardHome": {
         "label": "AdGuard Home",
         "helpText": "Điểm cuối API + tên người dùng xác thực HTTP Basic (apiKey) + mật khẩu (apiSecret).",
         "usernamePlaceholder": "admin",
-        "passwordPlaceholder": "password",
+        "passwordPlaceholder": "mật khẩu",
         "apiEndpointPlaceholder": "https://adguard.client.local"
       }
     },
@@ -1688,14 +1688,14 @@
       "apiSecret": "Bí mật API",
       "apiToken": "Mã thông báo API",
       "organizationId": "ID tổ chức",
-      "organizationIdOptional": "Organization ID (optional)",
-      "policyIdOptional": "Policy ID (optional)",
+      "organizationIdOptional": "ID tổ chức (không bắt buộc)",
+      "policyIdOptional": "ID chính sách (không bắt buộc)",
       "accountId": "ID tài khoản",
       "apiEndpoint": "Điểm cuối API",
       "httpBasicUsername": "Tên người dùng HTTP Basic",
       "httpBasicPassword": "Mật khẩu HTTP Basic",
-      "piholeVersion": "Pi-hole version",
-      "appPassword": "App password"
+      "piholeVersion": "Phiên bản Pi-hole",
+      "appPassword": "Mật khẩu ứng dụng"
     },
     "placeholders": {
       "displayName": "ví dụ: Acme HQ Gateway",
@@ -1712,8 +1712,8 @@
       "networkError": "Lỗi mạng"
     },
     "piholeVersions": {
-      "v5": "Pi-hole v5 (legacy admin API)",
-      "v6": "Pi-hole v6 (session API)"
+      "v5": "Pi-hole v5 (API quản trị cũ)",
+      "v6": "Pi-hole v6 (API phiên)"
     }
   },
   "dnsSecurityAddDnsPolicyModal": {
@@ -1848,17 +1848,17 @@
       "helpOn": "Truy vấn được phép cũng được lưu trữ, thường tạo ra số dòng nhiều hơn khoảng 100 lần. Tắt tính năng này sau đó sẽ không xóa các truy vấn được phép đã lưu trữ; thời hạn lưu giữ sẽ xóa chúng."
     },
     "piholeVersion": {
-      "label": "Pi-hole version",
-      "v5": "Pi-hole v5 (legacy admin API)",
-      "v6": "Pi-hole v6 (session API)",
-      "help": "Changes how Breeze talks to this Pi-hole. For v6, re-create the integration with an app password if the stored key is a v5 token."
+      "label": "Phiên bản Pi-hole",
+      "v5": "Pi-hole v5 (API quản trị cũ)",
+      "v6": "Pi-hole v6 (API phiên)",
+      "help": "Thay đổi cách Breeze giao tiếp với Pi-hole này. Với v6, hãy tạo lại tích hợp bằng mật khẩu ứng dụng nếu khóa đã lưu là token v5."
     },
     "dnsfilter": {
-      "organizationIdLabel": "DNSFilter organization ID",
-      "organizationIdHelp": "A whole number. Leave empty to use the API key's own organization.",
-      "policyIdLabel": "DNSFilter policy ID",
-      "policyIdHelp": "The DNSFilter policy whose block and allow lists Breeze edits. Needed for DNS policies on this integration.",
-      "invalidId": "Enter a whole number, or leave it empty."
+      "organizationIdLabel": "ID tổ chức DNSFilter",
+      "organizationIdHelp": "Một số nguyên. Để trống để dùng tổ chức của chính khóa API.",
+      "policyIdLabel": "ID chính sách DNSFilter",
+      "policyIdHelp": "Chính sách DNSFilter có danh sách chặn và cho phép mà Breeze chỉnh sửa. Cần thiết cho các chính sách DNS trên tích hợp này.",
+      "invalidId": "Nhập một số nguyên hoặc để trống."
     }
   },
   "dnsSecurityDnsSecurityPoliciesTab": {
@@ -2185,8 +2185,8 @@
       "linux": "Linux"
     },
     "profiles": {
-      "cisL1": "CIS Level 1",
-      "cisL2": "CIS Level 2",
+      "cisL1": "CIS Cấp 1",
+      "cisL2": "CIS Cấp 2",
       "custom": "Tùy chỉnh"
     },
     "placeholders": {
@@ -2294,8 +2294,8 @@
       "linux": "Linux"
     },
     "profiles": {
-      "cisL1": "CIS Level 1",
-      "cisL2": "CIS Level 2",
+      "cisL1": "CIS Cấp 1",
+      "cisL2": "CIS Cấp 2",
       "custom": "Tùy chỉnh"
     },
     "status": {
@@ -2463,13 +2463,13 @@
       "awaitingVendorReport": "Đang chờ báo cáo từ nhà cung cấp",
       "awaitingEvaluation": "Đang chờ đánh giá",
       "vendorOrgMismatch": "Nhà cung cấp báo cáo một tổ chức khác",
-      "tenantAmbiguous": "Organization maps to more than one {{vendor}} company",
-      "installerLinkMissing": "Bitdefender GravityZone installer link not available yet — run Sync in Integrations"
+      "tenantAmbiguous": "Tổ chức được ánh xạ tới nhiều hơn một công ty {{vendor}}",
+      "installerLinkMissing": "Chưa có liên kết trình cài đặt Bitdefender GravityZone — hãy chạy Đồng bộ trong Tích hợp"
     },
     "setupLink": {
       "installerMissing": "Tải lên trình cài đặt",
-      "tenantAmbiguous": "Fix the mapping",
-      "installerLinkMissing": "Open integrations",
+      "tenantAmbiguous": "Sửa ánh xạ",
+      "installerLinkMissing": "Mở tích hợp",
       "default": "Mở thiết lập"
     }
   },

@@ -21,29 +21,29 @@
     "progressLabel": "Thời gian còn lại trước khi tự động từ chối",
     "showParameters": "Hiển thị tham số",
     "ticketComment": {
-      "publicTo": "Customer-visible reply to {{recipient}}",
-      "publicNoRecipient": "Customer-visible reply (emails the requester)",
-      "publicNoEmail": "Customer-visible reply (no requester email on file, so no email is sent)",
-      "internal": "Internal note (not visible to the customer)",
-      "editReplaces": "Replaces the text of an existing comment with:",
-      "deleteNotice": "An existing comment on this ticket will be deleted."
+      "publicTo": "Phản hồi khách hàng thấy được gửi tới {{recipient}}",
+      "publicNoRecipient": "Phản hồi khách hàng thấy được (gửi email cho người yêu cầu)",
+      "publicNoEmail": "Phản hồi khách hàng thấy được (không có email người yêu cầu nên không gửi email)",
+      "internal": "Ghi chú nội bộ (khách hàng không thấy)",
+      "editReplaces": "Thay nội dung của bình luận hiện có bằng:",
+      "deleteNotice": "Một bình luận hiện có trên phiếu hỗ trợ này sẽ bị xóa."
     },
     "memory": {
-      "heading": "Wisp will remember",
-      "subjectKey": "Key: {{key}} (replaces any earlier memory with this key)",
-      "moreInParameters": "More fields are only under Show parameters.",
+      "heading": "Wisp sẽ ghi nhớ",
+      "subjectKey": "Khóa: {{key}} (thay thế mọi ghi nhớ trước đó có khóa này)",
+      "moreInParameters": "Các trường khác chỉ có trong Hiện tham số.",
       "scope": {
-        "user": "Only you",
-        "org": "This customer",
-        "partner": "Your whole MSP"
+        "user": "Chỉ bạn",
+        "org": "Khách hàng này",
+        "partner": "Toàn bộ MSP của bạn"
       },
       "types": {
-        "preference": "Preference",
-        "standing_instruction": "Standing instruction",
-        "fact": "Fact",
-        "decision": "Decision",
-        "concern_outcome": "Concern outcome",
-        "work_summary": "Work summary"
+        "preference": "Tùy chọn",
+        "standing_instruction": "Chỉ dẫn thường trực",
+        "fact": "Sự kiện",
+        "decision": "Quyết định",
+        "concern_outcome": "Kết quả vấn đề",
+        "work_summary": "Tóm tắt công việc"
       }
     },
     "approve": "Phê duyệt",
@@ -61,9 +61,9 @@
     "expired": "Yêu cầu đã hết hạn trước khi được quyết định.",
     "notSoleApprover": "Cần có người phê duyệt khác — bạn không thể tự phê duyệt yêu cầu của chính mình.",
     "siteCeiling": "Phê duyệt này cấp quyền trên toàn tổ chức. Quyền của bạn chỉ giới hạn ở các chi nhánh cụ thể, do đó cần người phê duyệt khác quyết định.",
-    "mfaRequired": "Approving this action needs a second factor. Sign out and sign in again with your second factor, or approve it on the Approvals page with a code from your authenticator app.",
-    "codeRejected": "That code was not accepted. Each code works once, so wait for the next code from your authenticator app and try again.",
-    "approverScopeRequired": "This approval affects every organization under the partner, so it needs a partner-level approver with access to all organizations.",
+    "mfaRequired": "Phê duyệt thao tác này cần yếu tố xác thực thứ hai. Hãy đăng xuất và đăng nhập lại bằng yếu tố thứ hai, hoặc phê duyệt trên trang Phê duyệt bằng mã từ ứng dụng xác thực.",
+    "codeRejected": "Mã đó không được chấp nhận. Mỗi mã chỉ dùng được một lần, hãy đợi mã tiếp theo từ ứng dụng xác thực rồi thử lại.",
+    "approverScopeRequired": "Phê duyệt này ảnh hưởng đến mọi tổ chức thuộc đối tác, nên cần người phê duyệt cấp đối tác có quyền truy cập tất cả tổ chức.",
     "noApproverDevice": "Tự phê duyệt yêu cầu đòi hỏi Touch ID / Windows Hello.",
     "freshFactorRequired": "Kiểm tra này cần xác nhận passkey mới (Touch ID, Windows Hello hoặc khóa phần cứng) dành riêng cho lần phê duyệt này. Thử lại.",
     "registerDevice": "Đăng ký thiết bị này",
@@ -89,7 +89,7 @@
   "aiChatMessages": {
     "title": "Breeze AI",
     "description": "Hỏi về thiết bị, cảnh báo, số liệu hoặc khắc phục sự cố.",
-    "stopped": "Stopped",
+    "stopped": "Đã dừng",
     "unknownTool": "Công cụ không rõ",
     "toolResult": "Kết quả công cụ",
     "unattendedRelease": "Được xem xét bởi bộ đánh giá tập lệnh AI và phát hành mà không cần thẻ phê duyệt.",
@@ -342,10 +342,10 @@
     "noLimit": "Không giới hạn",
     "messagesPerMinute": "Tin nhắn/phút cho mỗi người dùng",
     "messagesPerHour": "Tin nhắn/giờ cho mỗi tổ chức",
-    "retentionDays": "Client AI transcript retention (days)",
+    "retentionDays": "Thời gian lưu bản ghi AI khách hàng (ngày)",
     "keepForever": "Giữ vĩnh viễn",
-    "retentionScope": "Applies to client AI (AI for Office) conversations. Blank keeps them forever. Technician AI conversations have their own window.",
-    "retentionTechnicianLink": "Technician AI retention settings",
+    "retentionScope": "Áp dụng cho hội thoại AI khách hàng (AI cho Office). Để trống sẽ lưu vĩnh viễn. Hội thoại AI kỹ thuật viên có thời hạn riêng.",
+    "retentionTechnicianLink": "Cài đặt lưu trữ AI kỹ thuật viên",
     "brandingDescription": "Hiển thị ở chân trang tiện ích bổ sung: \"Được quản lý bởi nhà cung cấp IT của bạn\" — móc nối thương hiệu riêng (đặc tả §11).",
     "displayName": "Tên hiển thị",
     "mspNamePlaceholder": "Tên MSP của bạn",
@@ -611,28 +611,28 @@
       "cancelled": "đã hủy",
       "expired": "đã hết hạn",
       "skipped": "đã bỏ qua",
-      "awaiting_approval": "awaiting approval"
+      "awaiting_approval": "đang chờ phê duyệt"
     },
     "approvals": {
-      "pending_one": "{{count}} step is waiting for your approval",
-      "pending_other": "{{count}} steps are waiting for your approval",
-      "waiting": "Steps are waiting for your approval",
-      "review": "Review in Approvals"
+      "pending_one": "{{count}} bước đang chờ bạn phê duyệt",
+      "pending_other": "{{count}} bước đang chờ bạn phê duyệt",
+      "waiting": "Có bước đang chờ bạn phê duyệt",
+      "review": "Xem trong Phê duyệt"
     },
     "stepApprovals": {
-      "title": "Waiting for your approval",
-      "wispFor": "Wisp for {{name}}",
-      "approve": "Approve",
-      "deny": "Deny",
-      "waitingForApprover": "Waiting for an approver"
+      "title": "Đang chờ bạn phê duyệt",
+      "wispFor": "Wisp cho {{name}}",
+      "approve": "Phê duyệt",
+      "deny": "Từ chối",
+      "waitingForApprover": "Đang chờ người phê duyệt"
     },
-    "continue": "Continue",
-    "continueMessage": "Continue troubleshooting run {{runId}}.",
-    "chainStep": "Step {{step}} of this investigation",
-    "goal": "Goal: {{goal}}",
-    "findings": "Findings: {{count}}",
-    "findingsHigh": "({{count}} high)",
-    "files": "Files:"
+    "continue": "Tiếp tục",
+    "continueMessage": "Tiếp tục lượt khắc phục sự cố {{runId}}.",
+    "chainStep": "Bước {{step}} của cuộc điều tra này",
+    "goal": "Mục tiêu: {{goal}}",
+    "findings": "Phát hiện: {{count}}",
+    "findingsHigh": "({{count}} mức cao)",
+    "files": "Tệp:"
   },
   "aiModelPicker": {
     "chooseModel": "Chọn một mô hình",
@@ -656,10 +656,10 @@
   },
   "aiThinking": {
     "label": "Đang suy nghĩ… {{seconds}}s",
-    "waitingApproval": "Waiting for your approval",
-    "waitingApprovalPhone": "Waiting for your approval (sent to your phone)",
-    "waitingOthers": "Waiting for another approver",
-    "openApprovals": "Open approvals"
+    "waitingApproval": "Đang chờ bạn phê duyệt",
+    "waitingApprovalPhone": "Đang chờ bạn phê duyệt (đã gửi đến điện thoại)",
+    "waitingOthers": "Đang chờ người phê duyệt khác",
+    "openApprovals": "Mở mục phê duyệt"
   },
   "aiTurnModel": {
     "answeredBy": "Được trả lời bởi {{model}}",
@@ -685,8 +685,8 @@
     "link": "Mua tín dụng"
   },
   "sessionClosed": {
-    "message": "This conversation was closed somewhere else, so your message was not sent. It's still in the box below. Start a new session to continue.",
-    "startNew": "Start a new session"
+    "message": "Hội thoại này đã bị đóng ở nơi khác nên tin nhắn của bạn chưa được gửi. Tin nhắn vẫn còn trong ô bên dưới. Hãy bắt đầu phiên mới để tiếp tục.",
+    "startNew": "Bắt đầu phiên mới"
   },
   "wisp": {
     "title": "Wisp",
@@ -704,7 +704,7 @@
       "explain": "Wisp hoạt động trong giới hạn quyền hạn của bạn. Xác nhận đó là bạn để tiếp tục.",
       "code": "Mã xác thực",
       "passkey": "Bạn sẽ xác nhận bằng khóa thông hành (passkey).",
-      "noFactor": "Wisp needs a passkey or an authenticator app. Set one up in <profileLink>your profile</profileLink> first.",
+      "noFactor": "Wisp cần passkey hoặc ứng dụng xác thực. Hãy thiết lập trong <profileLink>hồ sơ của bạn</profileLink> trước.",
       "noOrg": "Hãy chọn một tổ chức ở tiêu đề trước.",
       "confirm": "Xác nhận",
       "cancel": "Hủy",
@@ -717,7 +717,7 @@
       "open": "Mở",
       "opening": "Đang mở…",
       "grantEnded": "Wisp không còn bật cho phạm vi này. Xác nhận đó là bạn để bật lại.",
-      "unattendedReadsTitle": "Turn on unattended reads"
+      "unattendedReadsTitle": "Bật đọc không cần giám sát"
     },
     "header": {
       "scopeAll": "Tất cả tổ chức",
@@ -737,31 +737,31 @@
       "startNewConversation": "Bắt đầu cuộc trò chuyện mới",
       "dismissNote": "Bỏ qua",
       "menu": {
-        "label": "More actions",
-        "openHome": "Open Wisp home",
-        "settings": "Budget & check-ins…",
-        "refresh": "Refresh grant…",
-        "revoke": "Turn off Wisp…"
+        "label": "Thao tác khác",
+        "openHome": "Mở trang chủ Wisp",
+        "settings": "Ngân sách & lần kiểm tra lại…",
+        "refresh": "Làm mới quyền cấp…",
+        "revoke": "Tắt Wisp…"
       }
     },
     "settings": {
       "title": "Hạn mức và kiểm tra",
       "budget": "Hạn mức hàng ngày",
-      "budgetHelp": "Includes chat. When it is spent, background checks pause until 00:00 UTC and chat keeps working with a warning. The org AI budget still applies to chat.",
+      "budgetHelp": "Bao gồm cả chat. Khi hết ngân sách, kiểm tra nền tạm dừng đến 00:00 UTC và chat vẫn hoạt động kèm cảnh báo. Ngân sách AI của tổ chức vẫn áp dụng cho chat.",
       "tick": "Kiểm tra sau mỗi (phút)",
       "save": "Lưu",
       "unattendedReads": {
-        "title": "Unattended reads",
-        "description": "When on, Wisp and its background runs do these without asking:",
-        "registryKey": "Read a registry key",
-        "registryValue": "Read a registry value",
-        "securityLog": "Search the Security event log",
-        "deviceNote": "Save a note about a device",
-        "applies": "Applies to new conversations and new background runs."
+        "title": "Đọc không cần giám sát",
+        "description": "Khi bật, Wisp và các lượt chạy nền của nó thực hiện những việc sau mà không cần hỏi:",
+        "registryKey": "Đọc khóa registry",
+        "registryValue": "Đọc giá trị registry",
+        "securityLog": "Tìm kiếm nhật ký sự kiện Security",
+        "deviceNote": "Lưu ghi chú về thiết bị",
+        "applies": "Áp dụng cho hội thoại mới và lượt chạy nền mới."
       },
       "summaryRefine": {
-        "title": "Model-written session notes",
-        "description": "When a conversation ends, the model writes what was concluded and what is still open. Each note is one model call and counts against Wisp's daily budget. When off, Wisp keeps a plain digest instead."
+        "title": "Ghi chú phiên do mô hình viết",
+        "description": "Khi hội thoại kết thúc, mô hình ghi lại những gì đã kết luận và những gì còn bỏ ngỏ. Mỗi ghi chú là một lần gọi mô hình và được tính vào ngân sách hằng ngày của Wisp. Khi tắt, Wisp chỉ lưu bản tóm lược đơn giản."
       }
     },
     "focus": {
@@ -804,29 +804,29 @@
       "resumed": "Đã tiếp tục Wisp",
       "pauseFailed": "Không thể tạm dừng Wisp",
       "resumeFailed": "Không thể tiếp tục Wisp",
-      "unattendedReadsOn": "Unattended reads turned on",
-      "unattendedReadsOnFailed": "Couldn't turn on unattended reads",
-      "unattendedReadsOff": "Unattended reads turned off",
-      "unattendedReadsOffFailed": "Couldn't turn off unattended reads",
-      "summaryRefineOn": "Session notes turned on",
-      "summaryRefineOff": "Session notes turned off",
-      "summaryRefineFailed": "Couldn't change session notes"
+      "unattendedReadsOn": "Đã bật đọc không cần giám sát",
+      "unattendedReadsOnFailed": "Không thể bật đọc không cần giám sát",
+      "unattendedReadsOff": "Đã tắt đọc không cần giám sát",
+      "unattendedReadsOffFailed": "Không thể tắt đọc không cần giám sát",
+      "summaryRefineOn": "Đã bật ghi chú phiên",
+      "summaryRefineOff": "Đã tắt ghi chú phiên",
+      "summaryRefineFailed": "Không thể thay đổi ghi chú phiên"
     },
     "spend": {
       "meter": "{{spent}} / {{budget}} hôm nay",
-      "breakdown": "Background {{background}} · Chat {{chat}} · {{spent}} of {{budget}} today",
+      "breakdown": "Nền {{background}} · Chat {{chat}} · {{spent}} / {{budget}} hôm nay",
       "resets": "đặt lại sau {{hours}} giờ",
       "raise": "Tăng hạn mức hôm nay",
       "atCeiling": "Hạn mức hôm nay đã đạt giới hạn của gói.",
       "seePlans": "Xem các gói",
       "label": "Chi tiêu Wisp hôm nay",
-      "allAiMonth": "All AI this month: {{amount}}",
-      "allAiMessages": "{{formatted}} msgs",
-      "allAiMessages_one": "{{formatted}} msg",
-      "allAiMessages_other": "{{formatted}} msgs"
+      "allAiMonth": "Toàn bộ AI tháng này: {{amount}}",
+      "allAiMessages": "{{formatted}} tin nhắn",
+      "allAiMessages_one": "{{formatted}} tin nhắn",
+      "allAiMessages_other": "{{formatted}} tin nhắn"
     },
     "notice": {
-      "creditsExhausted": "You're out of AI credits."
+      "creditsExhausted": "Bạn đã hết tín dụng AI."
     },
     "pause": "Tạm dừng Wisp",
     "resume": "Tiếp tục",
@@ -834,7 +834,7 @@
       "byYou": "Bạn đã tạm dừng Wisp. Wisp sẽ không kiểm tra hay nhắc nhở bạn cho đến khi bạn tiếp tục.",
       "partnerDisabled": "Wisp đã bị tắt đối với đối tác của bạn. Quản trị viên có thể bật lại.",
       "system": {
-        "budgetExhausted": "Over today's Wisp budget: background checks are paused until {{time}} UTC. Chat keeps working.",
+        "budgetExhausted": "Vượt ngân sách Wisp hôm nay: kiểm tra nền tạm dừng đến {{time}} UTC. Chat vẫn hoạt động.",
         "budgetExhaustedNoTime": "Đã tạm dừng bởi Breeze: đã dùng hết hạn mức hôm nay.",
         "grantorAccessLost": "Đã tạm dừng bởi Breeze: quyền truy cập của bạn không còn bao gồm quyền này. Wisp sẽ tự động tiếp tục khi quyền truy cập của bạn được khôi phục.",
         "grantorSuspended": "Đã tạm dừng bởi Breeze: tài khoản của bạn bị đình chỉ. Wisp sẽ tự động tiếp tục khi việc đình chỉ được gỡ bỏ.",
@@ -944,8 +944,8 @@
     },
     "sidebar": {
       "meetWisp": "Giới thiệu về Wisp",
-      "handedOff": "This conversation is open on the page.",
-      "handedOffAction": "Continue on the page"
+      "handedOff": "Hội thoại này đang mở trên trang.",
+      "handedOffAction": "Tiếp tục trên trang"
     },
     "partnerSwitch": {
       "description": "Cho phép kỹ thuật viên ủy quyền công việc cho Wisp. Tắt tính năng này sẽ tạm dừng mọi ủy quyền đang chạy ở lần kiểm tra tiếp theo và chặn các ủy quyền mới; không có gì bị xóa và bật lại sẽ tiếp tục những gì đã tạm dừng.",
@@ -959,43 +959,43 @@
     "post": {
       "brief": "Tóm tắt buổi sáng",
       "nudge": "Nhắc nhở",
-      "nudgeResolved": "Resolved",
+      "nudgeResolved": "Đã giải quyết",
       "digest": "Bản tin tổng hợp",
-      "checkIn": "Check-in",
+      "checkIn": "Kiểm tra lại",
       "summary": "Tóm tắt",
       "open": "Mở",
       "unread": "Chưa đọc",
-      "specialistResult": "Specialist report",
-      "firstLook": "First look",
-      "couldntLook": "Couldn't look yet"
+      "specialistResult": "Báo cáo chuyên gia",
+      "firstLook": "Xem qua lần đầu",
+      "couldntLook": "Chưa thể xem"
     },
     "checkIn": {
-      "runNow": "Run now",
-      "runNowMessage": "Go ahead with the check-in",
-      "scheduledAt": "Wisp will check back at {{time}}",
+      "runNow": "Chạy ngay",
+      "runNowMessage": "Tiến hành kiểm tra lại",
+      "scheduledAt": "Wisp sẽ kiểm tra lại lúc {{time}}",
       "waitingFor": {
-        "deviceOnline": "Waiting for the device to come online · gives up {{time}}",
-        "scriptFinished": "Waiting for the script to finish · gives up {{time}}",
-        "commandFinished": "Waiting for the command to finish · gives up {{time}}",
-        "runSettled": "Waiting for the run to finish · gives up {{time}}"
+        "deviceOnline": "Đang chờ thiết bị trực tuyến · bỏ cuộc lúc {{time}}",
+        "scriptFinished": "Đang chờ script hoàn tất · bỏ cuộc lúc {{time}}",
+        "commandFinished": "Đang chờ lệnh hoàn tất · bỏ cuộc lúc {{time}}",
+        "runSettled": "Đang chờ lượt chạy hoàn tất · bỏ cuộc lúc {{time}}"
       },
-      "cancel": "Cancel check-in",
-      "cancelled": "Check-in cancelled",
-      "cancelFailed": "Could not cancel the check-in."
+      "cancel": "Hủy kiểm tra lại",
+      "cancelled": "Đã hủy kiểm tra lại",
+      "cancelFailed": "Không thể hủy kiểm tra lại."
     },
     "welcome": {
       "title": "Tôi đang xem xét {{scope}}.",
       "body": "Bản tóm tắt đầu tiên của bạn sẽ đến vào mỗi buổi sáng sau khi tôi xem qua. Hãy hỏi tôi bất cứ điều gì trong lúc chờ đợi.",
-      "firstLookTitle": "I've had a first look at {{scope}}.",
-      "firstLookBody": "What I found is in the post above. Ask me anything about it.",
-      "couldntLookTitle": "I couldn't look at {{scope}} yet.",
-      "couldntLookBody": "The post above says why and when I'll try again. Ask me anything in the meantime.",
-      "couldntLookChat": "The Wisp home says why and when I'll try again.",
-      "progress_one": "{{lookedAt}} of {{count}} organization looked at",
-      "progress_other": "{{lookedAt}} of {{count}} organizations looked at",
-      "progressQueued": "{{count}} queued",
-      "progressFailed": "{{count}} failed",
-      "briefAt": "Your morning brief goes out at {{time}} ({{timezone}}).",
+      "firstLookTitle": "Tôi đã xem qua {{scope}} lần đầu.",
+      "firstLookBody": "Kết quả nằm trong bài đăng phía trên. Hãy hỏi tôi bất cứ điều gì về nó.",
+      "couldntLookTitle": "Tôi chưa thể xem {{scope}}.",
+      "couldntLookBody": "Bài đăng phía trên cho biết lý do và khi nào tôi sẽ thử lại. Trong lúc chờ, hãy hỏi tôi bất cứ điều gì.",
+      "couldntLookChat": "Trang chủ Wisp cho biết lý do và khi nào tôi sẽ thử lại.",
+      "progress_one": "Đã xem {{lookedAt}} / {{count}} tổ chức",
+      "progress_other": "Đã xem {{lookedAt}} / {{count}} tổ chức",
+      "progressQueued": "{{count}} đang xếp hàng",
+      "progressFailed": "{{count}} thất bại",
+      "briefAt": "Bản tin buổi sáng sẽ được gửi lúc {{time}} ({{timezone}}).",
       "suggestions": {
         "needsMe": {
           "label": "Hôm nay có việc gì cần tôi?",
@@ -1022,12 +1022,12 @@
       "details": "Chi tiết",
       "ended": "Ủy quyền này đã kết thúc, do đó các vấn đề, tác vụ và hoạt động của nó không còn được hiển thị nữa.",
       "workerStatus": {
-        "queued": "Queued",
-        "running": "Running",
-        "awaiting_approval": "Awaiting approval",
-        "no_approvals_pending": "Nothing waiting on approval",
-        "completed": "Completed",
-        "failed": "Failed"
+        "queued": "Đang xếp hàng",
+        "running": "Đang chạy",
+        "awaiting_approval": "Đang chờ phê duyệt",
+        "no_approvals_pending": "Không có gì chờ phê duyệt",
+        "completed": "Hoàn tất",
+        "failed": "Thất bại"
       }
     },
     "composer": {
@@ -1042,30 +1042,30 @@
       "switchFocus": "Wisp đang tập trung vào {{from}}. Chuyển sang {{to}}?"
     },
     "plainChat": {
-      "new": "New plain chat",
-      "newDescription": "Breeze AI with every tool you have access to. Not Wisp.",
-      "wispDescription": "Wisp, under your grant",
-      "label": "Breeze AI · not Wisp"
+      "new": "Chat thường mới",
+      "newDescription": "Breeze AI với mọi công cụ bạn có quyền truy cập. Không phải Wisp.",
+      "wispDescription": "Wisp, theo quyền cấp của bạn",
+      "label": "Breeze AI · không phải Wisp"
     },
     "instruction": {
-      "remembered": "Remembered: {{text}}",
-      "conflictBanner": "Conflicts with a remembered instruction: “{{text}}”",
-      "enforcedForm": "Wisp will not propose: {{verb}} · {{targets}} · {{until}}",
-      "noEnd": "no end date",
-      "keep": "Keep",
-      "keepForOrg": "Keep for everyone at {{org}}",
-      "forget": "Forget",
-      "unmatched": "Saved as a note: I couldn't match every device name.",
-      "kept": "Kept",
-      "keptForOrg": "Kept for everyone at {{org}}",
-      "crossOrg": "These devices are in more than one organization, so this can only be kept for you.",
-      "actionFailed": "That didn't work. Try again.",
+      "remembered": "Đã ghi nhớ: {{text}}",
+      "conflictBanner": "Xung đột với chỉ dẫn đã ghi nhớ: “{{text}}”",
+      "enforcedForm": "Wisp sẽ không đề xuất: {{verb}} · {{targets}} · {{until}}",
+      "noEnd": "không có ngày kết thúc",
+      "keep": "Giữ",
+      "keepForOrg": "Giữ cho mọi người tại {{org}}",
+      "forget": "Quên",
+      "unmatched": "Đã lưu dưới dạng ghi chú: tôi không khớp được mọi tên thiết bị.",
+      "kept": "Đã giữ",
+      "keptForOrg": "Đã giữ cho mọi người tại {{org}}",
+      "crossOrg": "Các thiết bị này thuộc nhiều tổ chức, nên chỉ có thể giữ cho riêng bạn.",
+      "actionFailed": "Không thành công. Hãy thử lại.",
       "verb": {
-        "reboot": "reboot",
-        "shutdown": "shut down",
-        "run_script": "run a script",
-        "patch_install": "install patches",
-        "any_change": "make any change"
+        "reboot": "khởi động lại",
+        "shutdown": "tắt máy",
+        "run_script": "chạy script",
+        "patch_install": "cài bản vá",
+        "any_change": "thực hiện bất kỳ thay đổi nào"
       }
     }
   },
@@ -1121,37 +1121,37 @@
     "feedbackSaved": "Cảm ơn. Wisp sẽ ghi nhớ điều đó."
   },
   "transcriptRetention": {
-    "removedOn": "Transcript removed by retention on {{date}}",
-    "removedLabel": "Removed by retention",
-    "removedHelp": "The messages, title and tool details were removed under the transcript retention window. Cost, model and turn count are kept.",
+    "removedOn": "Bản ghi đã bị xóa theo chính sách lưu trữ vào {{date}}",
+    "removedLabel": "Đã xóa theo chính sách lưu trữ",
+    "removedHelp": "Tin nhắn, tiêu đề và chi tiết công cụ đã bị xóa theo thời hạn lưu trữ bản ghi. Chi phí, mô hình và số lượt được giữ lại.",
     "preview": {
-      "counting": "Counting conversations older than this window…",
-      "unavailable": "Could not count the conversations older than this window.",
-      "noneEnforced": "No conversations are due for removal under this window.",
-      "nonePending": "No conversations are due for removal under this window. Retention enforcement is off, so nothing is removed yet.",
-      "orgPending_one": "{{display}} conversation is due for removal under this window. Nothing is removed yet: retention enforcement is off, and its messages will be removed once enforcement is turned on.",
-      "orgPending_other": "{{display}} conversations are due for removal under this window. Nothing is removed yet: retention enforcement is off, and their messages will be removed once enforcement is turned on.",
-      "orgEnforced_one": "{{display}} conversation is due for removal under this window; its messages will be removed in the next nightly run.",
-      "orgEnforced_other": "{{display}} conversations are due for removal under this window; their messages will be removed in the next nightly run.",
-      "partnerPending_one": "{{display}} conversation across your organizations is due for removal under this window. Nothing is removed yet: retention enforcement is off, and its messages will be removed once enforcement is turned on.",
-      "partnerPending_other": "{{display}} conversations across your organizations are due for removal under this window. Nothing is removed yet: retention enforcement is off, and their messages will be removed once enforcement is turned on.",
-      "partnerEnforced_one": "{{display}} conversation across your organizations is due for removal under this window; its messages will be removed in the next nightly run.",
-      "partnerEnforced_other": "{{display}} conversations across your organizations are due for removal under this window; their messages will be removed in the next nightly run."
+      "counting": "Đang đếm các hội thoại cũ hơn thời hạn này…",
+      "unavailable": "Không thể đếm các hội thoại cũ hơn thời hạn này.",
+      "noneEnforced": "Không có hội thoại nào đến hạn xóa theo thời hạn này.",
+      "nonePending": "Không có hội thoại nào đến hạn xóa theo thời hạn này. Việc thực thi lưu trữ đang tắt nên chưa có gì bị xóa.",
+      "orgPending_one": "{{display}} hội thoại đến hạn xóa theo thời hạn này. Chưa có gì bị xóa: việc thực thi lưu trữ đang tắt, và tin nhắn sẽ bị xóa khi bật thực thi.",
+      "orgPending_other": "{{display}} hội thoại đến hạn xóa theo thời hạn này. Chưa có gì bị xóa: việc thực thi lưu trữ đang tắt, và tin nhắn sẽ bị xóa khi bật thực thi.",
+      "orgEnforced_one": "{{display}} hội thoại đến hạn xóa theo thời hạn này; tin nhắn sẽ bị xóa trong lượt chạy hằng đêm tiếp theo.",
+      "orgEnforced_other": "{{display}} hội thoại đến hạn xóa theo thời hạn này; tin nhắn sẽ bị xóa trong lượt chạy hằng đêm tiếp theo.",
+      "partnerPending_one": "{{display}} hội thoại trên các tổ chức của bạn đến hạn xóa theo thời hạn này. Chưa có gì bị xóa: việc thực thi lưu trữ đang tắt, và tin nhắn sẽ bị xóa khi bật thực thi.",
+      "partnerPending_other": "{{display}} hội thoại trên các tổ chức của bạn đến hạn xóa theo thời hạn này. Chưa có gì bị xóa: việc thực thi lưu trữ đang tắt, và tin nhắn sẽ bị xóa khi bật thực thi.",
+      "partnerEnforced_one": "{{display}} hội thoại trên các tổ chức của bạn đến hạn xóa theo thời hạn này; tin nhắn sẽ bị xóa trong lượt chạy hằng đêm tiếp theo.",
+      "partnerEnforced_other": "{{display}} hội thoại trên các tổ chức của bạn đến hạn xóa theo thời hạn này; tin nhắn sẽ bị xóa trong lượt chạy hằng đêm tiếp theo."
     }
   },
   "aiErrorBanner": {
-    "timedOut": "This response timed out",
-    "disconnected": "The connection was interrupted before the response finished.",
-    "tryAgain": "Try again",
-    "conversationGone": "This conversation is no longer available. Start a new chat to continue."
+    "timedOut": "Phản hồi này đã quá thời gian chờ",
+    "disconnected": "Kết nối bị gián đoạn trước khi phản hồi hoàn tất.",
+    "tryAgain": "Thử lại",
+    "conversationGone": "Hội thoại này không còn khả dụng. Hãy bắt đầu chat mới để tiếp tục."
   },
   "aiNotifications": {
-    "responseReady": "Response ready",
-    "needsApproval": "Needs your approval",
-    "needsInput": "Needs your input",
-    "failed": "Response failed",
-    "enable": "Notify me when a response is ready",
-    "disable": "Turn off Breeze AI notifications",
-    "blocked": "Notifications are blocked for this site. Allow them in your browser settings."
+    "responseReady": "Phản hồi đã sẵn sàng",
+    "needsApproval": "Cần bạn phê duyệt",
+    "needsInput": "Cần bạn nhập thông tin",
+    "failed": "Phản hồi thất bại",
+    "enable": "Thông báo cho tôi khi phản hồi sẵn sàng",
+    "disable": "Tắt thông báo Breeze AI",
+    "blocked": "Thông báo bị chặn cho trang này. Hãy cho phép trong cài đặt trình duyệt."
   }
 }

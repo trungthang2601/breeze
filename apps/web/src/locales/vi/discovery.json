@@ -73,7 +73,7 @@
     "columns": {
       "approval": "Phê duyệt",
       "host": "Máy chủ",
-      "lastSeen": "Last seen"
+      "lastSeen": "Lần cuối hoạt động"
     },
     "description": "Xem lại các tài sản được phát hiện trong môi trường của bạn.",
     "empty": "Chưa có tài sản nào được khám phá.",
@@ -309,7 +309,7 @@
     },
     "methods": {
       "ping": "ICMP Ping",
-      "arp": "ARP Sweep",
+      "arp": "Quét ARP",
       "snmp": "Thăm dò SNMP",
       "portScan": "Quét cổng TCP"
     },
@@ -383,8 +383,8 @@
     },
     "alertsSummary": "Cảnh báo: {{alerts}}",
     "columns": {
-      "knownDevices": "Known devices",
-      "lastScan": "Last scan",
+      "knownDevices": "Thiết bị đã biết",
+      "lastScan": "Lần quét cuối",
       "schedule": "Lịch chạy",
       "subnet": "Dải mạng con"
     },
@@ -655,7 +655,7 @@
     "printer": "Máy in",
     "router": "Router",
     "switch": "Switch",
-    "firewall": "Firewall",
+    "firewall": "Tường lửa",
     "accessPoint": "Access Point",
     "phone": "Điện thoại",
     "iot": "IoT",
