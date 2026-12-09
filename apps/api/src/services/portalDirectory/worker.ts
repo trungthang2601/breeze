@@ -17,7 +17,7 @@
  * embeds its parameters.
  */
 import { Worker, type Job } from 'bullmq';
-import { and, eq, lt, sql } from 'drizzle-orm';
+import { and, eq, sql } from 'drizzle-orm';
 import { db, withSystemDbAccessContext } from '../../db';
 import { portalDirectoryRuns } from '../../db/schema';
 import { attachWorkerObservability } from '../../jobs/workerObservability';
@@ -94,8 +94,11 @@ async function staleApplyingRuns(now: Date): Promise<Array<{ id: string; orgId: 
     .from(portalDirectoryRuns)
     .where(and(
       eq(portalDirectoryRuns.disposition, 'applying'),
-      // An MSP Apply moves a held run to `applying` at decided_at.
-      lt(sql`coalesce(${portalDirectoryRuns.decidedAt}, ${portalDirectoryRuns.createdAt})`, before),
+      // An MSP Apply moves a held run to `applying` at decided_at. The bound is
+      // an ISO string cast in SQL: inside a raw `sql` fragment there is no
+      // column to encode a Date, and postgres.js rejects the bare Date
+      // (ERR_INVALID_ARG_TYPE), which failed this leg every hour.
+      sql`coalesce(${portalDirectoryRuns.decidedAt}, ${portalDirectoryRuns.createdAt}) < ${before.toISOString()}::timestamptz`,
     ))
     .orderBy(portalDirectoryRuns.createdAt)
     .limit(RECOVER_BATCH), 'portalDirectory.recoverApplying');

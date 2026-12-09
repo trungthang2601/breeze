@@ -59,7 +59,8 @@ jobs:
     name: Plan Postgres versions
     runs-on: ubuntu-latest
     # Forks with Actions enabled must not run the schedule.
-    if: github.event_name == 'pull_request' || github.repository == 'LanternOps/breeze'
+    # Fork: a manual dispatch runs too, so a fork PR can be integration-tested on demand.
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.repository == 'LanternOps/breeze'
     timeout-minutes: 5
     outputs:
       versions: ${{ steps.plan.outputs.versions }}
