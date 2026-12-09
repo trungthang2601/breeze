@@ -1374,61 +1374,80 @@
     },
     "featureNames": {
       "patch": {
-        "label": "Correções"
+        "label": "Correções",
+        "description": "Configurações de gerenciamento de patches"
       },
       "monitors": {
-        "label": "Monitores"
+        "label": "Monitores",
+        "description": "Monitores vinculados a esta política: condição, resposta, entrega e escalonamento em um único objeto"
       },
       "backup": {
-        "label": "Backup"
+        "label": "Backup",
+        "description": "Agendamento e retenção de backups"
       },
       "security": {
-        "label": "Segurança"
+        "label": "Segurança",
+        "description": "Configurações da política de segurança"
       },
       "maintenance": {
-        "label": "Manutenção"
+        "label": "Manutenção",
+        "description": "Configurações de janelas de manutenção"
       },
       "compliance": {
-        "label": "Conformidade"
+        "label": "Conformidade",
+        "description": "Regras de conformidade e aplicação"
       },
       "automation": {
-        "label": "Automações"
+        "label": "Automações",
+        "description": "Tarefas e respostas automatizadas"
       },
       "event_log": {
-        "label": "Logs de eventos"
+        "label": "Logs de eventos",
+        "description": "Ajuste e retenção da coleta de logs de eventos"
       },
       "software_policy": {
-        "label": "Política de software"
+        "label": "Política de software",
+        "description": "Regras de software de lista de permissões/bloqueios"
       },
       "sensitive_data": {
-        "label": "Descoberta de dados"
+        "label": "Descoberta de dados",
+        "description": "Configuração da verificação de dados confidenciais"
       },
       "peripheral_control": {
-        "label": "Controle de periféricos"
+        "label": "Controle de periféricos",
+        "description": "Políticas de dispositivos USB, Bluetooth e Thunderbolt"
       },
       "warranty": {
-        "label": "Garantia"
+        "label": "Garantia",
+        "description": "Limites de alerta de expiração da garantia"
       },
       "helper": {
-        "label": "Breeze Assist"
+        "label": "Breeze Assist",
+        "description": "Aplicativo de bandeja Breeze Assist para o usuário final"
       },
       "remote_access": {
-        "label": "Acesso remoto"
+        "label": "Acesso remoto",
+        "description": "Área de trabalho remota, túneis proxy e limites de sessão"
       },
       "pam": {
-        "label": "Acesso privilegiado"
+        "label": "Acesso privilegiado",
+        "description": "Captura de solicitações de elevação do UAC do Windows (PAM)"
       },
       "vulnerability": {
-        "label": "Verificação de vulnerabilidades"
+        "label": "Verificação de vulnerabilidades",
+        "description": "Ativar a correlação de CVE por dispositivo (detecção de vulnerabilidades)"
       },
       "onedrive_helper": {
-        "label": "OneDrive Helper"
+        "label": "OneDrive Helper",
+        "description": "Entra no OneDrive silenciosamente, aplica Files On-Demand e Known Folder Move e monta automaticamente bibliotecas do SharePoint por usuário."
       },
       "device_lifecycle": {
-        "label": "Ciclo de vida do dispositivo"
+        "label": "Ciclo de vida do dispositivo",
+        "description": "Excluir permanentemente dispositivos removidos após um período de retenção"
       },
       "hardware_monitoring": {
-        "label": "Monitoramento de hardware"
+        "label": "Monitoramento de hardware",
+        "description": "Intervalos de coleta da integridade de RAID e discos"
       }
     },
     "levelNames": {
