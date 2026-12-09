@@ -1374,61 +1374,80 @@
     },
     "featureNames": {
       "patch": {
-        "label": "Parches"
+        "label": "Parches",
+        "description": "Configuración de administración de parches"
       },
       "monitors": {
-        "label": "Monitores"
+        "label": "Monitores",
+        "description": "Monitores vinculados a esta política: condición, respuesta, entrega y escalamiento en un solo objeto"
       },
       "backup": {
-        "label": "Respaldo"
+        "label": "Respaldo",
+        "description": "Programación y retención de copias de seguridad"
       },
       "security": {
-        "label": "Seguridad"
+        "label": "Seguridad",
+        "description": "Configuración de la política de seguridad"
       },
       "maintenance": {
-        "label": "Mantenimiento"
+        "label": "Mantenimiento",
+        "description": "Configuración de ventanas de mantenimiento"
       },
       "compliance": {
-        "label": "Cumplimiento"
+        "label": "Cumplimiento",
+        "description": "Reglas de cumplimiento y aplicación"
       },
       "automation": {
-        "label": "Automatizaciones"
+        "label": "Automatizaciones",
+        "description": "Tareas y respuestas automatizadas"
       },
       "event_log": {
-        "label": "Registros de eventos"
+        "label": "Registros de eventos",
+        "description": "Ajuste y retención de la recopilación de registros de eventos"
       },
       "software_policy": {
-        "label": "Política de software"
+        "label": "Política de software",
+        "description": "Reglas de software de lista de permitidos/bloqueados"
       },
       "sensitive_data": {
-        "label": "Descubrimiento de datos"
+        "label": "Descubrimiento de datos",
+        "description": "Configuración del análisis de datos confidenciales"
       },
       "peripheral_control": {
-        "label": "Control de periféricos"
+        "label": "Control de periféricos",
+        "description": "Políticas de dispositivos USB, Bluetooth y Thunderbolt"
       },
       "warranty": {
-        "label": "Garantía"
+        "label": "Garantía",
+        "description": "Umbrales de alerta de vencimiento de garantía"
       },
       "helper": {
-        "label": "Breeze Assist"
+        "label": "Breeze Assist",
+        "description": "Aplicación de bandeja Breeze Assist para usuarios finales"
       },
       "remote_access": {
-        "label": "Acceso remoto"
+        "label": "Acceso remoto",
+        "description": "Escritorio remoto, túneles proxy y límites de sesión"
       },
       "pam": {
-        "label": "Acceso privilegiado"
+        "label": "Acceso privilegiado",
+        "description": "Captura de solicitudes de elevación de UAC de Windows (PAM)"
       },
       "vulnerability": {
-        "label": "Análisis de vulnerabilidades"
+        "label": "Análisis de vulnerabilidades",
+        "description": "Habilitar la correlación de CVE por dispositivo (detección de vulnerabilidades)"
       },
       "onedrive_helper": {
-        "label": "OneDrive Helper"
+        "label": "OneDrive Helper",
+        "description": "Inicia sesión en OneDrive de forma silenciosa, aplica Files On-Demand y Known Folder Move, y monta automáticamente bibliotecas de SharePoint por usuario."
       },
       "device_lifecycle": {
-        "label": "Ciclo de vida del dispositivo"
+        "label": "Ciclo de vida del dispositivo",
+        "description": "Eliminar de forma permanente los dispositivos quitados tras un período de retención"
       },
       "hardware_monitoring": {
-        "label": "Monitoreo de hardware"
+        "label": "Monitoreo de hardware",
+        "description": "Intervalos de recopilación del estado de RAID y discos"
       }
     },
     "levelNames": {

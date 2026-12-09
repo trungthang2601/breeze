@@ -26,6 +26,15 @@ export function configFeatureLabel(featureType: ConfigFeatureType): string {
   return i18n.t(/* i18n-dynamic */ key);
 }
 
+/**
+ * The translated one-line description of a configuration-policy feature, for
+ * the features whose description used to be a hard-coded English string in
+ * FEATURE_META (fork). Read at call time so a language switch applies.
+ */
+export function configFeatureDescription(featureType: ConfigFeatureType): string {
+  return i18n.t(/* i18n-dynamic */ `policies:configurationPolicies.featureNames.${featureType}.description`);
+}
+
 /** The translated name of an assignment level; 'default' is the Breeze Defaults layer. */
 export function configTargetLevelLabel(level: ConfigPolicyTargetLevel | 'default'): string {
   return i18n.t(/* i18n-dynamic */ `policies:configurationPolicies.levelNames.${level}.label`);

@@ -1374,61 +1374,80 @@
     },
     "featureNames": {
       "patch": {
-        "label": "Yamalar"
+        "label": "Yamalar",
+        "description": "Yama yönetimi ayarları"
       },
       "monitors": {
-        "label": "İzleyiciler"
+        "label": "İzleyiciler",
+        "description": "Bu ilkeye bağlı izleyiciler: koşul, yanıt, teslim ve eskalasyon tek bir nesnede"
       },
       "backup": {
-        "label": "Yedekleme"
+        "label": "Yedekleme",
+        "description": "Yedekleme zamanlaması ve saklama"
       },
       "security": {
-        "label": "Güvenlik"
+        "label": "Güvenlik",
+        "description": "Güvenlik ilkesi ayarları"
       },
       "maintenance": {
-        "label": "Bakım"
+        "label": "Bakım",
+        "description": "Bakım penceresi ayarları"
       },
       "compliance": {
-        "label": "Uyumluluk"
+        "label": "Uyumluluk",
+        "description": "Uyumluluk kuralları ve uygulama"
       },
       "automation": {
-        "label": "Otomasyonlar"
+        "label": "Otomasyonlar",
+        "description": "Otomatik görevler ve yanıtlar"
       },
       "event_log": {
-        "label": "Olay Günlükleri"
+        "label": "Olay Günlükleri",
+        "description": "Olay günlüğü toplama ayarı ve saklama"
       },
       "software_policy": {
-        "label": "Yazılım Politikası"
+        "label": "Yazılım Politikası",
+        "description": "İzin verilenler/engellenenler listesi yazılım kuralları"
       },
       "sensitive_data": {
-        "label": "Veri Keşfi"
+        "label": "Veri Keşfi",
+        "description": "Hassas veri tarama yapılandırması"
       },
       "peripheral_control": {
-        "label": "Çevre Birimi Denetimi"
+        "label": "Çevre Birimi Denetimi",
+        "description": "USB, Bluetooth ve Thunderbolt aygıt ilkeleri"
       },
       "warranty": {
-        "label": "Garanti"
+        "label": "Garanti",
+        "description": "Garanti bitişi uyarı eşikleri"
       },
       "helper": {
-        "label": "Breeze Assist"
+        "label": "Breeze Assist",
+        "description": "Son kullanıcı için Breeze Assist tepsi uygulaması"
       },
       "remote_access": {
-        "label": "Uzaktan Erişim"
+        "label": "Uzaktan Erişim",
+        "description": "Uzak masaüstü, proxy tünelleri ve oturum sınırları"
       },
       "pam": {
-        "label": "Ayrıcalıklı Erişim"
+        "label": "Ayrıcalıklı Erişim",
+        "description": "Windows UAC yükseltme istemi yakalama (PAM)"
       },
       "vulnerability": {
-        "label": "Güvenlik Açığı Taraması"
+        "label": "Güvenlik Açığı Taraması",
+        "description": "Cihaz başına CVE eşleştirmesini etkinleştir (güvenlik açığı tespiti)"
       },
       "onedrive_helper": {
-        "label": "OneDrive Helper"
+        "label": "OneDrive Helper",
+        "description": "OneDrive’da sessizce oturum açar, Files On-Demand ve Known Folder Move’u zorunlu kılar ve SharePoint kitaplıklarını kullanıcı başına otomatik bağlar."
       },
       "device_lifecycle": {
-        "label": "Cihaz Yaşam Döngüsü"
+        "label": "Cihaz Yaşam Döngüsü",
+        "description": "Kaldırılan cihazları saklama süresinden sonra kalıcı olarak sil"
       },
       "hardware_monitoring": {
-        "label": "Donanım İzleme"
+        "label": "Donanım İzleme",
+        "description": "RAID ve disk sağlığı toplama aralıkları"
       }
     },
     "levelNames": {

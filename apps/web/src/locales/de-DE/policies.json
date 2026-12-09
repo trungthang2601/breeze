@@ -1374,61 +1374,80 @@
     },
     "featureNames": {
       "patch": {
-        "label": "Patches"
+        "label": "Patches",
+        "description": "Einstellungen für die Patchverwaltung"
       },
       "monitors": {
-        "label": "Monitore"
+        "label": "Monitore",
+        "description": "An diese Richtlinie gebundene Monitore: Bedingung, Reaktion, Zustellung und Eskalation in einem Objekt"
       },
       "backup": {
-        "label": "Sicherung"
+        "label": "Sicherung",
+        "description": "Sicherungszeitplan und Aufbewahrung"
       },
       "security": {
-        "label": "Sicherheit"
+        "label": "Sicherheit",
+        "description": "Einstellungen der Sicherheitsrichtlinie"
       },
       "maintenance": {
-        "label": "Wartung"
+        "label": "Wartung",
+        "description": "Einstellungen für Wartungsfenster"
       },
       "compliance": {
-        "label": "Compliance"
+        "label": "Compliance",
+        "description": "Compliance-Regeln und Durchsetzung"
       },
       "automation": {
-        "label": "Automatisierungen"
+        "label": "Automatisierungen",
+        "description": "Automatisierte Aufgaben und Reaktionen"
       },
       "event_log": {
-        "label": "Ereignisprotokolle"
+        "label": "Ereignisprotokolle",
+        "description": "Feinabstimmung und Aufbewahrung der Ereignisprotokollerfassung"
       },
       "software_policy": {
-        "label": "Software-Richtlinie"
+        "label": "Software-Richtlinie",
+        "description": "Software-Regeln für Zulassungs- und Sperrlisten"
       },
       "sensitive_data": {
-        "label": "Datenerkennung"
+        "label": "Datenerkennung",
+        "description": "Konfiguration der Suche nach sensiblen Daten"
       },
       "peripheral_control": {
-        "label": "Peripheriesteuerung"
+        "label": "Peripheriesteuerung",
+        "description": "Richtlinien für USB-, Bluetooth- und Thunderbolt-Geräte"
       },
       "warranty": {
-        "label": "Garantie"
+        "label": "Garantie",
+        "description": "Warnschwellen für den Garantieablauf"
       },
       "helper": {
-        "label": "Breeze Assist"
+        "label": "Breeze Assist",
+        "description": "Breeze Assist-Taskleistenanwendung für Endbenutzer"
       },
       "remote_access": {
-        "label": "Fernzugriff"
+        "label": "Fernzugriff",
+        "description": "Remotedesktop, Proxy-Tunnel und Sitzungslimits"
       },
       "pam": {
-        "label": "Privilegierter Zugriff"
+        "label": "Privilegierter Zugriff",
+        "description": "Erfassung von Windows-UAC-Erhöhungsaufforderungen (PAM)"
       },
       "vulnerability": {
-        "label": "Schwachstellenscans"
+        "label": "Schwachstellenscans",
+        "description": "CVE-Abgleich pro Gerät aktivieren (Schwachstellenerkennung)"
       },
       "onedrive_helper": {
-        "label": "OneDrive Helper"
+        "label": "OneDrive Helper",
+        "description": "OneDrive automatisch anmelden, Files On-Demand und Known Folder Move erzwingen und SharePoint-Bibliotheken pro Benutzer automatisch einbinden."
       },
       "device_lifecycle": {
-        "label": "Gerätelebenszyklus"
+        "label": "Gerätelebenszyklus",
+        "description": "Entfernte Geräte nach einer Aufbewahrungsfrist endgültig löschen"
       },
       "hardware_monitoring": {
-        "label": "Hardware-Überwachung"
+        "label": "Hardware-Überwachung",
+        "description": "Erfassungsintervalle für RAID- und Datenträgerzustand"
       }
     },
     "levelNames": {

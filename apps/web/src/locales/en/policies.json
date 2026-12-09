@@ -1374,61 +1374,80 @@
     },
     "featureNames": {
       "patch": {
-        "label": "Patches"
+        "label": "Patches",
+        "description": "Patch management settings"
       },
       "monitors": {
-        "label": "Monitors"
+        "label": "Monitors",
+        "description": "Monitors attached to this policy: condition, response, delivery and escalation in one object"
       },
       "backup": {
-        "label": "Backup"
+        "label": "Backup",
+        "description": "Backup schedule and retention"
       },
       "security": {
-        "label": "Security"
+        "label": "Security",
+        "description": "Security policy settings"
       },
       "maintenance": {
-        "label": "Maintenance"
+        "label": "Maintenance",
+        "description": "Maintenance window settings"
       },
       "compliance": {
-        "label": "Compliance"
+        "label": "Compliance",
+        "description": "Compliance rules and enforcement"
       },
       "automation": {
-        "label": "Automations"
+        "label": "Automations",
+        "description": "Automated tasks and responses"
       },
       "event_log": {
-        "label": "Event Logs"
+        "label": "Event Logs",
+        "description": "Event log collection tuning & retention"
       },
       "software_policy": {
-        "label": "Software Policy"
+        "label": "Software Policy",
+        "description": "Allowlist/blocklist software rules"
       },
       "sensitive_data": {
-        "label": "Data Discovery"
+        "label": "Data Discovery",
+        "description": "Sensitive data scanning configuration"
       },
       "peripheral_control": {
-        "label": "Peripheral Control"
+        "label": "Peripheral Control",
+        "description": "USB, Bluetooth, and Thunderbolt device policies"
       },
       "warranty": {
-        "label": "Warranty"
+        "label": "Warranty",
+        "description": "Warranty expiry alert thresholds"
       },
       "helper": {
-        "label": "Breeze Assist"
+        "label": "Breeze Assist",
+        "description": "End-user Breeze Assist tray application"
       },
       "remote_access": {
-        "label": "Remote Access"
+        "label": "Remote Access",
+        "description": "Remote desktop, proxy tunnels, and session limits"
       },
       "pam": {
-        "label": "Privileged Access"
+        "label": "Privileged Access",
+        "description": "Windows UAC elevation prompt capture (PAM)"
       },
       "vulnerability": {
-        "label": "Vulnerability Scanning"
+        "label": "Vulnerability Scanning",
+        "description": "Enable per-device CVE correlation (vulnerability detection)"
       },
       "onedrive_helper": {
-        "label": "OneDrive Helper"
+        "label": "OneDrive Helper",
+        "description": "Silently sign in OneDrive, enforce Files On-Demand and Known Folder Move, and auto-mount SharePoint libraries per user."
       },
       "device_lifecycle": {
-        "label": "Device Lifecycle"
+        "label": "Device Lifecycle",
+        "description": "Permanently delete removed devices after a retention window"
       },
       "hardware_monitoring": {
-        "label": "Hardware Monitoring"
+        "label": "Hardware Monitoring",
+        "description": "RAID and disk health collection intervals"
       }
     },
     "levelNames": {

@@ -1374,61 +1374,80 @@
     },
     "featureNames": {
       "patch": {
-        "label": "Bản vá"
+        "label": "Bản vá",
+        "description": "Cài đặt quản lý bản vá"
       },
       "monitors": {
-        "label": "Giám sát"
+        "label": "Giám sát",
+        "description": "Các giám sát gắn với chính sách này: điều kiện, phản hồi, gửi thông báo và leo thang trong một đối tượng"
       },
       "backup": {
-        "label": "Sao lưu"
+        "label": "Sao lưu",
+        "description": "Lịch sao lưu và thời gian lưu giữ"
       },
       "security": {
-        "label": "Bảo mật"
+        "label": "Bảo mật",
+        "description": "Cài đặt chính sách bảo mật"
       },
       "maintenance": {
-        "label": "Bảo trì"
+        "label": "Bảo trì",
+        "description": "Cài đặt khung giờ bảo trì"
       },
       "compliance": {
-        "label": "Tuân thủ"
+        "label": "Tuân thủ",
+        "description": "Quy tắc tuân thủ và thực thi"
       },
       "automation": {
-        "label": "Tự động hóa"
+        "label": "Tự động hóa",
+        "description": "Tác vụ và phản hồi tự động"
       },
       "event_log": {
-        "label": "Nhật ký sự kiện"
+        "label": "Nhật ký sự kiện",
+        "description": "Tinh chỉnh thu thập và lưu giữ nhật ký sự kiện"
       },
       "software_policy": {
-        "label": "Chính sách phần mềm"
+        "label": "Chính sách phần mềm",
+        "description": "Quy tắc phần mềm cho phép/chặn"
       },
       "sensitive_data": {
-        "label": "Khám phá dữ liệu"
+        "label": "Khám phá dữ liệu",
+        "description": "Cấu hình quét dữ liệu nhạy cảm"
       },
       "peripheral_control": {
-        "label": "Kiểm soát thiết bị ngoại vi"
+        "label": "Kiểm soát thiết bị ngoại vi",
+        "description": "Chính sách thiết bị USB, Bluetooth và Thunderbolt"
       },
       "warranty": {
-        "label": "Bảo hành"
+        "label": "Bảo hành",
+        "description": "Ngưỡng cảnh báo hết hạn bảo hành"
       },
       "helper": {
-        "label": "Breeze Assist"
+        "label": "Breeze Assist",
+        "description": "Ứng dụng khay Breeze Assist cho người dùng cuối"
       },
       "remote_access": {
-        "label": "Truy cập từ xa"
+        "label": "Truy cập từ xa",
+        "description": "Máy tính từ xa, đường hầm proxy và giới hạn phiên"
       },
       "pam": {
-        "label": "Truy cập đặc quyền"
+        "label": "Truy cập đặc quyền",
+        "description": "Ghi nhận lời nhắc nâng quyền UAC của Windows (PAM)"
       },
       "vulnerability": {
-        "label": "Quét lỗ hổng"
+        "label": "Quét lỗ hổng",
+        "description": "Bật đối chiếu CVE theo từng thiết bị (phát hiện lỗ hổng)"
       },
       "onedrive_helper": {
-        "label": "OneDrive Helper"
+        "label": "OneDrive Helper",
+        "description": "Tự động đăng nhập OneDrive, bắt buộc Files On-Demand và Known Folder Move, và tự gắn thư viện SharePoint theo từng người dùng."
       },
       "device_lifecycle": {
-        "label": "Vòng đời thiết bị"
+        "label": "Vòng đời thiết bị",
+        "description": "Xóa vĩnh viễn thiết bị đã gỡ sau một khoảng thời gian lưu giữ"
       },
       "hardware_monitoring": {
-        "label": "Giám sát phần cứng"
+        "label": "Giám sát phần cứng",
+        "description": "Chu kỳ thu thập tình trạng RAID và ổ đĩa"
       }
     },
     "levelNames": {

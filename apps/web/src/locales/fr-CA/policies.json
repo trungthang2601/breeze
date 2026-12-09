@@ -1374,61 +1374,80 @@
     },
     "featureNames": {
       "patch": {
-        "label": "Correctifs"
+        "label": "Correctifs",
+        "description": "Paramètres de gestion des correctifs"
       },
       "monitors": {
-        "label": "Moniteurs"
+        "label": "Moniteurs",
+        "description": "Moniteurs liés à cette politique : condition, réponse, envoi et escalade dans un seul objet"
       },
       "backup": {
-        "label": "Sauvegarde"
+        "label": "Sauvegarde",
+        "description": "Calendrier et conservation des sauvegardes"
       },
       "security": {
-        "label": "Sécurité"
+        "label": "Sécurité",
+        "description": "Paramètres de la politique de sécurité"
       },
       "maintenance": {
-        "label": "Maintenance"
+        "label": "Maintenance",
+        "description": "Paramètres des fenêtres de maintenance"
       },
       "compliance": {
-        "label": "Conformité"
+        "label": "Conformité",
+        "description": "Règles de conformité et application"
       },
       "automation": {
-        "label": "Automatisations"
+        "label": "Automatisations",
+        "description": "Tâches et réponses automatisées"
       },
       "event_log": {
-        "label": "Journaux d’événements"
+        "label": "Journaux d’événements",
+        "description": "Réglage et conservation de la collecte des journaux d’événements"
       },
       "software_policy": {
-        "label": "Politique logicielle"
+        "label": "Politique logicielle",
+        "description": "Règles logicielles de liste d’autorisation/blocage"
       },
       "sensitive_data": {
-        "label": "Découverte de données"
+        "label": "Découverte de données",
+        "description": "Configuration de l’analyse des données sensibles"
       },
       "peripheral_control": {
-        "label": "Contrôle des périphériques"
+        "label": "Contrôle des périphériques",
+        "description": "Politiques des appareils USB, Bluetooth et Thunderbolt"
       },
       "warranty": {
-        "label": "Garantie"
+        "label": "Garantie",
+        "description": "Seuils d’alerte d’expiration de garantie"
       },
       "helper": {
-        "label": "Breeze Assist"
+        "label": "Breeze Assist",
+        "description": "Application de la barre d’état Breeze Assist pour l’utilisateur final"
       },
       "remote_access": {
-        "label": "Accès à distance"
+        "label": "Accès à distance",
+        "description": "Bureau à distance, tunnels proxy et limites de session"
       },
       "pam": {
-        "label": "Accès privilégié"
+        "label": "Accès privilégié",
+        "description": "Capture des invites d’élévation UAC de Windows (PAM)"
       },
       "vulnerability": {
-        "label": "Analyse des vulnérabilités"
+        "label": "Analyse des vulnérabilités",
+        "description": "Activer la corrélation CVE par appareil (détection des vulnérabilités)"
       },
       "onedrive_helper": {
-        "label": "OneDrive Helper"
+        "label": "OneDrive Helper",
+        "description": "Connecte OneDrive en silence, impose Files On-Demand et Known Folder Move, et monte automatiquement les bibliothèques SharePoint par utilisateur."
       },
       "device_lifecycle": {
-        "label": "Cycle de vie des appareils"
+        "label": "Cycle de vie des appareils",
+        "description": "Supprimer définitivement les appareils retirés après une période de conservation"
       },
       "hardware_monitoring": {
-        "label": "Surveillance du matériel"
+        "label": "Surveillance du matériel",
+        "description": "Intervalles de collecte de l’état RAID et des disques"
       }
     },
     "levelNames": {
