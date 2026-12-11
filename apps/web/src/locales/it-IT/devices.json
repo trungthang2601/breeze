@@ -1298,7 +1298,15 @@
     "clearAll": "Cancella tutto",
     "operatingSystem": "Sistema operativo",
     "site": "Sito",
-    "activeFilters": "Filtri attivi:"
+    "activeFilters": "Filtri attivi:",
+    "statusOptions": {
+      "online": "Online",
+      "offline": "Offline",
+      "maintenance": "Manutenzione",
+      "decommissioned": "Dismesso",
+      "updating": "Aggiornamento in corso",
+      "pending": "In attesa"
+    }
   },
   "deviceGroupsPage": {
     "viewDevices": "Visualizza dispositivi",
@@ -2911,6 +2919,13 @@
       "invalidRelay": "con selezione del relay non valida",
       "policyNotReady": "bloccati dalla loro policy Wake-on-LAN (non pronti)",
       "policyLookupFailed": "la cui policy Wake-on-LAN non è stato possibile verificare — riprovare"
+    },
+    "vmHostLink": {
+      "linked_one": "{{count}} VM guest collegata a {{host}}.",
+      "linked_other": "{{count}} VM guest collegate a {{host}}.",
+      "theHostServer": "il server host",
+      "linkFailed": "Impossibile collegare i dispositivi",
+      "selectAtLeastTwo": "Seleziona almeno due dispositivi: un server host e le sue VM guest."
     }
   },
   "filterAddDropdown": {
@@ -5365,5 +5380,212 @@
       "device_not_found": "Dispositivo non trovato, oppure non puoi esaminarne la chiave TPM."
     },
     "reviewNeedsAccess": "Un utente del partner autorizzato a modificare ed eliminare i dispositivi può esaminarlo."
+  },
+  "filterFields": {
+    "descriptions": {
+      "groupId": "Appartenenza al gruppo. L'esclusione di un gruppo dinamico usa l'ultima appartenenza valutata."
+    }
+  },
+  "roleLabels": {
+    "nonBillable": {
+      "website": "Sito web",
+      "service": "Servizio"
+    },
+    "source": {
+      "auto": "Rilevato automaticamente",
+      "manual": "Impostato manualmente",
+      "discovery": "Dal rilevamento"
+    }
+  },
+  "eventLogViewer": {
+    "category": {
+      "device": "Dispositivo",
+      "agent": "Agente",
+      "script": "Script",
+      "patch": "Patch",
+      "alert": "Avviso",
+      "policy": "Criterio",
+      "deployment": "Distribuzione",
+      "software": "Software",
+      "backup": "Backup",
+      "discovery": "Rilevamento",
+      "automation": "Automazione",
+      "maintenance": "Manutenzione",
+      "monitoring": "Monitoraggio",
+      "system": "Sistema"
+    },
+    "result": {
+      "denied": "Negato",
+      "dispatched": "Inviato"
+    },
+    "initiatedBy": {
+      "manual": "Manuale",
+      "automation": "Automazione",
+      "policy": "Criterio",
+      "schedule": "Pianificazione",
+      "agent": "Agente",
+      "integration": "Integrazione"
+    },
+    "filters": {
+      "allSources": "Tutte le origini",
+      "allCategories": "Tutte le categorie"
+    }
+  },
+  "patchStatusTab": {
+    "category": {
+      "system": "Sistema",
+      "security": "Sicurezza",
+      "application": "App",
+      "definitions": "Definizioni",
+      "driver": "Driver",
+      "feature": "Funzionalità"
+    },
+    "severity": {
+      "critical": "Critica",
+      "important": "Importante",
+      "high": "Alta",
+      "moderate": "Moderata",
+      "medium": "Media",
+      "low": "Bassa",
+      "unknown": "Sconosciuta"
+    },
+    "source": {
+      "thirdParty": "Terze parti",
+      "custom": "Personalizzato"
+    },
+    "approval": {
+      "declined": "Rifiutato"
+    },
+    "failedToFetch": "Impossibile recuperare lo stato delle patch"
+  },
+  "logsTab": {
+    "levels": {
+      "critical": "Critico",
+      "error": "Errore",
+      "warning": "Avviso",
+      "info": "Info"
+    },
+    "categories": {
+      "security": "Sicurezza",
+      "hardware": "Hardware",
+      "application": "Applicazione",
+      "system": "Sistema"
+    },
+    "sourcePresets": {
+      "security": "Sicurezza",
+      "system": "Sistema",
+      "application": "Applicazione",
+      "disk": "Disco",
+      "unifiedLog": "Unified Log",
+      "crashReports": "Report di arresto anomalo",
+      "power": "Alimentazione (pmset)",
+      "kernel": "Kernel"
+    },
+    "categoryHints": {
+      "windows": {
+        "security": "Registro eventi di Windows Security (accessi non riusciti, modifiche dei privilegi)",
+        "hardware": "Registro di sistema (errori di disco, driver, WHEA)",
+        "application": "Registro applicazioni (arresti anomali, eccezioni .NET, WER)",
+        "system": "Eventi di alimentazione (arresto, riavvio, avvio)"
+      },
+      "macos": {
+        "security": "Unified Log (opendirectoryd, TCC, eventi di autenticazione)",
+        "hardware": "Errori IOKit, eventi termici, kernel panic",
+        "application": "Report di arresto anomalo (file .ips/.crash)",
+        "system": "Eventi di alimentazione (sospensione, riattivazione, arresto tramite pmset)"
+      },
+      "linux": {
+        "security": "Eventi di autenticazione (sshd, PAM, sudo)",
+        "hardware": "Messaggi del kernel (I/O disco, OOM, errori hardware)",
+        "application": "Errori dei servizi e coredump",
+        "system": "Eventi di avvio, arresto e unità systemd"
+      }
+    },
+    "logCount": "{{count}} log",
+    "logCount_one": "{{count}} log",
+    "logCount_other": "{{count}} log"
+  },
+  "oneDriveTab": {
+    "kfm": {
+      "redirected": "Reindirizzata",
+      "notRedirected": "Non reindirizzata",
+      "unknown": "Sconosciuto"
+    },
+    "loadFailed": "Impossibile caricare lo stato di OneDrive",
+    "loading": "Caricamento dello stato di OneDrive…",
+    "empty": "Nessuno stato di OneDrive ancora segnalato: l’agente lo segnala al prossimo heartbeat dopo l’applicazione di un criterio.",
+    "signedIn": "Accesso eseguito",
+    "notSignedIn": "Accesso non eseguito",
+    "filesOnDemandOn": "Files On-Demand: Attivo",
+    "filesOnDemandOff": "Files On-Demand: Disattivo",
+    "version": "OneDrive {{version}}",
+    "versionUnknown": "sconosciuta",
+    "reported": "Segnalato {{when}}",
+    "knownFolderMove": "Known Folder Move",
+    "folders": {
+      "Desktop": "Desktop",
+      "Documents": "Documenti",
+      "Pictures": "Immagini"
+    },
+    "entitledLibraries": "Raccolte assegnate",
+    "noneEntitled": "Nessuna assegnata.",
+    "mountedPaths": "Percorsi montati",
+    "noneMounted": "Nessuno montato.",
+    "drift": "Deriva"
+  },
+  "ipHistoryTab": {
+    "notAvailable": "Il monitoraggio della cronologia IP non è disponibile per questo dispositivo",
+    "noPermission": "Non hai l’autorizzazione per visualizzare la cronologia IP",
+    "loadFailedHttp": "Impossibile caricare la cronologia IP (HTTP {{status}})"
+  },
+  "linkedProfilesTab": {
+    "toasts": {
+      "unlinkFailed": "Impossibile scollegare questo dispositivo",
+      "unlinked": "Dispositivo scollegato",
+      "removeFailed": "Impossibile rimuovere il collegamento",
+      "removed": "Collegamento rimosso"
+    },
+    "vmHostHintBefore": "Per un host di virtualizzazione e le relative VM guest, scegli invece",
+    "vmHostHintAfter": "— i guest vengono annidati sotto la riga del server host nell’elenco dei dispositivi pur restando endpoint completamente gestiti.",
+    "vmHostGroup": "Host VM + guest",
+    "linkedBootProfiles": "Profili di avvio collegati",
+    "guestCount": "{{count}} guest",
+    "hostUnlinkHint": "Questo dispositivo è l’host: scollegarlo rimuove l’intero gruppo (anche i guest vengono scollegati).",
+    "role": "Ruolo",
+    "roleHost": "Host",
+    "roleGuest": "Guest"
+  },
+  "linkVmHostModal": {
+    "title": "Collega come host VM + guest",
+    "description": "Scegli il server host. Gli altri {{count}} dispositivi diventano VM guest annidate sotto di esso nell’elenco dei dispositivi: ognuno resta un endpoint completamente gestito con il proprio inventario e la propria cronologia.",
+    "description_one": "Scegli il server host. L’altro dispositivo ({{count}}) diventa una VM guest annidata sotto di esso nell’elenco dei dispositivi: resta un endpoint completamente gestito con il proprio inventario e la propria cronologia.",
+    "description_other": "Scegli il server host. Gli altri {{count}} dispositivi diventano VM guest annidate sotto di esso nell’elenco dei dispositivi: ognuno resta un endpoint completamente gestito con il proprio inventario e la propria cronologia.",
+    "linking": "Collegamento…",
+    "confirm": "Collega dispositivi"
+  },
+  "peripheralsTab": {
+    "genericError": "Si è verificato un errore",
+    "fetchEventsFailed": "Impossibile recuperare gli eventi",
+    "fetchPoliciesFailed": "Impossibile recuperare i criteri"
+  },
+  "metricsChart": {
+    "noDeviceSelected": "Nessun dispositivo selezionato",
+    "fetchFailed": "Impossibile recuperare le metriche"
+  },
+  "networkConnections": {
+    "fetchFailed": "Impossibile recuperare le connessioni di rete"
+  },
+  "performanceGraphs": {
+    "fetchFailed": "Impossibile recuperare le metriche delle prestazioni"
+  },
+  "playbookHistory": {
+    "fetchFailedHttp": "Recupero non riuscito: {{status}}",
+    "loadFailed": "Impossibile caricare la cronologia dei playbook"
+  },
+  "scriptHistory": {
+    "fetchFailed": "Impossibile recuperare la cronologia degli script"
+  },
+  "softwareInventory": {
+    "fetchFailed": "Impossibile recuperare l’inventario software"
   }
 }

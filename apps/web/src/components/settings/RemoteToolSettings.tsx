@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { MonitorSmartphone } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { PERMISSION_GRANTS } from '@breeze/shared';
 import type { UserPreferences } from '../../stores/auth';
 import { fetchWithAuth } from '../../stores/auth';
@@ -19,6 +20,7 @@ type RemoteToolSettingsProps = {
 const USE_DEFAULT = '';
 
 export default function RemoteToolSettings({ preferences, onSaved }: RemoteToolSettingsProps) {
+  const { t } = useTranslation('settings');
   const { can } = usePermissions();
   // The chooser is gated on the SAME permission GET /remote/providers requires,
   // so a technician who cannot launch a session is never shown a preference
@@ -66,18 +68,18 @@ export default function RemoteToolSettings({ preferences, onSaved }: RemoteToolS
       // Empty string clears the preference back to the tenant default.
       const saved = await saveUserPreferences(
         { remoteAccessProviderId: value === USE_DEFAULT ? undefined : value },
-        'Failed to save your preferred remote tool',
+        t('remoteToolPreference.errors.save'),
       );
       onSaved?.(saved);
-      setSuccess('Preferred remote tool saved.');
+      setSuccess(t('remoteToolPreference.saved'));
       setTimeout(() => setSuccess(undefined), 4000);
     } catch (err) {
       setSelected(previous);
-      setError(err instanceof Error ? err.message : 'Failed to save your preferred remote tool');
+      setError(err instanceof Error ? err.message : t('remoteToolPreference.errors.save'));
     } finally {
       setIsSaving(false);
     }
-  }, [onSaved, selected]);
+  }, [onSaved, selected, t]);
 
   if (!mayUseRemoteAccess) return null;
 
@@ -90,25 +92,25 @@ export default function RemoteToolSettings({ preferences, onSaved }: RemoteToolS
     <div className="rounded-lg border bg-card p-6 shadow-xs" data-testid="remote-tool-settings">
       <div className="flex items-center gap-2">
         <MonitorSmartphone className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
-        <h2 className="text-lg font-semibold">Preferred remote tool</h2>
+        <h2 className="text-lg font-semibold">{t('remoteToolPreference.title')}</h2>
       </div>
       <p className="text-sm text-muted-foreground mt-1 mb-4">
-        Which remote-access tool Connect uses for you. Only affects your own sessions.
+        {t('remoteToolPreference.description')}
       </p>
 
       {loadFailed ? (
         <p className="text-sm text-destructive">
-          Couldn&apos;t load the available remote tools. Reload the page to try again.
+          {t('remoteToolPreference.errors.load')}
         </p>
       ) : !directory ? (
-        <p className="text-sm text-muted-foreground">Loading…</p>
+        <p className="text-sm text-muted-foreground">{t('remoteToolPreference.loading')}</p>
       ) : enabled.length === 0 ? (
         <p className="text-sm text-muted-foreground">
-          No remote tools are configured for your organization yet.
+          {t('remoteToolPreference.noneConfigured')}
         </p>
       ) : (
         <>
-          <label htmlFor="remote-tool-preference" className="sr-only">Preferred remote tool</label>
+          <label htmlFor="remote-tool-preference" className="sr-only">{t('remoteToolPreference.title')}</label>
           <select
             id="remote-tool-preference"
             className="rounded-md border bg-background px-3 py-1.5 text-sm"
@@ -117,7 +119,7 @@ export default function RemoteToolSettings({ preferences, onSaved }: RemoteToolS
             onChange={(e) => void handleChange(e.target.value)}
           >
             <option value={USE_DEFAULT}>
-              {defaultName ? `Use organization default (${defaultName})` : 'Use organization default'}
+              {defaultName ? t('remoteToolPreference.useOrgDefaultNamed', { name: defaultName }) : t('remoteToolPreference.useOrgDefault')}
             </option>
             {enabled.map((p) => (
               <option key={p.id} value={p.id}>{p.name}</option>
@@ -127,7 +129,7 @@ export default function RemoteToolSettings({ preferences, onSaved }: RemoteToolS
               otherwise vanish from the select with no explanation. */}
           {selected !== USE_DEFAULT && !enabled.some((p) => p.id === selected) && (
             <p className="text-sm text-muted-foreground mt-2">
-              Your saved tool is no longer available, so sessions use the organization default.
+              {t('remoteToolPreference.savedUnavailable')}
             </p>
           )}
         </>

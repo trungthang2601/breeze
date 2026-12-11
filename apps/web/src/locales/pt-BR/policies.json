@@ -1852,7 +1852,8 @@
       "issueZipRequiresPostInstallScript": "Pacotes zip precisam de um script de pós-instalação: o agente apenas extrai o arquivo.",
       "issueScriptsRequireSingleOs": "Os scripts de instalação exigem exatamente um sistema operacional de destino.",
       "issueScriptTooLarge": "Cada script de instalação deve ter 64 KiB ou menos.",
-      "issueArgsUnsupportedForFileType": "Os argumentos de instalação silenciosa não são compatíveis com este tipo de instalador."
+      "issueArgsUnsupportedForFileType": "Os argumentos de instalação silenciosa não são compatíveis com este tipo de instalador.",
+      "addedPackageVersion": "{{name}} adicionado — v{{version}}"
     },
     "builtinPackageDetail": {
       "managedBuiltIn": "Integrado gerenciado",
@@ -1946,6 +1947,10 @@
         "not_running": "Não está em execução",
         "service_unverified": "Serviço não verificado",
         "serviceTitle": "Serviço: {{name}}"
+      },
+      "policyNameDeactivated": "Política \"{{name}}\" desativada",
+      "errors": {
+        "savePolicy": "Falha ao salvar a política"
       }
     },
     "deploymentList": {
@@ -2135,7 +2140,10 @@
       "deployingTo": "Implantando para",
       "customer": "Cliente",
       "allTargetsBelongToThisCustomer": "Todos os alvos selecionados pertencem a este cliente.",
-      "allOrgsSelectCustomer": "Você está vendo todas as organizações. Escolha um cliente no seletor de organizações para direcionar esta implantação."
+      "allOrgsSelectCustomer": "Você está vendo todas as organizações. Escolha um cliente no seletor de organizações para direcionar esta implantação.",
+      "errors": {
+        "loadDeploymentData": "Falha ao carregar os dados de implantação"
+      }
     },
     "detectionRulesEditor": {
       "detectionRules": "Regras de detecção",
@@ -2295,7 +2303,10 @@
       "sourceInstaller": "Arquivo instalador / URL",
       "requiredVariables": "Variáveis obrigatórias",
       "uninstallCommand": "Comando de desinstalação",
-      "managedByBreezeHint": "Gerenciado pelo Breeze. Este pacote não pode ser editado nem excluído, e novas versões não podem ser adicionadas aqui."
+      "managedByBreezeHint": "Gerenciado pelo Breeze. Este pacote não pode ser editado nem excluído, e novas versões não podem ser adicionadas aqui.",
+      "errors": {
+        "loadCatalog": "Falha ao carregar o catálogo"
+      }
     },
     "softwareInventory": {
       "allowed": "Permitido",
@@ -2331,7 +2342,11 @@
       "policyWouldNotApply": "\"{{policy}}\" não se aplicaria a nenhum dispositivo desta organização, então nada foi alterado. Cada dispositivo segue uma única política de software, e {{winners}} prevalece em todos os dispositivos. Altere ou remova a atribuição de {{configPolicy}} em Políticas de configuração e tente novamente.",
       "policyWouldNotApplySameMode": "\"{{policy}}\" não se aplicaria a nenhum dispositivo desta organização, então nada foi alterado. Cada dispositivo segue uma única política de software, e {{winners}} prevalece em todos os dispositivos. Em vez disso, adicione o título a {{winner}} em Políticas de software.",
       "theWinningConfigPolicy": "a política de configuração que prevalece",
-      "nowOverridesPolicies": "\"{{policy}}\" agora prevalece sobre {{names}} nos dispositivos desta organização."
+      "nowOverridesPolicies": "\"{{policy}}\" agora prevalece sobre {{names}} nos dispositivos desta organização.",
+      "policyStatusCleared": "Status da política de \"{{name}}\" limpo",
+      "errors": {
+        "loadData": "Falha ao carregar os dados"
+      }
     },
     "softwareInventoryView": {
       "failedToFetchSoftwareInventory": "Falha ao buscar o inventário de software",
@@ -2448,7 +2463,12 @@
       "partnerWideRequiresFullAccess": "Pacotes de todo o parceiro só podem ser alterados por um administrador de parceiro com acesso total.",
       "builtinArgsDefault": "Deixe em branco para usar os argumentos padrão do pacote, incluindo a chave por organização.",
       "versionRequired": "A versão é obrigatória",
-      "downloadUrlInvalid": "Informe uma URL http(s) válida, por exemplo https://example.com/package.msi"
+      "downloadUrlInvalid": "Informe uma URL http(s) válida, por exemplo https://example.com/package.msi",
+      "errors": {
+        "fetchVersions": "Falha ao buscar as versões",
+        "promoteVersion": "Falha ao promover a versão",
+        "uploadVersion": "Falha ao enviar a versão"
+      }
     },
     "variableInput": {
       "insertADeployTimeVariable": "Inserir uma variável de tempo de implantação",
@@ -2518,6 +2538,23 @@
       "anotherPolicy": "outra política de software",
       "partnerWide": "{{name}} (de todo o parceiro)",
       "unavailable": "Cobertura indisponível"
+    },
+    "edrReadiness": {
+      "integrationConnected": "Integração conectada",
+      "accountKeyConfigured": "Chave da conta configurada",
+      "addHuntressAccountKey": "Adicione sua chave de conta Huntress em Integrações",
+      "organizationsMapped": "Organizações mapeadas",
+      "orgsMappedCount_one": "{{count}} organização mapeada",
+      "orgsMappedCount_other": "{{count}} organizações mapeadas",
+      "installerUploaded": "Instalador enviado",
+      "uploadTheInstaller": "Envie o instalador",
+      "uploadSentinelOneInstaller": "Envie o instalador do SentinelOne (aba Versões)",
+      "siteTokenConfigured": "Token do site configurado",
+      "connectSentinelOneSiteToken": "Conecte o SentinelOne para sincronizar o token do site"
+    },
+    "providerBranding": {
+      "huntressBlurb": "Detecção e resposta gerenciadas para endpoints — instala automaticamente o agente mais recente.",
+      "sentineloneBlurb": "Agente EDR autônomo implantado a partir do instalador que você enviou."
     }
   }
 }

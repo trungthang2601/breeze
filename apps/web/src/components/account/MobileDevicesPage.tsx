@@ -5,6 +5,7 @@ import { showToast } from '../shared/Toast';
 import AccountSubNav from './AccountSubNav';
 import { formatAbsolute, formatRelative } from './relativeTime';
 import { useTranslation } from 'react-i18next';
+import { useStableT } from '@/lib/i18n/useStableT';
 // Initializes the shared i18next singleton. Islands hydrate independently, so
 // an island that hydrates before whichever other island happens to pull i18n in
 // would otherwise render raw keys (and mismatch the SSR markup).
@@ -50,6 +51,7 @@ function deviceTitle(d: MobileDevice): string {
 
 export default function MobileDevicesPage() {
   const { t } = useTranslation('common');
+  const stableT = useStableT(t);
   const [state, setState] = useState<LoadState>({ kind: 'loading' });
   const [confirm, setConfirm] = useState<ConfirmState | null>(null);
   const [revoking, setRevoking] = useState(false);
@@ -60,15 +62,15 @@ export default function MobileDevicesPage() {
       const res = await fetchWithAuth('/me/mobile-devices');
       if (!res.ok) {
         const body = (await res.json().catch(() => ({}))) as { error?: string };
-        setState({ kind: 'error', message: body.error ?? `Request failed (${res.status})` });
+        setState({ kind: 'error', message: body.error ?? stableT('account.errors.requestFailed', { status: res.status }) });
         return;
       }
       const body = (await res.json()) as { devices: MobileDevice[] };
       setState({ kind: 'ready', devices: body.devices ?? [] });
     } catch (err) {
-      setState({ kind: 'error', message: err instanceof Error ? err.message : 'Network error' });
+      setState({ kind: 'error', message: err instanceof Error ? err.message : stableT('account.errors.networkPlain') });
     }
-  }, []);
+  }, [stableT]);
 
   useEffect(() => {
     void load();

@@ -33,12 +33,12 @@ export default function DeviceNetworkConnections({ deviceId }: DeviceNetworkConn
     setError(undefined);
     try {
       const response = await fetchWithAuth(`/devices/${deviceId}/connections`);
-      if (!response.ok) throw new Error('Failed to fetch network connections');
+      if (!response.ok) throw new Error(t('networkConnections.fetchFailed'));
       const json = await response.json();
       const payload = json?.data ?? json;
       setConnections(Array.isArray(payload) ? payload : []);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to fetch network connections');
+      setError(err instanceof Error ? err.message : t('networkConnections.fetchFailed'));
     } finally {
       setLoading(false);
     }

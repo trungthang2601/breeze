@@ -7187,7 +7187,14 @@
     "devices": {
       "title": "Dispositivos",
       "assigned": "dispositivos atribuídos a este site",
-      "viewAll": "Ver todos os dispositivos"
+      "viewAll": "Ver todos os dispositivos",
+      "table": {
+        "device": "Dispositivo",
+        "status": "Status",
+        "lastSeen": "Visto por último",
+        "loading": "Carregando...",
+        "empty": "Nenhum dispositivo"
+      }
     },
     "allContactsLink": "Todos os contatos deste cliente"
   },
@@ -9050,6 +9057,20 @@
       "tenantNotProven": "Comprove o locatário da Microsoft desta organização antes de criar um token de provisionamento.",
       "limit": "Esta organização já tem dois tokens de provisionamento ativos. Revogue um primeiro.",
       "notFound": "Esse token de provisionamento não existe mais."
+    }
+  },
+  "remoteToolPreference": {
+    "title": "Ferramenta remota preferida",
+    "description": "A ferramenta de acesso remoto que o Connect usa para você. Afeta apenas suas próprias sessões.",
+    "loading": "Carregando…",
+    "noneConfigured": "Ainda não há ferramentas remotas configuradas para sua organização.",
+    "useOrgDefault": "Usar o padrão da organização",
+    "useOrgDefaultNamed": "Usar o padrão da organização ({{name}})",
+    "savedUnavailable": "Sua ferramenta salva não está mais disponível, então as sessões usam o padrão da organização.",
+    "saved": "Ferramenta remota preferida salva.",
+    "errors": {
+      "save": "Falha ao salvar sua ferramenta remota preferida",
+      "load": "Não foi possível carregar as ferramentas remotas disponíveis. Recarregue a página para tentar novamente."
     }
   }
 }

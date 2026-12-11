@@ -440,7 +440,15 @@
     "valueName": "Nombre del valor",
     "valueNotSet": "Valor no establecido",
     "valueCount_one": "valor {{count}}",
-    "valueCount_other": "valores {{count}}"
+    "valueCount_other": "valores {{count}}",
+    "valueTypes": {
+      "string": "Cadena",
+      "expandableString": "Cadena expandible",
+      "dword": "DWORD (32 bits)",
+      "qword": "QWORD (64 bits)",
+      "binary": "Binario",
+      "multiString": "Cadena múltiple"
+    }
   },
   "remoteDeviceLauncherPage": {
     "action": "Acción",
@@ -633,7 +641,16 @@
     "restartCount": "Recuento de reinicios: {{count}}",
     "restartInterval": "Intervalo de reinicio: {{value}}",
     "taskCount_one": "tarea {{count}}",
-    "taskCount_other": "tareas {{count}}"
+    "taskCount_other": "tareas {{count}}",
+    "resultCodes": {
+      "neverRun": "Nunca ejecutada",
+      "success": "Correcto",
+      "incorrectFunction": "Función incorrecta",
+      "taskRunning": "Tarea en ejecución",
+      "taskNotStarted": "Tarea no iniciada",
+      "taskDisabled": "Tarea deshabilitada",
+      "error": "Error ({{code}})"
+    }
   },
   "servicesManager": {
     "account": "Cuenta",

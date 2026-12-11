@@ -343,7 +343,7 @@ export default function Header() {
         return;
       }
       setLogoutFailure({
-        message: 'Your local session was cleared, but server sign-out could not be confirmed.',
+        message: t('layout.header.logoutFailure.serverUnconfirmed'),
       });
     }
     setIsLoggingOut(false);
@@ -369,7 +369,7 @@ export default function Header() {
         aria-live="polite"
       >
         <div className="w-full max-w-md rounded-lg border bg-card p-6 text-center shadow-lg">
-          <h1 className="text-lg font-semibold">Signed out on this device</h1>
+          <h1 className="text-lg font-semibold">{t('layout.header.logoutFailure.title')}</h1>
           <p className="mt-2 text-sm text-muted-foreground">{logoutFailure.message}</p>
           <button
             data-testid="logout-retry"
@@ -378,7 +378,7 @@ export default function Header() {
             onClick={() => void handleSignOut()}
             className="mt-4 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50"
           >
-            {isLoggingOut ? 'Retrying…' : 'Retry server sign-out'}
+            {isLoggingOut ? t('layout.header.logoutFailure.retrying') : t('layout.header.logoutFailure.retry')}
           </button>
         </div>
       </section>

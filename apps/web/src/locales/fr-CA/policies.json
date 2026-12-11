@@ -1852,7 +1852,8 @@
       "issueZipRequiresPostInstallScript": "Les packages zip nécessitent un script de post-installation : l’agent se contente d’extraire l’archive.",
       "issueScriptsRequireSingleOs": "Les scripts d’installation nécessitent exactement un système d’exploitation cible.",
       "issueScriptTooLarge": "Chaque script d’installation doit faire 64 KiB ou moins.",
-      "issueArgsUnsupportedForFileType": "Les arguments d’installation silencieuse ne sont pas pris en charge pour ce type d’installateur."
+      "issueArgsUnsupportedForFileType": "Les arguments d’installation silencieuse ne sont pas pris en charge pour ce type d’installateur.",
+      "addedPackageVersion": "{{name}} ajouté — v{{version}}"
     },
     "builtinPackageDetail": {
       "managedBuiltIn": "Intégré géré",
@@ -1946,6 +1947,10 @@
         "not_running": "Non démarré",
         "service_unverified": "Service non vérifié",
         "serviceTitle": "Service : {{name}}"
+      },
+      "policyNameDeactivated": "Politique « {{name}} » désactivée",
+      "errors": {
+        "savePolicy": "Impossible d’enregistrer la politique"
       }
     },
     "deploymentList": {
@@ -2135,7 +2140,10 @@
       "deployingTo": "Déploiement vers",
       "customer": "Client",
       "allTargetsBelongToThisCustomer": "Toutes les cibles sélectionnées appartiennent à ce client.",
-      "allOrgsSelectCustomer": "Vous consultez toutes les organisations. Choisissez un client dans le sélecteur d'organisation pour cibler ce déploiement."
+      "allOrgsSelectCustomer": "Vous consultez toutes les organisations. Choisissez un client dans le sélecteur d'organisation pour cibler ce déploiement.",
+      "errors": {
+        "loadDeploymentData": "Impossible de charger les données de déploiement"
+      }
     },
     "detectionRulesEditor": {
       "detectionRules": "Règles de détection",
@@ -2295,7 +2303,10 @@
       "sourceInstaller": "Fichier d’installation / URL",
       "requiredVariables": "Variables requises",
       "uninstallCommand": "Commande de désinstallation",
-      "managedByBreezeHint": "Géré par Breeze. Ce package ne peut être ni modifié ni supprimé, et aucune nouvelle version ne peut lui être ajoutée ici."
+      "managedByBreezeHint": "Géré par Breeze. Ce package ne peut être ni modifié ni supprimé, et aucune nouvelle version ne peut lui être ajoutée ici.",
+      "errors": {
+        "loadCatalog": "Impossible de charger le catalogue"
+      }
     },
     "softwareInventory": {
       "allowed": "Autorisé",
@@ -2331,7 +2342,11 @@
       "policyWouldNotApply": "« {{policy}} » ne s'appliquerait à aucun appareil de cette organisation : rien n'a été modifié. Chaque appareil suit une seule stratégie logicielle, et {{winners}} l'emporte sur tous les appareils. Modifiez ou supprimez l'attribution de {{configPolicy}} dans Stratégies de configuration, puis réessayez.",
       "policyWouldNotApplySameMode": "« {{policy}} » ne s'appliquerait à aucun appareil de cette organisation : rien n'a été modifié. Chaque appareil suit une seule stratégie logicielle, et {{winners}} l'emporte sur tous les appareils. Ajoutez plutôt le titre à {{winner}} dans Stratégies logicielles.",
       "theWinningConfigPolicy": "la stratégie de configuration qui l'emporte",
-      "nowOverridesPolicies": "« {{policy}} » prévaut désormais sur {{names}} sur les appareils de cette organisation."
+      "nowOverridesPolicies": "« {{policy}} » prévaut désormais sur {{names}} sur les appareils de cette organisation.",
+      "policyStatusCleared": "État de politique de « {{name}} » effacé",
+      "errors": {
+        "loadData": "Impossible de charger les données"
+      }
     },
     "softwareInventoryView": {
       "failedToFetchSoftwareInventory": "Impossible de récupérer l’inventaire logiciel",
@@ -2448,7 +2463,12 @@
       "partnerWideRequiresFullAccess": "Les paquets à l'échelle du partenaire ne peuvent être modifiés que par un administrateur partenaire à accès complet.",
       "builtinArgsDefault": "Laissez vide pour utiliser les arguments par défaut du paquet, y compris sa clé par organisation.",
       "versionRequired": "La version est obligatoire",
-      "downloadUrlInvalid": "Saisissez une URL http(s) valide, par exemple https://example.com/package.msi"
+      "downloadUrlInvalid": "Saisissez une URL http(s) valide, par exemple https://example.com/package.msi",
+      "errors": {
+        "fetchVersions": "Impossible de récupérer les versions",
+        "promoteVersion": "Impossible de promouvoir la version",
+        "uploadVersion": "Impossible de téléverser la version"
+      }
     },
     "variableInput": {
       "insertADeployTimeVariable": "Insérer une variable de temps de déploiement",
@@ -2518,6 +2538,23 @@
       "anotherPolicy": "une autre stratégie logicielle",
       "partnerWide": "{{name}} (tout le partenaire)",
       "unavailable": "Couverture indisponible"
+    },
+    "edrReadiness": {
+      "integrationConnected": "Intégration connectée",
+      "accountKeyConfigured": "Clé de compte configurée",
+      "addHuntressAccountKey": "Ajoutez votre clé de compte Huntress dans Intégrations",
+      "organizationsMapped": "Organisations associées",
+      "orgsMappedCount_one": "{{count}} organisation associée",
+      "orgsMappedCount_other": "{{count}} organisations associées",
+      "installerUploaded": "Programme d’installation téléversé",
+      "uploadTheInstaller": "Téléversez le programme d’installation",
+      "uploadSentinelOneInstaller": "Téléversez le programme d’installation SentinelOne (onglet Versions)",
+      "siteTokenConfigured": "Jeton de site configuré",
+      "connectSentinelOneSiteToken": "Connectez SentinelOne pour synchroniser le jeton de site"
+    },
+    "providerBranding": {
+      "huntressBlurb": "Détection et réponse gérées pour les terminaux — installe automatiquement le dernier agent.",
+      "sentineloneBlurb": "Agent EDR autonome déployé à partir du programme d’installation que vous avez téléversé."
     }
   }
 }

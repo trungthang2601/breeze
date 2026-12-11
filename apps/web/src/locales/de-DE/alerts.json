@@ -28,7 +28,11 @@
     "timelineView": "Zeitleistenansicht",
     "noTimelineEventsAvailable": "Keine Timeline-Ereignisse verfügbar.",
     "noAlertSelected": "Keine Warnung ausgewählt",
-    "confidenceValue": "{{confidence}} % Konfidenz"
+    "confidenceValue": "{{confidence}} % Konfidenz",
+    "errors": {
+      "loadAlertsFailed": "Warnungen konnten nicht geladen werden",
+      "loadCorrelationsFailed": "Korrelationen konnten nicht geladen werden"
+    }
   },
   "alertDetailPage": {
     "externalTickets": "Externe Tickets",
@@ -693,7 +697,10 @@
       "markedIncorrect": "Gruppe als falsch markiert",
       "dismissed": "Korrelationsgruppe verworfen"
     },
-    "unknown": "Unbekannt"
+    "unknown": "Unbekannt",
+    "errors": {
+      "loadGroupsFailed": "Warnungsgruppen konnten nicht geladen werden"
+    }
   },
   "createTicketFromAlertDialog": {
     "createTicketFromAlert": "Ticket aus Benachrichtigung erstellen",

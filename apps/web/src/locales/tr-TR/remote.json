@@ -440,7 +440,15 @@
     "valueName": "Değer Adı",
     "valueNotSet": "Değer Ayarlanmadı",
     "valueCount_one": "{{count}} değeri",
-    "valueCount_other": "{{count}} değerleri"
+    "valueCount_other": "{{count}} değerleri",
+    "valueTypes": {
+      "string": "Dize",
+      "expandableString": "Genişletilebilir Dize",
+      "dword": "DWORD (32 bit)",
+      "qword": "QWORD (64 bit)",
+      "binary": "İkili",
+      "multiString": "Çoklu Dize"
+    }
   },
   "remoteDeviceLauncherPage": {
     "action": "Eylem",
@@ -633,7 +641,16 @@
     "restartCount": "Yeniden başlatma sayısı: {{count}}",
     "restartInterval": "Yeniden başlatma aralığı: {{value}}",
     "taskCount_one": "{{count}} görev",
-    "taskCount_other": "{{count}} görevler"
+    "taskCount_other": "{{count}} görevler",
+    "resultCodes": {
+      "neverRun": "Hiç çalıştırılmadı",
+      "success": "Başarılı",
+      "incorrectFunction": "Hatalı işlev",
+      "taskRunning": "Görev çalışıyor",
+      "taskNotStarted": "Görev başlatılmadı",
+      "taskDisabled": "Görev devre dışı",
+      "error": "Hata ({{code}})"
+    }
   },
   "servicesManager": {
     "account": "Hesap",

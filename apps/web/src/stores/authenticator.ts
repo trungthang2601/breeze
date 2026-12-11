@@ -7,6 +7,7 @@ import {
 import { fetchWithAuth } from './auth';
 import { mintStepUpGrant, StepUpMintError } from '../lib/mfaStepUp';
 import type { ApprovalBatchScope, AssertionProof } from '@breeze/shared';
+import i18n from 'i18next';
 
 /**
  * Browser-approver (Breeze Authenticator Phase 2) client helpers.
@@ -123,9 +124,9 @@ async function mintRegisterGrant(reauth: RegisterReauth): Promise<string> {
         method: 'POST',
         body: JSON.stringify(body),
       }),
-      'Verification failed.'
+      i18n.t('common:authenticator.errors.verificationFailed', { defaultValue: 'Verification failed.' })
     );
-    if (!data?.registerGrantId) throw new RegisterStepError('Verification failed.');
+    if (!data?.registerGrantId) throw new RegisterStepError(i18n.t('common:authenticator.errors.verificationFailed', { defaultValue: 'Verification failed.' }));
     return data.registerGrantId;
   }
 
@@ -141,7 +142,7 @@ async function mintRegisterGrant(reauth: RegisterReauth): Promise<string> {
     // `.code` to map 400/401/403/429), so keep that contract across the
     // delegation.
     throw new RegisterStepError(
-      err instanceof Error ? err.message : 'Verification failed.',
+      err instanceof Error ? err.message : i18n.t('common:authenticator.errors.verificationFailed', { defaultValue: 'Verification failed.' }),
       err instanceof StepUpMintError ? err.status : undefined,
       err instanceof StepUpMintError ? err.responseCode : undefined,
     );

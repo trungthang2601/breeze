@@ -1852,7 +1852,8 @@
       "issueZipRequiresPostInstallScript": "Zip packages need a post-install script: the agent only extracts the archive.",
       "issueScriptsRequireSingleOs": "Install scripts need exactly one target OS.",
       "issueScriptTooLarge": "Each install script must be 64 KiB or smaller.",
-      "issueArgsUnsupportedForFileType": "Silent install arguments are not supported for this installer type."
+      "issueArgsUnsupportedForFileType": "Silent install arguments are not supported for this installer type.",
+      "addedPackageVersion": "Added {{name}} — v{{version}}"
     },
     "builtinPackageDetail": {
       "managedBuiltIn": "Managed built-in",
@@ -1946,6 +1947,10 @@
         "not_running": "Not running",
         "service_unverified": "Service unverified",
         "serviceTitle": "Service: {{name}}"
+      },
+      "policyNameDeactivated": "Policy \"{{name}}\" deactivated",
+      "errors": {
+        "savePolicy": "Failed to save policy"
       }
     },
     "deploymentList": {
@@ -2135,7 +2140,10 @@
       "deployingTo": "Deploying to",
       "customer": "Customer",
       "allTargetsBelongToThisCustomer": "All selected targets belong to this customer.",
-      "allOrgsSelectCustomer": "You're viewing all organizations. Pick a customer in the organization switcher to target this deployment."
+      "allOrgsSelectCustomer": "You're viewing all organizations. Pick a customer in the organization switcher to target this deployment.",
+      "errors": {
+        "loadDeploymentData": "Failed to load deployment data"
+      }
     },
     "detectionRulesEditor": {
       "detectionRules": "Detection Rules",
@@ -2295,7 +2303,10 @@
       "sourceInstaller": "Installer file / URL",
       "requiredVariables": "Required variables",
       "uninstallCommand": "Uninstall command",
-      "managedByBreezeHint": "Managed by Breeze. This package cannot be edited, deleted or given new versions here."
+      "managedByBreezeHint": "Managed by Breeze. This package cannot be edited, deleted or given new versions here.",
+      "errors": {
+        "loadCatalog": "Failed to load catalog"
+      }
     },
     "softwareInventory": {
       "allowed": "Allowed",
@@ -2331,7 +2342,11 @@
       "policyWouldNotApply": "\"{{policy}}\" would apply to no devices in this organization, so nothing was changed. Each device follows one software policy, and {{winners}} wins on every device. Change or remove the assignment of {{configPolicy}} in Configuration Policies, then try again.",
       "policyWouldNotApplySameMode": "\"{{policy}}\" would apply to no devices in this organization, so nothing was changed. Each device follows one software policy, and {{winners}} wins on every device. Add the title to {{winner}} in Software Policies instead.",
       "theWinningConfigPolicy": "the winning configuration policy",
-      "nowOverridesPolicies": "\"{{policy}}\" now takes precedence over {{names}} on this organization's devices."
+      "nowOverridesPolicies": "\"{{policy}}\" now takes precedence over {{names}} on this organization's devices.",
+      "policyStatusCleared": "\"{{name}}\" policy status cleared",
+      "errors": {
+        "loadData": "Failed to load data"
+      }
     },
     "softwareInventoryView": {
       "failedToFetchSoftwareInventory": "Failed to fetch software inventory",
@@ -2448,7 +2463,12 @@
       "partnerWideRequiresFullAccess": "Partner-wide packages can only be changed by a full-access partner admin.",
       "builtinArgsDefault": "Leave blank to use the package's default arguments, including its per-organization key.",
       "versionRequired": "Version is required",
-      "downloadUrlInvalid": "Enter a valid http(s) URL, for example https://example.com/package.msi"
+      "downloadUrlInvalid": "Enter a valid http(s) URL, for example https://example.com/package.msi",
+      "errors": {
+        "fetchVersions": "Failed to fetch versions",
+        "promoteVersion": "Failed to promote version",
+        "uploadVersion": "Failed to upload version"
+      }
     },
     "variableInput": {
       "insertADeployTimeVariable": "Insert a deploy-time variable",
@@ -2518,6 +2538,23 @@
       "anotherPolicy": "another software policy",
       "partnerWide": "partner-wide {{name}}",
       "unavailable": "Coverage unavailable"
+    },
+    "edrReadiness": {
+      "integrationConnected": "Integration connected",
+      "accountKeyConfigured": "Account key configured",
+      "addHuntressAccountKey": "Add your Huntress account key in Integrations",
+      "organizationsMapped": "Organizations mapped",
+      "orgsMappedCount_one": "{{count}} org mapped",
+      "orgsMappedCount_other": "{{count}} orgs mapped",
+      "installerUploaded": "Installer uploaded",
+      "uploadTheInstaller": "Upload the installer",
+      "uploadSentinelOneInstaller": "Upload the SentinelOne installer (Versions tab)",
+      "siteTokenConfigured": "Site token configured",
+      "connectSentinelOneSiteToken": "Connect SentinelOne so the site token syncs"
+    },
+    "providerBranding": {
+      "huntressBlurb": "Managed endpoint detection & response — installs the latest agent automatically.",
+      "sentineloneBlurb": "Autonomous EDR agent deployed from your uploaded installer."
     }
   }
 }

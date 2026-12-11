@@ -7134,7 +7134,14 @@
     "devices": {
       "title": "Dispositivos",
       "assigned": "dispositivos asignados a este sitio",
-      "viewAll": "Ver todos los dispositivos"
+      "viewAll": "Ver todos los dispositivos",
+      "table": {
+        "device": "Dispositivo",
+        "status": "Estado",
+        "lastSeen": "Visto por última vez",
+        "loading": "Cargando...",
+        "empty": "No hay dispositivos"
+      }
     },
     "allContactsLink": "Todos los contactos de este cliente"
   },
@@ -9050,6 +9057,20 @@
       "tenantNotProven": "Compruebe el inquilino de Microsoft de esta organización antes de crear un token de aprovisionamiento.",
       "limit": "Esta organización ya tiene dos tokens de aprovisionamiento activos. Revoque uno primero.",
       "notFound": "Ese token de aprovisionamiento ya no existe."
+    }
+  },
+  "remoteToolPreference": {
+    "title": "Herramienta remota preferida",
+    "description": "La herramienta de acceso remoto que Connect usa para ti. Solo afecta a tus propias sesiones.",
+    "loading": "Cargando…",
+    "noneConfigured": "Aún no hay herramientas remotas configuradas para tu organización.",
+    "useOrgDefault": "Usar el valor predeterminado de la organización",
+    "useOrgDefaultNamed": "Usar el valor predeterminado de la organización ({{name}})",
+    "savedUnavailable": "Tu herramienta guardada ya no está disponible, así que las sesiones usan el valor predeterminado de la organización.",
+    "saved": "Se guardó la herramienta remota preferida.",
+    "errors": {
+      "save": "No se pudo guardar tu herramienta remota preferida",
+      "load": "No se pudieron cargar las herramientas remotas disponibles. Recarga la página para intentarlo de nuevo."
     }
   }
 }

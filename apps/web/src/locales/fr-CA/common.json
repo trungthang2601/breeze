@@ -407,7 +407,26 @@
         "7d": "Les 7 derniers jours",
         "30d": "30 derniers jours"
       },
-      "defaultPerRole": "Tableau de bord par défaut par rôle"
+      "defaultPerRole": "Tableau de bord par défaut par rôle",
+      "catalog": {
+        "deviceCount": {
+          "title": "Nombre d'appareils",
+          "description": "Suivre les appareils en ligne et hors ligne"
+        },
+        "alertSummary": {
+          "title": "Résumé des alertes",
+          "description": "Alertes actives par gravité"
+        },
+        "charts": {
+          "title": "Graphiques",
+          "description": "Graphiques de performance et de tendances"
+        }
+      },
+      "defaultWidgets": {
+        "fleetTrends": "Tendances du parc",
+        "criticalAlerts": "Alertes critiques",
+        "riskTrend": "Tendance du risque"
+      }
     },
     "attention": {
       "title": "Besoin d'attention"
@@ -518,7 +537,9 @@
       "duplicate": "Duplique",
       "saveFailed": "Impossible d'enregistrer le filtre",
       "deleteFailed": "Impossible de supprimer le filtre",
-      "ownerOrgHint": "Les filtres enregistrés appartiennent à une organisation. Choisissez celle à laquelle ce filtre appartient."
+      "ownerOrgHint": "Les filtres enregistrés appartiennent à une organisation. Choisissez celle à laquelle ce filtre appartient.",
+      "fetchFailed": "Impossible de récupérer les filtres enregistrés",
+      "fetchFailedShort": "Impossible de récupérer les filtres"
     },
     "targets": {
       "modes": {
@@ -547,7 +568,8 @@
       "matchCount_one": "Correspondance de dispositifs",
       "matchCount_other": "Les dispositifs correspondent",
       "showing": "Affichage de {{shown}} sur {{total}}",
-      "noMatches": "Aucun appareil ne correspond aux critères actuels de filtrage"
+      "noMatches": "Aucun appareil ne correspond aux critères actuels de filtrage",
+      "fetchFailed": "Impossible de récupérer l'aperçu"
     },
     "operators": {
       "equals": "égaux",
@@ -600,6 +622,19 @@
       },
       "softwareName": "Nom du logiciel",
       "softwareVersion": "Version du logiciel"
+    },
+    "deviceOptionPicker": {
+      "search": "Rechercher des appareils",
+      "loading": "Chargement des appareils…",
+      "stale": "Mise à jour des choix d'appareils. Les libellés actuels sont périmés jusqu'à la fin de cette requête.",
+      "loadFailed": "Impossible de charger les appareils.",
+      "unresolved_one": "Un appareil sélectionné n'a pas pu être résolu dans la portée autorisée.",
+      "unresolved_other": "{{count}} appareils sélectionnés n'ont pas pu être résolus dans la portée autorisée.",
+      "truncated": "D'autres appareils doivent être chargés avant de pouvoir soumettre cette sélection complète.",
+      "noDevices": "Aucun appareil trouvé.",
+      "choices": "Choix d'appareils",
+      "loadMore": "Charger plus",
+      "selectAll": "Tout sélectionner"
     }
   },
   "account": {
@@ -619,7 +654,9 @@
     "revoking": "Révoque...",
     "errors": {
       "network": "Erreur réseau. Veuillez réessayer.",
-      "revokeNetwork": "Erreur réseau lors de la révocation"
+      "revokeNetwork": "Erreur réseau lors de la révocation",
+      "requestFailed": "La requête a échoué ({{status}})",
+      "networkPlain": "Erreur réseau"
     },
     "approval": {
       "title": "Tester le flux d’approbation",
@@ -791,6 +828,14 @@
         "rateLimited": "Trop de demandes. Veuillez attendre quelques minutes et réessayer.",
         "open": "Impossible d’ouvrir le portail de facturation",
         "missingUrl": "Portail de facturation URL manquant à la réponse"
+      },
+      "logoutFailure": {
+        "title": "Déconnecté sur cet appareil",
+        "serverUnconfirmed": "Votre session locale a été effacée, mais la déconnexion du serveur n’a pas pu être confirmée.",
+        "durableUnconfirmed": "Votre session locale a été effacée, mais la déconnexion définitive du serveur n’a pas pu être confirmée.",
+        "cloudflareNotPrepared": "Votre session locale a été effacée, mais la déconnexion Cloudflare n’a pas pu être préparée.",
+        "retrying": "Nouvelle tentative…",
+        "retry": "Réessayer la déconnexion du serveur"
       }
     },
     "search": {
@@ -863,6 +908,11 @@
         "approval": "Approbation",
         "ai": "IA",
         "unknown": "Avis"
+      },
+      "errors": {
+        "load": "Impossible de charger les notifications",
+        "updateStatus": "Impossible de mettre à jour l’état de la notification",
+        "clear": "Impossible d’effacer les notifications"
       }
     },
     "sidebar": {
@@ -2993,5 +3043,10 @@
   },
   "inheritChoice": {
     "inherit": "Hériter — {{value}} ({{source}})"
+  },
+  "authenticator": {
+    "errors": {
+      "verificationFailed": "Échec de la vérification."
+    }
   }
 }

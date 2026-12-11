@@ -374,5 +374,16 @@
   "authPage": {
     "description": "Breeze RMM - Sign in or create your account",
     "tagline": "Sign in or create your account to get started."
+  },
+  "alertsDeliveryPage": {
+    "breadcrumbAlerts": "Alerts",
+    "breadcrumbDelivery": "Delivery"
+  },
+  "devicesSubPages": {
+    "breadcrumbDevices": "Devices",
+    "breadcrumbCompare": "Compare",
+    "breadcrumbGroups": "Groups",
+    "breadcrumbFleetPosture": "Fleet Posture",
+    "breadcrumbUnassigned": "Unassigned"
   }
 }

@@ -303,7 +303,7 @@ export default function SoftwareVersionManager({
         }
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to fetch versions");
+      setError(err instanceof Error ? err.message : i18n.t("policies:software.softwareVersionManager.errors.fetchVersions"));
     } finally {
       setLoading(false);
     }
@@ -584,13 +584,13 @@ export default function SoftwareVersionManager({
         );
         if (!response.ok) {
           const errData = await response.json().catch(() => ({}));
-          throw new Error(errData.error ?? "Failed to promote version");
+          throw new Error(errData.error ?? i18n.t("policies:software.softwareVersionManager.errors.promoteVersion"));
         }
         await fetchVersions();
       } catch (err) {
         console.error("Failed to promote version:", err);
         setError(
-          err instanceof Error ? err.message : "Failed to promote version",
+          err instanceof Error ? err.message : i18n.t("policies:software.softwareVersionManager.errors.promoteVersion"),
         );
       } finally {
         setPromotingVersionId("");
@@ -691,7 +691,7 @@ export default function SoftwareVersionManager({
       } catch (err) {
         console.error("Failed to update version:", err);
         setError(
-          err instanceof Error ? err.message : "Failed to update version",
+          err instanceof Error ? err.message : i18n.t("policies:software.softwareVersionManager.failedToUpdateVersion"),
         );
       } finally {
         setSaving(false);
@@ -763,7 +763,7 @@ export default function SoftwareVersionManager({
               ? errData.error
               : typeof errData.message === "string"
                 ? errData.message
-                : "Failed to upload version";
+                : i18n.t("policies:software.softwareVersionManager.errors.uploadVersion");
           // The uploader already names the HTTP status when the body had no
           // reason of its own; don't print it twice.
           throw new Error(
@@ -839,7 +839,7 @@ export default function SoftwareVersionManager({
       // scary red banner behind.
       if (wasUserCancelled(controller)) return;
       console.error("Failed to create version:", err);
-      setError(err instanceof Error ? err.message : "Failed to create version");
+      setError(err instanceof Error ? err.message : i18n.t("policies:software.softwareVersionManager.failedToCreateVersion"));
     } finally {
       if (uploadAbortRef.current === controller) uploadAbortRef.current = null;
       setSaving(false);

@@ -125,7 +125,7 @@ export default function SoftwareInventory({
       setData(Array.isArray(json.data) ? json.data : []);
       setTotal(json.pagination?.total ?? 0);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load data");
+      setError(err instanceof Error ? err.message : i18n.t("policies:software.softwareInventory.errors.loadData"));
     } finally {
       setLoading(false);
     }
@@ -216,13 +216,13 @@ export default function SoftwareInventory({
         );
       showToast({
         type: "success",
-        message: `"${name}" policy status cleared`,
+        message: i18n.t("policies:software.softwareInventory.policyStatusCleared", { name }),
       });
       await fetchData();
     } catch (err) {
       showToast({
         type: "error",
-        message: err instanceof Error ? err.message : "Failed to clear status",
+        message: err instanceof Error ? err.message : i18n.t("policies:software.softwareInventory.failedToClearStatus"),
       });
     }
   };

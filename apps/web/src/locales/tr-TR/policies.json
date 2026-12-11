@@ -1852,7 +1852,8 @@
       "issueZipRequiresPostInstallScript": "zip paketleri için yükleme sonrası betik gerekir: aracı yalnızca arşivi çıkarır.",
       "issueScriptsRequireSingleOs": "Yükleme betikleri için tam olarak bir hedef işletim sistemi gerekir.",
       "issueScriptTooLarge": "Her yükleme betiği en fazla 64 KiB olmalıdır.",
-      "issueArgsUnsupportedForFileType": "Sessiz yükleme argümanları bu yükleyici türü için desteklenmez."
+      "issueArgsUnsupportedForFileType": "Sessiz yükleme argümanları bu yükleyici türü için desteklenmez.",
+      "addedPackageVersion": "{{name}} eklendi — v{{version}}"
     },
     "builtinPackageDetail": {
       "managedBuiltIn": "Yönetilen yerleşik",
@@ -1946,6 +1947,10 @@
         "not_running": "Çalışmıyor",
         "service_unverified": "Hizmet doğrulanmadı",
         "serviceTitle": "Hizmet: {{name}}"
+      },
+      "policyNameDeactivated": "\"{{name}}\" ilkesi devre dışı bırakıldı",
+      "errors": {
+        "savePolicy": "İlke kaydedilemedi"
       }
     },
     "deploymentList": {
@@ -2135,7 +2140,10 @@
       "deployingTo": "Şuraya dağıtılıyor",
       "customer": "Müşteri",
       "allTargetsBelongToThisCustomer": "Seçilen tüm hedefler bu müşteriye aittir.",
-      "allOrgsSelectCustomer": "Tüm organizasyonları görüntülüyorsunuz. Bu dağıtımı hedeflemek için organizasyon değiştiriciden bir müşteri seçin."
+      "allOrgsSelectCustomer": "Tüm organizasyonları görüntülüyorsunuz. Bu dağıtımı hedeflemek için organizasyon değiştiriciden bir müşteri seçin.",
+      "errors": {
+        "loadDeploymentData": "Dağıtım verileri yüklenemedi"
+      }
     },
     "detectionRulesEditor": {
       "detectionRules": "Algılama Kuralları",
@@ -2295,7 +2303,10 @@
       "sourceInstaller": "Yükleyici dosyası / URL",
       "requiredVariables": "Gerekli değişkenler",
       "uninstallCommand": "Kaldırma komutu",
-      "managedByBreezeHint": "Breeze tarafından yönetilir. Bu paket burada düzenlenemez, silinemez veya yeni sürüm eklenemez."
+      "managedByBreezeHint": "Breeze tarafından yönetilir. Bu paket burada düzenlenemez, silinemez veya yeni sürüm eklenemez.",
+      "errors": {
+        "loadCatalog": "Katalog yüklenemedi"
+      }
     },
     "softwareInventory": {
       "allowed": "İzin veriliyor",
@@ -2331,7 +2342,11 @@
       "policyWouldNotApply": "\"{{policy}}\" bu kuruluştaki hiçbir cihaza uygulanmayacağı için hiçbir şey değiştirilmedi. Her cihaz tek bir yazılım ilkesini izler ve tüm cihazlarda {{winners}} geçerlidir. Yapılandırma İlkeleri bölümünde {{configPolicy}} atamasını değiştirin veya kaldırın, ardından tekrar deneyin.",
       "policyWouldNotApplySameMode": "\"{{policy}}\" bu kuruluştaki hiçbir cihaza uygulanmayacağı için hiçbir şey değiştirilmedi. Her cihaz tek bir yazılım ilkesini izler ve tüm cihazlarda {{winners}} geçerlidir. Bunun yerine başlığı Yazılım İlkeleri bölümünde {{winner}} ilkesine ekleyin.",
       "theWinningConfigPolicy": "geçerli yapılandırma ilkesi",
-      "nowOverridesPolicies": "\"{{policy}}\" artık bu kuruluşun cihazlarında {{names}} yerine geçerlidir."
+      "nowOverridesPolicies": "\"{{policy}}\" artık bu kuruluşun cihazlarında {{names}} yerine geçerlidir.",
+      "policyStatusCleared": "\"{{name}}\" için ilke durumu temizlendi",
+      "errors": {
+        "loadData": "Veriler yüklenemedi"
+      }
     },
     "softwareInventoryView": {
       "failedToFetchSoftwareInventory": "Yazılım envanteri getirilemedi",
@@ -2448,7 +2463,12 @@
       "partnerWideRequiresFullAccess": "İş ortağı genelindeki paketler yalnızca tam erişimli bir iş ortağı yöneticisi tarafından değiştirilebilir.",
       "builtinArgsDefault": "Paketin varsayılan bağımsız değişkenlerini (kuruluş başına anahtarı dahil) kullanmak için boş bırakın.",
       "versionRequired": "Sürüm gereklidir",
-      "downloadUrlInvalid": "Geçerli bir http(s) URL'si girin, örneğin https://example.com/package.msi"
+      "downloadUrlInvalid": "Geçerli bir http(s) URL'si girin, örneğin https://example.com/package.msi",
+      "errors": {
+        "fetchVersions": "Sürümler alınamadı",
+        "promoteVersion": "Sürüm yükseltilemedi",
+        "uploadVersion": "Sürüm yüklenemedi"
+      }
     },
     "variableInput": {
       "insertADeployTimeVariable": "Dağıtım zamanı değişkeni ekleyin",
@@ -2518,6 +2538,23 @@
       "anotherPolicy": "başka bir yazılım ilkesi",
       "partnerWide": "{{name}} (iş ortağı genelinde)",
       "unavailable": "Kapsam kullanılamıyor"
+    },
+    "edrReadiness": {
+      "integrationConnected": "Entegrasyon bağlandı",
+      "accountKeyConfigured": "Hesap anahtarı yapılandırıldı",
+      "addHuntressAccountKey": "Huntress hesap anahtarınızı Entegrasyonlar bölümünde ekleyin",
+      "organizationsMapped": "Kuruluşlar eşlendi",
+      "orgsMappedCount_one": "{{count}} kuruluş eşlendi",
+      "orgsMappedCount_other": "{{count}} kuruluş eşlendi",
+      "installerUploaded": "Yükleyici karşıya yüklendi",
+      "uploadTheInstaller": "Yükleyiciyi karşıya yükleyin",
+      "uploadSentinelOneInstaller": "SentinelOne yükleyicisini karşıya yükleyin (Sürümler sekmesi)",
+      "siteTokenConfigured": "Site belirteci yapılandırıldı",
+      "connectSentinelOneSiteToken": "Site belirtecinin eşitlenmesi için SentinelOne’ı bağlayın"
+    },
+    "providerBranding": {
+      "huntressBlurb": "Yönetilen uç nokta algılama ve yanıt — en son ajanı otomatik olarak yükler.",
+      "sentineloneBlurb": "Karşıya yüklediğiniz yükleyiciden dağıtılan otonom EDR ajanı."
     }
   }
 }

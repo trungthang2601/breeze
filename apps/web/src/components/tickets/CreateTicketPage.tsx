@@ -378,11 +378,11 @@ export default function CreateTicketPage() {
           <label className="text-sm font-medium" htmlFor="ct-device">{t('createTicketPage.deviceOptional')}</label>
           <input
             type="search"
-            aria-label="Search devices"
+            aria-label={t('createTicketPage.deviceSearch.placeholder')}
             value={deviceSearch}
             onChange={(e) => setDeviceSearch(e.target.value)}
             disabled={!orgId || deviceOptions.state === 'loading'}
-            placeholder="Search devices"
+            placeholder={t('createTicketPage.deviceSearch.placeholder')}
             className={`${selectCls} mb-1`}
           />
           <select id="ct-device" value={deviceId} onChange={(e) => setDeviceId(e.target.value)} disabled={!orgId} className={selectCls} data-testid="create-ticket-device-input">
@@ -390,7 +390,7 @@ export default function CreateTicketPage() {
             {deviceOptions.options.map((d) => <option key={d.id} value={d.id}>{d.displayName ?? d.hostname}</option>)}
           </select>
           {deviceOptions.state === 'error' && <p role="alert" className="mt-1 text-xs text-destructive">{deviceOptions.error?.message}</p>}
-          {deviceOptions.page?.hasMore && <button type="button" onClick={() => void deviceOptions.loadMore()} className="mt-1 text-xs text-primary">Load more</button>}
+          {deviceOptions.page?.hasMore && <button type="button" onClick={() => void deviceOptions.loadMore()} className="mt-1 text-xs text-primary">{t('createTicketPage.deviceSearch.loadMore')}</button>}
         </div>
         <div>
           <label className="text-sm font-medium" htmlFor="ct-cat">{t('createTicketPage.category')}</label>

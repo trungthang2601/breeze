@@ -7134,7 +7134,14 @@
     "devices": {
       "title": "Dispositifs",
       "assigned": "Appareils attribués à ce site",
-      "viewAll": "Voir tous les appareils"
+      "viewAll": "Voir tous les appareils",
+      "table": {
+        "device": "Appareil",
+        "status": "Statut",
+        "lastSeen": "Dernière activité",
+        "loading": "Chargement...",
+        "empty": "Aucun appareil"
+      }
     },
     "allContactsLink": "Tous les contacts de ce client"
   },
@@ -9050,6 +9057,20 @@
       "tenantNotProven": "Prouvez le tenant Microsoft de cette organisation avant de créer un jeton de provisionnement.",
       "limit": "Cette organisation a déjà deux jetons de provisionnement actifs. Révoquez-en un d’abord.",
       "notFound": "Ce jeton de provisionnement n’existe plus."
+    }
+  },
+  "remoteToolPreference": {
+    "title": "Outil à distance préféré",
+    "description": "L’outil d’accès à distance que Connect utilise pour vous. N’affecte que vos propres sessions.",
+    "loading": "Chargement…",
+    "noneConfigured": "Aucun outil à distance n’est encore configuré pour votre organisation.",
+    "useOrgDefault": "Utiliser la valeur par défaut de l’organisation",
+    "useOrgDefaultNamed": "Utiliser la valeur par défaut de l’organisation ({{name}})",
+    "savedUnavailable": "Votre outil enregistré n’est plus disponible ; les sessions utilisent donc la valeur par défaut de l’organisation.",
+    "saved": "Outil à distance préféré enregistré.",
+    "errors": {
+      "save": "Impossible d’enregistrer votre outil à distance préféré",
+      "load": "Impossible de charger les outils à distance disponibles. Rechargez la page pour réessayer."
     }
   }
 }

@@ -163,32 +163,34 @@ type EffectiveConfigPatchResponse = {
   };
 };
 
-const categoryBadges: Record<string, { label: string; className: string }> = {
-  system: { label: 'System', className: 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300' },
-  security: { label: 'Security', className: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300' },
-  application: { label: 'App', className: 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300' },
+type PatchBadge = { label: string; labelKey?: string; className: string };
+
+const categoryBadges: Record<string, PatchBadge> = {
+  system: { label: 'System', labelKey: 'patchStatusTab.category.system', className: 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300' },
+  security: { label: 'Security', labelKey: 'patchStatusTab.category.security', className: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300' },
+  application: { label: 'App', labelKey: 'patchStatusTab.category.application', className: 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300' },
   homebrew: { label: 'Homebrew', className: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300' },
-  definitions: { label: 'Definitions', className: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300' },
-  driver: { label: 'Driver', className: 'bg-cyan-100 text-cyan-700 dark:bg-cyan-900/30 dark:text-cyan-300' },
-  feature: { label: 'Feature', className: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300' }
+  definitions: { label: 'Definitions', labelKey: 'patchStatusTab.category.definitions', className: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300' },
+  driver: { label: 'Driver', labelKey: 'patchStatusTab.category.driver', className: 'bg-cyan-100 text-cyan-700 dark:bg-cyan-900/30 dark:text-cyan-300' },
+  feature: { label: 'Feature', labelKey: 'patchStatusTab.category.feature', className: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300' }
 };
 
-const severityBadges: Record<string, { label: string; className: string }> = {
-  critical: { label: 'Critical', className: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300' },
-  important: { label: 'Important', className: 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300' },
-  high: { label: 'High', className: 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300' },
-  moderate: { label: 'Moderate', className: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300' },
-  medium: { label: 'Medium', className: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300' },
-  low: { label: 'Low', className: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300' },
-  unknown: { label: 'Unknown', className: 'bg-slate-100 text-slate-700 dark:bg-slate-900/30 dark:text-slate-300' }
+const severityBadges: Record<string, PatchBadge> = {
+  critical: { label: 'Critical', labelKey: 'patchStatusTab.severity.critical', className: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300' },
+  important: { label: 'Important', labelKey: 'patchStatusTab.severity.important', className: 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300' },
+  high: { label: 'High', labelKey: 'patchStatusTab.severity.high', className: 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300' },
+  moderate: { label: 'Moderate', labelKey: 'patchStatusTab.severity.moderate', className: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300' },
+  medium: { label: 'Medium', labelKey: 'patchStatusTab.severity.medium', className: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300' },
+  low: { label: 'Low', labelKey: 'patchStatusTab.severity.low', className: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300' },
+  unknown: { label: 'Unknown', labelKey: 'patchStatusTab.severity.unknown', className: 'bg-slate-100 text-slate-700 dark:bg-slate-900/30 dark:text-slate-300' }
 };
 
-const sourceBadges: Record<string, { label: string; className: string }> = {
+const sourceBadges: Record<string, PatchBadge> = {
   microsoft: { label: 'WU', className: 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300' },
   apple: { label: 'Apple', className: 'bg-slate-100 text-slate-700 dark:bg-slate-900/30 dark:text-slate-300' },
   linux: { label: 'Pkg', className: 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300' },
-  third_party: { label: '3rd Party', className: 'bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300' },
-  custom: { label: 'Custom', className: 'bg-slate-100 text-slate-600 dark:bg-slate-900/30 dark:text-slate-400' }
+  third_party: { label: '3rd Party', labelKey: 'patchStatusTab.source.thirdParty', className: 'bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300' },
+  custom: { label: 'Custom', labelKey: 'patchStatusTab.source.custom', className: 'bg-slate-100 text-slate-600 dark:bg-slate-900/30 dark:text-slate-400' }
 };
 
 type PatchDisplayCopy = {
@@ -437,17 +439,17 @@ function getEffectiveApprovalBadge(
   }
 }
 
-function getApprovalBadge(patch: PatchItem): ApprovalBadge {
+function getApprovalBadge(patch: PatchItem, t: TFunction): ApprovalBadge {
   switch ((patch.approvalStatus ?? 'approved').toLowerCase()) {
     case 'approved':
-      return { label: 'Approved', className: 'bg-success/15 text-success border-success/30' };
+      return { label: t('devicePatchStatusTab.approval.approved'), className: 'bg-success/15 text-success border-success/30' };
     case 'declined':
-      return { label: 'Declined', className: 'bg-destructive/15 text-destructive border-destructive/30' };
+      return { label: t('patchStatusTab.approval.declined'), className: 'bg-destructive/15 text-destructive border-destructive/30' };
     case 'deferred':
-      return { label: 'Deferred', className: 'bg-blue-500/20 text-blue-700 border-blue-500/40' };
+      return { label: t('devicePatchStatusTab.approval.deferred'), className: 'bg-blue-500/20 text-blue-700 border-blue-500/40' };
     case 'pending':
     default:
-      return { label: 'Pending Approval', className: 'bg-warning/15 text-warning border-warning/30' };
+      return { label: t('devicePatchStatusTab.approval.pending'), className: 'bg-warning/15 text-warning border-warning/30' };
   }
 }
 
@@ -458,7 +460,7 @@ function getApprovalBadge(patch: PatchItem): ApprovalBadge {
 // suppressed while any real persisted approval state stays visible.
 function PatchApprovalCell({ patch, timezone, ringName }: { patch: PatchItem; timezone?: string; ringName: string | null }) {
   const { t } = useTranslation('devices');
-  const approvalBadge = getEffectiveApprovalBadge(patch, ringName, t, timezone) ?? getApprovalBadge(patch);
+  const approvalBadge = getEffectiveApprovalBadge(patch, ringName, t, timezone) ?? getApprovalBadge(patch, t);
   const approvalEl = (
     <span
       data-testid={`device-patch-${patch.id}-approval`}
@@ -707,7 +709,11 @@ function recentLinuxInstallsFromHistory(history: PatchHistoryEntry[]): PatchItem
   return sortPatchItemsByInstalledAtDesc(installs);
 }
 
-function getSeverityBadge(severity?: string) {
+function badgeLabel(badge: PatchBadge, t: TFunction): string {
+  return badge.labelKey ? t(/* i18n-dynamic */ badge.labelKey) : badge.label;
+}
+
+function getSeverityBadge(severity?: string): PatchBadge | null {
   const normalized = (severity || '').trim().toLowerCase();
   if (!normalized) return null;
   if (normalized === 'unknown') return null;
@@ -745,7 +751,7 @@ function getKbLabel(patch: PatchItem): string | null {
   return match ? match[0].toUpperCase() : null;
 }
 
-function getSourceBadge(patch: PatchItem): { label: string; className: string } | null {
+function getSourceBadge(patch: PatchItem): PatchBadge | null {
   const source = (patch.source || '').toLowerCase();
   const category = (patch.category || '').toLowerCase();
   const externalId = (patch.externalId || '').toLowerCase();
@@ -923,7 +929,7 @@ export default function DevicePatchStatusTab({ deviceId, timezone, osType }: Dev
     try {
       const url = skipApprovalView ? `/devices/${deviceId}/patches?approvalView=0` : `/devices/${deviceId}/patches`;
       const response = await fetchWithAuth(url);
-      if (!response.ok) throw new Error('Failed to fetch patch status');
+      if (!response.ok) throw new Error(t('patchStatusTab.failedToFetch'));
       const json = await response.json();
       const data = json?.data ?? json;
       if (skipApprovalView) {
@@ -937,7 +943,7 @@ export default function DevicePatchStatusTab({ deviceId, timezone, osType }: Dev
       return data as PatchPayload;
     } catch (err) {
       if (!silent) {
-        setError(err instanceof Error ? err.message : 'Failed to fetch patch status');
+        setError(err instanceof Error ? err.message : t('patchStatusTab.failedToFetch'));
       }
       return null;
     } finally {
@@ -1685,7 +1691,7 @@ export default function DevicePatchStatusTab({ deviceId, timezone, osType }: Dev
                                 <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
                                   {severityBadge && (
                                     <span className={`inline-flex items-center rounded-full px-2 py-0.5 font-medium ${severityBadge.className}`}>
-                                      {severityBadge.label}
+                                      {badgeLabel(severityBadge, t)}
                                     </span>
                                   )}
                                   {/* Show KB inline badge only when there is no dedicated KB column */}
@@ -1726,7 +1732,7 @@ export default function DevicePatchStatusTab({ deviceId, timezone, osType }: Dev
                           <td className="px-4 py-3">
                             {srcBadge ? (
                               <span className={`inline-flex items-center rounded-full px-2 py-0.5 chart-legend-xs font-medium ${srcBadge.className}`}>
-                                {srcBadge.label}
+                                {badgeLabel(srcBadge, t)}
                               </span>
                             ) : (
                               <span className="text-xs text-muted-foreground">--</span>
@@ -1735,7 +1741,7 @@ export default function DevicePatchStatusTab({ deviceId, timezone, osType }: Dev
                           <td className="px-4 py-3">
                             {badge ? (
                               <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${badge.className}`}>
-                                {badge.label}
+                                {badgeLabel(badge, t)}
                               </span>
                             ) : (
                               <span className="text-xs text-muted-foreground capitalize">
@@ -1854,7 +1860,7 @@ export default function DevicePatchStatusTab({ deviceId, timezone, osType }: Dev
                                 <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
                                   {severityBadge && (
                                     <span className={`inline-flex items-center rounded-full px-2 py-0.5 font-medium ${severityBadge.className}`}>
-                                      {severityBadge.label}
+                                      {badgeLabel(severityBadge, t)}
                                     </span>
                                   )}
                                   {kbLabel && (
@@ -1891,7 +1897,7 @@ export default function DevicePatchStatusTab({ deviceId, timezone, osType }: Dev
                           <td className="px-4 py-3">
                             {srcBadge ? (
                               <span className={`inline-flex items-center rounded-full px-2 py-0.5 chart-legend-xs font-medium ${srcBadge.className}`}>
-                                {srcBadge.label}
+                                {badgeLabel(srcBadge, t)}
                               </span>
                             ) : (
                               <span className="text-xs text-muted-foreground">--</span>
@@ -1904,7 +1910,7 @@ export default function DevicePatchStatusTab({ deviceId, timezone, osType }: Dev
                               </span>
                             ) : badge ? (
                               <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${badge.className}`}>
-                                {badge.label}
+                                {badgeLabel(badge, t)}
                               </span>
                             ) : (
                               <span className="text-xs text-muted-foreground capitalize">
@@ -1993,7 +1999,7 @@ export default function DevicePatchStatusTab({ deviceId, timezone, osType }: Dev
                           <td className="px-4 py-3">
                             {badge ? (
                               <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${badge.className}`}>
-                                {badge.label}
+                                {badgeLabel(badge, t)}
                               </span>
                             ) : (
                               <span className="text-xs text-muted-foreground capitalize">
@@ -2058,7 +2064,7 @@ export default function DevicePatchStatusTab({ deviceId, timezone, osType }: Dev
                         <td className="px-4 py-3">
                           {srcBadge ? (
                             <span className={`inline-flex items-center rounded-full px-2 py-0.5 chart-legend-xs font-medium ${srcBadge.className}`}>
-                              {srcBadge.label}
+                              {badgeLabel(srcBadge, t)}
                             </span>
                           ) : (
                             <span className="text-xs text-muted-foreground">--</span>

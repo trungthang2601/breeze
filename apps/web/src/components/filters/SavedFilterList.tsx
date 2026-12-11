@@ -51,16 +51,16 @@ export function SavedFilterList({
       setError(null);
       const response = await fetchWithAuth('/filters');
       if (!response.ok) {
-        throw new Error('Failed to fetch saved filters');
+        throw new Error(t('filters.saved.fetchFailed'));
       }
       const data = await response.json();
       setFilters(asList(data, 'filters'));
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to fetch filters');
+      setError(err instanceof Error ? err.message : t('filters.saved.fetchFailedShort'));
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     fetchFilters();

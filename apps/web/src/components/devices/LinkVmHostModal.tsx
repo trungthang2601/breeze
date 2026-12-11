@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Server } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import '../../lib/i18n';
 import { Dialog } from '../shared/Dialog';
 import { OSIcon } from './osIcons';
 import type { Device } from './DeviceList';
@@ -22,6 +24,7 @@ interface LinkVmHostModalProps {
 }
 
 export default function LinkVmHostModal({ isOpen, devices, busy, onConfirm, onClose }: LinkVmHostModalProps) {
+  const { t } = useTranslation('devices');
   const [hostId, setHostId] = useState<string | null>(null);
 
   const handleClose = () => {
@@ -30,16 +33,14 @@ export default function LinkVmHostModal({ isOpen, devices, busy, onConfirm, onCl
   };
 
   return (
-    <Dialog open={isOpen} onClose={handleClose} title="Link as VM host + guests" maxWidth="lg">
+    <Dialog open={isOpen} onClose={handleClose} title={t('linkVmHostModal.title')} maxWidth="lg">
       <div className="p-6" data-testid="vm-host-modal">
         <div className="mb-1 flex items-center gap-2">
           <Server className="h-4 w-4 text-muted-foreground" />
-          <h2 className="text-lg font-semibold">Link as VM host + guests</h2>
+          <h2 className="text-lg font-semibold">{t('linkVmHostModal.title')}</h2>
         </div>
         <p className="mb-4 text-sm text-muted-foreground">
-          Pick the host server. The other {devices.length - 1} device{devices.length - 1 === 1 ? '' : 's'} become
-          guest VMs nested under it in the device list — each stays a fully managed endpoint with its own
-          inventory and history.
+          {t('linkVmHostModal.description', { count: devices.length - 1 })}
         </p>
 
         <div className="max-h-72 space-y-1 overflow-y-auto rounded-md border p-2">
@@ -75,7 +76,7 @@ export default function LinkVmHostModal({ isOpen, devices, busy, onConfirm, onCl
             disabled={busy}
             className="rounded-md border px-4 py-2 text-sm hover:bg-muted disabled:opacity-50"
           >
-            Cancel
+            {t('common:actions.cancel')}
           </button>
           <button
             type="button"
@@ -84,7 +85,7 @@ export default function LinkVmHostModal({ isOpen, devices, busy, onConfirm, onCl
             onClick={() => hostId && onConfirm(hostId)}
             className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
           >
-            {busy ? 'Linking…' : 'Link devices'}
+            {busy ? t('linkVmHostModal.linking') : t('linkVmHostModal.confirm')}
           </button>
         </div>
       </div>

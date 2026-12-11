@@ -28,7 +28,11 @@
     "timelineView": "Timeline view",
     "noTimelineEventsAvailable": "No timeline events available.",
     "noAlertSelected": "No alert selected",
-    "confidenceValue": "{{confidence}}% confidence"
+    "confidenceValue": "{{confidence}}% confidence",
+    "errors": {
+      "loadAlertsFailed": "Failed to load alerts",
+      "loadCorrelationsFailed": "Failed to load correlations"
+    }
   },
   "alertDetailPage": {
     "externalTickets": "External tickets",
@@ -693,7 +697,10 @@
       "markedIncorrect": "Marked group as incorrect",
       "dismissed": "Dismissed correlation group"
     },
-    "unknown": "Unknown"
+    "unknown": "Unknown",
+    "errors": {
+      "loadGroupsFailed": "Failed to load alert groups"
+    }
   },
   "createTicketFromAlertDialog": {
     "createTicketFromAlert": "Create ticket from alert",

@@ -189,7 +189,7 @@ export default function ForcedMfaSetupPage() {
     );
   }
   if (!options) {
-    return <div data-testid="mfa-options-loading" className="text-sm text-muted-foreground">Loading MFA options…</div>;
+    return <div data-testid="mfa-options-loading" className="text-sm text-muted-foreground">{t('forcedMfa.loadingOptions', { defaultValue: 'Loading MFA options…' })}</div>;
   }
   const hasUsableMethod = options.allowedMethods.totp
     || (options.allowedMethods.sms && options.phoneConfigured)
@@ -241,22 +241,22 @@ export default function ForcedMfaSetupPage() {
           <div className="grid gap-2 sm:grid-cols-3">
             {options.allowedMethods.totp && (
               <button type="button" data-testid="enroll-method-totp" onClick={() => setSelectedMethod('totp')} className={`rounded-md border px-3 py-2 text-sm ${selectedMethod === 'totp' ? 'border-primary bg-primary/10' : ''}`}>
-                Authenticator app
+                {t('forcedMfa.method.totp', { defaultValue: 'Authenticator app' })}
               </button>
             )}
             {options.allowedMethods.sms && (
               <button type="button" data-testid="enroll-method-sms" disabled={!options.phoneConfigured} onClick={() => setSelectedMethod('sms')} className={`rounded-md border px-3 py-2 text-sm disabled:opacity-50 ${selectedMethod === 'sms' ? 'border-primary bg-primary/10' : ''}`}>
-                Text message
+                {t('forcedMfa.method.sms', { defaultValue: 'Text message' })}
               </button>
             )}
             {options.allowedMethods.passkey && (
               <button type="button" data-testid="enroll-method-passkey" onClick={() => setSelectedMethod('passkey')} className={`rounded-md border px-3 py-2 text-sm ${selectedMethod === 'passkey' ? 'border-primary bg-primary/10' : ''}`}>
-                Passkey
+                {t('forcedMfa.method.passkey', { defaultValue: 'Passkey' })}
               </button>
             )}
           </div>
           {options.allowedMethods.sms && !options.phoneConfigured && (
-            <p className="text-xs text-muted-foreground">Add and verify a phone number before choosing text-message MFA.</p>
+            <p className="text-xs text-muted-foreground">{t('forcedMfa.smsPhoneRequired', { defaultValue: 'Add and verify a phone number before choosing text-message MFA.' })}</p>
           )}
           <div className="space-y-2">
             <label htmlFor="forced-mfa-password" className="text-sm font-medium">

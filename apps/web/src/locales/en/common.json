@@ -407,7 +407,26 @@
         "7d": "Last 7 days",
         "30d": "Last 30 days"
       },
-      "defaultPerRole": "Default dashboard per role"
+      "defaultPerRole": "Default dashboard per role",
+      "catalog": {
+        "deviceCount": {
+          "title": "Device Count",
+          "description": "Track online and offline devices"
+        },
+        "alertSummary": {
+          "title": "Alert Summary",
+          "description": "Active alerts by severity"
+        },
+        "charts": {
+          "title": "Charts",
+          "description": "Performance and trend charts"
+        }
+      },
+      "defaultWidgets": {
+        "fleetTrends": "Fleet Trends",
+        "criticalAlerts": "Critical Alerts",
+        "riskTrend": "Risk Trend"
+      }
     },
     "attention": {
       "title": "Needs attention"
@@ -518,7 +537,9 @@
       "duplicate": "Duplicate",
       "saveFailed": "Couldn't save the filter",
       "deleteFailed": "Couldn't delete the filter",
-      "ownerOrgHint": "Saved filters belong to one organization. Choose which one owns this filter."
+      "ownerOrgHint": "Saved filters belong to one organization. Choose which one owns this filter.",
+      "fetchFailed": "Failed to fetch saved filters",
+      "fetchFailedShort": "Failed to fetch filters"
     },
     "targets": {
       "modes": {
@@ -547,7 +568,8 @@
       "matchCount_one": "device match",
       "matchCount_other": "devices match",
       "showing": "Showing {{shown}} of {{total}}",
-      "noMatches": "No devices match the current filter criteria"
+      "noMatches": "No devices match the current filter criteria",
+      "fetchFailed": "Failed to fetch preview"
     },
     "operators": {
       "equals": "equals",
@@ -600,6 +622,19 @@
       },
       "softwareName": "Software name",
       "softwareVersion": "Software version"
+    },
+    "deviceOptionPicker": {
+      "search": "Search devices",
+      "loading": "Loading devices…",
+      "stale": "Updating device choices. Existing labels are stale until this request completes.",
+      "loadFailed": "Unable to load devices.",
+      "unresolved_one": "A selected device could not be resolved in the authorized scope.",
+      "unresolved_other": "{{count}} selected devices could not be resolved in the authorized scope.",
+      "truncated": "More devices must be loaded before this complete selection can be submitted.",
+      "noDevices": "No devices found.",
+      "choices": "Device choices",
+      "loadMore": "Load more",
+      "selectAll": "Select all"
     }
   },
   "account": {
@@ -619,7 +654,9 @@
     "revoking": "Revoking…",
     "errors": {
       "network": "Network error. Please try again.",
-      "revokeNetwork": "Network error during revoke"
+      "revokeNetwork": "Network error during revoke",
+      "requestFailed": "Request failed ({{status}})",
+      "networkPlain": "Network error"
     },
     "approval": {
       "title": "Test the approval flow",
@@ -791,6 +828,14 @@
         "rateLimited": "Too many requests. Please wait a few minutes and try again.",
         "open": "Failed to open billing portal",
         "missingUrl": "Billing portal URL missing from response"
+      },
+      "logoutFailure": {
+        "title": "Signed out on this device",
+        "serverUnconfirmed": "Your local session was cleared, but server sign-out could not be confirmed.",
+        "durableUnconfirmed": "Your local session was cleared, but durable server sign-out could not be confirmed.",
+        "cloudflareNotPrepared": "Your local session was cleared, but Cloudflare sign-out could not be prepared.",
+        "retrying": "Retrying…",
+        "retry": "Retry server sign-out"
       }
     },
     "search": {
@@ -863,6 +908,11 @@
         "approval": "Approval",
         "ai": "AI",
         "unknown": "Notification"
+      },
+      "errors": {
+        "load": "Unable to load notifications",
+        "updateStatus": "Unable to update notification status",
+        "clear": "Unable to clear notifications"
       }
     },
     "sidebar": {
@@ -2993,5 +3043,10 @@
   "featureLock": {
     "lockedLabel": "Locked",
     "upgrade": "See plans"
+  },
+  "authenticator": {
+    "errors": {
+      "verificationFailed": "Verification failed."
+    }
   }
 }

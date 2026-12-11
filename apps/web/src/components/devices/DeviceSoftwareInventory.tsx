@@ -165,7 +165,7 @@ export default function DeviceSoftwareInventory({ deviceId, timezone, osType }: 
     try {
       // Fetch all software (use high limit since we're doing client-side filtering)
       const response = await fetchWithAuth(`/devices/${deviceId}/software?limit=1000`);
-      if (!response.ok) throw new Error('Failed to fetch software inventory');
+      if (!response.ok) throw new Error(t('softwareInventory.fetchFailed'));
       const json = await response.json();
       const payload = json?.data ?? json;
       setSoftware(Array.isArray(payload) ? payload : []);
@@ -175,7 +175,7 @@ export default function DeviceSoftwareInventory({ deviceId, timezone, osType }: 
         setSiteTimezone(json.timezone ?? json.siteTimezone);
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to fetch software inventory');
+      setError(err instanceof Error ? err.message : t('softwareInventory.fetchFailed'));
     } finally {
       setLoading(false);
     }

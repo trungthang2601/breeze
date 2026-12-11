@@ -21,7 +21,7 @@ const DT: FilterOperator[] = ['equals', 'notEquals', 'before', 'after', 'between
 const A: FilterOperator[] = ['hasAny', 'hasAll', 'isEmpty', 'isNotEmpty', 'contains'];
 const E: FilterOperator[] = ['equals', 'notEquals', 'in', 'notIn'];
 
-export const FILTER_FIELDS: FilterFieldDefinition[] = [
+const FIELD_DEFS: FilterFieldDefinition[] = [
   // Core
   { key: 'hostname', label: 'Hostname', category: 'core', type: 'string', operators: S },
   { key: 'displayName', label: 'Display Name', category: 'core', type: 'string', operators: S },
@@ -109,3 +109,27 @@ export const FILTER_FIELDS: FilterFieldDefinition[] = [
   { key: 'daysSinceLastSeen', label: 'Days Since Last Seen', category: 'computed', type: 'number', operators: N, computed: true },
   { key: 'daysSinceEnrolled', label: 'Days Since Enrolled', category: 'computed', type: 'number', operators: N, computed: true },
 ];
+
+// Labels (and descriptions) resolve at read time, so a language switch applies
+// everywhere the catalog is read. The English text above stays the fallback.
+// A field that already defines its own label getter is left as it is.
+function localizeField(field: FilterFieldDefinition): FilterFieldDefinition {
+  if (Object.getOwnPropertyDescriptor(field, 'label')?.get) return field;
+  const englishLabel = field.label;
+  const englishDescription = field.description;
+  Object.defineProperty(field, 'label', {
+    enumerable: true,
+    configurable: true,
+    get: () => i18next.t(/* i18n-dynamic */ `devices:filterAddDropdown.fields.${field.key}`, { defaultValue: englishLabel }),
+  });
+  if (englishDescription !== undefined) {
+    Object.defineProperty(field, 'description', {
+      enumerable: true,
+      configurable: true,
+      get: () => i18next.t(/* i18n-dynamic */ `devices:filterFields.descriptions.${field.key}`, { defaultValue: englishDescription }),
+    });
+  }
+  return field;
+}
+
+export const FILTER_FIELDS: FilterFieldDefinition[] = FIELD_DEFS.map(localizeField);

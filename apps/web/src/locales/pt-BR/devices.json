@@ -1298,7 +1298,15 @@
     "clearAll": "Limpar tudo",
     "operatingSystem": "Sistema operacional",
     "site": "Site",
-    "activeFilters": "Filtros ativos:"
+    "activeFilters": "Filtros ativos:",
+    "statusOptions": {
+      "online": "Online",
+      "offline": "Offline",
+      "maintenance": "Manutenção",
+      "decommissioned": "Desativado",
+      "updating": "Atualizando",
+      "pending": "Pendente"
+    }
   },
   "deviceGroupsPage": {
     "viewDevices": "Ver dispositivos",
@@ -2911,6 +2919,13 @@
       "invalidRelay": "com seleção de relay inválida",
       "policyNotReady": "bloqueados pela política de Wake-on-LAN (não prontos)",
       "policyLookupFailed": "cuja política de Wake-on-LAN não pôde ser verificada — tente novamente"
+    },
+    "vmHostLink": {
+      "linked_one": "{{count}} VM convidada vinculada a {{host}}.",
+      "linked_other": "{{count}} VMs convidadas vinculadas a {{host}}.",
+      "theHostServer": "o servidor host",
+      "linkFailed": "Falha ao vincular os dispositivos",
+      "selectAtLeastTwo": "Selecione pelo menos dois dispositivos: um servidor host e suas VMs convidadas."
     }
   },
   "filterAddDropdown": {
@@ -5365,5 +5380,212 @@
       "device_not_found": "O dispositivo não foi encontrado ou você não pode revisar a chave do TPM dele."
     },
     "reviewNeedsAccess": "Um usuário do parceiro com permissão para editar e excluir dispositivos pode revisá-la."
+  },
+  "filterFields": {
+    "descriptions": {
+      "groupId": "Associação ao grupo. Excluir um grupo dinâmico usa a última associação avaliada."
+    }
+  },
+  "roleLabels": {
+    "nonBillable": {
+      "website": "Site",
+      "service": "Serviço"
+    },
+    "source": {
+      "auto": "Detectado automaticamente",
+      "manual": "Definido manualmente",
+      "discovery": "Da descoberta"
+    }
+  },
+  "eventLogViewer": {
+    "category": {
+      "device": "Dispositivo",
+      "agent": "Agente",
+      "script": "Script",
+      "patch": "Patch",
+      "alert": "Alerta",
+      "policy": "Política",
+      "deployment": "Implantação",
+      "software": "Software",
+      "backup": "Backup",
+      "discovery": "Descoberta",
+      "automation": "Automação",
+      "maintenance": "Manutenção",
+      "monitoring": "Monitoramento",
+      "system": "Sistema"
+    },
+    "result": {
+      "denied": "Negado",
+      "dispatched": "Enviado"
+    },
+    "initiatedBy": {
+      "manual": "Manual",
+      "automation": "Automação",
+      "policy": "Política",
+      "schedule": "Agendamento",
+      "agent": "Agente",
+      "integration": "Integração"
+    },
+    "filters": {
+      "allSources": "Todas as origens",
+      "allCategories": "Todas as categorias"
+    }
+  },
+  "patchStatusTab": {
+    "category": {
+      "system": "Sistema",
+      "security": "Segurança",
+      "application": "App",
+      "definitions": "Definições",
+      "driver": "Driver",
+      "feature": "Recurso"
+    },
+    "severity": {
+      "critical": "Crítica",
+      "important": "Importante",
+      "high": "Alta",
+      "moderate": "Moderada",
+      "medium": "Média",
+      "low": "Baixa",
+      "unknown": "Desconhecida"
+    },
+    "source": {
+      "thirdParty": "Terceiros",
+      "custom": "Personalizado"
+    },
+    "approval": {
+      "declined": "Recusado"
+    },
+    "failedToFetch": "Falha ao obter o status dos patches"
+  },
+  "logsTab": {
+    "levels": {
+      "critical": "Crítico",
+      "error": "Erro",
+      "warning": "Aviso",
+      "info": "Informação"
+    },
+    "categories": {
+      "security": "Segurança",
+      "hardware": "Hardware",
+      "application": "Aplicativo",
+      "system": "Sistema"
+    },
+    "sourcePresets": {
+      "security": "Segurança",
+      "system": "Sistema",
+      "application": "Aplicativo",
+      "disk": "Disco",
+      "unifiedLog": "Unified Log",
+      "crashReports": "Relatórios de falhas",
+      "power": "Energia (pmset)",
+      "kernel": "Kernel"
+    },
+    "categoryHints": {
+      "windows": {
+        "security": "Log de eventos do Windows Security (falhas de logon, alterações de privilégios)",
+        "hardware": "Log do sistema (erros de disco, driver, WHEA)",
+        "application": "Log de aplicativos (falhas, exceções .NET, WER)",
+        "system": "Eventos de energia (desligamento, reinicialização, inicialização)"
+      },
+      "macos": {
+        "security": "Unified Log (opendirectoryd, TCC, eventos de autenticação)",
+        "hardware": "Erros do IOKit, eventos térmicos, kernel panics",
+        "application": "Relatórios de falhas (arquivos .ips/.crash)",
+        "system": "Eventos de energia (suspensão, ativação, desligamento via pmset)"
+      },
+      "linux": {
+        "security": "Eventos de autenticação (sshd, PAM, sudo)",
+        "hardware": "Mensagens do kernel (E/S de disco, OOM, erros de hardware)",
+        "application": "Falhas de serviços e coredumps",
+        "system": "Eventos de inicialização, desligamento e unidades do systemd"
+      }
+    },
+    "logCount": "{{count}} logs",
+    "logCount_one": "{{count}} log",
+    "logCount_other": "{{count}} logs"
+  },
+  "oneDriveTab": {
+    "kfm": {
+      "redirected": "Redirecionada",
+      "notRedirected": "Não redirecionada",
+      "unknown": "Desconhecido"
+    },
+    "loadFailed": "Falha ao carregar o estado do OneDrive",
+    "loading": "Carregando o estado do OneDrive…",
+    "empty": "Nenhum estado do OneDrive relatado ainda — o agente relata no próximo heartbeat após a aplicação de uma política.",
+    "signedIn": "Conectado",
+    "notSignedIn": "Não conectado",
+    "filesOnDemandOn": "Files On-Demand: Ativado",
+    "filesOnDemandOff": "Files On-Demand: Desativado",
+    "version": "OneDrive {{version}}",
+    "versionUnknown": "desconhecida",
+    "reported": "Relatado {{when}}",
+    "knownFolderMove": "Known Folder Move",
+    "folders": {
+      "Desktop": "Área de Trabalho",
+      "Documents": "Documentos",
+      "Pictures": "Imagens"
+    },
+    "entitledLibraries": "Bibliotecas atribuídas",
+    "noneEntitled": "Nenhuma atribuída.",
+    "mountedPaths": "Caminhos montados",
+    "noneMounted": "Nenhum montado.",
+    "drift": "Desvio"
+  },
+  "ipHistoryTab": {
+    "notAvailable": "O rastreamento do histórico de IP não está disponível para este dispositivo",
+    "noPermission": "Você não tem permissão para ver o histórico de IP",
+    "loadFailedHttp": "Falha ao carregar o histórico de IP (HTTP {{status}})"
+  },
+  "linkedProfilesTab": {
+    "toasts": {
+      "unlinkFailed": "Não foi possível desvincular este dispositivo",
+      "unlinked": "Dispositivo desvinculado",
+      "removeFailed": "Não foi possível remover o vínculo",
+      "removed": "Vínculo removido"
+    },
+    "vmHostHintBefore": "Para um host de virtualização e suas VMs convidadas, escolha",
+    "vmHostHintAfter": "em vez disso — os convidados ficam aninhados sob a linha do servidor host na lista de dispositivos, continuando como endpoints totalmente gerenciados.",
+    "vmHostGroup": "Host de VM + convidados",
+    "linkedBootProfiles": "Perfis de inicialização vinculados",
+    "guestCount": "{{count}} convidados",
+    "hostUnlinkHint": "Este dispositivo é o host — desvinculá-lo remove o grupo inteiro (os convidados também são desvinculados).",
+    "role": "Função",
+    "roleHost": "Host",
+    "roleGuest": "Convidado"
+  },
+  "linkVmHostModal": {
+    "title": "Vincular como host de VM + convidados",
+    "description": "Escolha o servidor host. Os outros {{count}} dispositivos se tornam VMs convidadas aninhadas sob ele na lista de dispositivos — cada um continua sendo um endpoint totalmente gerenciado, com inventário e histórico próprios.",
+    "description_one": "Escolha o servidor host. O outro dispositivo ({{count}}) se torna uma VM convidada aninhada sob ele na lista de dispositivos — continua sendo um endpoint totalmente gerenciado, com inventário e histórico próprios.",
+    "description_other": "Escolha o servidor host. Os outros {{count}} dispositivos se tornam VMs convidadas aninhadas sob ele na lista de dispositivos — cada um continua sendo um endpoint totalmente gerenciado, com inventário e histórico próprios.",
+    "linking": "Vinculando…",
+    "confirm": "Vincular dispositivos"
+  },
+  "peripheralsTab": {
+    "genericError": "Ocorreu um erro",
+    "fetchEventsFailed": "Falha ao buscar eventos",
+    "fetchPoliciesFailed": "Falha ao buscar políticas"
+  },
+  "metricsChart": {
+    "noDeviceSelected": "Nenhum dispositivo selecionado",
+    "fetchFailed": "Falha ao buscar métricas"
+  },
+  "networkConnections": {
+    "fetchFailed": "Falha ao buscar conexões de rede"
+  },
+  "performanceGraphs": {
+    "fetchFailed": "Falha ao buscar métricas de desempenho"
+  },
+  "playbookHistory": {
+    "fetchFailedHttp": "Falha ao buscar: {{status}}",
+    "loadFailed": "Falha ao carregar o histórico de playbooks"
+  },
+  "scriptHistory": {
+    "fetchFailed": "Falha ao buscar o histórico de scripts"
+  },
+  "softwareInventory": {
+    "fetchFailed": "Falha ao buscar o inventário de software"
   }
 }

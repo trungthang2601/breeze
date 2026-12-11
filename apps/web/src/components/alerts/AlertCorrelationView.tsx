@@ -77,9 +77,9 @@ export default function AlertCorrelationView() {
         setSelectedAlertId(alertList[0].id);
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load alerts');
+      setError(err instanceof Error ? err.message : t('alertCorrelationView.errors.loadAlertsFailed'));
     }
-  }, [selectedAlertId]);
+  }, [selectedAlertId, t]);
 
   const fetchCorrelations = useCallback(async () => {
     if (!selectedAlertId) {
@@ -107,11 +107,11 @@ export default function AlertCorrelationView() {
       setTimeline(data.timeline || []);
       setSummary(data.summary || null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load correlations');
+      setError(err instanceof Error ? err.message : t('alertCorrelationView.errors.loadCorrelationsFailed'));
     } finally {
       setIsLoading(false);
     }
-  }, [selectedAlertId]);
+  }, [selectedAlertId, t]);
 
   useEffect(() => {
     fetchAlerts();

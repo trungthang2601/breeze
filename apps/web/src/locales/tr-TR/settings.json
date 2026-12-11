@@ -7187,7 +7187,14 @@
     "devices": {
       "title": "Cihazlar\nBu siteye atanmış ",
       "assigned": "cihazlar",
-      "viewAll": "Tüm cihazları görüntüle"
+      "viewAll": "Tüm cihazları görüntüle",
+      "table": {
+        "device": "Cihaz",
+        "status": "Durum",
+        "lastSeen": "Son görülme",
+        "loading": "Yükleniyor...",
+        "empty": "Cihaz yok"
+      }
     },
     "allContactsLink": "Bu müşterinin tüm kişileri"
   },
@@ -9050,6 +9057,20 @@
       "tenantNotProven": "Sağlama token'ı oluşturmadan önce bu kuruluşun Microsoft kiracısını kanıtlayın.",
       "limit": "Bu kuruluşta zaten iki etkin sağlama token'ı var. Önce birini iptal edin.",
       "notFound": "Bu sağlama token'ı artık yok."
+    }
+  },
+  "remoteToolPreference": {
+    "title": "Tercih edilen uzaktan erişim aracı",
+    "description": "Connect’in sizin için kullandığı uzaktan erişim aracı. Yalnızca kendi oturumlarınızı etkiler.",
+    "loading": "Yükleniyor…",
+    "noneConfigured": "Kuruluşunuz için henüz uzaktan erişim aracı yapılandırılmadı.",
+    "useOrgDefault": "Kuruluş varsayılanını kullan",
+    "useOrgDefaultNamed": "Kuruluş varsayılanını kullan ({{name}})",
+    "savedUnavailable": "Kaydettiğiniz araç artık kullanılamıyor; bu nedenle oturumlar kuruluş varsayılanını kullanır.",
+    "saved": "Tercih edilen uzaktan erişim aracı kaydedildi.",
+    "errors": {
+      "save": "Tercih ettiğiniz uzaktan erişim aracı kaydedilemedi",
+      "load": "Kullanılabilir uzaktan erişim araçları yüklenemedi. Yeniden denemek için sayfayı yenileyin."
     }
   }
 }

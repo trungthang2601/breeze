@@ -1298,7 +1298,15 @@
     "clearAll": "Tout effacer",
     "operatingSystem": "Système d’exploitation",
     "site": "Site",
-    "activeFilters": "Filtres actifs :"
+    "activeFilters": "Filtres actifs :",
+    "statusOptions": {
+      "online": "En ligne",
+      "offline": "Hors ligne",
+      "maintenance": "Maintenance",
+      "decommissioned": "Mis hors service",
+      "updating": "Mise à jour en cours",
+      "pending": "En attente"
+    }
   },
   "deviceGroupsPage": {
     "viewDevices": "Voir les appareils",
@@ -2911,6 +2919,13 @@
       "invalidRelay": "avec une sélection de relais non valide",
       "policyNotReady": "bloqués par leur politique Wake-on-LAN (non prêts)",
       "policyLookupFailed": "dont la politique Wake-on-LAN n’a pas pu être vérifiée — réessayer"
+    },
+    "vmHostLink": {
+      "linked_one": "{{count}} VM invitée liée à {{host}}.",
+      "linked_other": "{{count}} VM invitées liées à {{host}}.",
+      "theHostServer": "le serveur hôte",
+      "linkFailed": "Impossible de lier les appareils",
+      "selectAtLeastTwo": "Sélectionnez au moins deux appareils : un serveur hôte et ses VM invitées."
     }
   },
   "filterAddDropdown": {
@@ -5365,5 +5380,212 @@
       "device_not_found": "L’appareil est introuvable, ou vous ne pouvez pas examiner sa clé TPM."
     },
     "reviewNeedsAccess": "Un utilisateur du partenaire autorisé à modifier et supprimer des appareils peut l’examiner."
+  },
+  "filterFields": {
+    "descriptions": {
+      "groupId": "Appartenance au groupe. L'exclusion d'un groupe dynamique utilise sa dernière appartenance évaluée."
+    }
+  },
+  "roleLabels": {
+    "nonBillable": {
+      "website": "Site web",
+      "service": "Service"
+    },
+    "source": {
+      "auto": "Détecté automatiquement",
+      "manual": "Défini manuellement",
+      "discovery": "Issu de la découverte"
+    }
+  },
+  "eventLogViewer": {
+    "category": {
+      "device": "Appareil",
+      "agent": "Agent",
+      "script": "Script",
+      "patch": "Correctif",
+      "alert": "Alerte",
+      "policy": "Politique",
+      "deployment": "Déploiement",
+      "software": "Logiciel",
+      "backup": "Sauvegarde",
+      "discovery": "Découverte",
+      "automation": "Automatisation",
+      "maintenance": "Maintenance",
+      "monitoring": "Surveillance",
+      "system": "Système"
+    },
+    "result": {
+      "denied": "Refusé",
+      "dispatched": "Envoyé"
+    },
+    "initiatedBy": {
+      "manual": "Manuel",
+      "automation": "Automatisation",
+      "policy": "Politique",
+      "schedule": "Planification",
+      "agent": "Agent",
+      "integration": "Intégration"
+    },
+    "filters": {
+      "allSources": "Toutes les sources",
+      "allCategories": "Toutes les catégories"
+    }
+  },
+  "patchStatusTab": {
+    "category": {
+      "system": "Système",
+      "security": "Sécurité",
+      "application": "Appli",
+      "definitions": "Définitions",
+      "driver": "Pilote",
+      "feature": "Fonctionnalité"
+    },
+    "severity": {
+      "critical": "Critique",
+      "important": "Importante",
+      "high": "Élevée",
+      "moderate": "Modérée",
+      "medium": "Moyenne",
+      "low": "Faible",
+      "unknown": "Inconnue"
+    },
+    "source": {
+      "thirdParty": "Tiers",
+      "custom": "Personnalisé"
+    },
+    "approval": {
+      "declined": "Refusé"
+    },
+    "failedToFetch": "Impossible de récupérer l’état des correctifs"
+  },
+  "logsTab": {
+    "levels": {
+      "critical": "Critique",
+      "error": "Erreur",
+      "warning": "Avertissement",
+      "info": "Info"
+    },
+    "categories": {
+      "security": "Sécurité",
+      "hardware": "Matériel",
+      "application": "Application",
+      "system": "Système"
+    },
+    "sourcePresets": {
+      "security": "Sécurité",
+      "system": "Système",
+      "application": "Application",
+      "disk": "Disque",
+      "unifiedLog": "Unified Log",
+      "crashReports": "Rapports de plantage",
+      "power": "Alimentation (pmset)",
+      "kernel": "Noyau"
+    },
+    "categoryHints": {
+      "windows": {
+        "security": "Journal des événements Windows Security (échecs de connexion, changements de privilèges)",
+        "hardware": "Journal système (erreurs de disque, de pilote, WHEA)",
+        "application": "Journal des applications (plantages, exceptions .NET, WER)",
+        "system": "Événements d’alimentation (arrêt, redémarrage, démarrage)"
+      },
+      "macos": {
+        "security": "Unified Log (opendirectoryd, TCC, événements d’authentification)",
+        "hardware": "Erreurs IOKit, événements thermiques, kernel panics",
+        "application": "Rapports de plantage (fichiers .ips/.crash)",
+        "system": "Événements d’alimentation (veille, réveil, arrêt via pmset)"
+      },
+      "linux": {
+        "security": "Événements d’authentification (sshd, PAM, sudo)",
+        "hardware": "Messages du noyau (E/S disque, OOM, erreurs matérielles)",
+        "application": "Échecs de services et coredumps",
+        "system": "Événements de démarrage, d’arrêt et d’unités systemd"
+      }
+    },
+    "logCount": "{{count}} journaux",
+    "logCount_one": "{{count}} journal",
+    "logCount_other": "{{count}} journaux"
+  },
+  "oneDriveTab": {
+    "kfm": {
+      "redirected": "Redirigé",
+      "notRedirected": "Non redirigé",
+      "unknown": "Inconnu"
+    },
+    "loadFailed": "Impossible de charger l’état de OneDrive",
+    "loading": "Chargement de l’état de OneDrive…",
+    "empty": "Aucun état OneDrive signalé pour l’instant — l’agent le signale à son prochain heartbeat après l’application d’une stratégie.",
+    "signedIn": "Connecté",
+    "notSignedIn": "Non connecté",
+    "filesOnDemandOn": "Files On-Demand : Activé",
+    "filesOnDemandOff": "Files On-Demand : Désactivé",
+    "version": "OneDrive {{version}}",
+    "versionUnknown": "inconnue",
+    "reported": "Signalé {{when}}",
+    "knownFolderMove": "Known Folder Move",
+    "folders": {
+      "Desktop": "Bureau",
+      "Documents": "Documents",
+      "Pictures": "Images"
+    },
+    "entitledLibraries": "Bibliothèques attribuées",
+    "noneEntitled": "Aucune attribuée.",
+    "mountedPaths": "Chemins montés",
+    "noneMounted": "Aucun monté.",
+    "drift": "Dérive"
+  },
+  "ipHistoryTab": {
+    "notAvailable": "Le suivi de l’historique IP n’est pas disponible pour cet appareil",
+    "noPermission": "Vous n’avez pas l’autorisation de consulter l’historique IP",
+    "loadFailedHttp": "Impossible de charger l’historique IP (HTTP {{status}})"
+  },
+  "linkedProfilesTab": {
+    "toasts": {
+      "unlinkFailed": "Impossible de dissocier cet appareil",
+      "unlinked": "Appareil dissocié",
+      "removeFailed": "Impossible de supprimer le lien",
+      "removed": "Lien supprimé"
+    },
+    "vmHostHintBefore": "Pour un hôte de virtualisation et ses VM invitées, choisissez",
+    "vmHostHintAfter": "à la place — les invités s’imbriquent sous la ligne du serveur hôte dans la liste des appareils tout en restant des terminaux entièrement gérés.",
+    "vmHostGroup": "Hôte de VM + invités",
+    "linkedBootProfiles": "Profils de démarrage liés",
+    "guestCount": "{{count}} invités",
+    "hostUnlinkHint": "Cet appareil est l’hôte — le dissocier supprime tout le groupe (les invités sont aussi dissociés).",
+    "role": "Rôle",
+    "roleHost": "Hôte",
+    "roleGuest": "Invité"
+  },
+  "linkVmHostModal": {
+    "title": "Lier comme hôte de VM + invités",
+    "description": "Choisissez le serveur hôte. Les {{count}} autres appareils deviennent des VM invitées imbriquées sous lui dans la liste des appareils — chacun reste un terminal entièrement géré avec son propre inventaire et historique.",
+    "description_one": "Choisissez le serveur hôte. L’autre appareil ({{count}}) devient une VM invitée imbriquée sous lui dans la liste des appareils — il reste un terminal entièrement géré avec son propre inventaire et historique.",
+    "description_other": "Choisissez le serveur hôte. Les {{count}} autres appareils deviennent des VM invitées imbriquées sous lui dans la liste des appareils — chacun reste un terminal entièrement géré avec son propre inventaire et historique.",
+    "linking": "Liaison…",
+    "confirm": "Lier les appareils"
+  },
+  "peripheralsTab": {
+    "genericError": "Une erreur s’est produite",
+    "fetchEventsFailed": "Impossible de récupérer les événements",
+    "fetchPoliciesFailed": "Impossible de récupérer les stratégies"
+  },
+  "metricsChart": {
+    "noDeviceSelected": "Aucun appareil sélectionné",
+    "fetchFailed": "Impossible de récupérer les métriques"
+  },
+  "networkConnections": {
+    "fetchFailed": "Impossible de récupérer les connexions réseau"
+  },
+  "performanceGraphs": {
+    "fetchFailed": "Impossible de récupérer les métriques de performance"
+  },
+  "playbookHistory": {
+    "fetchFailedHttp": "Échec de la récupération : {{status}}",
+    "loadFailed": "Impossible de charger l’historique des playbooks"
+  },
+  "scriptHistory": {
+    "fetchFailed": "Impossible de récupérer l’historique des scripts"
+  },
+  "softwareInventory": {
+    "fetchFailed": "Impossible de récupérer l’inventaire logiciel"
   }
 }

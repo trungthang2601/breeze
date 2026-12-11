@@ -7182,7 +7182,14 @@
     "devices": {
       "title": "Thiết bị",
       "assigned": "thiết bị được gán cho chi nhánh này",
-      "viewAll": "Xem tất cả thiết bị"
+      "viewAll": "Xem tất cả thiết bị",
+      "table": {
+        "device": "Thiết bị",
+        "status": "Trạng thái",
+        "lastSeen": "Lần cuối hoạt động",
+        "loading": "Đang tải...",
+        "empty": "Không có thiết bị"
+      }
     },
     "allContactsLink": "Tất cả liên hệ của khách hàng này"
   },
@@ -9050,6 +9057,20 @@
       "tenantNotProven": "Hãy chứng minh tenant Microsoft của tổ chức này trước khi tạo token cấp phát.",
       "limit": "Tổ chức này đã có hai token cấp phát đang hoạt động. Hãy thu hồi một token trước.",
       "notFound": "Token cấp phát đó không còn tồn tại."
+    }
+  },
+  "remoteToolPreference": {
+    "title": "Công cụ điều khiển từ xa ưu tiên",
+    "description": "Công cụ truy cập từ xa mà Connect dùng cho bạn. Chỉ ảnh hưởng đến các phiên của riêng bạn.",
+    "loading": "Đang tải…",
+    "noneConfigured": "Tổ chức của bạn chưa cấu hình công cụ điều khiển từ xa nào.",
+    "useOrgDefault": "Dùng mặc định của tổ chức",
+    "useOrgDefaultNamed": "Dùng mặc định của tổ chức ({{name}})",
+    "savedUnavailable": "Công cụ bạn đã lưu không còn khả dụng, nên các phiên sẽ dùng mặc định của tổ chức.",
+    "saved": "Đã lưu công cụ điều khiển từ xa ưu tiên.",
+    "errors": {
+      "save": "Không thể lưu công cụ điều khiển từ xa ưu tiên",
+      "load": "Không thể tải các công cụ điều khiển từ xa hiện có. Hãy tải lại trang để thử lại."
     }
   }
 }

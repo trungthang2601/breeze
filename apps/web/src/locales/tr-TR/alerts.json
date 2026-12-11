@@ -28,7 +28,11 @@
     "timelineView": "Zaman Çizelgesi görünümü",
     "noTimelineEventsAvailable": "Zaman çizelgesi etkinliği mevcut değil.",
     "noAlertSelected": "Uyarı seçilmedi",
-    "confidenceValue": "{{confidence}}% güven"
+    "confidenceValue": "{{confidence}}% güven",
+    "errors": {
+      "loadAlertsFailed": "Uyarılar yüklenemedi",
+      "loadCorrelationsFailed": "Korelasyonlar yüklenemedi"
+    }
   },
   "alertDetailPage": {
     "externalTickets": "Harici destek talepleri",
@@ -693,7 +697,10 @@
       "markedIncorrect": "Grup hatalı olarak işaretlendi",
       "dismissed": "Kapatılan korelasyon grubu"
     },
-    "unknown": "Bilinmiyor"
+    "unknown": "Bilinmiyor",
+    "errors": {
+      "loadGroupsFailed": "Uyarı grupları yüklenemedi"
+    }
   },
   "createTicketFromAlertDialog": {
     "createTicketFromAlert": "Uyarıdan bilet oluştur",

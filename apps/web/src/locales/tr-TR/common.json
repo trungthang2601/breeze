@@ -407,7 +407,26 @@
         "7d": "Son 7 gün",
         "30d": "Son 30 gün"
       },
-      "defaultPerRole": "Rol başına varsayılan kontrol paneli"
+      "defaultPerRole": "Rol başına varsayılan kontrol paneli",
+      "catalog": {
+        "deviceCount": {
+          "title": "Cihaz Sayısı",
+          "description": "Çevrimiçi ve çevrimdışı cihazları izleyin"
+        },
+        "alertSummary": {
+          "title": "Uyarı Özeti",
+          "description": "Önem derecesine göre etkin uyarılar"
+        },
+        "charts": {
+          "title": "Grafikler",
+          "description": "Performans ve eğilim grafikleri"
+        }
+      },
+      "defaultWidgets": {
+        "fleetTrends": "Filo Eğilimleri",
+        "criticalAlerts": "Kritik Uyarılar",
+        "riskTrend": "Risk Eğilimi"
+      }
     },
     "attention": {
       "title": "İlgilenmesi gerekiyor"
@@ -518,7 +537,9 @@
       "duplicate": "Çoğalt",
       "saveFailed": "Filtre kaydedilemedi",
       "deleteFailed": "Filtre silinemedi",
-      "ownerOrgHint": "Kayıtlı filtreler tek bir kuruluşa aittir. Bu filtrenin hangi kuruluşa ait olacağını seçin."
+      "ownerOrgHint": "Kayıtlı filtreler tek bir kuruluşa aittir. Bu filtrenin hangi kuruluşa ait olacağını seçin.",
+      "fetchFailed": "Kayıtlı filtreler alınamadı",
+      "fetchFailedShort": "Filtreler alınamadı"
     },
     "targets": {
       "modes": {
@@ -547,7 +568,8 @@
       "matchCount_one": "cihaz eşleşmesi",
       "matchCount_other": "cihazlar eşleşiyor",
       "showing": "{{total}} / {{shown}} gösteriliyor",
-      "noMatches": "Mevcut filtre kriterleriyle eşleşen cihaz yok"
+      "noMatches": "Mevcut filtre kriterleriyle eşleşen cihaz yok",
+      "fetchFailed": "Önizleme alınamadı"
     },
     "operators": {
       "equals": "eşittir",
@@ -600,6 +622,19 @@
       },
       "softwareName": "Yazılım adı",
       "softwareVersion": "Yazılım sürümü"
+    },
+    "deviceOptionPicker": {
+      "search": "Cihaz ara",
+      "loading": "Cihazlar yükleniyor…",
+      "stale": "Cihaz seçenekleri güncelleniyor. Mevcut etiketler bu istek tamamlanana kadar güncel değil.",
+      "loadFailed": "Cihazlar yüklenemiyor.",
+      "unresolved_one": "Seçilen bir cihaz yetkili kapsamda çözümlenemedi.",
+      "unresolved_other": "Seçilen {{count}} cihaz yetkili kapsamda çözümlenemedi.",
+      "truncated": "Bu seçimin tamamı gönderilmeden önce daha fazla cihaz yüklenmelidir.",
+      "noDevices": "Cihaz bulunamadı.",
+      "choices": "Cihaz seçenekleri",
+      "loadMore": "Daha fazla yükle",
+      "selectAll": "Tümünü seç"
     }
   },
   "account": {
@@ -619,7 +654,9 @@
     "revoking": "İptal ediliyor…",
     "errors": {
       "network": "Ağ hatası. Lütfen tekrar deneyin.",
-      "revokeNetwork": "İptal sırasında ağ hatası"
+      "revokeNetwork": "İptal sırasında ağ hatası",
+      "requestFailed": "İstek başarısız oldu ({{status}})",
+      "networkPlain": "Ağ hatası"
     },
     "approval": {
       "title": "Onay akışını test edin",
@@ -791,6 +828,14 @@
         "rateLimited": "Çok fazla istek var. Lütfen birkaç dakika bekleyip tekrar deneyin.",
         "open": "Faturalandırma portalı açılamadı",
         "missingUrl": "Faturalandırma portalı URL'si yanıtta eksik"
+      },
+      "logoutFailure": {
+        "title": "Bu cihazda oturum kapatıldı",
+        "serverUnconfirmed": "Yerel oturumunuz temizlendi ancak sunucudaki oturum kapatma onaylanamadı.",
+        "durableUnconfirmed": "Yerel oturumunuz temizlendi ancak sunucudaki kalıcı oturum kapatma onaylanamadı.",
+        "cloudflareNotPrepared": "Yerel oturumunuz temizlendi ancak Cloudflare oturum kapatma hazırlanamadı.",
+        "retrying": "Yeniden deneniyor…",
+        "retry": "Sunucu oturum kapatmayı yeniden dene"
       }
     },
     "search": {
@@ -863,6 +908,11 @@
         "approval": "Onay",
         "ai": "Yapay zeka",
         "unknown": "Bildirim"
+      },
+      "errors": {
+        "load": "Bildirimler yüklenemedi",
+        "updateStatus": "Bildirim durumu güncellenemedi",
+        "clear": "Bildirimler temizlenemedi"
       }
     },
     "sidebar": {
@@ -2993,5 +3043,10 @@
   },
   "inheritChoice": {
     "inherit": "Devral — {{value}} ({{source}})"
+  },
+  "authenticator": {
+    "errors": {
+      "verificationFailed": "Doğrulama başarısız oldu."
+    }
   }
 }

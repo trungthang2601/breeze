@@ -2,12 +2,15 @@
 import DashboardLayout from '../../layouts/DashboardLayout.astro';
 import DeviceCompare from '../../components/devices/DeviceCompare';
 import Breadcrumbs from '../../components/layout/Breadcrumbs';
+import { tServer } from '../../lib/i18n/server';
+
+const locale = Astro.locals.locale;
 ---
 
 <DashboardLayout titleKey="titles.devicesCompare">
   <Breadcrumbs client:load items={[
-    { label: 'Devices', href: '/devices' },
-    { label: 'Compare' }
+    { label: tServer(locale, 'devicesSubPages.breadcrumbDevices'), href: '/devices' },
+    { label: tServer(locale, 'devicesSubPages.breadcrumbCompare') }
   ]} />
   <DeviceCompare client:load />
 </DashboardLayout>

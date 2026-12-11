@@ -332,7 +332,11 @@
       "high": "Yüksek",
       "urgent": "Acil"
     },
-    "type": "Tür"
+    "type": "Tür",
+    "deviceSearch": {
+      "placeholder": "Cihaz ara",
+      "loadMore": "Daha fazla yükle"
+    }
   },
   "ticketFormFields": {
     "selectPlaceholder": "Seçin…"

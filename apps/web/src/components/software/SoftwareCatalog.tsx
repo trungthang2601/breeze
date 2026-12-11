@@ -437,7 +437,7 @@ export default function SoftwareCatalog() {
         setCatalogItems(data.map(toSoftwareItem));
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load catalog");
+      setError(err instanceof Error ? err.message : i18n.t("policies:software.softwareCatalog.errors.loadCatalog"));
     } finally {
       setLoading(false);
     }

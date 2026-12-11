@@ -7177,7 +7177,14 @@
     "devices": {
       "title": "Dispositivi",
       "assigned": "dispositivi assegnati a questo sito",
-      "viewAll": "Visualizza tutti i dispositivi"
+      "viewAll": "Visualizza tutti i dispositivi",
+      "table": {
+        "device": "Dispositivo",
+        "status": "Stato",
+        "lastSeen": "Ultimo contatto",
+        "loading": "Caricamento...",
+        "empty": "Nessun dispositivo"
+      }
     },
     "allContactsLink": "Tutti i contatti di questo cliente"
   },
@@ -9050,6 +9057,20 @@
       "tenantNotProven": "Dimostra il tenant Microsoft di questa organizzazione prima di creare un token di provisioning.",
       "limit": "Questa organizzazione ha già due token di provisioning attivi. Revocane prima uno.",
       "notFound": "Quel token di provisioning non esiste più."
+    }
+  },
+  "remoteToolPreference": {
+    "title": "Strumento remoto preferito",
+    "description": "Lo strumento di accesso remoto che Connect usa per te. Influisce solo sulle tue sessioni.",
+    "loading": "Caricamento…",
+    "noneConfigured": "Nessuno strumento remoto è ancora configurato per la tua organizzazione.",
+    "useOrgDefault": "Usa l’impostazione predefinita dell’organizzazione",
+    "useOrgDefaultNamed": "Usa l’impostazione predefinita dell’organizzazione ({{name}})",
+    "savedUnavailable": "Lo strumento salvato non è più disponibile, quindi le sessioni usano l’impostazione predefinita dell’organizzazione.",
+    "saved": "Strumento remoto preferito salvato.",
+    "errors": {
+      "save": "Impossibile salvare lo strumento remoto preferito",
+      "load": "Impossibile caricare gli strumenti remoti disponibili. Ricarica la pagina per riprovare."
     }
   }
 }

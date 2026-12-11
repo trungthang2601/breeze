@@ -49,45 +49,48 @@ type DeviceLogsTabProps = {
 
 const levelConfig: Record<
   LogLevel,
-  { label: string; icon: typeof Info; badge: string }
+  { labelKey: string; icon: typeof Info; badge: string }
 > = {
   critical: {
-    label: "Critical",
+    labelKey: "logsTab.levels.critical",
     icon: ShieldAlert,
     badge: "bg-red-600/20 text-red-800 border-red-600/40",
   },
   error: {
-    label: "Error",
+    labelKey: "logsTab.levels.error",
     icon: XCircle,
     badge: "bg-red-500/20 text-red-700 border-red-500/40",
   },
   warning: {
-    label: "Warning",
+    labelKey: "logsTab.levels.warning",
     icon: AlertTriangle,
     badge: "bg-yellow-500/20 text-yellow-700 border-yellow-500/40",
   },
   info: {
-    label: "Info",
+    labelKey: "logsTab.levels.info",
     icon: Info,
     badge: "bg-blue-500/20 text-blue-700 border-blue-500/40",
   },
 };
 
-const categoryConfig: Record<LogCategory, { label: string; color: string }> = {
+const categoryConfig: Record<
+  LogCategory,
+  { labelKey: string; color: string }
+> = {
   security: {
-    label: "Security",
+    labelKey: "logsTab.categories.security",
     color: "bg-purple-500/20 text-purple-700 border-purple-500/40",
   },
   hardware: {
-    label: "Hardware",
+    labelKey: "logsTab.categories.hardware",
     color: "bg-orange-500/20 text-orange-700 border-orange-500/40",
   },
   application: {
-    label: "Application",
+    labelKey: "logsTab.categories.application",
     color: "bg-cyan-500/20 text-cyan-700 border-cyan-500/40",
   },
   system: {
-    label: "System",
+    labelKey: "logsTab.categories.system",
     color: "bg-gray-500/20 text-gray-700 border-gray-500/40",
   },
 };
@@ -101,48 +104,89 @@ function formatDateTime(value: string, timezone?: string) {
   );
 }
 
-const osSourcePresets: Record<OSType, { label: string; value: string }[]> = {
+// Presets with a `labelKey` are translated; the rest are proper names.
+const osSourcePresets: Record<
+  OSType,
+  { label: string; labelKey?: string; value: string }[]
+> = {
   windows: [
-    { label: "Security", value: "Microsoft-Windows-Security-Auditing" },
-    { label: "System", value: "Microsoft-Windows-Kernel-Power" },
-    { label: "Application", value: "Application Error" },
-    { label: "Disk", value: "disk" },
+    {
+      label: "Security",
+      labelKey: "logsTab.sourcePresets.security",
+      value: "Microsoft-Windows-Security-Auditing",
+    },
+    {
+      label: "System",
+      labelKey: "logsTab.sourcePresets.system",
+      value: "Microsoft-Windows-Kernel-Power",
+    },
+    {
+      label: "Application",
+      labelKey: "logsTab.sourcePresets.application",
+      value: "Application Error",
+    },
+    {
+      label: "Disk",
+      labelKey: "logsTab.sourcePresets.disk",
+      value: "disk",
+    },
     { label: "NTFS", value: "Ntfs" },
   ],
   macos: [
-    { label: "Unified Log", value: "com.apple" },
-    { label: "Security", value: "com.apple.opendirectoryd" },
+    {
+      label: "Unified Log",
+      labelKey: "logsTab.sourcePresets.unifiedLog",
+      value: "com.apple",
+    },
+    {
+      label: "Security",
+      labelKey: "logsTab.sourcePresets.security",
+      value: "com.apple.opendirectoryd",
+    },
     { label: "IOKit", value: "com.apple.iokit" },
-    { label: "Crash Reports", value: "crash:" },
-    { label: "Power (pmset)", value: "pmset" },
+    {
+      label: "Crash Reports",
+      labelKey: "logsTab.sourcePresets.crashReports",
+      value: "crash:",
+    },
+    {
+      label: "Power (pmset)",
+      labelKey: "logsTab.sourcePresets.power",
+      value: "pmset",
+    },
   ],
   linux: [
     { label: "sshd", value: "sshd" },
-    { label: "Kernel", value: "kernel" },
+    {
+      label: "Kernel",
+      labelKey: "logsTab.sourcePresets.kernel",
+      value: "kernel",
+    },
     { label: "systemd", value: "systemd" },
     { label: "PAM", value: "pam" },
     { label: "journald", value: "systemd-journald" },
   ],
 };
 
+// Values are i18n keys in the devices namespace.
 const osCategoryHints: Record<OSType, Record<string, string>> = {
   windows: {
-    security: "Windows Security Event Log (logon failures, privilege changes)",
-    hardware: "System log (disk, driver, WHEA errors)",
-    application: "Application log (crashes, .NET exceptions, WER)",
-    system: "Power events (shutdown, restart, boot)",
+    security: "logsTab.categoryHints.windows.security",
+    hardware: "logsTab.categoryHints.windows.hardware",
+    application: "logsTab.categoryHints.windows.application",
+    system: "logsTab.categoryHints.windows.system",
   },
   macos: {
-    security: "Unified log (opendirectoryd, TCC, auth events)",
-    hardware: "IOKit errors, thermal events, kernel panics",
-    application: "Crash reports (.ips/.crash files)",
-    system: "Power events (sleep, wake, shutdown via pmset)",
+    security: "logsTab.categoryHints.macos.security",
+    hardware: "logsTab.categoryHints.macos.hardware",
+    application: "logsTab.categoryHints.macos.application",
+    system: "logsTab.categoryHints.macos.system",
   },
   linux: {
-    security: "Auth events (sshd, PAM, sudo)",
-    hardware: "Kernel messages (disk I/O, OOM, hardware errors)",
-    application: "Service failures and coredumps",
-    system: "Boot, shutdown, and systemd unit events",
+    security: "logsTab.categoryHints.linux.security",
+    hardware: "logsTab.categoryHints.linux.hardware",
+    application: "logsTab.categoryHints.linux.application",
+    system: "logsTab.categoryHints.linux.system",
   },
 };
 
@@ -388,7 +432,7 @@ export default function DeviceLogsTab({
               <option value="">{t("deviceLogsTab.allLevels")}</option>
               {(Object.keys(levelConfig) as LogLevel[]).map((l) => (
                 <option key={l} value={l}>
-                  {levelConfig[l].label}
+                  {t(/* i18n-dynamic */ levelConfig[l].labelKey)}
                 </option>
               ))}
             </select>
@@ -412,8 +456,8 @@ export default function DeviceLogsTab({
                 const hint = osType ? osCategoryHints[osType]?.[c] : undefined;
                 return (
                   <option key={c} value={c}>
-                    {categoryConfig[c].label}
-                    {hint ? ` — ${hint}` : ""}
+                    {t(/* i18n-dynamic */ categoryConfig[c].labelKey)}
+                    {hint ? ` — ${t(/* i18n-dynamic */ hint)}` : ""}
                   </option>
                 );
               })}
@@ -465,7 +509,9 @@ export default function DeviceLogsTab({
                         : "border-muted text-muted-foreground hover:border-muted-foreground hover:text-foreground"
                     }`}
                   >
-                    {preset.label}
+                    {preset.labelKey
+                      ? t(/* i18n-dynamic */ preset.labelKey)
+                      : preset.label}
                   </button>
                 ))}
               </div>
@@ -521,7 +567,7 @@ export default function DeviceLogsTab({
           >
             {loading
               ? "..."
-              : `${total} log${total !== 1 ? t("deviceLogsTab.s") : ""}`}
+              : t("logsTab.logCount", { count: total })}
           </span>
         </div>
         {totalPages > 1 && (
@@ -606,12 +652,12 @@ export default function DeviceLogsTab({
                     <span
                       className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium ${cc.color}`}
                     >
-                      {cc.label}
+                      {t(/* i18n-dynamic */ cc.labelKey)}
                     </span>
                     <span
                       className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium ${lc.badge}`}
                     >
-                      {lc.label}
+                      {t(/* i18n-dynamic */ lc.labelKey)}
                     </span>
                     <ChevronDown
                       aria-hidden="true"
