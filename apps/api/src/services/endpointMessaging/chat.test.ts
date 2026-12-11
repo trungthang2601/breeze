@@ -125,3 +125,29 @@ describe('endpoint chat sender identity (#10190 W04)', () => {
     expect(payload.branding).toEqual({ companyName: GENERIC, displayName: GENERIC, accent: '#112233' });
   });
 });
+
+describe('endpoint chat platform gate (fork: Linux)', () => {
+  it.each([
+    ['linux', '0.131.1', 202],
+    ['linux', '999.0.0', 202],
+  ])('opens on %s with agent %s', async (osType, agentVersion, status) => {
+    h.device = { ...h.device, osType, agentVersion };
+    const d = deps();
+    const outcome = await openEndpointChat(caller(d), { conversationId: CONV, deviceId: DEV, body: 'hi' } as never);
+    expect(outcome).toMatchObject({ ok: true, status });
+    expect(d.dispatch).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ['linux', '0.131.0', 'agent_unsupported'],
+    ['linux', null, 'agent_unsupported'],
+    ['macos', '999.0.0', 'platform_unsupported'],
+    ['windows', '0.127.9', 'agent_unsupported'],
+  ])('refuses %s with agent %s as %s and dispatches nothing', async (osType, agentVersion, error) => {
+    h.device = { ...h.device, osType, agentVersion };
+    const d = deps();
+    const outcome = await openEndpointChat(caller(d), { conversationId: CONV, deviceId: DEV, body: 'hi' } as never);
+    expect(outcome).toMatchObject({ ok: false, status: 409, body: { error } });
+    expect(d.dispatch).not.toHaveBeenCalled();
+  });
+});

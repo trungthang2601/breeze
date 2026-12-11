@@ -1,5 +1,5 @@
 import {
-  agentSupportsEndpointChat,
+  endpointChatUnsupportedReason,
   type EndpointChatDirection,
   type EndpointConversationStatus,
 } from '@breeze/shared';
@@ -53,16 +53,16 @@ export interface ChatCloseResponse {
 export type ChatCapability = { supported: true } | { supported: false; reason: 'platform' | 'agent_version' };
 
 /**
- * Chat needs the Assist helper in a Windows console session, and an agent that
- * understands chat commands (the same shared gate the API enforces).
+ * Chat needs the Assist helper in the Windows console session or (fork) the
+ * session in front of a Linux seat, and an agent that understands chat
+ * commands there (the same shared gate the API enforces).
  */
 export function deviceChatCapability(device: {
   osType: 'windows' | 'macos' | 'linux' | string;
   agentVersion: string | null | undefined;
 }): ChatCapability {
-  if (device.osType !== 'windows') return { supported: false, reason: 'platform' };
-  if (!agentSupportsEndpointChat(device.agentVersion)) return { supported: false, reason: 'agent_version' };
-  return { supported: true };
+  const reason = endpointChatUnsupportedReason(device.osType, device.agentVersion);
+  return reason ? { supported: false, reason } : { supported: true };
 }
 
 /** Newest `updatedAt ?? createdAt` over the messages, or undefined for none. */

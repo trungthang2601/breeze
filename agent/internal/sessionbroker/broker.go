@@ -339,6 +339,15 @@ type Broker struct {
 	// multi-user code path on a darwin host.
 	goos string
 
+	// linuxActiveSeatFn returns the logind session in front of the local
+	// seat, for the Linux message-card / chat placement rule (fork). Defaults
+	// to LinuxActiveSeatSession; tests override it. linuxSeatCache (guarded by
+	// linuxSeatMu) keeps one answer briefly so a session scan does not run
+	// loginctl once per helper.
+	linuxActiveSeatFn func(context.Context) (*DetectedSession, error)
+	linuxSeatMu       sync.Mutex
+	linuxSeatCache    linuxSeatAnswer
+
 	// helperKeyRetention holds bounded post-kill ownership retention windows.
 	// When TerminateHelperKey fails to kill a helper, the logical session/role
 	// key is retained here so the next reconcile cannot proactively respawn it
@@ -458,6 +467,7 @@ func New(socketPath string, onMessage MessageHandler) *Broker {
 		preAuthConns:           make(map[net.Conn]bool),
 		onMessage:              onMessage,
 		consoleSessionIDFn:     GetConsoleSessionID,
+		linuxActiveSeatFn:      LinuxActiveSeatSession,
 		goos:                   runtime.GOOS,
 		helperKeyRetention:     make(map[HelperKey]retainedHelperKey),
 		helperKeyRetentionTTL:  helperKillRetentionTTL,
@@ -1261,16 +1271,24 @@ func (b *Broker) SessionInConsoleSession(s *Session) bool {
 }
 
 // SessionMayDrawMessageCards reports whether s sits where an endpoint message
-// card (#8741) may be drawn: the active console session of a WINDOWS host.
-// Unlike SessionInConsoleSession it is false on every other OS — the card is a
-// Windows-only surface in W1, and macOS/Linux users get the native toast. An
-// unknown console ("" / the "0" sentinel) or helper session never matches.
+// card (#8741) or live chat (#8743) may be drawn: the active console session
+// of a WINDOWS host, or (fork) the Assist helper of the user in front of the
+// local seat of a LINUX host (see sessionOnLinuxActiveSeat). macOS users still
+// get the native toast. An unknown console ("" / the "0" sentinel), an
+// unreadable seat, or a helper in any other session never matches.
 func (b *Broker) SessionMayDrawMessageCards(s *Session) bool {
-	if s == nil || b.effectiveGOOS() != "windows" {
+	if s == nil {
 		return false
 	}
-	console := b.ConsoleSessionID()
-	return console != "" && s.WinSessionID == console
+	switch b.effectiveGOOS() {
+	case "windows":
+		console := b.ConsoleSessionID()
+		return console != "" && s.WinSessionID == console
+	case "linux":
+		return b.sessionOnLinuxActiveSeat(s)
+	default:
+		return false
+	}
 }
 
 // PreferredSessionWithScopeMatching returns the best connected session that

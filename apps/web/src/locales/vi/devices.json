@@ -4760,7 +4760,7 @@
   "endpointChat": {
     "tabLabel": "Trò chuyện",
     "tabTitle": "Trò chuyện trực tiếp với người dùng trên thiết bị này",
-    "unsupported": "Không có trò chuyện trên thiết bị này. Tính năng trò chuyện cần có Breeze Assist trong phiên console Windows.",
+    "unsupported": "Thiết bị này không dùng được tính năng trò chuyện. Trò chuyện cần Breeze Assist trong phiên desktop đang đăng nhập trên Windows, hoặc trên Linux với agent 0.131.1 trở lên.",
     "footer": "Người dùng nhìn thấy đây là cửa sổ trò chuyện. Trò chuyện không bao giờ cấp quyền truy cập từ xa.",
     "startHeading": "Bắt đầu trò chuyện",
     "firstMessageLabel": "Tin nhắn đầu tiên",

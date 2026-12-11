@@ -13,7 +13,7 @@
  */
 import { createHash } from 'node:crypto';
 import { and, eq } from 'drizzle-orm';
-import { ENDPOINT_CHAT_LIMITS, type EndpointChatMessageInput, type EndpointChatOpenInput } from '@breeze/shared';
+import { ENDPOINT_CHAT_LIMITS, endpointChatUnsupportedReason, type EndpointChatMessageInput, type EndpointChatOpenInput } from '@breeze/shared';
 import { db, runOutsideDbContext } from '../../db';
 import { devices } from '../../db/schema';
 import type { AuthContext } from '../../middleware/auth';
@@ -211,8 +211,10 @@ export async function openEndpointChat(caller: ChatCaller, input: EndpointChatOp
     };
   }
 
-  if (device.osType !== 'windows') return fail(409, { error: 'platform_unsupported' });
-  if (!agentSupportsChat(device.agentVersion)) return fail(409, { error: 'agent_unsupported' });
+  // Fork: Windows, and Linux from ENDPOINT_CHAT_LINUX_MIN_AGENT_VERSION (shared gate).
+  const unsupported = endpointChatUnsupportedReason(device.osType, device.agentVersion);
+  if (unsupported === 'platform') return fail(409, { error: 'platform_unsupported' });
+  if (unsupported || !agentSupportsChat(device.agentVersion)) return fail(409, { error: 'agent_unsupported' });
   if (device.status !== 'online') return fail(409, { error: 'device_offline' });
 
   let settings: { enabled: boolean; allowUserReply: boolean };
