@@ -79,7 +79,7 @@ export default function DevicePeripheralsTab({ deviceId, timezone }: DevicePerip
     setLoadingEvents(true);
     try {
       const response = await fetchWithAuth(`/peripherals/activity?deviceId=${deviceId}&limit=50`);
-      if (!response.ok) throw new Error('Failed to fetch events');
+      if (!response.ok) throw new Error(t('peripheralsTab.fetchEventsFailed'));
       const json = await response.json();
       const data = Array.isArray(json.data) ? json.data : Array.isArray(json) ? json : [];
       setEvents(data);
@@ -91,7 +91,7 @@ export default function DevicePeripheralsTab({ deviceId, timezone }: DevicePerip
       setBlockedEvents24h(recent.filter((e: PeripheralEvent) => e.eventType === 'blocked').length);
       setConnectedCount(recent.filter((e: PeripheralEvent) => e.eventType === 'connected').length);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred');
+      setError(err instanceof Error ? err.message : t('peripheralsTab.genericError'));
     } finally {
       setLoadingEvents(false);
     }
@@ -103,7 +103,7 @@ export default function DevicePeripheralsTab({ deviceId, timezone }: DevicePerip
       // The device's EFFECTIVE set (site/group/device targeting + partner-wide
       // rows), resolved server-side — not every active policy of the org (#9621).
       const response = await fetchWithAuth(`/peripherals/devices/${deviceId}/effective`);
-      if (!response.ok) throw new Error('Failed to fetch policies');
+      if (!response.ok) throw new Error(t('peripheralsTab.fetchPoliciesFailed'));
       const json = await response.json();
       if (!Array.isArray(json.data)) throw new Error('Unexpected policies response');
       const data = json.data;
@@ -123,7 +123,7 @@ export default function DevicePeripheralsTab({ deviceId, timezone }: DevicePerip
       // A failed load must not read as "no policies apply to this device".
       setPoliciesFailed(true);
       setPolicies([]);
-      setError(err instanceof Error ? err.message : 'An error occurred');
+      setError(err instanceof Error ? err.message : t('peripheralsTab.genericError'));
     } finally {
       setLoadingPolicies(false);
     }

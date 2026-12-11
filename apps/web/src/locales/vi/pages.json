@@ -374,5 +374,16 @@
   "authPage": {
     "description": "Breeze RMM - Đăng nhập hoặc tạo tài khoản của bạn",
     "tagline": "Đăng nhập hoặc tạo tài khoản của bạn để bắt đầu."
+  },
+  "alertsDeliveryPage": {
+    "breadcrumbAlerts": "Cảnh báo",
+    "breadcrumbDelivery": "Gửi thông báo"
+  },
+  "devicesSubPages": {
+    "breadcrumbDevices": "Thiết bị",
+    "breadcrumbCompare": "So sánh",
+    "breadcrumbGroups": "Nhóm",
+    "breadcrumbFleetPosture": "Trạng thái đội máy",
+    "breadcrumbUnassigned": "Chưa gán"
   }
 }

@@ -146,7 +146,7 @@ export default function DevicePerformanceGraphs({ deviceId, compact = false, off
       });
 
       const response = await fetchWithAuth(`/devices/${deviceId}/metrics?${params}`, { signal: request.signal });
-      if (!response.ok) throw new Error('Failed to fetch performance metrics');
+      if (!response.ok) throw new Error(t('performanceGraphs.fetchFailed'));
       const json = await response.json();
       const payload = json?.data ?? json;
       const normalized = Array.isArray(payload)
@@ -168,7 +168,7 @@ export default function DevicePerformanceGraphs({ deviceId, compact = false, off
       setData(normalized);
     } catch (err) {
       if (request.cancelled) return;
-      setError(err instanceof Error ? err.message : 'Failed to fetch performance metrics');
+      setError(err instanceof Error ? err.message : t('performanceGraphs.fetchFailed'));
     } finally {
       request.settle();
       if (!request.cancelled) setLoading(false);

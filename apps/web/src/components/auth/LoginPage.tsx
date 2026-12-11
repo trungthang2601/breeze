@@ -23,7 +23,7 @@ import { parseMfaChallengeResponse } from '../../lib/mfaChallenge';
 // Initializes the shared i18next singleton. This page's layout has no Sidebar
 // (which is what pulls i18n in elsewhere), so without this every t() call here
 // renders its raw key.
-import '../../lib/i18n';
+import { i18n } from '../../lib/i18n';
 
 function getRegistrationDisabledNotice(t: ReturnType<typeof useTranslation<'auth'>>['t']): string | undefined {
   if (typeof window === 'undefined') return undefined;
@@ -153,7 +153,7 @@ async function bootstrapThenNavigate(url: string): Promise<void> {
     credentials: 'include',
     headers: { 'Content-Type': 'application/json' },
   });
-  if (!response.ok) throw new Error('Authentication bootstrap failed');
+  if (!response.ok) throw new Error(i18n.t('auth:login.errors.bootstrapFailed', { defaultValue: 'Authentication bootstrap failed' }));
   window.location.assign(url);
 }
 
@@ -268,7 +268,7 @@ export default function LoginPage({ next, partnerSlug }: LoginPageProps = {}) {
           await bootstrapThenNavigate(`/api/v1/auth/cf-access-login${nextParam}`);
         } catch (caught) {
           if (!cancelled) {
-            setError(caught instanceof Error ? caught.message : 'Authentication bootstrap failed');
+            setError(caught instanceof Error ? caught.message : i18n.t('auth:login.errors.bootstrapFailed', { defaultValue: 'Authentication bootstrap failed' }));
             setCfAccessRedirectChecked(true);
           }
         }
@@ -297,7 +297,7 @@ export default function LoginPage({ next, partnerSlug }: LoginPageProps = {}) {
         mfaRequired: true,
       });
       if (!challenge) {
-        setError('Invalid MFA challenge response');
+        setError(t('login.errors.invalidMfaChallenge', { defaultValue: 'Invalid MFA challenge response' }));
         setLoading(false);
         return;
       }
@@ -411,7 +411,7 @@ export default function LoginPage({ next, partnerSlug }: LoginPageProps = {}) {
     try {
       await bootstrapThenNavigate(url);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Authentication bootstrap failed');
+      setError(caught instanceof Error ? caught.message : t('login.errors.bootstrapFailed', { defaultValue: 'Authentication bootstrap failed' }));
       setSsoBootstrapping(false);
     }
   };
@@ -424,7 +424,7 @@ export default function LoginPage({ next, partnerSlug }: LoginPageProps = {}) {
     try {
       await bootstrapThenNavigate(url);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Authentication bootstrap failed');
+      setError(caught instanceof Error ? caught.message : t('login.errors.bootstrapFailed', { defaultValue: 'Authentication bootstrap failed' }));
       setSsoBootstrapping(false);
     }
   };

@@ -440,7 +440,15 @@
     "valueName": "Tên Giá trị",
     "valueNotSet": "(chưa đặt giá trị)",
     "valueCount_one": "{{count}} giá trị",
-    "valueCount_other": "{{count}} giá trị"
+    "valueCount_other": "{{count}} giá trị",
+    "valueTypes": {
+      "string": "Chuỗi",
+      "expandableString": "Chuỗi mở rộng",
+      "dword": "DWORD (32-bit)",
+      "qword": "QWORD (64-bit)",
+      "binary": "Nhị phân",
+      "multiString": "Đa chuỗi"
+    }
   },
   "remoteDeviceLauncherPage": {
     "action": "Hành động",
@@ -633,7 +641,16 @@
     "restartCount": "Số lần khởi động lại: {{count}}",
     "restartInterval": "Khoảng thời gian khởi động lại: {{value}}",
     "taskCount_one": "{{count}} tác vụ",
-    "taskCount_other": "{{count}} tác vụ"
+    "taskCount_other": "{{count}} tác vụ",
+    "resultCodes": {
+      "neverRun": "Chưa từng chạy",
+      "success": "Thành công",
+      "incorrectFunction": "Hàm không hợp lệ",
+      "taskRunning": "Tác vụ đang chạy",
+      "taskNotStarted": "Tác vụ chưa bắt đầu",
+      "taskDisabled": "Tác vụ đã tắt",
+      "error": "Lỗi ({{code}})"
+    }
   },
   "servicesManager": {
     "account": "Tài khoản",

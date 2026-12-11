@@ -7134,7 +7134,14 @@
     "devices": {
       "title": "Geräte",
       "assigned": "Geräte, die dieser Standort zugewiesen sind",
-      "viewAll": "Alle Geräte anzeigen"
+      "viewAll": "Alle Geräte anzeigen",
+      "table": {
+        "device": "Gerät",
+        "status": "Status",
+        "lastSeen": "Zuletzt gesehen",
+        "loading": "Wird geladen...",
+        "empty": "Keine Geräte"
+      }
     },
     "allContactsLink": "Alle Kontakte dieses Kunden"
   },
@@ -9050,6 +9057,20 @@
       "tenantNotProven": "Weisen Sie den Microsoft-Mandanten dieser Organisation nach, bevor Sie ein Bereitstellungs-Token erstellen.",
       "limit": "Diese Organisation hat bereits zwei aktive Bereitstellungs-Token. Widerrufen Sie zuerst eines.",
       "notFound": "Dieses Bereitstellungs-Token existiert nicht mehr."
+    }
+  },
+  "remoteToolPreference": {
+    "title": "Bevorzugtes Remote-Tool",
+    "description": "Welches Fernzugriffstool Connect für Sie verwendet. Betrifft nur Ihre eigenen Sitzungen.",
+    "loading": "Wird geladen…",
+    "noneConfigured": "Für Ihre Organisation sind noch keine Remote-Tools konfiguriert.",
+    "useOrgDefault": "Organisationsstandard verwenden",
+    "useOrgDefaultNamed": "Organisationsstandard verwenden ({{name}})",
+    "savedUnavailable": "Ihr gespeichertes Tool ist nicht mehr verfügbar, daher verwenden Sitzungen den Organisationsstandard.",
+    "saved": "Bevorzugtes Remote-Tool gespeichert.",
+    "errors": {
+      "save": "Ihr bevorzugtes Remote-Tool konnte nicht gespeichert werden",
+      "load": "Die verfügbaren Remote-Tools konnten nicht geladen werden. Laden Sie die Seite neu, um es erneut zu versuchen."
     }
   }
 }

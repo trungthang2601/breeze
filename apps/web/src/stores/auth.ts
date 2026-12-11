@@ -10,6 +10,7 @@ import {
   type RegistrationResponseJSON
 } from '@simplewebauthn/browser';
 import { extractApiError } from '@/lib/apiError';
+import i18n from 'i18next';
 import { runLogoutHooks } from './logoutHooks';
 // #9427 W3: stores register through ./logoutHooks directly (see that module).
 export { registerLogoutHook } from './logoutHooks';
@@ -1741,7 +1742,7 @@ export async function apiLogin(email: string, password: string): Promise<{
     if (data.mfaRequired) {
       const challenge = parseMfaChallengeResponse(data);
       if (!challenge) {
-        return { success: false, error: 'Invalid MFA challenge response' };
+        return { success: false, error: i18n.t('auth:login.errors.invalidMfaChallenge', { defaultValue: 'Invalid MFA challenge response' }) };
       }
       return {
         success: true,
@@ -2052,7 +2053,7 @@ export async function apiLogout(retainedAccessToken?: string): Promise<LogoutOut
   const accessToken = retainedAccessToken ?? tokens?.accessToken;
   let outcome: LogoutOutcome = {
     kind: 'partial',
-    message: 'Your local session was cleared, but durable server sign-out could not be confirmed.',
+    message: i18n.t('common:layout.header.logoutFailure.durableUnconfirmed', { defaultValue: 'Your local session was cleared, but durable server sign-out could not be confirmed.' }),
   };
 
   if (accessToken) {
@@ -2098,7 +2099,7 @@ export async function apiPrepareCfTerminalLogout(
   const accessToken = retainedAccessToken ?? tokens?.accessToken;
   let outcome: CfTerminalLogoutPreparationOutcome = {
     kind: 'partial',
-    message: 'Your local session was cleared, but Cloudflare sign-out could not be prepared.',
+    message: i18n.t('common:layout.header.logoutFailure.cloudflareNotPrepared', { defaultValue: 'Your local session was cleared, but Cloudflare sign-out could not be prepared.' }),
   };
   if (accessToken) {
     const controller = new AbortController();

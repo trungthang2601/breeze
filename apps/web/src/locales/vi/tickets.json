@@ -332,7 +332,11 @@
       "high": "Cao",
       "urgent": "Khẩn cấp"
     },
-    "type": "Loại"
+    "type": "Loại",
+    "deviceSearch": {
+      "placeholder": "Tìm thiết bị",
+      "loadMore": "Tải thêm"
+    }
   },
   "ticketFormFields": {
     "selectPlaceholder": "Chọn…"

@@ -1298,7 +1298,15 @@
     "clearAll": "Tümünü temizle",
     "operatingSystem": "İşletim Sistemi",
     "site": "Site",
-    "activeFilters": "Aktif filtreler:"
+    "activeFilters": "Aktif filtreler:",
+    "statusOptions": {
+      "online": "Çevrimiçi",
+      "offline": "Çevrimdışı",
+      "maintenance": "Bakım",
+      "decommissioned": "Hizmet dışı bırakıldı",
+      "updating": "Güncelleniyor",
+      "pending": "Beklemede"
+    }
   },
   "deviceGroupsPage": {
     "viewDevices": "Cihazları görüntüle",
@@ -2911,6 +2919,13 @@
       "invalidRelay": "aktarıcı seçimi geçersiz",
       "policyNotReady": "Wake-on-LAN ilkesi tarafından engellendi (hazır değil)",
       "policyLookupFailed": "Wake-on-LAN ilkesi denetlenemedi — yeniden deneyin"
+    },
+    "vmHostLink": {
+      "linked_one": "{{count}} konuk VM, {{host}} altına bağlandı.",
+      "linked_other": "{{count}} konuk VM, {{host}} altına bağlandı.",
+      "theHostServer": "ana sunucu",
+      "linkFailed": "Cihazlar bağlanamadı",
+      "selectAtLeastTwo": "En az iki cihaz seçin: bir ana sunucu ve onun konuk VM'leri."
     }
   },
   "filterAddDropdown": {
@@ -5365,5 +5380,212 @@
       "device_not_found": "Cihaz bulunamadı veya TPM anahtarını inceleyemezsiniz."
     },
     "reviewNeedsAccess": "Cihazları düzenleme ve silme izni olan bir iş ortağı kullanıcısı bunu inceleyebilir."
+  },
+  "filterFields": {
+    "descriptions": {
+      "groupId": "Grup üyeliği. Dinamik bir grubun hariç tutulması, son değerlendirilen üyeliğini kullanır."
+    }
+  },
+  "roleLabels": {
+    "nonBillable": {
+      "website": "Web sitesi",
+      "service": "Hizmet"
+    },
+    "source": {
+      "auto": "Otomatik algılandı",
+      "manual": "Elle ayarlandı",
+      "discovery": "Keşiften"
+    }
+  },
+  "eventLogViewer": {
+    "category": {
+      "device": "Cihaz",
+      "agent": "Ajan",
+      "script": "Betik",
+      "patch": "Yama",
+      "alert": "Uyarı",
+      "policy": "İlke",
+      "deployment": "Dağıtım",
+      "software": "Yazılım",
+      "backup": "Yedekleme",
+      "discovery": "Keşif",
+      "automation": "Otomasyon",
+      "maintenance": "Bakım",
+      "monitoring": "İzleme",
+      "system": "Sistem"
+    },
+    "result": {
+      "denied": "Reddedildi",
+      "dispatched": "Gönderildi"
+    },
+    "initiatedBy": {
+      "manual": "Manuel",
+      "automation": "Otomasyon",
+      "policy": "İlke",
+      "schedule": "Zamanlama",
+      "agent": "Ajan",
+      "integration": "Entegrasyon"
+    },
+    "filters": {
+      "allSources": "Tüm kaynaklar",
+      "allCategories": "Tüm kategoriler"
+    }
+  },
+  "patchStatusTab": {
+    "category": {
+      "system": "Sistem",
+      "security": "Güvenlik",
+      "application": "Uygulama",
+      "definitions": "Tanımlar",
+      "driver": "Sürücü",
+      "feature": "Özellik"
+    },
+    "severity": {
+      "critical": "Kritik",
+      "important": "Önemli",
+      "high": "Yüksek",
+      "moderate": "Orta düzey",
+      "medium": "Orta",
+      "low": "Düşük",
+      "unknown": "Bilinmiyor"
+    },
+    "source": {
+      "thirdParty": "Üçüncü taraf",
+      "custom": "Özel"
+    },
+    "approval": {
+      "declined": "Reddedildi"
+    },
+    "failedToFetch": "Yama durumu alınamadı"
+  },
+  "logsTab": {
+    "levels": {
+      "critical": "Kritik",
+      "error": "Hata",
+      "warning": "Uyarı",
+      "info": "Bilgi"
+    },
+    "categories": {
+      "security": "Güvenlik",
+      "hardware": "Donanım",
+      "application": "Uygulama",
+      "system": "Sistem"
+    },
+    "sourcePresets": {
+      "security": "Güvenlik",
+      "system": "Sistem",
+      "application": "Uygulama",
+      "disk": "Disk",
+      "unifiedLog": "Unified Log",
+      "crashReports": "Çökme raporları",
+      "power": "Güç (pmset)",
+      "kernel": "Çekirdek"
+    },
+    "categoryHints": {
+      "windows": {
+        "security": "Windows Security Olay Günlüğü (başarısız oturum açmalar, yetki değişiklikleri)",
+        "hardware": "Sistem günlüğü (disk, sürücü, WHEA hataları)",
+        "application": "Uygulama günlüğü (çökmeler, .NET özel durumları, WER)",
+        "system": "Güç olayları (kapatma, yeniden başlatma, önyükleme)"
+      },
+      "macos": {
+        "security": "Unified Log (opendirectoryd, TCC, kimlik doğrulama olayları)",
+        "hardware": "IOKit hataları, ısı olayları, çekirdek panikleri",
+        "application": "Çökme raporları (.ips/.crash dosyaları)",
+        "system": "Güç olayları (pmset ile uyku, uyanma, kapatma)"
+      },
+      "linux": {
+        "security": "Kimlik doğrulama olayları (sshd, PAM, sudo)",
+        "hardware": "Çekirdek iletileri (disk G/Ç, OOM, donanım hataları)",
+        "application": "Hizmet hataları ve çekirdek dökümleri",
+        "system": "Önyükleme, kapatma ve systemd birim olayları"
+      }
+    },
+    "logCount": "{{count}} günlük",
+    "logCount_one": "{{count}} günlük",
+    "logCount_other": "{{count}} günlük"
+  },
+  "oneDriveTab": {
+    "kfm": {
+      "redirected": "Yönlendirildi",
+      "notRedirected": "Yönlendirilmedi",
+      "unknown": "Bilinmiyor"
+    },
+    "loadFailed": "OneDrive durumu yüklenemedi",
+    "loading": "OneDrive durumu yükleniyor…",
+    "empty": "Henüz OneDrive durumu bildirilmedi — ajan, bir ilke uygulandıktan sonraki ilk heartbeat’inde bildirir.",
+    "signedIn": "Oturum açık",
+    "notSignedIn": "Oturum açılmadı",
+    "filesOnDemandOn": "Files On-Demand: Açık",
+    "filesOnDemandOff": "Files On-Demand: Kapalı",
+    "version": "OneDrive {{version}}",
+    "versionUnknown": "bilinmiyor",
+    "reported": "Bildirildi: {{when}}",
+    "knownFolderMove": "Known Folder Move",
+    "folders": {
+      "Desktop": "Masaüstü",
+      "Documents": "Belgeler",
+      "Pictures": "Resimler"
+    },
+    "entitledLibraries": "Yetkili kitaplıklar",
+    "noneEntitled": "Yetkili kitaplık yok.",
+    "mountedPaths": "Bağlanan yollar",
+    "noneMounted": "Bağlanan yol yok.",
+    "drift": "Sapma"
+  },
+  "ipHistoryTab": {
+    "notAvailable": "Bu cihaz için IP geçmişi takibi kullanılamıyor",
+    "noPermission": "IP geçmişini görüntüleme izniniz yok",
+    "loadFailedHttp": "IP geçmişi yüklenemedi (HTTP {{status}})"
+  },
+  "linkedProfilesTab": {
+    "toasts": {
+      "unlinkFailed": "Bu cihazın bağlantısı kaldırılamadı",
+      "unlinked": "Cihaz bağlantısı kaldırıldı",
+      "removeFailed": "Bağlantı kaldırılamadı",
+      "removed": "Bağlantı kaldırıldı"
+    },
+    "vmHostHintBefore": "Bir sanallaştırma ana bilgisayarı ve konuk VM’leri için bunun yerine",
+    "vmHostHintAfter": "seçeneğini seçin — konuklar cihaz listesinde ana sunucunun satırının altında yer alır ve tam olarak yönetilen uç noktalar olarak kalır.",
+    "vmHostGroup": "VM ana bilgisayarı + konuklar",
+    "linkedBootProfiles": "Bağlı önyükleme profilleri",
+    "guestCount": "{{count}} konuk",
+    "hostUnlinkHint": "Bu cihaz ana bilgisayardır — bağlantısını kaldırmak tüm grubu kaldırır (konukların bağlantısı da kaldırılır).",
+    "role": "Rol",
+    "roleHost": "Ana bilgisayar",
+    "roleGuest": "Konuk"
+  },
+  "linkVmHostModal": {
+    "title": "VM ana bilgisayarı + konuklar olarak bağla",
+    "description": "Ana sunucuyu seçin. Diğer {{count}} cihaz, cihaz listesinde onun altında yer alan konuk VM’ler olur — her biri kendi envanteri ve geçmişiyle tam olarak yönetilen bir uç nokta olarak kalır.",
+    "description_one": "Ana sunucuyu seçin. Diğer {{count}} cihaz, cihaz listesinde onun altında yer alan bir konuk VM olur — kendi envanteri ve geçmişiyle tam olarak yönetilen bir uç nokta olarak kalır.",
+    "description_other": "Ana sunucuyu seçin. Diğer {{count}} cihaz, cihaz listesinde onun altında yer alan konuk VM’ler olur — her biri kendi envanteri ve geçmişiyle tam olarak yönetilen bir uç nokta olarak kalır.",
+    "linking": "Bağlanıyor…",
+    "confirm": "Cihazları bağla"
+  },
+  "peripheralsTab": {
+    "genericError": "Bir hata oluştu",
+    "fetchEventsFailed": "Olaylar alınamadı",
+    "fetchPoliciesFailed": "İlkeler alınamadı"
+  },
+  "metricsChart": {
+    "noDeviceSelected": "Cihaz seçilmedi",
+    "fetchFailed": "Ölçümler alınamadı"
+  },
+  "networkConnections": {
+    "fetchFailed": "Ağ bağlantıları alınamadı"
+  },
+  "performanceGraphs": {
+    "fetchFailed": "Performans ölçümleri alınamadı"
+  },
+  "playbookHistory": {
+    "fetchFailedHttp": "Alınamadı: {{status}}",
+    "loadFailed": "Playbook geçmişi yüklenemedi"
+  },
+  "scriptHistory": {
+    "fetchFailed": "Betik geçmişi alınamadı"
+  },
+  "softwareInventory": {
+    "fetchFailed": "Yazılım envanteri alınamadı"
   }
 }

@@ -96,7 +96,7 @@ const namespaceDuplicateBaselines = {
     // +1 (#10190 W01): deviceInfoTab.assistStatus.label is the product name "Breeze Assist".
     // +1 (#8134 W1-D1): physicalPlacementCard.rack — "Rack" is the standard loanword in this locale.
     // +3 vendorUpdates.category (#11069): "BIOS" acronym; "Firmware" and "Drivers" are the terms this catalog uses everywhere, including this section's own sentences.
-    'devices.json': 203, // +1 deviceEffectiveConfigTab.viaLevel (#12306): "via {{level}}" is the same word in this locale; +2 assetCircuitCard (#8134 W1-D2): "WAN" acronym and "Interfaces" cognate · fork: +8 (ICOOL fork features)
+    'devices.json': 221, // +1 deviceEffectiveConfigTab.viaLevel (#12306): "via {{level}}" is the same word in this locale; +2 assetCircuitCard (#8134 W1-D2): "WAN" acronym and "Interfaces" cognate · fork: +8 (ICOOL fork features) · fork i18n wave 1: +18 (cognates/brand names, e.g. System, Online, Unified Log, Known Folder Move)
     'discovery.json': 17,
     // errors namespace (Task 3 of #3859): pt-BR fully translated, no cognates.
     // Wave E2b (DEVICE_OFFLINE, AGENT_TIMEOUT, PATH_NOT_FOUND, PATH_CONFLICT,
@@ -190,7 +190,7 @@ const namespaceDuplicateBaselines = {
     // +1 Sites page (#9794): "Sites" (sites.page.title / siteDetailPage.breadcrumbs.sites) is the pt-BR loanword.
     // +1 Wisp memory: wispMemory.columns.status "Status" is spelled identically in pt-BR (main landed it without bumping this cap).
     // +4 ticketRouting loanwords (Portal/API/Normal/Status) from #9785.
-    'settings.json': 160, // +2 W08b #11385 portalDirectory.sources.entra/google "Microsoft"/"Google" (product names); +1 contactsCard.portal.column "Portal" (product name, identical in pt-BR); +W5 #11382 orgDomains: methodsShort DNS/Microsoft/Google (product names) + add.placeholder contoso.com (example domain); columns.status x2 "Status"; +1 #11398 aiModels.offering.tools.underpoweredSurface "{{surface}}: {{tools}}" (pure interpolation); +1 #12469 settingsSectionNav.withStatus "{{name}}, {{status}}" (pure interpolation) · fork: +1 (ICOOL fork features)
+    'settings.json': 161, // +2 W08b #11385 portalDirectory.sources.entra/google "Microsoft"/"Google" (product names); +1 contactsCard.portal.column "Portal" (product name, identical in pt-BR); +W5 #11382 orgDomains: methodsShort DNS/Microsoft/Google (product names) + add.placeholder contoso.com (example domain); columns.status x2 "Status"; +1 #11398 aiModels.offering.tools.underpoweredSurface "{{surface}}: {{tools}}" (pure interpolation); +1 #12469 settingsSectionNav.withStatus "{{name}}, {{status}}" (pure interpolation) · fork: +1 (ICOOL fork features) · fork i18n wave 1: +1 (cognates/brand names, e.g. System, Online, Unified Log, Known Folder Move)
     // +1: ticketTimeBilling.noAmount — the em-dash placeholder for a row with
     // no amount is locale-invariant punctuation, identical in every catalog.
     // +1: ticketWorkbench.invoice.missingRateEntry "{{description}} — {{hours}} h" is two
@@ -289,7 +289,7 @@ const namespaceDuplicateBaselines = {
     // +1 (#10190 W01): deviceInfoTab.assistStatus.label is the product name "Breeze Assist".
     // +1 (#8134 W1-D1): physicalPlacementCard.rack — "Rack" is the standard loanword in this locale.
     // +2 vendorUpdates.category (#11069): "BIOS" acronym; "Firmware" is the term this catalog uses everywhere, including this section's own sentences.
-    'devices.json': 144, // +2 assetCircuitCard (#8134 W1-D2): "WAN" acronym and "Interfaces" cognate · fork: +5 (ICOOL fork features)
+    'devices.json': 155, // +2 assetCircuitCard (#8134 W1-D2): "WAN" acronym and "Interfaces" cognate · fork: +5 (ICOOL fork features) · fork i18n wave 1: +11 (cognates/brand names, e.g. System, Online, Unified Log, Known Folder Move)
     'discovery.json': 17,
     // errors namespace (Task 3 of #3859): seeded as English copies pending
     // native review, so all 9 codes are exact-English cognates for now.
@@ -341,7 +341,7 @@ const namespaceDuplicateBaselines = {
     // +1: the input placeholder "XXX-XXX-XXX" is a code-shape mask, not
     // wording — it is intentionally identical in every catalog.
     'quick.json': 1,
-    'remote.json': 12,
+    'remote.json': 13, // fork i18n wave 1: +1 (cognates/brand names, e.g. System, Online, Unified Log, Known Folder Move)
     // +1: reports.series.recipients.ccPlaceholder (name@example.com, locale-invariant)
     'reports.json': 37, // +1 (#11018): reportPreview.slaPerformance.priorities.normal ("Normal" is the Spanish word). · fork: +3 (ICOOL fork features)
     'restorePoints.json': 0,
@@ -483,7 +483,7 @@ const namespaceDuplicateBaselines = {
     // — "action"/"actions" are identical cognates in fr-FR.
     // +1: timeSync.fields.pdc — PDC is the locale-invariant Windows Active Directory role acronym.
     // +1 (#8166 W02 PR-B): EDR provider UI labels that are identical cognates/loanwords in this locale (e.g. Status, Info, Online, Endpoints, Provider).
-    'devices.json': 171, // +1 deviceEffectiveConfigTab.viaLevel (#12306): "via {{level}}" is the same word in this locale; +2 assetCircuitCard (#8134 W1-D2): "WAN" acronym and "Interfaces" cognate · +3 deviceGrouping (fork): CPU/RAM/PDF/CSV/Excel labels  · fork: +1 (ICOOL fork features)
+    'devices.json': 184, // +1 deviceEffectiveConfigTab.viaLevel (#12306): "via {{level}}" is the same word in this locale; +2 assetCircuitCard (#8134 W1-D2): "WAN" acronym and "Interfaces" cognate · +3 deviceGrouping (fork): CPU/RAM/PDF/CSV/Excel labels  · fork: +1 (ICOOL fork features) · fork i18n wave 1: +13 (cognates/brand names, e.g. System, Online, Unified Log, Known Folder Move)
     'discovery.json': 15,
     // errors namespace (Task 3 of #3859): seeded as English copies pending
     // native review, so all 9 codes are exact-English cognates for now.
@@ -698,7 +698,7 @@ const namespaceDuplicateBaselines = {
     // — "action"/"actions" are identical cognates in fr-CA.
     // +1: timeSync.fields.pdc — PDC is the locale-invariant Windows Active Directory role acronym.
     // +1 (#8166 W02 PR-B): EDR provider UI labels that are identical cognates/loanwords in this locale (e.g. Status, Info, Online, Endpoints, Provider).
-    'devices.json': 171, // +1 deviceEffectiveConfigTab.viaLevel (#12306): "via {{level}}" is the same word in this locale; +2 assetCircuitCard (#8134 W1-D2): "WAN" acronym and "Interfaces" cognate · +3 deviceGrouping (fork): CPU/RAM/PDF/CSV/Excel labels  · fork: +1 (ICOOL fork features)
+    'devices.json': 184, // +1 deviceEffectiveConfigTab.viaLevel (#12306): "via {{level}}" is the same word in this locale; +2 assetCircuitCard (#8134 W1-D2): "WAN" acronym and "Interfaces" cognate · +3 deviceGrouping (fork): CPU/RAM/PDF/CSV/Excel labels  · fork: +1 (ICOOL fork features) · fork i18n wave 1: +13 (cognates/brand names, e.g. System, Online, Unified Log, Known Folder Move)
     'discovery.json': 15,
     // errors namespace (Task 3 of #3859): seeded as English copies pending
     // native review, so all 9 codes are exact-English cognates for now.
@@ -927,7 +927,7 @@ const namespaceDuplicateBaselines = {
     // +1 (#10190 W01): deviceInfoTab.assistStatus.label is the product name "Breeze Assist".
     // +1 (#8134 W1-D1): physicalPlacementCard.rack — "Rack" is the standard loanword in this locale.
     // +1 vendorUpdates.category (#11069): "BIOS" acronym and "Firmware", the German term; one fit the existing headroom.
-    'devices.json': 190, // +1 assetCircuitCard (#8134 W1-D2): "WAN" acronym · fork: +8 (ICOOL fork features)
+    'devices.json': 210, // +1 assetCircuitCard (#8134 W1-D2): "WAN" acronym · fork: +8 (ICOOL fork features) · fork i18n wave 1: +20 (cognates/brand names, e.g. System, Online, Unified Log, Known Folder Move)
     // +1 (#5213 W03): assetTypes.website — "Website" is the German word.
     // +1 (#5433): tabs.baselines — "Baselines" is the identical loanword in
     // German, matching networkBaselinesPanel.title's existing "Netzwerk-Baselines".
@@ -1024,7 +1024,7 @@ const namespaceDuplicateBaselines = {
     // W04 Task 12 (#7602) de-DE: aiModels.models.details "Details" and offering.speed.standard "Standard" are spelled identically (+2).
     // +1 customer work approval (#8196): timeTrackingSettingsCard.approval.source.partner — "Partner" is the identical German term.
     // +6 Plan & features (#9907): planAndFeatures.plans.{starter,community,pro,enterprise} are plan-tier product names, features.wisp.label is the Wisp product name, and noLimits is the em-dash placeholder — identical in every catalog.
-    'settings.json': 228, // +2 W08b #11385 portalDirectory.sources.entra/google "Microsoft"/"Google" (product names); +ticketRouting loanwords (Portal/API/Normal/Status), +1 wispMemory.columns.status; +W5 #11382 orgDomains: methodsShort DNS/Microsoft/Google (product names) + add.placeholder contoso.com (example domain); columns.status x2 "Status"; +1 #11398 aiModels.offering.tools.underpoweredSurface "{{surface}}: {{tools}}" (pure interpolation); +1 #11398 tools.profile.standard "Standard" (cognate profile name); +1 #12469 settingsSectionNav.withStatus "{{name}}, {{status}}" (pure interpolation) · fork: +1 (ICOOL fork features) · partnerCompany.countries.VN "Vietnam"
+    'settings.json': 229, // +2 W08b #11385 portalDirectory.sources.entra/google "Microsoft"/"Google" (product names); +ticketRouting loanwords (Portal/API/Normal/Status), +1 wispMemory.columns.status; +W5 #11382 orgDomains: methodsShort DNS/Microsoft/Google (product names) + add.placeholder contoso.com (example domain); columns.status x2 "Status"; +1 #11398 aiModels.offering.tools.underpoweredSurface "{{surface}}: {{tools}}" (pure interpolation); +1 #11398 tools.profile.standard "Standard" (cognate profile name); +1 #12469 settingsSectionNav.withStatus "{{name}}, {{status}}" (pure interpolation) · fork: +1 (ICOOL fork features) · partnerCompany.countries.VN "Vietnam" · fork i18n wave 1: +1 (cognates/brand names, e.g. System, Online, Unified Log, Known Folder Move)
     // +1: ticketTimeBilling.noAmount — the em-dash placeholder for a row with
     // no amount is locale-invariant punctuation, identical in every catalog.
     // +1: ticketWorkbench.invoice.missingRateEntry "{{description}} — {{hours}} h" is two
@@ -1109,7 +1109,7 @@ const namespaceDuplicateBaselines = {
     // +1 (#10190 W01): deviceInfoTab.assistStatus.label is the product name "Breeze Assist".
     // +1 (#8134 W1-D1): physicalPlacementCard.rack — "Rack" is the standard loanword in this locale.
     // +2 vendorUpdates.category (#11069): "BIOS" acronym; "Firmware" is the term this catalog uses everywhere, including this section's own sentences.
-    'devices.json': 168, // +2 assetCircuitCard (#8134 W1-D2): "WAN" acronym and "Provider" cognate · fork: +7 (ICOOL fork features)
+    'devices.json': 186, // +2 assetCircuitCard (#8134 W1-D2): "WAN" acronym and "Provider" cognate · fork: +7 (ICOOL fork features) · fork i18n wave 1: +18 (cognates/brand names, e.g. System, Online, Unified Log, Known Folder Move)
     'discovery.json': 22,
     // errors namespace (Task 3 of #3859): seeded as English copies pending
     // native review, so all 9 codes are exact-English cognates for now.
@@ -1264,7 +1264,7 @@ const namespaceDuplicateBaselines = {
     // +2 W05 (#5993): reachability.source preserves the names "UniFi" and "SNMP".
     // +1: timeSync.fields.pdc — PDC is the locale-invariant Windows Active Directory role acronym.
     // +1 vendorUpdates.category (#11069): "BIOS" acronym.
-    'devices.json': 104, // +1 assetCircuitCard (#8134 W1-D2): "WAN" acronym; +1 device list hardwareModel header (#11332): "Model" is the standard identical cognate in tr-TR · fork: +5 (ICOOL fork features)
+    'devices.json': 108, // +1 assetCircuitCard (#8134 W1-D2): "WAN" acronym; +1 device list hardwareModel header (#11332): "Model" is the standard identical cognate in tr-TR · fork: +5 (ICOOL fork features) · fork i18n wave 1: +4 (cognates/brand names, e.g. System, Online, Unified Log, Known Folder Move)
     'discovery.json': 9,
     // errors namespace (Task 3 of #3859): seeded as English copies pending
     // native review, so all 9 codes are exact-English cognates for now.

@@ -88,7 +88,7 @@ export function FilterBuilder({
       });
 
       if (!response.ok) {
-        throw new Error('Failed to fetch preview');
+        throw new Error(t('filters.preview.fetchFailed'));
       }
 
       // `POST /filters/preview` answers `{ data: { devices, totalCount,
@@ -101,11 +101,11 @@ export function FilterBuilder({
       const result = body && typeof body === 'object' && 'data' in body ? body.data : body;
       setPreview(result ?? null);
     } catch (err) {
-      setPreviewError(err instanceof Error ? err.message : 'Failed to fetch preview');
+      setPreviewError(err instanceof Error ? err.message : t('filters.preview.fetchFailed'));
     } finally {
       setPreviewLoading(false);
     }
-  }, [showPreview]);
+  }, [showPreview, t]);
 
   useEffect(() => {
     const timer = setTimeout(() => {

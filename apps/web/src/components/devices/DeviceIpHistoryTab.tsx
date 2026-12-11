@@ -124,11 +124,13 @@ export default function DeviceIpHistoryTab({
       );
       if (!response.ok) {
         if (response.status === 404) {
-          setError("IP history tracking is not available for this device");
+          setError(t("ipHistoryTab.notAvailable"));
         } else if (response.status === 403) {
-          setError("You do not have permission to view IP history");
+          setError(t("ipHistoryTab.noPermission"));
         } else {
-          setError(`Failed to load IP history (HTTP ${response.status})`);
+          setError(
+            t("ipHistoryTab.loadFailedHttp", { status: response.status }),
+          );
         }
         return;
       }

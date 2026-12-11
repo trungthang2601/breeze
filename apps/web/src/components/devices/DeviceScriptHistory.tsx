@@ -391,7 +391,7 @@ export default function DeviceScriptHistory({ deviceId, orgId, timezone, highlig
     setError(undefined);
     try {
       const response = await fetchWithAuth(`/devices/${deviceId}/scripts`);
-      if (!response.ok) throw new Error('Failed to fetch script history');
+      if (!response.ok) throw new Error(t('scriptHistory.fetchFailed'));
       const json = await response.json();
       const payload = json?.data ?? json;
       setExecutions(Array.isArray(payload) ? payload : []);
@@ -399,7 +399,7 @@ export default function DeviceScriptHistory({ deviceId, orgId, timezone, highlig
         setSiteTimezone(json.timezone ?? json.siteTimezone);
       }
     } catch (err) {
-      if (!silent) setError(err instanceof Error ? err.message : 'Failed to fetch script history');
+      if (!silent) setError(err instanceof Error ? err.message : t('scriptHistory.fetchFailed'));
     } finally {
       if (!silent) setLoading(false);
     }

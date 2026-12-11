@@ -82,13 +82,13 @@ const REGISTRY_HIVES: RegistryHive[] = [
   { name: 'HKEY_CURRENT_CONFIG', shortName: 'HKCC', path: 'HKEY_CURRENT_CONFIG' },
 ];
 
-const VALUE_TYPE_CONFIG: Record<RegistryValueType, { icon: typeof Type; color: string; label: string }> = {
-  REG_SZ: { icon: Type, color: 'text-blue-500', label: 'String' },
-  REG_EXPAND_SZ: { icon: FileText, color: 'text-cyan-500', label: 'Expandable String' },
-  REG_DWORD: { icon: Hash, color: 'text-green-500', label: 'DWORD (32-bit)' },
-  REG_QWORD: { icon: Hash, color: 'text-emerald-500', label: 'QWORD (64-bit)' },
-  REG_BINARY: { icon: Binary, color: 'text-purple-500', label: 'Binary' },
-  REG_MULTI_SZ: { icon: List, color: 'text-orange-500', label: 'Multi-String' },
+const VALUE_TYPE_CONFIG: Record<RegistryValueType, { icon: typeof Type; color: string; labelKey: string }> = {
+  REG_SZ: { icon: Type, color: 'text-blue-500', labelKey: 'registryEditor.valueTypes.string' },
+  REG_EXPAND_SZ: { icon: FileText, color: 'text-cyan-500', labelKey: 'registryEditor.valueTypes.expandableString' },
+  REG_DWORD: { icon: Hash, color: 'text-green-500', labelKey: 'registryEditor.valueTypes.dword' },
+  REG_QWORD: { icon: Hash, color: 'text-emerald-500', labelKey: 'registryEditor.valueTypes.qword' },
+  REG_BINARY: { icon: Binary, color: 'text-purple-500', labelKey: 'registryEditor.valueTypes.binary' },
+  REG_MULTI_SZ: { icon: List, color: 'text-orange-500', labelKey: 'registryEditor.valueTypes.multiString' },
 };
 
 // ============================================================================
@@ -363,7 +363,7 @@ function ValueEditorModal({ isOpen, isNew, value, onClose, onSave }: ValueEditor
               className="w-full px-3 py-2 border rounded-md bg-background focus:outline-hidden focus:ring-2 focus:ring-primary/50 disabled:opacity-50"
             >
               {Object.entries(VALUE_TYPE_CONFIG).map(([key, config]) => (
-                <option key={key} value={key}>{key} - {config.label}</option>
+                <option key={key} value={key}>{key} - {t(/* i18n-dynamic */ config.labelKey)}</option>
               ))}
             </select>
           </div>

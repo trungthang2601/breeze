@@ -599,7 +599,7 @@ export default function AddPackageModal({
         successMessage: () =>
           wasUserCancelled(controller)
             ? ""
-            : `Added ${form.name.trim()} — v${form.version.trim()}`,
+            : i18n.t("policies:software.addPackageModal.addedPackageVersion", { name: form.name.trim(), version: form.version.trim() }),
       });
       // A completion that lands after the user cancelled must not resurrect the
       // package they believe they abandoned (handleClose already reported it as
@@ -622,7 +622,7 @@ export default function AddPackageModal({
       if (!(err instanceof ActionError)) {
         showToast({
           type: "error",
-          message: err instanceof Error ? err.message : "Failed to add package",
+          message: err instanceof Error ? err.message : i18n.t("policies:software.addPackageModal.failedToImportPackage"),
         });
       }
       // Non-401 ActionError already toasted by runAction. Modal stays open; if the

@@ -107,7 +107,7 @@ export function extractDeployFailure(
     | null
     | undefined,
 ): string | null {
-  if (result?.status === "failed") return result.message ?? "Deployment failed";
+  if (result?.status === "failed") return result.message ?? i18n.t("policies:software.deploymentWizard.deploymentFailed");
   return null;
 }
 const createSteps = (): {
@@ -427,7 +427,7 @@ export default function DeploymentWizard({
       }
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Failed to load deployment data",
+        err instanceof Error ? err.message : i18n.t("policies:software.deploymentWizard.errors.loadDeploymentData"),
       );
     } finally {
       setLoading(false);
@@ -711,7 +711,7 @@ export default function DeploymentWizard({
       });
     } catch (err) {
       if (err instanceof ActionError && err.status === 401) return;
-      const msg = err instanceof Error ? err.message : "Deployment failed";
+      const msg = err instanceof Error ? err.message : i18n.t("policies:software.deploymentWizard.deploymentFailed");
       setError(msg);
       if (!(err instanceof ActionError))
         showToast({ message: msg, type: "error" });

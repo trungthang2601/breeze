@@ -8,7 +8,7 @@ import {
   type DeviceRole,
 } from "@/lib/deviceRoles";
 import { useTranslation } from "react-i18next";
-import "../../lib/i18n";
+import { i18n } from "../../lib/i18n";
 
 type DeviceFiltersProps = {
   statusFilter: DeviceStatus[];
@@ -27,13 +27,26 @@ type DeviceFiltersProps = {
   layout?: "sidebar" | "header";
 };
 
+// Labels are getters so they are translated at render time, not at import.
+const statusOption = (
+  value: DeviceStatus,
+  english: string,
+  color: string,
+): { value: DeviceStatus; label: string; color: string } => ({
+  value,
+  color,
+  get label() {
+    return i18n.t(/* i18n-dynamic */ `devices:deviceFilters.statusOptions.${value}`, { defaultValue: english });
+  },
+});
+
 const statusOptions: { value: DeviceStatus; label: string; color: string }[] = [
-  { value: "online", label: "Online", color: "bg-green-500" },
-  { value: "offline", label: "Offline", color: "bg-red-500" },
-  { value: "maintenance", label: "Maintenance", color: "bg-yellow-500" },
-  { value: "decommissioned", label: "Decommissioned", color: "bg-slate-500" },
-  { value: "updating", label: "Updating", color: "bg-blue-500" },
-  { value: "pending", label: "Pending", color: "bg-slate-400" },
+  statusOption("online", "Online", "bg-green-500"),
+  statusOption("offline", "Offline", "bg-red-500"),
+  statusOption("maintenance", "Maintenance", "bg-yellow-500"),
+  statusOption("decommissioned", "Decommissioned", "bg-slate-500"),
+  statusOption("updating", "Updating", "bg-blue-500"),
+  statusOption("pending", "Pending", "bg-slate-400"),
 ];
 
 const osOptions: { value: OSType; label: string }[] = [
@@ -45,7 +58,9 @@ const osOptions: { value: OSType; label: string }[] = [
 const roleOptions: { value: DeviceRole; label: string }[] = DEVICE_ROLES.map(
   (role) => ({
     value: role,
-    label: getDeviceRoleLabel(role),
+    get label() {
+      return getDeviceRoleLabel(role);
+    },
   }),
 );
 

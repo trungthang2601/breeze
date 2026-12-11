@@ -16,6 +16,7 @@ import {
   Globe,
   Cloud,
 } from 'lucide-react';
+import { i18n } from '@/lib/i18n';
 
 export const DEVICE_ROLES = [
   'workstation', 'server', 'printer', 'router', 'switch',
@@ -68,10 +69,17 @@ const NON_BILLABLE_ROLE_META: Record<'website' | 'service', DeviceRoleMeta> = {
   service: { label: 'Service', icon: Cloud },
 };
 
+/** The translated role label, read at call time; the English meta label is the fallback. */
 export function getDeviceRoleLabel(role: string): string {
-  return ROLE_META[role as DeviceRole]?.label
-    ?? NON_BILLABLE_ROLE_META[role as keyof typeof NON_BILLABLE_ROLE_META]?.label
-    ?? role;
+  const billable = ROLE_META[role as DeviceRole];
+  if (billable) {
+    return i18n.t(/* i18n-dynamic */ `devices:deviceList.roles.${role}`, { defaultValue: billable.label });
+  }
+  const nonBillable = NON_BILLABLE_ROLE_META[role as keyof typeof NON_BILLABLE_ROLE_META];
+  if (nonBillable) {
+    return i18n.t(/* i18n-dynamic */ `devices:roleLabels.nonBillable.${role}`, { defaultValue: nonBillable.label });
+  }
+  return role;
 }
 
 export function getDeviceRoleIcon(role: string): ComponentType<{ className?: string }> {
@@ -82,9 +90,9 @@ export function getDeviceRoleIcon(role: string): ComponentType<{ className?: str
 
 export function getDeviceRoleSourceLabel(source: string): string {
   switch (source) {
-    case 'auto': return 'Auto-detected';
-    case 'manual': return 'Manually set';
-    case 'discovery': return 'From discovery';
+    case 'auto': return i18n.t('devices:roleLabels.source.auto', { defaultValue: 'Auto-detected' });
+    case 'manual': return i18n.t('devices:roleLabels.source.manual', { defaultValue: 'Manually set' });
+    case 'discovery': return i18n.t('devices:roleLabels.source.discovery', { defaultValue: 'From discovery' });
     default: return source;
   }
 }

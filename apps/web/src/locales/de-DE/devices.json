@@ -1298,7 +1298,15 @@
     "clearAll": "Alle zurücksetzen",
     "operatingSystem": "Betriebssystem",
     "site": "Standort",
-    "activeFilters": "Aktive Filter:"
+    "activeFilters": "Aktive Filter:",
+    "statusOptions": {
+      "online": "Online",
+      "offline": "Offline",
+      "maintenance": "Wartung",
+      "decommissioned": "Außer Betrieb genommen",
+      "updating": "Wird aktualisiert",
+      "pending": "Ausstehend"
+    }
   },
   "deviceGroupsPage": {
     "viewDevices": "Geräte anzeigen",
@@ -2911,6 +2919,13 @@
       "invalidRelay": "mit ungültiger Relay-Auswahl",
       "policyNotReady": "durch ihre Wake-on-LAN-Richtlinie blockiert (nicht bereit)",
       "policyLookupFailed": "deren Wake-on-LAN-Richtlinie nicht geprüft werden konnte — erneut versuchen"
+    },
+    "vmHostLink": {
+      "linked_one": "{{count}} Gast-VM unter {{host}} verknüpft.",
+      "linked_other": "{{count}} Gast-VMs unter {{host}} verknüpft.",
+      "theHostServer": "den Host-Server",
+      "linkFailed": "Geräte konnten nicht verknüpft werden",
+      "selectAtLeastTwo": "Wählen Sie mindestens zwei Geräte aus – einen Host-Server und seine Gast-VMs."
     }
   },
   "filterAddDropdown": {
@@ -5365,5 +5380,212 @@
       "device_not_found": "Das Gerät wurde nicht gefunden, oder Sie können seinen TPM-Schlüssel nicht prüfen."
     },
     "reviewNeedsAccess": "Ein Partnerbenutzer, der Geräte bearbeiten und löschen darf, kann ihn prüfen."
+  },
+  "filterFields": {
+    "descriptions": {
+      "groupId": "Gruppenmitgliedschaft. Beim Ausschließen einer dynamischen Gruppe wird ihre zuletzt ausgewertete Mitgliedschaft verwendet."
+    }
+  },
+  "roleLabels": {
+    "nonBillable": {
+      "website": "Website",
+      "service": "Dienst"
+    },
+    "source": {
+      "auto": "Automatisch erkannt",
+      "manual": "Manuell festgelegt",
+      "discovery": "Aus der Erkennung"
+    }
+  },
+  "eventLogViewer": {
+    "category": {
+      "device": "Gerät",
+      "agent": "Agent",
+      "script": "Skript",
+      "patch": "Patch",
+      "alert": "Warnung",
+      "policy": "Richtlinie",
+      "deployment": "Bereitstellung",
+      "software": "Software",
+      "backup": "Sicherung",
+      "discovery": "Erkennung",
+      "automation": "Automatisierung",
+      "maintenance": "Wartung",
+      "monitoring": "Überwachung",
+      "system": "System"
+    },
+    "result": {
+      "denied": "Verweigert",
+      "dispatched": "Gesendet"
+    },
+    "initiatedBy": {
+      "manual": "Manuell",
+      "automation": "Automatisierung",
+      "policy": "Richtlinie",
+      "schedule": "Zeitplan",
+      "agent": "Agent",
+      "integration": "Integration"
+    },
+    "filters": {
+      "allSources": "Alle Quellen",
+      "allCategories": "Alle Kategorien"
+    }
+  },
+  "patchStatusTab": {
+    "category": {
+      "system": "System",
+      "security": "Sicherheit",
+      "application": "App",
+      "definitions": "Definitionen",
+      "driver": "Treiber",
+      "feature": "Funktion"
+    },
+    "severity": {
+      "critical": "Kritisch",
+      "important": "Wichtig",
+      "high": "Hoch",
+      "moderate": "Mittel",
+      "medium": "Mittel",
+      "low": "Niedrig",
+      "unknown": "Unbekannt"
+    },
+    "source": {
+      "thirdParty": "Drittanbieter",
+      "custom": "Benutzerdefiniert"
+    },
+    "approval": {
+      "declined": "Abgelehnt"
+    },
+    "failedToFetch": "Patch-Status konnte nicht abgerufen werden"
+  },
+  "logsTab": {
+    "levels": {
+      "critical": "Kritisch",
+      "error": "Fehler",
+      "warning": "Warnung",
+      "info": "Info"
+    },
+    "categories": {
+      "security": "Sicherheit",
+      "hardware": "Hardware",
+      "application": "Anwendung",
+      "system": "System"
+    },
+    "sourcePresets": {
+      "security": "Sicherheit",
+      "system": "System",
+      "application": "Anwendung",
+      "disk": "Datenträger",
+      "unifiedLog": "Unified Log",
+      "crashReports": "Absturzberichte",
+      "power": "Energie (pmset)",
+      "kernel": "Kernel"
+    },
+    "categoryHints": {
+      "windows": {
+        "security": "Ereignisprotokoll von Windows Security (fehlgeschlagene Anmeldungen, Rechteänderungen)",
+        "hardware": "Systemprotokoll (Datenträger-, Treiber-, WHEA-Fehler)",
+        "application": "Anwendungsprotokoll (Abstürze, .NET-Ausnahmen, WER)",
+        "system": "Energieereignisse (Herunterfahren, Neustart, Start)"
+      },
+      "macos": {
+        "security": "Unified Log (opendirectoryd, TCC, Authentifizierungsereignisse)",
+        "hardware": "IOKit-Fehler, Temperaturereignisse, Kernel-Panics",
+        "application": "Absturzberichte (.ips-/.crash-Dateien)",
+        "system": "Energieereignisse (Ruhezustand, Aufwachen, Herunterfahren über pmset)"
+      },
+      "linux": {
+        "security": "Authentifizierungsereignisse (sshd, PAM, sudo)",
+        "hardware": "Kernel-Meldungen (Datenträger-E/A, OOM, Hardwarefehler)",
+        "application": "Dienstfehler und Coredumps",
+        "system": "Start-, Herunterfahr- und systemd-Unit-Ereignisse"
+      }
+    },
+    "logCount": "{{count}} Protokolle",
+    "logCount_one": "{{count}} Protokoll",
+    "logCount_other": "{{count}} Protokolle"
+  },
+  "oneDriveTab": {
+    "kfm": {
+      "redirected": "Umgeleitet",
+      "notRedirected": "Nicht umgeleitet",
+      "unknown": "Unbekannt"
+    },
+    "loadFailed": "OneDrive-Status konnte nicht geladen werden",
+    "loading": "OneDrive-Status wird geladen…",
+    "empty": "Noch kein OneDrive-Status gemeldet – der Agent meldet ihn beim nächsten Heartbeat, nachdem eine Richtlinie angewendet wurde.",
+    "signedIn": "Angemeldet",
+    "notSignedIn": "Nicht angemeldet",
+    "filesOnDemandOn": "Files On-Demand: Ein",
+    "filesOnDemandOff": "Files On-Demand: Aus",
+    "version": "OneDrive {{version}}",
+    "versionUnknown": "unbekannt",
+    "reported": "Gemeldet {{when}}",
+    "knownFolderMove": "Known Folder Move",
+    "folders": {
+      "Desktop": "Desktop",
+      "Documents": "Dokumente",
+      "Pictures": "Bilder"
+    },
+    "entitledLibraries": "Berechtigte Bibliotheken",
+    "noneEntitled": "Keine berechtigt.",
+    "mountedPaths": "Eingebundene Pfade",
+    "noneMounted": "Keine eingebunden.",
+    "drift": "Abweichung"
+  },
+  "ipHistoryTab": {
+    "notAvailable": "Die IP-Verlaufsverfolgung ist für dieses Gerät nicht verfügbar",
+    "noPermission": "Sie haben keine Berechtigung, den IP-Verlauf anzuzeigen",
+    "loadFailedHttp": "IP-Verlauf konnte nicht geladen werden (HTTP {{status}})"
+  },
+  "linkedProfilesTab": {
+    "toasts": {
+      "unlinkFailed": "Die Verknüpfung dieses Geräts konnte nicht aufgehoben werden",
+      "unlinked": "Geräteverknüpfung aufgehoben",
+      "removeFailed": "Die Verknüpfung konnte nicht entfernt werden",
+      "removed": "Verknüpfung entfernt"
+    },
+    "vmHostHintBefore": "Wählen Sie für einen Virtualisierungshost und seine Gast-VMs stattdessen",
+    "vmHostHintAfter": "– die Gäste werden in der Geräteliste unter der Zeile des Hostservers eingeordnet und bleiben vollständig verwaltete Endpunkte.",
+    "vmHostGroup": "VM-Host + Gäste",
+    "linkedBootProfiles": "Verknüpfte Startprofile",
+    "guestCount": "{{count}} Gäste",
+    "hostUnlinkHint": "Dieses Gerät ist der Host – wenn Sie die Verknüpfung aufheben, wird die gesamte Gruppe entfernt (auch die Gäste werden getrennt).",
+    "role": "Rolle",
+    "roleHost": "Host",
+    "roleGuest": "Gast"
+  },
+  "linkVmHostModal": {
+    "title": "Als VM-Host + Gäste verknüpfen",
+    "description": "Wählen Sie den Hostserver. Die anderen {{count}} Geräte werden zu Gast-VMs, die in der Geräteliste darunter eingeordnet werden – jedes bleibt ein vollständig verwalteter Endpunkt mit eigenem Inventar und Verlauf.",
+    "description_one": "Wählen Sie den Hostserver. Das andere Gerät ({{count}}) wird zu einer Gast-VM, die in der Geräteliste darunter eingeordnet wird – es bleibt ein vollständig verwalteter Endpunkt mit eigenem Inventar und Verlauf.",
+    "description_other": "Wählen Sie den Hostserver. Die anderen {{count}} Geräte werden zu Gast-VMs, die in der Geräteliste darunter eingeordnet werden – jedes bleibt ein vollständig verwalteter Endpunkt mit eigenem Inventar und Verlauf.",
+    "linking": "Wird verknüpft…",
+    "confirm": "Geräte verknüpfen"
+  },
+  "peripheralsTab": {
+    "genericError": "Ein Fehler ist aufgetreten",
+    "fetchEventsFailed": "Ereignisse konnten nicht abgerufen werden",
+    "fetchPoliciesFailed": "Richtlinien konnten nicht abgerufen werden"
+  },
+  "metricsChart": {
+    "noDeviceSelected": "Kein Gerät ausgewählt",
+    "fetchFailed": "Metriken konnten nicht abgerufen werden"
+  },
+  "networkConnections": {
+    "fetchFailed": "Netzwerkverbindungen konnten nicht abgerufen werden"
+  },
+  "performanceGraphs": {
+    "fetchFailed": "Leistungsmetriken konnten nicht abgerufen werden"
+  },
+  "playbookHistory": {
+    "fetchFailedHttp": "Abruf fehlgeschlagen: {{status}}",
+    "loadFailed": "Playbook-Verlauf konnte nicht geladen werden"
+  },
+  "scriptHistory": {
+    "fetchFailed": "Skriptverlauf konnte nicht abgerufen werden"
+  },
+  "softwareInventory": {
+    "fetchFailed": "Softwareinventar konnte nicht abgerufen werden"
   }
 }

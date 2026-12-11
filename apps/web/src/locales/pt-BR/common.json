@@ -407,7 +407,26 @@
         "7d": "Últimos 7 dias",
         "30d": "Últimos 30 dias"
       },
-      "defaultPerRole": "Painel padrão por função"
+      "defaultPerRole": "Painel padrão por função",
+      "catalog": {
+        "deviceCount": {
+          "title": "Contagem de dispositivos",
+          "description": "Acompanhe dispositivos online e offline"
+        },
+        "alertSummary": {
+          "title": "Resumo de alertas",
+          "description": "Alertas ativos por gravidade"
+        },
+        "charts": {
+          "title": "Gráficos",
+          "description": "Gráficos de desempenho e tendências"
+        }
+      },
+      "defaultWidgets": {
+        "fleetTrends": "Tendências da frota",
+        "criticalAlerts": "Alertas críticos",
+        "riskTrend": "Tendência de risco"
+      }
     },
     "attention": {
       "title": "Requer atenção"
@@ -518,7 +537,9 @@
       "duplicate": "Duplicar",
       "saveFailed": "Não foi possível salvar o filtro",
       "deleteFailed": "Não foi possível excluir o filtro",
-      "ownerOrgHint": "Os filtros salvos pertencem a uma organização. Escolha a qual organização este filtro pertence."
+      "ownerOrgHint": "Os filtros salvos pertencem a uma organização. Escolha a qual organização este filtro pertence.",
+      "fetchFailed": "Falha ao obter os filtros salvos",
+      "fetchFailedShort": "Falha ao obter os filtros"
     },
     "targets": {
       "modes": {
@@ -547,7 +568,8 @@
       "matchCount_one": "dispositivo correspondente",
       "matchCount_other": "dispositivos correspondentes",
       "showing": "Exibindo {{shown}} de {{total}}",
-      "noMatches": "Nenhum dispositivo corresponde aos critérios de filtro atuais"
+      "noMatches": "Nenhum dispositivo corresponde aos critérios de filtro atuais",
+      "fetchFailed": "Falha ao obter a pré-visualização"
     },
     "operators": {
       "equals": "é igual a",
@@ -600,6 +622,19 @@
       },
       "softwareName": "Nome do software",
       "softwareVersion": "Versão do software"
+    },
+    "deviceOptionPicker": {
+      "search": "Pesquisar dispositivos",
+      "loading": "Carregando dispositivos…",
+      "stale": "Atualizando as opções de dispositivos. Os rótulos atuais estão desatualizados até que esta solicitação seja concluída.",
+      "loadFailed": "Não foi possível carregar os dispositivos.",
+      "unresolved_one": "Não foi possível resolver um dispositivo selecionado no escopo autorizado.",
+      "unresolved_other": "Não foi possível resolver {{count}} dispositivos selecionados no escopo autorizado.",
+      "truncated": "É preciso carregar mais dispositivos antes de enviar esta seleção completa.",
+      "noDevices": "Nenhum dispositivo encontrado.",
+      "choices": "Opções de dispositivos",
+      "loadMore": "Carregar mais",
+      "selectAll": "Selecionar tudo"
     }
   },
   "account": {
@@ -619,7 +654,9 @@
     "revoking": "Revogando…",
     "errors": {
       "network": "Erro de rede. Tente novamente.",
-      "revokeNetwork": "Erro de rede durante a revogação"
+      "revokeNetwork": "Erro de rede durante a revogação",
+      "requestFailed": "A solicitação falhou ({{status}})",
+      "networkPlain": "Erro de rede"
     },
     "approval": {
       "title": "Testar o fluxo de aprovação",
@@ -791,6 +828,14 @@
         "rateLimited": "Muitas solicitações. Aguarde alguns minutos e tente novamente.",
         "open": "Falha ao abrir o portal de faturamento",
         "missingUrl": "A URL do portal de faturamento não foi retornada"
+      },
+      "logoutFailure": {
+        "title": "Sessão encerrada neste dispositivo",
+        "serverUnconfirmed": "Sua sessão local foi apagada, mas não foi possível confirmar o encerramento da sessão no servidor.",
+        "durableUnconfirmed": "Sua sessão local foi apagada, mas não foi possível confirmar o encerramento definitivo da sessão no servidor.",
+        "cloudflareNotPrepared": "Sua sessão local foi apagada, mas não foi possível preparar o encerramento da sessão do Cloudflare.",
+        "retrying": "Tentando novamente…",
+        "retry": "Tentar encerrar a sessão no servidor novamente"
       }
     },
     "search": {
@@ -863,6 +908,11 @@
         "approval": "Aprovação",
         "ai": "IA",
         "unknown": "Notificação"
+      },
+      "errors": {
+        "load": "Não foi possível carregar as notificações",
+        "updateStatus": "Não foi possível atualizar o status da notificação",
+        "clear": "Não foi possível limpar as notificações"
       }
     },
     "sidebar": {
@@ -2993,5 +3043,10 @@
   },
   "inheritChoice": {
     "inherit": "Herdar — {{value}} ({{source}})"
+  },
+  "authenticator": {
+    "errors": {
+      "verificationFailed": "Falha na verificação."
+    }
   }
 }

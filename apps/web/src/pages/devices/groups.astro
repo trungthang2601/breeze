@@ -2,12 +2,15 @@
 import DashboardLayout from '../../layouts/DashboardLayout.astro';
 import DeviceGroupsPage from '../../components/devices/DeviceGroupsPage';
 import Breadcrumbs from '../../components/layout/Breadcrumbs';
+import { tServer } from '../../lib/i18n/server';
+
+const locale = Astro.locals.locale;
 ---
 
 <DashboardLayout titleKey="titles.devicesGroups">
   <Breadcrumbs client:load items={[
-    { label: 'Devices', href: '/devices' },
-    { label: 'Groups' }
+    { label: tServer(locale, 'devicesSubPages.breadcrumbDevices'), href: '/devices' },
+    { label: tServer(locale, 'devicesSubPages.breadcrumbGroups') }
   ]} />
   <DeviceGroupsPage client:load />
 </DashboardLayout>

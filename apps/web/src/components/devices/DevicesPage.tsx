@@ -1527,12 +1527,15 @@ export default function DevicesPage() {
       const host = targets.find(d => d.id === hostDeviceId);
       showToast({
         type: 'success',
-        message: `Linked ${targets.length - 1} guest VM${targets.length - 1 === 1 ? '' : 's'} under ${host?.displayName || host?.hostname || 'the host server'}.`,
+        message: t('devicesPage.vmHostLink.linked', {
+          count: targets.length - 1,
+          host: host?.displayName || host?.hostname || t('devicesPage.vmHostLink.theHostServer'),
+        }),
       });
       setVmHostPickerDevices(null);
       await refreshDevices();
     } catch (err) {
-      showToast({ type: 'error', message: err instanceof Error ? err.message : 'Failed to link devices' });
+      showToast({ type: 'error', message: err instanceof Error ? err.message : t('devicesPage.vmHostLink.linkFailed') });
     } finally {
       setActionInProgress(false);
     }
@@ -1842,7 +1845,7 @@ export default function DevicesPage() {
     // the POST happens in handleVmHostConfirm once a host is chosen.
     if (action === 'link-vm-host') {
       if (deviceIds.length < 2) {
-        showToast({ type: 'error', message: 'Select at least two devices — one host server and its guest VMs.' });
+        showToast({ type: 'error', message: t('devicesPage.vmHostLink.selectAtLeastTwo') });
         return;
       }
       setVmHostPickerDevices(selectedDevices);

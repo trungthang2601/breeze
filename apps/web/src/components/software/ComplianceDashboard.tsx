@@ -365,7 +365,7 @@ export default function ComplianceDashboard({
       setError(
         err instanceof Error
           ? err.message
-          : "Failed to load software policy data",
+          : i18n.t("policies:software.complianceDashboard.failedToLoadSoftwarePolicyData"),
       );
     } finally {
       setLoading(false);
@@ -525,7 +525,7 @@ export default function ComplianceDashboard({
       // arming-refusal copy above) — never a silent no-op. Anything else
       // still needs its own toast. The modal stays open for retry.
       if (!(err instanceof ActionError)) {
-        showToast({ type: "error", message: "Failed to save policy" });
+        showToast({ type: "error", message: i18n.t("policies:software.complianceDashboard.errors.savePolicy") });
       }
       setSubmitting(false);
       return;
@@ -569,7 +569,7 @@ export default function ComplianceDashboard({
       }
       showToast({
         type: "success",
-        message: `Policy "${selectedPolicy.name}" deactivated`,
+        message: i18n.t("policies:software.complianceDashboard.policyNameDeactivated", { name: selectedPolicy.name }),
       });
       setModalMode("closed");
       setSelectedPolicy(null);
@@ -578,7 +578,7 @@ export default function ComplianceDashboard({
       showToast({
         type: "error",
         message:
-          err instanceof Error ? err.message : "Failed to deactivate policy",
+          err instanceof Error ? err.message : i18n.t("policies:software.complianceDashboard.failedToDeactivatePolicy"),
       });
     } finally {
       setSubmitting(false);

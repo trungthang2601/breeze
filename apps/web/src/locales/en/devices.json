@@ -1298,7 +1298,15 @@
     "clearAll": "Clear all",
     "operatingSystem": "Operating System",
     "site": "Site",
-    "activeFilters": "Active filters:"
+    "activeFilters": "Active filters:",
+    "statusOptions": {
+      "online": "Online",
+      "offline": "Offline",
+      "maintenance": "Maintenance",
+      "decommissioned": "Decommissioned",
+      "updating": "Updating",
+      "pending": "Pending"
+    }
   },
   "deviceGroupsPage": {
     "viewDevices": "View devices",
@@ -2911,6 +2919,13 @@
       "invalidRelay": "with invalid relay override",
       "policyNotReady": "blocked by their Wake-on-LAN policy (not ready)",
       "policyLookupFailed": "whose Wake-on-LAN policy could not be checked — retry"
+    },
+    "vmHostLink": {
+      "linked_one": "Linked {{count}} guest VM under {{host}}.",
+      "linked_other": "Linked {{count}} guest VMs under {{host}}.",
+      "theHostServer": "the host server",
+      "linkFailed": "Failed to link devices",
+      "selectAtLeastTwo": "Select at least two devices — one host server and its guest VMs."
     }
   },
   "filterAddDropdown": {
@@ -5365,5 +5380,212 @@
       "device_not_found": "The device was not found, or you cannot review its TPM key."
     },
     "reviewNeedsAccess": "A partner user who can edit and delete devices can review it."
+  },
+  "filterFields": {
+    "descriptions": {
+      "groupId": "Group membership. Excluding a dynamic group uses its last evaluated membership."
+    }
+  },
+  "roleLabels": {
+    "nonBillable": {
+      "website": "Website",
+      "service": "Service"
+    },
+    "source": {
+      "auto": "Auto-detected",
+      "manual": "Manually set",
+      "discovery": "From discovery"
+    }
+  },
+  "eventLogViewer": {
+    "category": {
+      "device": "Device",
+      "agent": "Agent",
+      "script": "Script",
+      "patch": "Patch",
+      "alert": "Alert",
+      "policy": "Policy",
+      "deployment": "Deployment",
+      "software": "Software",
+      "backup": "Backup",
+      "discovery": "Discovery",
+      "automation": "Automation",
+      "maintenance": "Maintenance",
+      "monitoring": "Monitoring",
+      "system": "System"
+    },
+    "result": {
+      "denied": "Denied",
+      "dispatched": "Dispatched"
+    },
+    "initiatedBy": {
+      "manual": "Manual",
+      "automation": "Automation",
+      "policy": "Policy",
+      "schedule": "Schedule",
+      "agent": "Agent",
+      "integration": "Integration"
+    },
+    "filters": {
+      "allSources": "All sources",
+      "allCategories": "All categories"
+    }
+  },
+  "patchStatusTab": {
+    "category": {
+      "system": "System",
+      "security": "Security",
+      "application": "App",
+      "definitions": "Definitions",
+      "driver": "Driver",
+      "feature": "Feature"
+    },
+    "severity": {
+      "critical": "Critical",
+      "important": "Important",
+      "high": "High",
+      "moderate": "Moderate",
+      "medium": "Medium",
+      "low": "Low",
+      "unknown": "Unknown"
+    },
+    "source": {
+      "thirdParty": "3rd Party",
+      "custom": "Custom"
+    },
+    "approval": {
+      "declined": "Declined"
+    },
+    "failedToFetch": "Failed to fetch patch status"
+  },
+  "logsTab": {
+    "levels": {
+      "critical": "Critical",
+      "error": "Error",
+      "warning": "Warning",
+      "info": "Info"
+    },
+    "categories": {
+      "security": "Security",
+      "hardware": "Hardware",
+      "application": "Application",
+      "system": "System"
+    },
+    "sourcePresets": {
+      "security": "Security",
+      "system": "System",
+      "application": "Application",
+      "disk": "Disk",
+      "unifiedLog": "Unified Log",
+      "crashReports": "Crash Reports",
+      "power": "Power (pmset)",
+      "kernel": "Kernel"
+    },
+    "categoryHints": {
+      "windows": {
+        "security": "Windows Security Event Log (logon failures, privilege changes)",
+        "hardware": "System log (disk, driver, WHEA errors)",
+        "application": "Application log (crashes, .NET exceptions, WER)",
+        "system": "Power events (shutdown, restart, boot)"
+      },
+      "macos": {
+        "security": "Unified log (opendirectoryd, TCC, auth events)",
+        "hardware": "IOKit errors, thermal events, kernel panics",
+        "application": "Crash reports (.ips/.crash files)",
+        "system": "Power events (sleep, wake, shutdown via pmset)"
+      },
+      "linux": {
+        "security": "Auth events (sshd, PAM, sudo)",
+        "hardware": "Kernel messages (disk I/O, OOM, hardware errors)",
+        "application": "Service failures and coredumps",
+        "system": "Boot, shutdown, and systemd unit events"
+      }
+    },
+    "logCount": "{{count}} logs",
+    "logCount_one": "{{count}} log",
+    "logCount_other": "{{count}} logs"
+  },
+  "oneDriveTab": {
+    "kfm": {
+      "redirected": "Redirected",
+      "notRedirected": "Not redirected",
+      "unknown": "Unknown"
+    },
+    "loadFailed": "Failed to load OneDrive state",
+    "loading": "Loading OneDrive state…",
+    "empty": "No OneDrive state reported yet — the agent reports on its next heartbeat after a policy applies.",
+    "signedIn": "Signed in",
+    "notSignedIn": "Not signed in",
+    "filesOnDemandOn": "Files On-Demand: On",
+    "filesOnDemandOff": "Files On-Demand: Off",
+    "version": "OneDrive {{version}}",
+    "versionUnknown": "unknown",
+    "reported": "Reported {{when}}",
+    "knownFolderMove": "Known Folder Move",
+    "folders": {
+      "Desktop": "Desktop",
+      "Documents": "Documents",
+      "Pictures": "Pictures"
+    },
+    "entitledLibraries": "Entitled libraries",
+    "noneEntitled": "None entitled.",
+    "mountedPaths": "Mounted paths",
+    "noneMounted": "None mounted.",
+    "drift": "Drift"
+  },
+  "ipHistoryTab": {
+    "notAvailable": "IP history tracking is not available for this device",
+    "noPermission": "You do not have permission to view IP history",
+    "loadFailedHttp": "Failed to load IP history (HTTP {{status}})"
+  },
+  "linkedProfilesTab": {
+    "toasts": {
+      "unlinkFailed": "Could not unlink this device",
+      "unlinked": "Device unlinked",
+      "removeFailed": "Could not remove the link",
+      "removed": "Link removed"
+    },
+    "vmHostHintBefore": "For a virtualization host and its guest VMs, choose",
+    "vmHostHintAfter": "instead — the guests nest under the host server's row in the device list while remaining fully managed endpoints.",
+    "vmHostGroup": "VM host + guests",
+    "linkedBootProfiles": "Linked boot profiles",
+    "guestCount": "{{count}} guests",
+    "hostUnlinkHint": "This device is the host — unlinking it removes the whole group (guests are unlinked too).",
+    "role": "Role",
+    "roleHost": "Host",
+    "roleGuest": "Guest"
+  },
+  "linkVmHostModal": {
+    "title": "Link as VM host + guests",
+    "description": "Pick the host server. The other {{count}} devices become guest VMs nested under it in the device list — each stays a fully managed endpoint with its own inventory and history.",
+    "description_one": "Pick the host server. The other {{count}} device becomes a guest VM nested under it in the device list — it stays a fully managed endpoint with its own inventory and history.",
+    "description_other": "Pick the host server. The other {{count}} devices become guest VMs nested under it in the device list — each stays a fully managed endpoint with its own inventory and history.",
+    "linking": "Linking…",
+    "confirm": "Link devices"
+  },
+  "peripheralsTab": {
+    "genericError": "An error occurred",
+    "fetchEventsFailed": "Failed to fetch events",
+    "fetchPoliciesFailed": "Failed to fetch policies"
+  },
+  "metricsChart": {
+    "noDeviceSelected": "No device selected",
+    "fetchFailed": "Failed to fetch metrics"
+  },
+  "networkConnections": {
+    "fetchFailed": "Failed to fetch network connections"
+  },
+  "performanceGraphs": {
+    "fetchFailed": "Failed to fetch performance metrics"
+  },
+  "playbookHistory": {
+    "fetchFailedHttp": "Failed to fetch: {{status}}",
+    "loadFailed": "Failed to load playbook history"
+  },
+  "scriptHistory": {
+    "fetchFailed": "Failed to fetch script history"
+  },
+  "softwareInventory": {
+    "fetchFailed": "Failed to fetch software inventory"
   }
 }

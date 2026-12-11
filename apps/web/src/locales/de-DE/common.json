@@ -407,7 +407,26 @@
         "7d": "Letzte 7 Tage",
         "30d": "Letzte 30 Tage"
       },
-      "defaultPerRole": "Standard-Dashboard je Rolle"
+      "defaultPerRole": "Standard-Dashboard je Rolle",
+      "catalog": {
+        "deviceCount": {
+          "title": "Geräteanzahl",
+          "description": "Online- und Offline-Geräte verfolgen"
+        },
+        "alertSummary": {
+          "title": "Warnungsübersicht",
+          "description": "Aktive Warnungen nach Schweregrad"
+        },
+        "charts": {
+          "title": "Diagramme",
+          "description": "Leistungs- und Trenddiagramme"
+        }
+      },
+      "defaultWidgets": {
+        "fleetTrends": "Flottentrends",
+        "criticalAlerts": "Kritische Warnungen",
+        "riskTrend": "Risikotrend"
+      }
     },
     "attention": {
       "title": "Erfordert Aufmerksamkeit"
@@ -518,7 +537,9 @@
       "duplicate": "Duplizieren",
       "saveFailed": "Filter konnte nicht gespeichert werden",
       "deleteFailed": "Filter konnte nicht gelöscht werden",
-      "ownerOrgHint": "Gespeicherte Filter gehören zu einer Organisation. Wählen Sie die Organisation aus, der dieser Filter gehört."
+      "ownerOrgHint": "Gespeicherte Filter gehören zu einer Organisation. Wählen Sie die Organisation aus, der dieser Filter gehört.",
+      "fetchFailed": "Gespeicherte Filter konnten nicht geladen werden",
+      "fetchFailedShort": "Filter konnten nicht geladen werden"
     },
     "targets": {
       "modes": {
@@ -547,7 +568,8 @@
       "matchCount_one": "Gerät stimmt überein",
       "matchCount_other": "Geräte stimmen überein",
       "showing": "{{shown}} von {{total}} werden angezeigt",
-      "noMatches": "Keine Geräte entsprechen den aktuellen Filterkriterien"
+      "noMatches": "Keine Geräte entsprechen den aktuellen Filterkriterien",
+      "fetchFailed": "Vorschau konnte nicht geladen werden"
     },
     "operators": {
       "equals": "ist gleich",
@@ -600,6 +622,19 @@
       },
       "softwareName": "Softwarename",
       "softwareVersion": "Softwareversion"
+    },
+    "deviceOptionPicker": {
+      "search": "Geräte suchen",
+      "loading": "Geräte werden geladen…",
+      "stale": "Geräteauswahl wird aktualisiert. Die vorhandenen Bezeichnungen sind bis zum Abschluss dieser Anfrage veraltet.",
+      "loadFailed": "Geräte können nicht geladen werden.",
+      "unresolved_one": "Ein ausgewähltes Gerät konnte im autorisierten Bereich nicht aufgelöst werden.",
+      "unresolved_other": "{{count}} ausgewählte Geräte konnten im autorisierten Bereich nicht aufgelöst werden.",
+      "truncated": "Es müssen weitere Geräte geladen werden, bevor diese vollständige Auswahl übermittelt werden kann.",
+      "noDevices": "Keine Geräte gefunden.",
+      "choices": "Geräteauswahl",
+      "loadMore": "Mehr laden",
+      "selectAll": "Alle auswählen"
     }
   },
   "account": {
@@ -619,7 +654,9 @@
     "revoking": "Wird widerrufen…",
     "errors": {
       "network": "Netzwerkfehler. Bitte versuchen Sie es erneut.",
-      "revokeNetwork": "Netzwerkfehler beim Widerrufen"
+      "revokeNetwork": "Netzwerkfehler beim Widerrufen",
+      "requestFailed": "Anfrage fehlgeschlagen ({{status}})",
+      "networkPlain": "Netzwerkfehler"
     },
     "approval": {
       "title": "Genehmigungsablauf testen",
@@ -791,6 +828,14 @@
         "rateLimited": "Zu viele Anfragen. Bitte warten Sie einige Minuten und versuchen Sie es erneut.",
         "open": "Das Abrechnungsportal konnte nicht geöffnet werden",
         "missingUrl": "URL des Abrechnungsportals fehlt in der Antwort"
+      },
+      "logoutFailure": {
+        "title": "Auf diesem Gerät abgemeldet",
+        "serverUnconfirmed": "Ihre lokale Sitzung wurde gelöscht, die Abmeldung auf dem Server konnte jedoch nicht bestätigt werden.",
+        "durableUnconfirmed": "Ihre lokale Sitzung wurde gelöscht, die dauerhafte Abmeldung auf dem Server konnte jedoch nicht bestätigt werden.",
+        "cloudflareNotPrepared": "Ihre lokale Sitzung wurde gelöscht, die Cloudflare-Abmeldung konnte jedoch nicht vorbereitet werden.",
+        "retrying": "Erneuter Versuch…",
+        "retry": "Serverabmeldung erneut versuchen"
       }
     },
     "search": {
@@ -863,6 +908,11 @@
         "approval": "Genehmigung",
         "ai": "KI",
         "unknown": "Benachrichtigung"
+      },
+      "errors": {
+        "load": "Benachrichtigungen konnten nicht geladen werden",
+        "updateStatus": "Benachrichtigungsstatus konnte nicht aktualisiert werden",
+        "clear": "Benachrichtigungen konnten nicht gelöscht werden"
       }
     },
     "sidebar": {
@@ -2993,5 +3043,10 @@
   },
   "inheritChoice": {
     "inherit": "Erben — {{value}} ({{source}})"
+  },
+  "authenticator": {
+    "errors": {
+      "verificationFailed": "Verifizierung fehlgeschlagen."
+    }
   }
 }

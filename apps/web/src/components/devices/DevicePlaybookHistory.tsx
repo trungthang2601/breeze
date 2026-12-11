@@ -216,11 +216,11 @@ export default function DevicePlaybookHistory({ deviceId, timezone }: DevicePlay
     setError(null);
     try {
       const res = await fetchWithAuth(`/api/playbooks/executions?deviceId=${deviceId}&limit=50`);
-      if (!res.ok) throw new Error(`Failed to fetch: ${res.status}`);
+      if (!res.ok) throw new Error(t('playbookHistory.fetchFailedHttp', { status: res.status }));
       const data = await res.json();
       setExecutions(data.executions ?? []);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load playbook history');
+      setError(err instanceof Error ? err.message : t('playbookHistory.loadFailed'));
     } finally {
       setLoading(false);
     }

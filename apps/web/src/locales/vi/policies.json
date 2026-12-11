@@ -1852,7 +1852,8 @@
       "issueZipRequiresPostInstallScript": "Gói zip cần có script sau khi cài đặt: tác nhân (agent) chỉ thực hiện giải nén lưu trữ.",
       "issueScriptsRequireSingleOs": "Script cài đặt cần đúng một hệ điều hành đích.",
       "issueScriptTooLarge": "Mỗi script cài đặt phải có kích thước từ 64 KiB trở xuống.",
-      "issueArgsUnsupportedForFileType": "Đối số cài đặt ẩn không được hỗ trợ cho loại trình cài đặt này."
+      "issueArgsUnsupportedForFileType": "Đối số cài đặt ẩn không được hỗ trợ cho loại trình cài đặt này.",
+      "addedPackageVersion": "Đã thêm {{name}} — v{{version}}"
     },
     "builtinPackageDetail": {
       "managedBuiltIn": "Tích hợp sẵn được quản lý",
@@ -1946,6 +1947,10 @@
         "not_running": "Không chạy",
         "service_unverified": "Dịch vụ chưa xác minh",
         "serviceTitle": "Dịch vụ: {{name}}"
+      },
+      "policyNameDeactivated": "Đã vô hiệu hóa chính sách \"{{name}}\"",
+      "errors": {
+        "savePolicy": "Không thể lưu chính sách"
       }
     },
     "deploymentList": {
@@ -2135,7 +2140,10 @@
       "deployingTo": "Đang triển khai tới",
       "customer": "Khách hàng",
       "allTargetsBelongToThisCustomer": "Tất cả mục tiêu đã chọn thuộc về khách hàng này.",
-      "allOrgsSelectCustomer": "Bạn đang xem tất cả tổ chức. Hãy chọn một khách hàng trong trình chuyển đổi tổ chức để nhắm mục tiêu triển khai này."
+      "allOrgsSelectCustomer": "Bạn đang xem tất cả tổ chức. Hãy chọn một khách hàng trong trình chuyển đổi tổ chức để nhắm mục tiêu triển khai này.",
+      "errors": {
+        "loadDeploymentData": "Không thể tải dữ liệu triển khai"
+      }
     },
     "detectionRulesEditor": {
       "detectionRules": "Quy tắc phát hiện",
@@ -2295,7 +2303,10 @@
       "sourceInstaller": "Tệp cài đặt / URL",
       "requiredVariables": "Biến bắt buộc",
       "uninstallCommand": "Lệnh gỡ cài đặt",
-      "managedByBreezeHint": "Quản lý bởi Breeze. Không thể chỉnh sửa, xóa hoặc thêm phiên bản mới cho gói này tại đây."
+      "managedByBreezeHint": "Quản lý bởi Breeze. Không thể chỉnh sửa, xóa hoặc thêm phiên bản mới cho gói này tại đây.",
+      "errors": {
+        "loadCatalog": "Không thể tải danh mục"
+      }
     },
     "softwareInventory": {
       "allowed": "Cho phép",
@@ -2331,7 +2342,11 @@
       "policyWouldNotApply": "\"{{policy}}\" sẽ không áp dụng cho thiết bị nào trong tổ chức này, do đó không có gì thay đổi. Mỗi thiết bị tuân theo một chính sách phần mềm và {{winners}} sẽ được ưu tiên trên mọi thiết bị. Hãy thay đổi hoặc xóa việc gán {{configPolicy}} trong Chính sách cấu hình, sau đó thử lại.",
       "policyWouldNotApplySameMode": "\"{{policy}}\" sẽ không áp dụng cho thiết bị nào trong tổ chức này, do đó không có gì thay đổi. Mỗi thiết bị tuân theo một chính sách phần mềm và {{winners}} sẽ được ưu tiên trên mọi thiết bị. Thay vào đó, hãy thêm tiêu đề vào {{winner}} trong Chính sách phần mềm.",
       "theWinningConfigPolicy": "chính sách cấu hình ưu tiên",
-      "nowOverridesPolicies": "\"{{policy}}\" hiện có ưu tiên cao hơn {{names}} trên các thiết bị của tổ chức này."
+      "nowOverridesPolicies": "\"{{policy}}\" hiện có ưu tiên cao hơn {{names}} trên các thiết bị của tổ chức này.",
+      "policyStatusCleared": "Đã xóa trạng thái chính sách của \"{{name}}\"",
+      "errors": {
+        "loadData": "Không thể tải dữ liệu"
+      }
     },
     "softwareInventoryView": {
       "failedToFetchSoftwareInventory": "Không thể lấy kho phần mềm",
@@ -2448,7 +2463,12 @@
       "partnerWideRequiresFullAccess": "Chỉ quản trị viên đối tác có toàn quyền mới có thể thay đổi các gói dùng chung toàn đối tác.",
       "builtinArgsDefault": "Để trống để dùng tham số mặc định của gói, bao gồm khóa riêng cho từng tổ chức.",
       "versionRequired": "Bắt buộc nhập phiên bản",
-      "downloadUrlInvalid": "Nhập URL http(s) hợp lệ, ví dụ https://example.com/package.msi"
+      "downloadUrlInvalid": "Nhập URL http(s) hợp lệ, ví dụ https://example.com/package.msi",
+      "errors": {
+        "fetchVersions": "Không thể tải các phiên bản",
+        "promoteVersion": "Không thể đặt phiên bản làm mới nhất",
+        "uploadVersion": "Không thể tải lên phiên bản"
+      }
     },
     "variableInput": {
       "insertADeployTimeVariable": "Chèn biến thời gian triển khai",
@@ -2518,6 +2538,23 @@
       "anotherPolicy": "chính sách phần mềm khác",
       "partnerWide": "{{name}} toàn đối tác",
       "unavailable": "Không có sẵn phạm vi bảo phủ"
+    },
+    "edrReadiness": {
+      "integrationConnected": "Đã kết nối tích hợp",
+      "accountKeyConfigured": "Đã cấu hình khóa tài khoản",
+      "addHuntressAccountKey": "Thêm khóa tài khoản Huntress trong mục Tích hợp",
+      "organizationsMapped": "Đã ánh xạ tổ chức",
+      "orgsMappedCount_one": "Đã ánh xạ {{count}} tổ chức",
+      "orgsMappedCount_other": "Đã ánh xạ {{count}} tổ chức",
+      "installerUploaded": "Đã tải lên trình cài đặt",
+      "uploadTheInstaller": "Tải lên trình cài đặt",
+      "uploadSentinelOneInstaller": "Tải lên trình cài đặt SentinelOne (thẻ Phiên bản)",
+      "siteTokenConfigured": "Đã cấu hình token site",
+      "connectSentinelOneSiteToken": "Kết nối SentinelOne để đồng bộ token site"
+    },
+    "providerBranding": {
+      "huntressBlurb": "Phát hiện và phản hồi điểm cuối được quản lý — tự động cài đặt agent mới nhất.",
+      "sentineloneBlurb": "Agent EDR tự động, triển khai từ trình cài đặt bạn đã tải lên."
     }
   }
 }

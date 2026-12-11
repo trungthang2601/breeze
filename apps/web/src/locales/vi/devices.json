@@ -1298,7 +1298,15 @@
     "clearAll": "Xóa tất cả",
     "operatingSystem": "Hệ điều hành",
     "site": "Chi nhánh",
-    "activeFilters": "Bộ lọc đang bật:"
+    "activeFilters": "Bộ lọc đang bật:",
+    "statusOptions": {
+      "online": "Trực tuyến",
+      "offline": "Ngoại tuyến",
+      "maintenance": "Bảo trì",
+      "decommissioned": "Đã ngừng sử dụng",
+      "updating": "Đang cập nhật",
+      "pending": "Đang chờ"
+    }
   },
   "deviceGroupsPage": {
     "viewDevices": "Xem thiết bị",
@@ -2911,6 +2919,13 @@
       "invalidRelay": "có cấu hình relay ghi đè không hợp lệ",
       "policyNotReady": "bị chặn bởi chính sách Wake-on-LAN (chưa sẵn sàng)",
       "policyLookupFailed": "không kiểm tra được chính sách Wake-on-LAN — thử lại"
+    },
+    "vmHostLink": {
+      "linked_one": "Đã liên kết {{count}} máy ảo khách vào {{host}}.",
+      "linked_other": "Đã liên kết {{count}} máy ảo khách vào {{host}}.",
+      "theHostServer": "máy chủ host",
+      "linkFailed": "Không thể liên kết thiết bị",
+      "selectAtLeastTwo": "Chọn ít nhất hai thiết bị — một máy chủ host và các máy ảo khách của nó."
     }
   },
   "filterAddDropdown": {
@@ -5365,5 +5380,212 @@
       "device_not_found": "Không tìm thấy thiết bị, hoặc bạn không thể xem xét khóa TPM của nó."
     },
     "reviewNeedsAccess": "Người dùng đối tác có quyền sửa và xóa thiết bị có thể xem xét."
+  },
+  "filterFields": {
+    "descriptions": {
+      "groupId": "Tư cách thành viên nhóm. Khi loại trừ một nhóm động, hệ thống dùng danh sách thành viên được đánh giá gần nhất."
+    }
+  },
+  "roleLabels": {
+    "nonBillable": {
+      "website": "Trang web",
+      "service": "Dịch vụ"
+    },
+    "source": {
+      "auto": "Tự động phát hiện",
+      "manual": "Đặt thủ công",
+      "discovery": "Từ dò tìm mạng"
+    }
+  },
+  "eventLogViewer": {
+    "category": {
+      "device": "Thiết bị",
+      "agent": "Agent",
+      "script": "Tập lệnh",
+      "patch": "Bản vá",
+      "alert": "Cảnh báo",
+      "policy": "Chính sách",
+      "deployment": "Triển khai",
+      "software": "Phần mềm",
+      "backup": "Sao lưu",
+      "discovery": "Phát hiện",
+      "automation": "Tự động hóa",
+      "maintenance": "Bảo trì",
+      "monitoring": "Giám sát",
+      "system": "Hệ thống"
+    },
+    "result": {
+      "denied": "Bị từ chối",
+      "dispatched": "Đã gửi đi"
+    },
+    "initiatedBy": {
+      "manual": "Thủ công",
+      "automation": "Tự động hóa",
+      "policy": "Chính sách",
+      "schedule": "Lịch",
+      "agent": "Agent",
+      "integration": "Tích hợp"
+    },
+    "filters": {
+      "allSources": "Tất cả nguồn",
+      "allCategories": "Tất cả danh mục"
+    }
+  },
+  "patchStatusTab": {
+    "category": {
+      "system": "Hệ thống",
+      "security": "Bảo mật",
+      "application": "Ứng dụng",
+      "definitions": "Định nghĩa",
+      "driver": "Trình điều khiển",
+      "feature": "Tính năng"
+    },
+    "severity": {
+      "critical": "Nghiêm trọng",
+      "important": "Quan trọng",
+      "high": "Cao",
+      "moderate": "Vừa phải",
+      "medium": "Trung bình",
+      "low": "Thấp",
+      "unknown": "Không rõ"
+    },
+    "source": {
+      "thirdParty": "Bên thứ ba",
+      "custom": "Tùy chỉnh"
+    },
+    "approval": {
+      "declined": "Đã từ chối"
+    },
+    "failedToFetch": "Không thể tải trạng thái bản vá"
+  },
+  "logsTab": {
+    "levels": {
+      "critical": "Nghiêm trọng",
+      "error": "Lỗi",
+      "warning": "Cảnh báo",
+      "info": "Thông tin"
+    },
+    "categories": {
+      "security": "Bảo mật",
+      "hardware": "Phần cứng",
+      "application": "Ứng dụng",
+      "system": "Hệ thống"
+    },
+    "sourcePresets": {
+      "security": "Bảo mật",
+      "system": "Hệ thống",
+      "application": "Ứng dụng",
+      "disk": "Ổ đĩa",
+      "unifiedLog": "Unified Log",
+      "crashReports": "Báo cáo sự cố",
+      "power": "Nguồn điện (pmset)",
+      "kernel": "Kernel"
+    },
+    "categoryHints": {
+      "windows": {
+        "security": "Nhật ký sự kiện Windows Security (đăng nhập thất bại, thay đổi đặc quyền)",
+        "hardware": "Nhật ký System (lỗi ổ đĩa, driver, WHEA)",
+        "application": "Nhật ký Application (sự cố, ngoại lệ .NET, WER)",
+        "system": "Sự kiện nguồn (tắt máy, khởi động lại, khởi động)"
+      },
+      "macos": {
+        "security": "Unified log (opendirectoryd, TCC, sự kiện xác thực)",
+        "hardware": "Lỗi IOKit, sự kiện nhiệt độ, kernel panic",
+        "application": "Báo cáo sự cố (tệp .ips/.crash)",
+        "system": "Sự kiện nguồn (ngủ, đánh thức, tắt máy qua pmset)"
+      },
+      "linux": {
+        "security": "Sự kiện xác thực (sshd, PAM, sudo)",
+        "hardware": "Thông điệp kernel (I/O ổ đĩa, OOM, lỗi phần cứng)",
+        "application": "Lỗi dịch vụ và coredump",
+        "system": "Sự kiện khởi động, tắt máy và unit systemd"
+      }
+    },
+    "logCount": "{{count}} nhật ký",
+    "logCount_one": "{{count}} nhật ký",
+    "logCount_other": "{{count}} nhật ký"
+  },
+  "oneDriveTab": {
+    "kfm": {
+      "redirected": "Đã chuyển hướng",
+      "notRedirected": "Chưa chuyển hướng",
+      "unknown": "Không xác định"
+    },
+    "loadFailed": "Không thể tải trạng thái OneDrive",
+    "loading": "Đang tải trạng thái OneDrive…",
+    "empty": "Chưa có trạng thái OneDrive nào được báo cáo — agent sẽ báo cáo ở heartbeat kế tiếp sau khi chính sách được áp dụng.",
+    "signedIn": "Đã đăng nhập",
+    "notSignedIn": "Chưa đăng nhập",
+    "filesOnDemandOn": "Files On-Demand: Bật",
+    "filesOnDemandOff": "Files On-Demand: Tắt",
+    "version": "OneDrive {{version}}",
+    "versionUnknown": "không xác định",
+    "reported": "Báo cáo {{when}}",
+    "knownFolderMove": "Known Folder Move",
+    "folders": {
+      "Desktop": "Màn hình nền",
+      "Documents": "Tài liệu",
+      "Pictures": "Ảnh"
+    },
+    "entitledLibraries": "Thư viện được cấp quyền",
+    "noneEntitled": "Không có thư viện nào được cấp quyền.",
+    "mountedPaths": "Đường dẫn đã gắn",
+    "noneMounted": "Chưa gắn đường dẫn nào.",
+    "drift": "Sai lệch"
+  },
+  "ipHistoryTab": {
+    "notAvailable": "Theo dõi lịch sử IP không khả dụng cho thiết bị này",
+    "noPermission": "Bạn không có quyền xem lịch sử IP",
+    "loadFailedHttp": "Không thể tải lịch sử IP (HTTP {{status}})"
+  },
+  "linkedProfilesTab": {
+    "toasts": {
+      "unlinkFailed": "Không thể hủy liên kết thiết bị này",
+      "unlinked": "Đã hủy liên kết thiết bị",
+      "removeFailed": "Không thể xóa liên kết",
+      "removed": "Đã xóa liên kết"
+    },
+    "vmHostHintBefore": "Với máy chủ ảo hóa và các máy ảo khách của nó, hãy chọn",
+    "vmHostHintAfter": "— các máy khách sẽ nằm bên dưới hàng của máy chủ trong danh sách thiết bị và vẫn là các điểm cuối được quản lý đầy đủ.",
+    "vmHostGroup": "Máy chủ VM + máy khách",
+    "linkedBootProfiles": "Cấu hình khởi động đã liên kết",
+    "guestCount": "{{count}} máy khách",
+    "hostUnlinkHint": "Thiết bị này là máy chủ — hủy liên kết nó sẽ xóa toàn bộ nhóm (các máy khách cũng bị hủy liên kết).",
+    "role": "Vai trò",
+    "roleHost": "Máy chủ",
+    "roleGuest": "Máy khách"
+  },
+  "linkVmHostModal": {
+    "title": "Liên kết làm máy chủ VM + máy khách",
+    "description": "Chọn máy chủ. {{count}} thiết bị còn lại sẽ trở thành máy ảo khách nằm bên dưới nó trong danh sách thiết bị — mỗi thiết bị vẫn là một điểm cuối được quản lý đầy đủ với kho và lịch sử riêng.",
+    "description_one": "Chọn máy chủ. {{count}} thiết bị còn lại sẽ trở thành máy ảo khách nằm bên dưới nó trong danh sách thiết bị — thiết bị đó vẫn là một điểm cuối được quản lý đầy đủ với kho và lịch sử riêng.",
+    "description_other": "Chọn máy chủ. {{count}} thiết bị còn lại sẽ trở thành máy ảo khách nằm bên dưới nó trong danh sách thiết bị — mỗi thiết bị vẫn là một điểm cuối được quản lý đầy đủ với kho và lịch sử riêng.",
+    "linking": "Đang liên kết…",
+    "confirm": "Liên kết thiết bị"
+  },
+  "peripheralsTab": {
+    "genericError": "Đã xảy ra lỗi",
+    "fetchEventsFailed": "Không thể lấy sự kiện",
+    "fetchPoliciesFailed": "Không thể lấy chính sách"
+  },
+  "metricsChart": {
+    "noDeviceSelected": "Chưa chọn thiết bị",
+    "fetchFailed": "Không thể lấy số liệu"
+  },
+  "networkConnections": {
+    "fetchFailed": "Không thể lấy kết nối mạng"
+  },
+  "performanceGraphs": {
+    "fetchFailed": "Không thể lấy số liệu hiệu năng"
+  },
+  "playbookHistory": {
+    "fetchFailedHttp": "Không thể lấy dữ liệu: {{status}}",
+    "loadFailed": "Không thể tải lịch sử playbook"
+  },
+  "scriptHistory": {
+    "fetchFailed": "Không thể lấy lịch sử script"
+  },
+  "softwareInventory": {
+    "fetchFailed": "Không thể lấy danh mục phần mềm"
   }
 }

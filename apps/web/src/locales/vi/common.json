@@ -407,7 +407,26 @@
         "7d": "7 ngày qua",
         "30d": "30 ngày qua"
       },
-      "defaultPerRole": "Tổng quan mặc định theo vai trò"
+      "defaultPerRole": "Tổng quan mặc định theo vai trò",
+      "catalog": {
+        "deviceCount": {
+          "title": "Số lượng thiết bị",
+          "description": "Theo dõi thiết bị trực tuyến và ngoại tuyến"
+        },
+        "alertSummary": {
+          "title": "Tóm tắt cảnh báo",
+          "description": "Cảnh báo đang hoạt động theo mức độ nghiêm trọng"
+        },
+        "charts": {
+          "title": "Biểu đồ",
+          "description": "Biểu đồ hiệu năng và xu hướng"
+        }
+      },
+      "defaultWidgets": {
+        "fleetTrends": "Xu hướng đội thiết bị",
+        "criticalAlerts": "Cảnh báo nghiêm trọng",
+        "riskTrend": "Xu hướng rủi ro"
+      }
     },
     "attention": {
       "title": "Cần chú ý"
@@ -518,7 +537,9 @@
       "duplicate": "Nhân bản",
       "saveFailed": "Không thể lưu bộ lọc",
       "deleteFailed": "Không thể xóa bộ lọc",
-      "ownerOrgHint": "Bộ lọc đã lưu thuộc về một tổ chức. Hãy chọn tổ chức sở hữu bộ lọc này."
+      "ownerOrgHint": "Bộ lọc đã lưu thuộc về một tổ chức. Hãy chọn tổ chức sở hữu bộ lọc này.",
+      "fetchFailed": "Không thể tải các bộ lọc đã lưu",
+      "fetchFailedShort": "Không thể tải bộ lọc"
     },
     "targets": {
       "modes": {
@@ -547,7 +568,8 @@
       "matchCount_one": "thiết bị khớp",
       "matchCount_other": "thiết bị khớp",
       "showing": "Hiển thị {{shown}} / {{total}}",
-      "noMatches": "Không có thiết bị nào khớp với tiêu chí lọc hiện tại"
+      "noMatches": "Không có thiết bị nào khớp với tiêu chí lọc hiện tại",
+      "fetchFailed": "Không thể tải bản xem trước"
     },
     "operators": {
       "equals": "bằng",
@@ -600,6 +622,19 @@
       },
       "softwareName": "Tên phần mềm",
       "softwareVersion": "Phiên bản phần mềm"
+    },
+    "deviceOptionPicker": {
+      "search": "Tìm kiếm thiết bị",
+      "loading": "Đang tải thiết bị…",
+      "stale": "Đang cập nhật danh sách thiết bị. Các nhãn hiện tại có thể đã cũ cho đến khi yêu cầu này hoàn tất.",
+      "loadFailed": "Không thể tải thiết bị.",
+      "unresolved_one": "Không thể xác định một thiết bị đã chọn trong phạm vi được cấp quyền.",
+      "unresolved_other": "Không thể xác định {{count}} thiết bị đã chọn trong phạm vi được cấp quyền.",
+      "truncated": "Cần tải thêm thiết bị trước khi có thể gửi toàn bộ lựa chọn này.",
+      "noDevices": "Không tìm thấy thiết bị nào.",
+      "choices": "Danh sách thiết bị để chọn",
+      "loadMore": "Tải thêm",
+      "selectAll": "Chọn tất cả"
     }
   },
   "account": {
@@ -619,7 +654,9 @@
     "revoking": "Đang thu hồi…",
     "errors": {
       "network": "Lỗi mạng. Vui lòng thử lại.",
-      "revokeNetwork": "Lỗi mạng khi thu hồi"
+      "revokeNetwork": "Lỗi mạng khi thu hồi",
+      "requestFailed": "Yêu cầu thất bại ({{status}})",
+      "networkPlain": "Lỗi mạng"
     },
     "approval": {
       "title": "Kiểm tra luồng phê duyệt",
@@ -791,6 +828,14 @@
         "rateLimited": "Quá nhiều yêu cầu. Vui lòng đợi vài phút và thử lại.",
         "open": "Không thể mở cổng thanh toán",
         "missingUrl": "Thiếu URL cổng thanh toán trong phản hồi"
+      },
+      "logoutFailure": {
+        "title": "Đã đăng xuất trên thiết bị này",
+        "serverUnconfirmed": "Phiên cục bộ đã được xóa, nhưng không thể xác nhận đăng xuất trên máy chủ.",
+        "durableUnconfirmed": "Phiên cục bộ đã được xóa, nhưng không thể xác nhận đăng xuất vĩnh viễn trên máy chủ.",
+        "cloudflareNotPrepared": "Phiên cục bộ đã được xóa, nhưng không thể chuẩn bị đăng xuất Cloudflare.",
+        "retrying": "Đang thử lại…",
+        "retry": "Thử lại đăng xuất máy chủ"
       }
     },
     "search": {
@@ -863,6 +908,11 @@
         "approval": "Phê duyệt",
         "ai": "AI",
         "unknown": "Thông báo"
+      },
+      "errors": {
+        "load": "Không thể tải thông báo",
+        "updateStatus": "Không thể cập nhật trạng thái thông báo",
+        "clear": "Không thể xóa thông báo"
       }
     },
     "sidebar": {
@@ -2993,5 +3043,10 @@
   "featureLock": {
     "lockedLabel": "Đã khóa",
     "upgrade": "Xem các gói"
+  },
+  "authenticator": {
+    "errors": {
+      "verificationFailed": "Xác minh thất bại."
+    }
   }
 }

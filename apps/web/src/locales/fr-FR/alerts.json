@@ -28,7 +28,11 @@
     "timelineView": "Vue chronologique",
     "noTimelineEventsAvailable": "Aucun événement de la chronologie disponible.",
     "noAlertSelected": "Aucune alerte sélectionnée",
-    "confidenceValue": "{{confidence}} % confiance"
+    "confidenceValue": "{{confidence}} % confiance",
+    "errors": {
+      "loadAlertsFailed": "Impossible de charger les alertes",
+      "loadCorrelationsFailed": "Impossible de charger les corrélations"
+    }
   },
   "alertDetailPage": {
     "externalTickets": "Tickets externes",
@@ -693,7 +697,10 @@
       "markedIncorrect": "Groupe marqué comme incorrect",
       "dismissed": "Groupe de corrélation écarté"
     },
-    "unknown": "Inconnu"
+    "unknown": "Inconnu",
+    "errors": {
+      "loadGroupsFailed": "Impossible de charger les groupes d'alertes"
+    }
   },
   "createTicketFromAlertDialog": {
     "createTicketFromAlert": "Créer un ticket depuis l’alerte",

@@ -28,7 +28,11 @@
     "timelineView": "Xem dạng mốc thời gian",
     "noTimelineEventsAvailable": "Không có sự kiện mốc thời gian nào.",
     "noAlertSelected": "Chưa chọn cảnh báo nào",
-    "confidenceValue": "{{confidence}}% độ tin cậy"
+    "confidenceValue": "{{confidence}}% độ tin cậy",
+    "errors": {
+      "loadAlertsFailed": "Không tải được cảnh báo",
+      "loadCorrelationsFailed": "Không tải được tương quan"
+    }
   },
   "alertDetailPage": {
     "externalTickets": "Phiếu hỗ trợ ngoài",
@@ -693,7 +697,10 @@
       "markedIncorrect": "Đã đánh dấu nhóm không chính xác",
       "dismissed": "Đã bỏ nhóm tương quan"
     },
-    "unknown": "Không rõ"
+    "unknown": "Không rõ",
+    "errors": {
+      "loadGroupsFailed": "Không tải được nhóm cảnh báo"
+    }
   },
   "createTicketFromAlertDialog": {
     "createTicketFromAlert": "Tạo phiếu từ cảnh báo",

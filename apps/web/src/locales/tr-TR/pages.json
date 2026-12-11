@@ -374,5 +374,16 @@
   "authPage": {
     "description": "Breeze RMM - Giriş yapın veya hesap oluşturun",
     "tagline": "Başlamak için giriş yapın veya hesabınızı oluşturun."
+  },
+  "alertsDeliveryPage": {
+    "breadcrumbAlerts": "Uyarılar",
+    "breadcrumbDelivery": "Teslimat"
+  },
+  "devicesSubPages": {
+    "breadcrumbDevices": "Cihazlar",
+    "breadcrumbCompare": "Karşılaştır",
+    "breadcrumbGroups": "Gruplar",
+    "breadcrumbFleetPosture": "Filo Duruşu",
+    "breadcrumbUnassigned": "Atanmamış"
   }
 }

@@ -1,5 +1,6 @@
 // Sourced from the shared Zod enums so the UI can't drift from the validators.
 import type { TicketStatus, TicketPriority, TicketAttachmentMeta, TicketType } from '@breeze/shared';
+import { i18n } from '@/lib/i18n';
 export type { TicketStatus, TicketPriority, TicketAttachmentMeta, TicketType };
 
 export interface TicketSummary {
@@ -128,23 +129,30 @@ export const NEUTRAL_CHIP_TEXT = 'text-foreground/70 dark:text-muted-foreground'
 
 // Chip text uses the *-ink tokens: the fill tokens measure 1.8–4.0:1 as
 // text-xs on their own tint (ticketChipContrast.test.tsx guards every chip).
+// Labels are getters so they translate at read time (a language switch applies);
+// the English text is the fallback until the locale bundle has loaded.
+const statusLabel = (status: TicketStatus, english: string) =>
+  i18n.t(/* i18n-dynamic */ `tickets:ticketsPage.status.${status}`, { defaultValue: english });
+const priorityLabel = (priority: TicketPriority, english: string) =>
+  i18n.t(/* i18n-dynamic */ `tickets:ticketsPage.priority.${priority}`, { defaultValue: english });
+
 export const statusConfig: Record<TicketStatus, { label: string; color: string }> = {
-  new: { label: 'New', color: 'bg-primary/15 text-primary-ink border-primary/30' },
-  open: { label: 'Open', color: 'bg-success/15 text-success-ink border-success/30' },
-  pending: { label: 'Pending', color: 'bg-warning/15 text-warning-ink border-warning/30' },
-  on_hold: { label: 'On hold', color: `bg-muted ${NEUTRAL_CHIP_TEXT} border-border` },
-  resolved: { label: 'Resolved', color: 'bg-success/15 text-success-ink border-success/30' },
-  closed: { label: 'Closed', color: `bg-muted ${NEUTRAL_CHIP_TEXT} border-border` },
+  new: { get label() { return statusLabel('new', 'New'); }, color: 'bg-primary/15 text-primary-ink border-primary/30' },
+  open: { get label() { return statusLabel('open', 'Open'); }, color: 'bg-success/15 text-success-ink border-success/30' },
+  pending: { get label() { return statusLabel('pending', 'Pending'); }, color: 'bg-warning/15 text-warning-ink border-warning/30' },
+  on_hold: { get label() { return statusLabel('on_hold', 'On hold'); }, color: `bg-muted ${NEUTRAL_CHIP_TEXT} border-border` },
+  resolved: { get label() { return statusLabel('resolved', 'Resolved'); }, color: 'bg-success/15 text-success-ink border-success/30' },
+  closed: { get label() { return statusLabel('closed', 'Closed'); }, color: `bg-muted ${NEUTRAL_CHIP_TEXT} border-border` },
 };
 
 // Priority is not status, so it carries no status colour: red on the board
 // means a breach and amber means pending or at risk. Weight and fill rank it
 // instead: Urgent is a solid foreground pill, High an outline, Low faint.
 export const priorityConfig: Record<TicketPriority, { label: string; color: string; weight: number }> = {
-  urgent: { label: 'Urgent', color: 'bg-foreground text-background border-foreground font-semibold', weight: 0 },
-  high: { label: 'High', color: 'bg-background text-foreground border-foreground/50', weight: 1 },
-  normal: { label: 'Normal', color: `${NEUTRAL_CHIP_TEXT} bg-muted border-border`, weight: 2 },
-  low: { label: 'Low', color: `${NEUTRAL_CHIP_TEXT} bg-muted/50 border-border`, weight: 3 },
+  urgent: { get label() { return priorityLabel('urgent', 'Urgent'); }, color: 'bg-foreground text-background border-foreground font-semibold', weight: 0 },
+  high: { get label() { return priorityLabel('high', 'High'); }, color: 'bg-background text-foreground border-foreground/50', weight: 1 },
+  normal: { get label() { return priorityLabel('normal', 'Normal'); }, color: `${NEUTRAL_CHIP_TEXT} bg-muted border-border`, weight: 2 },
+  low: { get label() { return priorityLabel('low', 'Low'); }, color: `${NEUTRAL_CHIP_TEXT} bg-muted/50 border-border`, weight: 3 },
 };
 
 export function formatRelative(totalMinutes: number): string {

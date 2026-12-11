@@ -332,7 +332,11 @@
       "high": "High",
       "urgent": "Urgent"
     },
-    "type": "Type"
+    "type": "Type",
+    "deviceSearch": {
+      "placeholder": "Search devices",
+      "loadMore": "Load more"
+    }
   },
   "ticketFormFields": {
     "selectPlaceholder": "Select…"

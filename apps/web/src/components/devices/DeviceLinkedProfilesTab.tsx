@@ -104,12 +104,12 @@ export default function DeviceLinkedProfilesTab({
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ removeDeviceIds: [deviceId] }),
           }),
-        errorFallback: "Could not unlink this device",
-        successMessage: "Device unlinked",
+        errorFallback: t("linkedProfilesTab.toasts.unlinkFailed"),
+        successMessage: t("linkedProfilesTab.toasts.unlinked"),
       });
       await load();
     } catch (err) {
-      handleActionError(err, "Could not unlink this device");
+      handleActionError(err, t("linkedProfilesTab.toasts.unlinkFailed"));
     } finally {
       setBusy(false);
     }
@@ -124,12 +124,12 @@ export default function DeviceLinkedProfilesTab({
           fetchWithAuth(`/devices/link-groups/${group.id}`, {
             method: "DELETE",
           }),
-        errorFallback: "Could not remove the link",
-        successMessage: "Link removed",
+        errorFallback: t("linkedProfilesTab.toasts.removeFailed"),
+        successMessage: t("linkedProfilesTab.toasts.removed"),
       });
       await load();
     } catch (err) {
-      handleActionError(err, "Could not remove the link");
+      handleActionError(err, t("linkedProfilesTab.toasts.removeFailed"));
     } finally {
       setBusy(false);
       // Close on FAILURE as well as success. runAction surfaces the failure as a
@@ -201,9 +201,9 @@ export default function DeviceLinkedProfilesTab({
           {t("deviceLinkedProfilesTab.toGroupThemWhenOnlyOne")}{" "}
         </p>
         <p className="mt-2 max-w-prose text-sm text-muted-foreground">
-          For a virtualization host and its guest VMs, choose
-          <span className="font-medium"> Link as VM host + guests</span> instead — the guests nest under
-          the host server&apos;s row in the device list while remaining fully managed endpoints.
+          {t("linkedProfilesTab.vmHostHintBefore")}{" "}
+          <span className="font-medium">{t("linkVmHostModal.title")}</span>{" "}
+          {t("linkedProfilesTab.vmHostHintAfter")}
         </p>
       </div>
     );
@@ -216,11 +216,15 @@ export default function DeviceLinkedProfilesTab({
           <Link2 className="h-4 w-4 text-muted-foreground" />
           <h3 className="text-sm font-semibold">
             {group.name ||
-              (isVmHost ? "VM host + guests" : "Linked boot profiles")}
+              (isVmHost
+                ? t("linkedProfilesTab.vmHostGroup")
+                : t("linkedProfilesTab.linkedBootProfiles"))}
           </h3>
           <span className="rounded-full border px-2 py-0.5 text-xs text-muted-foreground">
             {isVmHost
-              ? `${members.filter((m) => m.role === "guest").length} guests`
+              ? t("linkedProfilesTab.guestCount", {
+                  count: members.filter((m) => m.role === "guest").length,
+                })
               : `${members.length} ${t("deviceLinkedProfilesTab.profiles")}`}
           </span>
         </div>
@@ -232,7 +236,7 @@ export default function DeviceLinkedProfilesTab({
             data-testid="linked-profiles-unlink-self"
             title={
               isVmHost && members.find((m) => m.deviceId === deviceId)?.role === 'host'
-                ? 'This device is the host — unlinking it removes the whole group (guests are unlinked too).'
+                ? t("linkedProfilesTab.hostUnlinkHint")
                 : undefined
             }
             className="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm hover:bg-muted disabled:opacity-50"
@@ -275,9 +279,15 @@ export default function DeviceLinkedProfilesTab({
           <thead className="bg-muted/50 text-left text-xs uppercase text-muted-foreground">
             <tr>
               <th className="px-3 py-2 font-medium">
-                {isVmHost ? "Device" : t("deviceLinkedProfilesTab.profile")}
+                {isVmHost
+                  ? t("common:labels.device")
+                  : t("deviceLinkedProfilesTab.profile")}
               </th>
-              {isVmHost && <th className="px-3 py-2 font-medium">Role</th>}
+              {isVmHost && (
+                <th className="px-3 py-2 font-medium">
+                  {t("linkedProfilesTab.role")}
+                </th>
+              )}
               <th className="px-3 py-2 font-medium">
                 {t("deviceLinkedProfilesTab.os")}
               </th>
@@ -325,7 +335,11 @@ export default function DeviceLinkedProfilesTab({
                         {/* Only assert a role the data actually carries — a
                             null/unknown role (invariant violation, stale
                             payload) renders a neutral dash, not "Guest". */}
-                        {m.role === 'host' ? 'Host' : m.role === 'guest' ? 'Guest' : '—'}
+                        {m.role === 'host'
+                          ? t("linkedProfilesTab.roleHost")
+                          : m.role === 'guest'
+                            ? t("linkedProfilesTab.roleGuest")
+                            : '—'}
                       </span>
                     </td>
                   )}

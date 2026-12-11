@@ -26,6 +26,7 @@ import {
 import { cn, paddingLeftPxClass } from '@/lib/utils';
 import { formatDateTime as formatUserDateTime, formatTime as formatUserTime } from '@/lib/dateTimeFormat';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import '@/lib/i18n';
 
 // Types
@@ -164,27 +165,27 @@ const statusConfig: Record<TaskStatus, { labelKey: string; color: string; icon: 
 };
 
 // Last result interpretation
-function getResultInfo(code?: number): { label: string; color: string; icon: typeof CheckCircle } {
+function getResultInfo(code: number | undefined, t: TFunction): { label: string; color: string; icon: typeof CheckCircle } {
   if (code === undefined || code === null) {
-    return { label: 'Never run', color: 'text-muted-foreground', icon: Info };
+    return { label: t('scheduledTasks.resultCodes.neverRun'), color: 'text-muted-foreground', icon: Info };
   }
   if (code === 0) {
-    return { label: 'Success', color: 'text-green-600', icon: CheckCircle };
+    return { label: t('scheduledTasks.resultCodes.success'), color: 'text-green-600', icon: CheckCircle };
   }
   if (code === 1) {
-    return { label: 'Incorrect function', color: 'text-yellow-600', icon: AlertCircle };
+    return { label: t('scheduledTasks.resultCodes.incorrectFunction'), color: 'text-yellow-600', icon: AlertCircle };
   }
   if (code === 267009) {
-    return { label: 'Task running', color: 'text-blue-600', icon: Loader2 };
+    return { label: t('scheduledTasks.resultCodes.taskRunning'), color: 'text-blue-600', icon: Loader2 };
   }
   if (code === 267011) {
-    return { label: 'Task not started', color: 'text-muted-foreground', icon: Info };
+    return { label: t('scheduledTasks.resultCodes.taskNotStarted'), color: 'text-muted-foreground', icon: Info };
   }
   if (code === 267014) {
-    return { label: 'Task disabled', color: 'text-muted-foreground', icon: Pause };
+    return { label: t('scheduledTasks.resultCodes.taskDisabled'), color: 'text-muted-foreground', icon: Pause };
   }
   const hexCode = code.toString(16).toUpperCase();
-  return { label: 'Error (0x' + hexCode + ')', color: 'text-red-600', icon: AlertCircle };
+  return { label: t('scheduledTasks.resultCodes.error', { code: '0x' + hexCode }), color: 'text-red-600', icon: AlertCircle };
 }
 
 // Format date/time
@@ -336,7 +337,8 @@ function StatusBadge({ status }: { status: TaskStatus }) {
 
 // Result Badge Component
 function ResultBadge({ code }: { code?: number }) {
-  const info = getResultInfo(code);
+  const { t } = useTranslation('remote');
+  const info = getResultInfo(code, t);
   const Icon = info.icon;
 
   return (

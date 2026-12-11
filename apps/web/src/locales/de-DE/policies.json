@@ -1852,7 +1852,8 @@
       "issueZipRequiresPostInstallScript": "zip-Pakete benötigen ein Skript nach der Installation: Der Agent entpackt das Archiv nur.",
       "issueScriptsRequireSingleOs": "Installationsskripte benötigen genau ein Zielbetriebssystem.",
       "issueScriptTooLarge": "Jedes Installationsskript darf höchstens 64 KiB groß sein.",
-      "issueArgsUnsupportedForFileType": "Argumente für die stille Installation werden für diesen Installationstyp nicht unterstützt."
+      "issueArgsUnsupportedForFileType": "Argumente für die stille Installation werden für diesen Installationstyp nicht unterstützt.",
+      "addedPackageVersion": "{{name}} hinzugefügt — v{{version}}"
     },
     "builtinPackageDetail": {
       "managedBuiltIn": "Verwaltet integriert",
@@ -1946,6 +1947,10 @@
         "not_running": "Läuft nicht",
         "service_unverified": "Dienst nicht verifiziert",
         "serviceTitle": "Dienst: {{name}}"
+      },
+      "policyNameDeactivated": "Richtlinie „{{name}}“ deaktiviert",
+      "errors": {
+        "savePolicy": "Richtlinie konnte nicht gespeichert werden"
       }
     },
     "deploymentList": {
@@ -2135,7 +2140,10 @@
       "deployingTo": "Bereitstellung für",
       "customer": "Kunde",
       "allTargetsBelongToThisCustomer": "Alle ausgewählten Ziele gehören zu diesem Kunden.",
-      "allOrgsSelectCustomer": "Sie sehen alle Organisationen. Wählen Sie im Organisations-Umschalter einen Kunden aus, um diese Bereitstellung zu adressieren."
+      "allOrgsSelectCustomer": "Sie sehen alle Organisationen. Wählen Sie im Organisations-Umschalter einen Kunden aus, um diese Bereitstellung zu adressieren.",
+      "errors": {
+        "loadDeploymentData": "Bereitstellungsdaten konnten nicht geladen werden"
+      }
     },
     "detectionRulesEditor": {
       "detectionRules": "Erkennungsregeln",
@@ -2295,7 +2303,10 @@
       "sourceInstaller": "Installationsdatei / URL",
       "requiredVariables": "Erforderliche Variablen",
       "uninstallCommand": "Deinstallationsbefehl",
-      "managedByBreezeHint": "Wird von Breeze verwaltet. Dieses Paket kann hier weder bearbeitet noch gelöscht werden, und es können keine neuen Versionen hinzugefügt werden."
+      "managedByBreezeHint": "Wird von Breeze verwaltet. Dieses Paket kann hier weder bearbeitet noch gelöscht werden, und es können keine neuen Versionen hinzugefügt werden.",
+      "errors": {
+        "loadCatalog": "Katalog konnte nicht geladen werden"
+      }
     },
     "softwareInventory": {
       "allowed": "Erlaubt",
@@ -2331,7 +2342,11 @@
       "policyWouldNotApply": "„{{policy}}“ würde für kein Gerät in dieser Organisation gelten, daher wurde nichts geändert. Jedes Gerät folgt genau einer Softwarerichtlinie, und auf allen Geräten gilt {{winners}}. Ändern oder entfernen Sie unter „Konfigurationsrichtlinien“ die Zuweisung von {{configPolicy}} und versuchen Sie es erneut.",
       "policyWouldNotApplySameMode": "„{{policy}}“ würde für kein Gerät in dieser Organisation gelten, daher wurde nichts geändert. Jedes Gerät folgt genau einer Softwarerichtlinie, und auf allen Geräten gilt {{winners}}. Fügen Sie den Titel stattdessen unter „Softwarerichtlinien“ zu {{winner}} hinzu.",
       "theWinningConfigPolicy": "die geltende Konfigurationsrichtlinie",
-      "nowOverridesPolicies": "„{{policy}}“ hat auf den Geräten dieser Organisation jetzt Vorrang vor {{names}}."
+      "nowOverridesPolicies": "„{{policy}}“ hat auf den Geräten dieser Organisation jetzt Vorrang vor {{names}}.",
+      "policyStatusCleared": "Richtlinienstatus von „{{name}}“ zurückgesetzt",
+      "errors": {
+        "loadData": "Daten konnten nicht geladen werden"
+      }
     },
     "softwareInventoryView": {
       "failedToFetchSoftwareInventory": "Das Abrufen des Softwareinventars ist fehlgeschlagen",
@@ -2448,7 +2463,12 @@
       "partnerWideRequiresFullAccess": "Partnerweite Pakete können nur von Partner-Administratoren mit vollem Zugriff geändert werden.",
       "builtinArgsDefault": "Leer lassen, um die Standardargumente des Pakets zu verwenden, einschließlich des Schlüssels pro Organisation.",
       "versionRequired": "Version ist erforderlich",
-      "downloadUrlInvalid": "Geben Sie eine gültige http(s)-URL ein, z. B. https://example.com/package.msi"
+      "downloadUrlInvalid": "Geben Sie eine gültige http(s)-URL ein, z. B. https://example.com/package.msi",
+      "errors": {
+        "fetchVersions": "Versionen konnten nicht abgerufen werden",
+        "promoteVersion": "Version konnte nicht hochgestuft werden",
+        "uploadVersion": "Version konnte nicht hochgeladen werden"
+      }
     },
     "variableInput": {
       "insertADeployTimeVariable": "Fügen Sie eine Bereitstellungszeitvariable ein",
@@ -2518,6 +2538,23 @@
       "anotherPolicy": "eine andere Softwarerichtlinie",
       "partnerWide": "partnerweite Richtlinie {{name}}",
       "unavailable": "Abdeckung nicht verfügbar"
+    },
+    "edrReadiness": {
+      "integrationConnected": "Integration verbunden",
+      "accountKeyConfigured": "Kontoschlüssel konfiguriert",
+      "addHuntressAccountKey": "Fügen Sie Ihren Huntress-Kontoschlüssel unter „Integrationen“ hinzu",
+      "organizationsMapped": "Organisationen zugeordnet",
+      "orgsMappedCount_one": "{{count}} Organisation zugeordnet",
+      "orgsMappedCount_other": "{{count}} Organisationen zugeordnet",
+      "installerUploaded": "Installationsprogramm hochgeladen",
+      "uploadTheInstaller": "Installationsprogramm hochladen",
+      "uploadSentinelOneInstaller": "SentinelOne-Installationsprogramm hochladen (Registerkarte „Versionen“)",
+      "siteTokenConfigured": "Site-Token konfiguriert",
+      "connectSentinelOneSiteToken": "Verbinden Sie SentinelOne, damit der Site-Token synchronisiert wird"
+    },
+    "providerBranding": {
+      "huntressBlurb": "Verwaltete Endpoint Detection & Response – installiert automatisch den neuesten Agent.",
+      "sentineloneBlurb": "Autonomer EDR-Agent, bereitgestellt über Ihr hochgeladenes Installationsprogramm."
     }
   }
 }

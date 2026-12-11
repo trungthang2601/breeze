@@ -1,4 +1,5 @@
 import { ShieldCheck, type LucideIcon } from 'lucide-react';
+import { i18n } from '@/lib/i18n';
 
 /** Single source of truth for the provider set — the union and the type guard
  *  both derive from this, so adding a provider can't leave one of them stale. */
@@ -20,14 +21,18 @@ const BRANDING: Record<IntegrationProvider, ProviderBranding> = {
     label: 'Huntress',
     icon: ShieldCheck,
     accent: 'bg-orange-500/15 text-orange-600 dark:text-orange-400 border-orange-500/40',
-    blurb: 'Managed endpoint detection & response — installs the latest agent automatically.',
+    get blurb() {
+      return i18n.t('policies:software.providerBranding.huntressBlurb');
+    },
     websiteUrl: 'https://www.huntress.com',
   },
   sentinelone: {
     label: 'SentinelOne',
     icon: ShieldCheck,
     accent: 'bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/40',
-    blurb: 'Autonomous EDR agent deployed from your uploaded installer.',
+    get blurb() {
+      return i18n.t('policies:software.providerBranding.sentineloneBlurb');
+    },
     websiteUrl: 'https://www.sentinelone.com',
   },
 };

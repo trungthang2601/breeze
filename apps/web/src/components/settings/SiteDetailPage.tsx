@@ -827,18 +827,18 @@ export default function SiteDetailPage({ siteId }: { siteId: string }) {
                 <table className="w-full text-sm">
                   <thead className="bg-muted/50 text-left text-xs uppercase text-muted-foreground">
                     <tr>
-                      <th className="px-4 py-2 font-medium">Device</th>
+                      <th className="px-4 py-2 font-medium">{t('siteDetailPage.devices.table.device')}</th>
                       <th className="px-4 py-2 font-medium">OS</th>
-                      <th className="px-4 py-2 font-medium">Status</th>
-                      <th className="px-4 py-2 font-medium">Last Seen</th>
+                      <th className="px-4 py-2 font-medium">{t('siteDetailPage.devices.table.status')}</th>
+                      <th className="px-4 py-2 font-medium">{t('siteDetailPage.devices.table.lastSeen')}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {siteDevicesLoading && (
-                      <tr><td colSpan={4} className="px-4 py-6 text-center text-muted-foreground">Loading...</td></tr>
+                      <tr><td colSpan={4} className="px-4 py-6 text-center text-muted-foreground">{t('siteDetailPage.devices.table.loading')}</td></tr>
                     )}
                     {!siteDevicesLoading && siteDevices.length === 0 && (
-                      <tr><td colSpan={4} className="px-4 py-6 text-center text-muted-foreground">No devices</td></tr>
+                      <tr><td colSpan={4} className="px-4 py-6 text-center text-muted-foreground">{t('siteDetailPage.devices.table.empty')}</td></tr>
                     )}
                     {!siteDevicesLoading && siteDevices.map((d: any) => (
                       <tr key={d.id} className="border-t hover:bg-muted/30">

@@ -407,7 +407,26 @@
         "7d": "Ultimi 7 giorni",
         "30d": "Ultimi 30 giorni"
       },
-      "defaultPerRole": "Dashboard predefinita per ruolo"
+      "defaultPerRole": "Dashboard predefinita per ruolo",
+      "catalog": {
+        "deviceCount": {
+          "title": "Numero di dispositivi",
+          "description": "Monitora i dispositivi online e offline"
+        },
+        "alertSummary": {
+          "title": "Riepilogo avvisi",
+          "description": "Avvisi attivi per gravità"
+        },
+        "charts": {
+          "title": "Grafici",
+          "description": "Grafici di prestazioni e tendenze"
+        }
+      },
+      "defaultWidgets": {
+        "fleetTrends": "Tendenze della flotta",
+        "criticalAlerts": "Avvisi critici",
+        "riskTrend": "Tendenza del rischio"
+      }
     },
     "attention": {
       "title": "Richiede attenzione"
@@ -518,7 +537,9 @@
       "duplicate": "Duplicato",
       "saveFailed": "Impossibile salvare il filtro",
       "deleteFailed": "Impossibile eliminare il filtro",
-      "ownerOrgHint": "I filtri salvati appartengono a un'organizzazione. Scegli a quale appartiene questo filtro."
+      "ownerOrgHint": "I filtri salvati appartengono a un'organizzazione. Scegli a quale appartiene questo filtro.",
+      "fetchFailed": "Impossibile recuperare i filtri salvati",
+      "fetchFailedShort": "Impossibile recuperare i filtri"
     },
     "targets": {
       "modes": {
@@ -547,7 +568,8 @@
       "matchCount_one": "dispositivo corrispondente",
       "matchCount_other": "dispositivi corrispondenti",
       "showing": "Visualizzazione di {{shown}} su {{total}}",
-      "noMatches": "Nessun dispositivo corrisponde ai criteri di filtro attuali"
+      "noMatches": "Nessun dispositivo corrisponde ai criteri di filtro attuali",
+      "fetchFailed": "Impossibile recuperare l'anteprima"
     },
     "operators": {
       "equals": "è uguale",
@@ -600,6 +622,19 @@
       },
       "softwareName": "Nome del software",
       "softwareVersion": "Versione del software"
+    },
+    "deviceOptionPicker": {
+      "search": "Cerca dispositivi",
+      "loading": "Caricamento dispositivi…",
+      "stale": "Aggiornamento delle scelte dei dispositivi. Le etichette attuali non sono aggiornate finché questa richiesta non viene completata.",
+      "loadFailed": "Impossibile caricare i dispositivi.",
+      "unresolved_one": "Un dispositivo selezionato non è stato risolto nell'ambito autorizzato.",
+      "unresolved_other": "{{count}} dispositivi selezionati non sono stati risolti nell'ambito autorizzato.",
+      "truncated": "È necessario caricare altri dispositivi prima di poter inviare questa selezione completa.",
+      "noDevices": "Nessun dispositivo trovato.",
+      "choices": "Scelte dei dispositivi",
+      "loadMore": "Carica altri",
+      "selectAll": "Seleziona tutto"
     }
   },
   "account": {
@@ -619,7 +654,9 @@
     "revoking": "Revoca…",
     "errors": {
       "network": "Errore di rete. Riprova.",
-      "revokeNetwork": "Errore di rete durante la revoca"
+      "revokeNetwork": "Errore di rete durante la revoca",
+      "requestFailed": "Richiesta non riuscita ({{status}})",
+      "networkPlain": "Errore di rete"
     },
     "approval": {
       "title": "Testa il flusso di approvazione",
@@ -791,6 +828,14 @@
         "rateLimited": "Troppe richieste. Attendi qualche minuto e riprova.",
         "open": "Impossibile aprire il portale di fatturazione",
         "missingUrl": "URL del portale di fatturazione mancante nella risposta"
+      },
+      "logoutFailure": {
+        "title": "Disconnesso su questo dispositivo",
+        "serverUnconfirmed": "La sessione locale è stata cancellata, ma non è stato possibile confermare la disconnessione dal server.",
+        "durableUnconfirmed": "La sessione locale è stata cancellata, ma non è stato possibile confermare la disconnessione definitiva dal server.",
+        "cloudflareNotPrepared": "La sessione locale è stata cancellata, ma non è stato possibile preparare la disconnessione da Cloudflare.",
+        "retrying": "Nuovo tentativo…",
+        "retry": "Riprova la disconnessione dal server"
       }
     },
     "search": {
@@ -863,6 +908,11 @@
         "approval": "Approvazione",
         "ai": "IA",
         "unknown": "Notifica"
+      },
+      "errors": {
+        "load": "Impossibile caricare le notifiche",
+        "updateStatus": "Impossibile aggiornare lo stato della notifica",
+        "clear": "Impossibile cancellare le notifiche"
       }
     },
     "sidebar": {
@@ -2993,5 +3043,10 @@
   },
   "inheritChoice": {
     "inherit": "Eredita — {{value}} ({{source}})"
+  },
+  "authenticator": {
+    "errors": {
+      "verificationFailed": "Verifica non riuscita."
+    }
   }
 }

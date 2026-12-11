@@ -70,7 +70,7 @@ export default function DeviceMetricsChart({
 
   const fetchMetrics = useCallback(async () => {
     if (!deviceId) {
-      setError("No device selected");
+      setError(t("metricsChart.noDeviceSelected"));
       setIsLoading(false);
       return;
     }
@@ -89,7 +89,7 @@ export default function DeviceMetricsChart({
       }
 
       if (!response.ok) {
-        throw new Error("Failed to fetch metrics");
+        throw new Error(t("metricsChart.fetchFailed"));
       }
 
       const result = await response.json();

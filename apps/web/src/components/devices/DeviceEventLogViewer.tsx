@@ -58,70 +58,83 @@ type DeviceEventLogViewerProps = {
 
 const categoryConfig: Record<
   string,
-  { label: string; icon: typeof Monitor; color: string }
+  { label: string; labelKey?: string; icon: typeof Monitor; color: string }
 > = {
   device: {
     label: "Device",
+    labelKey: "eventLogViewer.category.device",
     icon: Monitor,
     color: "border-blue-500/30 bg-blue-500/10 text-blue-600",
   },
   agent: {
     label: "Agent",
+    labelKey: "eventLogViewer.category.agent",
     icon: Wifi,
     color: "border-teal-500/30 bg-teal-500/10 text-teal-600",
   },
   script: {
     label: "Script",
+    labelKey: "eventLogViewer.category.script",
     icon: Terminal,
     color: "border-violet-500/30 bg-violet-500/10 text-violet-600",
   },
   patch: {
     label: "Patch",
+    labelKey: "eventLogViewer.category.patch",
     icon: Package,
     color: "border-amber-500/30 bg-amber-500/10 text-amber-600",
   },
   alert: {
     label: "Alert",
+    labelKey: "eventLogViewer.category.alert",
     icon: AlertTriangle,
     color: "border-red-500/30 bg-red-500/10 text-red-600",
   },
   policy: {
     label: "Policy",
+    labelKey: "eventLogViewer.category.policy",
     icon: Shield,
     color: "border-indigo-500/30 bg-indigo-500/10 text-indigo-600",
   },
   deployment: {
     label: "Deployment",
+    labelKey: "eventLogViewer.category.deployment",
     icon: Package,
     color: "border-cyan-500/30 bg-cyan-500/10 text-cyan-600",
   },
   software: {
     label: "Software",
+    labelKey: "eventLogViewer.category.software",
     icon: Package,
     color: "border-emerald-500/30 bg-emerald-500/10 text-emerald-600",
   },
   backup: {
     label: "Backup",
+    labelKey: "eventLogViewer.category.backup",
     icon: HardDrive,
     color: "border-slate-500/30 bg-slate-500/10 text-slate-600",
   },
   discovery: {
     label: "Discovery",
+    labelKey: "eventLogViewer.category.discovery",
     icon: Wifi,
     color: "border-sky-500/30 bg-sky-500/10 text-sky-600",
   },
   automation: {
     label: "Automation",
+    labelKey: "eventLogViewer.category.automation",
     icon: Activity,
     color: "border-fuchsia-500/30 bg-fuchsia-500/10 text-fuchsia-600",
   },
   maintenance: {
     label: "Maintenance",
+    labelKey: "eventLogViewer.category.maintenance",
     icon: Wrench,
     color: "border-orange-500/30 bg-orange-500/10 text-orange-600",
   },
   monitoring: {
     label: "Monitoring",
+    labelKey: "eventLogViewer.category.monitoring",
     icon: Activity,
     color: "border-lime-500/30 bg-lime-500/10 text-lime-600",
   },
@@ -132,29 +145,34 @@ const categoryConfig: Record<
   },
   system: {
     label: "System",
+    labelKey: "eventLogViewer.category.system",
     icon: Monitor,
     color: "border-gray-500/30 bg-gray-500/10 text-gray-600",
   },
 };
 
-const resultConfig: Record<string, { label: string; dot: string; badge: string }> = {
+const resultConfig: Record<string, { label: string; labelKey?: string; dot: string; badge: string }> = {
   success: {
     label: "Success",
+    labelKey: "deviceEventLogViewer.success",
     dot: "bg-green-500",
     badge: "border-green-500/30 bg-green-500/10 text-green-600",
   },
   failure: {
     label: "Failed",
+    labelKey: "deviceEventLogViewer.failed",
     dot: "bg-red-500",
     badge: "border-red-500/30 bg-red-500/10 text-red-600",
   },
   denied: {
     label: "Denied",
+    labelKey: "eventLogViewer.result.denied",
     dot: "bg-yellow-500",
     badge: "border-yellow-500/30 bg-yellow-500/10 text-yellow-600",
   },
   dispatched: {
     label: "Dispatched",
+    labelKey: "eventLogViewer.result.dispatched",
     dot: "bg-blue-500",
     badge: "border-blue-500/30 bg-blue-500/10 text-blue-600",
   },
@@ -165,7 +183,7 @@ const resultConfig: Record<string, { label: string; dot: string; badge: string }
 // the #4223 bug class. Render the raw value with neutral styling instead.
 const unknownResultConfig = (
   result: string,
-): { label: string; dot: string; badge: string } => ({
+): { label: string; labelKey?: string; dot: string; badge: string } => ({
   label: result,
   dot: "bg-gray-400",
   badge: "border-gray-400/30 bg-gray-400/10 text-gray-600",
@@ -173,10 +191,11 @@ const unknownResultConfig = (
 
 const initiatedByConfig: Record<
   string,
-  { label: string; icon: typeof User; color: string }
+  { label: string; labelKey?: string; icon: typeof User; color: string }
 > = {
   manual: {
     label: "Manual",
+    labelKey: "eventLogViewer.initiatedBy.manual",
     icon: User,
     color: "border-gray-400/30 bg-gray-400/10 text-gray-500",
   },
@@ -187,40 +206,45 @@ const initiatedByConfig: Record<
   },
   automation: {
     label: "Automation",
+    labelKey: "eventLogViewer.initiatedBy.automation",
     icon: Activity,
     color: "border-fuchsia-500/30 bg-fuchsia-500/10 text-fuchsia-600",
   },
   policy: {
     label: "Policy",
+    labelKey: "eventLogViewer.initiatedBy.policy",
     icon: Shield,
     color: "border-indigo-500/30 bg-indigo-500/10 text-indigo-600",
   },
   schedule: {
     label: "Schedule",
+    labelKey: "eventLogViewer.initiatedBy.schedule",
     icon: Clock,
     color: "border-orange-500/30 bg-orange-500/10 text-orange-600",
   },
   agent: {
     label: "Agent",
+    labelKey: "eventLogViewer.initiatedBy.agent",
     icon: Wifi,
     color: "border-teal-500/30 bg-teal-500/10 text-teal-600",
   },
   integration: {
     label: "Integration",
+    labelKey: "eventLogViewer.initiatedBy.integration",
     icon: Plug,
     color: "border-cyan-500/30 bg-cyan-500/10 text-cyan-600",
   },
 };
 
 const INITIATED_BY_OPTIONS = [
-  { value: "", label: "All sources" },
-  { value: "manual", label: "Manual" },
+  { value: "", label: "All sources", labelKey: "eventLogViewer.filters.allSources" },
+  { value: "manual", label: "Manual", labelKey: "eventLogViewer.initiatedBy.manual" },
   { value: "ai", label: "AI" },
-  { value: "automation", label: "Automation" },
-  { value: "policy", label: "Policy" },
-  { value: "schedule", label: "Schedule" },
-  { value: "agent", label: "Agent" },
-  { value: "integration", label: "Integration" },
+  { value: "automation", label: "Automation", labelKey: "eventLogViewer.initiatedBy.automation" },
+  { value: "policy", label: "Policy", labelKey: "eventLogViewer.initiatedBy.policy" },
+  { value: "schedule", label: "Schedule", labelKey: "eventLogViewer.initiatedBy.schedule" },
+  { value: "agent", label: "Agent", labelKey: "eventLogViewer.initiatedBy.agent" },
+  { value: "integration", label: "Integration", labelKey: "eventLogViewer.initiatedBy.integration" },
 ];
 
 function formatDateTime(value?: string | null, timezone?: string) {
@@ -254,20 +278,20 @@ function formatRelativeTime(value?: string | null) {
 }
 
 const CATEGORY_OPTIONS = [
-  { value: "", label: "All categories" },
-  { value: "device", label: "Device" },
-  { value: "agent", label: "Agent" },
-  { value: "script", label: "Script" },
-  { value: "patch", label: "Patch" },
-  { value: "alert", label: "Alert" },
-  { value: "config_policy", label: "Policy" },
-  { value: "deployment", label: "Deployment" },
-  { value: "software", label: "Software" },
-  { value: "backup", label: "Backup" },
-  { value: "discovery", label: "Discovery" },
-  { value: "automation", label: "Automation" },
-  { value: "maintenance", label: "Maintenance" },
-  { value: "monitor", label: "Monitoring" },
+  { value: "", label: "All categories", labelKey: "eventLogViewer.filters.allCategories" },
+  { value: "device", label: "Device", labelKey: "eventLogViewer.category.device" },
+  { value: "agent", label: "Agent", labelKey: "eventLogViewer.category.agent" },
+  { value: "script", label: "Script", labelKey: "eventLogViewer.category.script" },
+  { value: "patch", label: "Patch", labelKey: "eventLogViewer.category.patch" },
+  { value: "alert", label: "Alert", labelKey: "eventLogViewer.category.alert" },
+  { value: "config_policy", label: "Policy", labelKey: "eventLogViewer.category.policy" },
+  { value: "deployment", label: "Deployment", labelKey: "eventLogViewer.category.deployment" },
+  { value: "software", label: "Software", labelKey: "eventLogViewer.category.software" },
+  { value: "backup", label: "Backup", labelKey: "eventLogViewer.category.backup" },
+  { value: "discovery", label: "Discovery", labelKey: "eventLogViewer.category.discovery" },
+  { value: "automation", label: "Automation", labelKey: "eventLogViewer.category.automation" },
+  { value: "maintenance", label: "Maintenance", labelKey: "eventLogViewer.category.maintenance" },
+  { value: "monitor", label: "Monitoring", labelKey: "eventLogViewer.category.monitoring" },
   { value: "ai", label: "AI" },
 ];
 
@@ -334,7 +358,7 @@ export default function DeviceEventLogViewer({
       const response = await fetchWithAuth(
         `/devices/${deviceId}/events?${params}`,
       );
-      if (!response.ok) throw new Error("Failed to fetch activities");
+      if (!response.ok) throw new Error(t("deviceEventLogViewer.failedToFetchActivities"));
       const json = await response.json();
       setActivities(json?.data ?? []);
       if (json?.pagination) setPagination(json.pagination);
@@ -451,7 +475,7 @@ export default function DeviceEventLogViewer({
               >
                 {CATEGORY_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
-                    {opt.label}
+                    {opt.labelKey ? t(/* i18n-dynamic */ opt.labelKey) : opt.label}
                   </option>
                 ))}
               </select>
@@ -465,7 +489,7 @@ export default function DeviceEventLogViewer({
             >
               {INITIATED_BY_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
-                  {opt.label}
+                  {opt.labelKey ? t(/* i18n-dynamic */ opt.labelKey) : opt.label}
                 </option>
               ))}
             </select>
@@ -594,7 +618,7 @@ export default function DeviceEventLogViewer({
                                   className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-medium ${ib.color}`}
                                 >
                                   <IbIcon className="h-2.5 w-2.5" />
-                                  {ib.label}
+                                  {ib.labelKey ? t(/* i18n-dynamic */ ib.labelKey) : ib.label}
                                 </span>
                               );
                             })()}
@@ -605,7 +629,7 @@ export default function DeviceEventLogViewer({
                             className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-medium ${cc.color}`}
                           >
                             <CatIcon className="h-2.5 w-2.5" />
-                            {cc.label}
+                            {cc.labelKey ? t(/* i18n-dynamic */ cc.labelKey) : cc.label}
                           </span>
 
                           {/* Result badge */}
@@ -614,7 +638,7 @@ export default function DeviceEventLogViewer({
                               data-testid={`event-log-result-badge-${activity.id}`}
                               className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-medium ${rc.badge}`}
                             >
-                              {rc.label}
+                              {rc.labelKey ? t(/* i18n-dynamic */ rc.labelKey) : rc.label}
                             </span>
                           )}
 

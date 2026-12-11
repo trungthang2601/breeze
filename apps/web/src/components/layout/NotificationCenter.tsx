@@ -24,6 +24,7 @@ import { playNotificationChime } from '@/lib/notificationChime';
 import { fetchWithAuth } from '../../stores/auth';
 import { useEventStream } from '../../hooks/useEventStream';
 import { useTranslation } from 'react-i18next';
+import { useStableT } from '@/lib/i18n/useStableT';
 
 const POLL_INTERVAL_MS = 30000;
 const LIVE_REFETCH_DEBOUNCE_MS = 750;
@@ -276,6 +277,7 @@ const normalizeNotification = (raw: RawNotification, index: number): Notificatio
 
 export default function NotificationCenter() {
   const { t } = useTranslation('common');
+  const stableT = useStableT(t);
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -345,7 +347,7 @@ export default function NotificationCenter() {
           setNotifications([]);
           return;
         }
-        throw new Error('Unable to load notifications');
+        throw new Error(stableT('layout.notifications.errors.load'));
       }
       const data = await response.json();
       const items = Array.isArray(data)
@@ -362,11 +364,11 @@ export default function NotificationCenter() {
       setNotifications(normalized);
       ringForArrivals(normalized);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to load notifications');
+      setError(err instanceof Error ? err.message : stableT('layout.notifications.errors.load'));
     } finally {
       setIsLoading(false);
     }
-  }, [ringForArrivals]);
+  }, [ringForArrivals, stableT]);
 
   const { subscribe, unsubscribe } = useEventStream({
     onEvent: (event) => {
@@ -445,10 +447,10 @@ export default function NotificationCenter() {
       });
 
       if (!response.ok) {
-        throw new Error('Unable to update notification status');
+        throw new Error(stableT('layout.notifications.errors.updateStatus'));
       }
     },
-    []
+    [stableT]
   );
 
   const markNotificationRead = async (id: string, read: boolean) => {
@@ -467,7 +469,7 @@ export default function NotificationCenter() {
       await persistNotificationRead({ ids: [id], read });
     } catch (err) {
       setNotifications(previous);
-      setError(err instanceof Error ? err.message : 'Unable to update notification status');
+      setError(err instanceof Error ? err.message : stableT('layout.notifications.errors.updateStatus'));
     }
   };
 
@@ -482,7 +484,7 @@ export default function NotificationCenter() {
       await persistNotificationRead({ all: true, read: true });
     } catch (err) {
       setNotifications(previous);
-      setError(err instanceof Error ? err.message : 'Unable to update notification status');
+      setError(err instanceof Error ? err.message : stableT('layout.notifications.errors.updateStatus'));
     }
   };
 
@@ -497,7 +499,7 @@ export default function NotificationCenter() {
       await persistNotificationRead({ all: true, read: false });
     } catch (err) {
       setNotifications(previous);
-      setError(err instanceof Error ? err.message : 'Unable to update notification status');
+      setError(err instanceof Error ? err.message : stableT('layout.notifications.errors.updateStatus'));
     }
   };
 
@@ -511,11 +513,11 @@ export default function NotificationCenter() {
     try {
       const response = await fetchWithAuth('/notifications', { method: 'DELETE' });
       if (!response.ok) {
-        throw new Error('Unable to clear notifications');
+        throw new Error(stableT('layout.notifications.errors.clear'));
       }
     } catch (err) {
       setNotifications(previous);
-      setError(err instanceof Error ? err.message : 'Unable to clear notifications');
+      setError(err instanceof Error ? err.message : stableT('layout.notifications.errors.clear'));
     }
   };
 

@@ -7182,7 +7182,14 @@
     "devices": {
       "title": "Devices",
       "assigned": "devices assigned to this site",
-      "viewAll": "View all devices"
+      "viewAll": "View all devices",
+      "table": {
+        "device": "Device",
+        "status": "Status",
+        "lastSeen": "Last Seen",
+        "loading": "Loading...",
+        "empty": "No devices"
+      }
     },
     "allContactsLink": "All contacts for this customer"
   },
@@ -9050,6 +9057,20 @@
       "tenantNotProven": "Prove this organization's Microsoft tenant before you create a provisioning token.",
       "limit": "This organization already has two active provisioning tokens. Revoke one first.",
       "notFound": "That provisioning token no longer exists."
+    }
+  },
+  "remoteToolPreference": {
+    "title": "Preferred remote tool",
+    "description": "Which remote-access tool Connect uses for you. Only affects your own sessions.",
+    "loading": "Loading…",
+    "noneConfigured": "No remote tools are configured for your organization yet.",
+    "useOrgDefault": "Use organization default",
+    "useOrgDefaultNamed": "Use organization default ({{name}})",
+    "savedUnavailable": "Your saved tool is no longer available, so sessions use the organization default.",
+    "saved": "Preferred remote tool saved.",
+    "errors": {
+      "save": "Failed to save your preferred remote tool",
+      "load": "Couldn't load the available remote tools. Reload the page to try again."
     }
   }
 }

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { fetchWithAuth } from '../../stores/auth';
+import { i18n } from '@/lib/i18n';
 import type { IntegrationProvider } from './providerBranding';
 
 export interface ReadinessCheck {
@@ -51,19 +52,19 @@ async function fetchHuntress(): Promise<EdrReadiness> {
   const accountKey = !!data?.hasAccountKey;
   const mappedOrgCount = data?.lastSyncOrgs ?? 0;
   const checks: ReadinessCheck[] = [
-    { key: 'connected', label: 'Integration connected', ok: connected, fixHref: INTEGRATIONS_FIX },
+    { key: 'connected', label: i18n.t('policies:software.edrReadiness.integrationConnected'), ok: connected, fixHref: INTEGRATIONS_FIX },
     {
       key: 'accountKey',
-      label: 'Account key configured',
+      label: i18n.t('policies:software.edrReadiness.accountKeyConfigured'),
       ok: accountKey,
-      detail: accountKey ? undefined : 'Add your Huntress account key in Integrations',
+      detail: accountKey ? undefined : i18n.t('policies:software.edrReadiness.addHuntressAccountKey'),
       fixHref: INTEGRATIONS_FIX,
     },
     {
       key: 'orgsMapped',
-      label: 'Organizations mapped',
+      label: i18n.t('policies:software.edrReadiness.organizationsMapped'),
       ok: mappedOrgCount > 0,
-      detail: `${mappedOrgCount} org${mappedOrgCount === 1 ? '' : 's'} mapped`,
+      detail: i18n.t('policies:software.edrReadiness.orgsMappedCount', { count: mappedOrgCount }),
       fixHref: INTEGRATIONS_FIX,
     },
   ];
@@ -96,21 +97,21 @@ async function fetchSentinelOne(s1VersionCount: number): Promise<EdrReadiness> {
   const installerUploaded = s1VersionCount >= 1;
   const checks: ReadinessCheck[] = [];
   if (connected !== undefined) {
-    checks.push({ key: 'connected', label: 'Integration connected', ok: connected, fixHref: INTEGRATIONS_FIX });
+    checks.push({ key: 'connected', label: i18n.t('policies:software.edrReadiness.integrationConnected'), ok: connected, fixHref: INTEGRATIONS_FIX });
   }
   checks.push({
     key: 'installerUploaded',
-    label: installerUploaded ? 'Installer uploaded' : 'Upload the installer',
+    label: installerUploaded ? i18n.t('policies:software.edrReadiness.installerUploaded') : i18n.t('policies:software.edrReadiness.uploadTheInstaller'),
     ok: installerUploaded,
-    detail: installerUploaded ? undefined : 'Upload the SentinelOne installer (Versions tab)',
+    detail: installerUploaded ? undefined : i18n.t('policies:software.edrReadiness.uploadSentinelOneInstaller'),
     fixHref: SOFTWARE_FIX,
   });
   if (hasSiteToken !== undefined) {
     checks.push({
       key: 'siteToken',
-      label: 'Site token configured',
+      label: i18n.t('policies:software.edrReadiness.siteTokenConfigured'),
       ok: hasSiteToken,
-      detail: hasSiteToken ? undefined : 'Connect SentinelOne so the site token syncs',
+      detail: hasSiteToken ? undefined : i18n.t('policies:software.edrReadiness.connectSentinelOneSiteToken'),
       fixHref: INTEGRATIONS_FIX,
     });
   }

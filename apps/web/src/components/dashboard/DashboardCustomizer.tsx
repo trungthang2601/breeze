@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { cn, gridColSpanClass, gridColStartClass, gridRowSpanClass, gridRowStartClass } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 
 const GRID_COLUMNS = 12;
 const ROW_HEIGHT = 120;
@@ -60,7 +61,9 @@ const widgetCatalog = [
   {
     type: 'device-count',
     title: 'Device Count',
+    titleKey: 'dashboard.customizer.catalog.deviceCount.title',
     description: 'Track online and offline devices',
+    descriptionKey: 'dashboard.customizer.catalog.deviceCount.description',
     icon: Monitor,
     defaultSize: { w: 4, h: 2 },
     minSize: { w: 3, h: 2 },
@@ -69,7 +72,9 @@ const widgetCatalog = [
   {
     type: 'alert-summary',
     title: 'Alert Summary',
+    titleKey: 'dashboard.customizer.catalog.alertSummary.title',
     description: 'Active alerts by severity',
+    descriptionKey: 'dashboard.customizer.catalog.alertSummary.description',
     icon: AlertTriangle,
     defaultSize: { w: 4, h: 2 },
     minSize: { w: 3, h: 2 },
@@ -78,7 +83,9 @@ const widgetCatalog = [
   {
     type: 'chart',
     title: 'Charts',
+    titleKey: 'dashboard.customizer.catalog.charts.title',
     description: 'Performance and trend charts',
+    descriptionKey: 'dashboard.customizer.catalog.charts.description',
     icon: BarChart3,
     defaultSize: { w: 6, h: 3 },
     minSize: { w: 4, h: 2 },
@@ -90,6 +97,16 @@ const widgetCatalog = [
     }
   }
 ] as const;
+
+// Default widget titles are editable data (saved via POST /dashboards), so they
+// are localized once when the defaults are seeded rather than at render time.
+const DEFAULT_WIDGET_TITLE_KEYS: Record<string, string> = {
+  'ops-devices': 'dashboard.customizer.catalog.deviceCount.title',
+  'ops-alerts': 'dashboard.customizer.catalog.alertSummary.title',
+  'ops-chart': 'dashboard.customizer.defaultWidgets.fleetTrends',
+  'security-alerts': 'dashboard.customizer.defaultWidgets.criticalAlerts',
+  'security-chart': 'dashboard.customizer.defaultWidgets.riskTrend'
+};
 
 const DEFAULT_DASHBOARDS: Dashboard[] = [
   {
@@ -189,6 +206,12 @@ const cloneDashboards = (dashboards: Dashboard[]) =>
     sharedWith: [...dashboard.sharedWith]
   }));
 
+const localizeDefaultWidgets = (widgets: DashboardWidget[], t: TFunction) =>
+  widgets.map((widget) => {
+    const titleKey = DEFAULT_WIDGET_TITLE_KEYS[widget.id];
+    return titleKey ? { ...widget, title: t(/* i18n-dynamic */ titleKey) } : widget;
+  });
+
 let idCounter = 0;
 const createId = (prefix: string = 'id') => {
   idCounter += 1;
@@ -225,7 +248,12 @@ const findOpenPosition = (w: number, h: number, widgets: DashboardWidget[]) => {
 
 export default function DashboardCustomizer() {
   const { t } = useTranslation('common');
-  const [dashboards, setDashboards] = useState<Dashboard[]>(() => cloneDashboards(DEFAULT_DASHBOARDS));
+  const [dashboards, setDashboards] = useState<Dashboard[]>(() =>
+    cloneDashboards(DEFAULT_DASHBOARDS).map((dashboard) => ({
+      ...dashboard,
+      widgets: localizeDefaultWidgets(dashboard.widgets, t)
+    }))
+  );
   const [activeDashboardId, setActiveDashboardId] = useState<string>(
     () => DEFAULT_DASHBOARDS[0]?.id ?? ''
   );
@@ -307,7 +335,7 @@ export default function DashboardCustomizer() {
       const candidate: DashboardWidget = {
         id: createId('widget'),
         type,
-        title: catalog.title,
+        title: t(/* i18n-dynamic */ catalog.titleKey),
         x: proposed.x,
         y: proposed.y,
         w,
@@ -331,7 +359,7 @@ export default function DashboardCustomizer() {
       }));
       setSelectedWidgetId(candidate.id);
     },
-    [activeDashboard, updateActiveDashboard]
+    [activeDashboard, updateActiveDashboard, t]
   );
 
   const handleMoveWidget = useCallback(
@@ -410,10 +438,10 @@ export default function DashboardCustomizer() {
     );
     updateActiveDashboard((dashboard) => ({
       ...dashboard,
-      widgets: defaultDashboard ? cloneWidgets(defaultDashboard.widgets) : []
+      widgets: defaultDashboard ? localizeDefaultWidgets(cloneWidgets(defaultDashboard.widgets), t) : []
     }));
     setSelectedWidgetId(null);
-  }, [activeDashboardId, updateActiveDashboard]);
+  }, [activeDashboardId, updateActiveDashboard, t]);
 
   const handleCreateDashboard = useCallback(() => {
     const name = newDashboardName.trim();
@@ -682,8 +710,8 @@ export default function DashboardCustomizer() {
                       <Icon className="h-4 w-4" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="text-sm font-medium">{widget.title}</div>
-                      <div className="text-xs text-muted-foreground">{widget.description}</div>
+                      <div className="text-sm font-medium">{t(/* i18n-dynamic */ widget.titleKey)}</div>
+                      <div className="text-xs text-muted-foreground">{t(/* i18n-dynamic */ widget.descriptionKey)}</div>
                     </div>
                     <button
                       type="button"

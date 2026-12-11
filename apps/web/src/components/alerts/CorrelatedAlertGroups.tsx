@@ -391,11 +391,11 @@ export default function CorrelatedAlertGroups() {
         return stillValid;
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load alert groups');
+      setError(err instanceof Error ? err.message : t('correlatedAlertGroups.errors.loadGroupsFailed'));
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     if (!mlFlags.loaded) return;
