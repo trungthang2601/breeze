@@ -4760,7 +4760,7 @@
   "endpointChat": {
     "tabLabel": "Sohbet",
     "tabTitle": "Bu cihazdaki kişiyle canlı sohbet",
-    "unsupported": "Bu cihazda sohbet yok. Sohbet, bir Windows konsol oturumunda Breeze Assist gerektirir.",
+    "unsupported": "Bu cihazda sohbet yok. Sohbet için Windows’ta oturum açılmış masaüstü oturumunda veya agent 0.131.1 ya da üzeri olan Linux’ta Breeze Assist gerekir.",
     "footer": "Kullanıcı bunu bir sohbet penceresi olarak görür. Sohbet hiçbir zaman uzaktan erişim vermez.",
     "startHeading": "Sohbet başlat",
     "firstMessageLabel": "İlk mesaj",

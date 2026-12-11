@@ -53,10 +53,11 @@ describe('DeviceChatPanel — unsupported', () => {
   it.each([
     ['macos', '999.0.0'],
     ['windows', '0.100.0'],
+    ['linux', '0.131.0'],
   ])('shows the unsupported copy and no composer (%s / %s)', (osType, agentVersion) => {
     render(<DeviceChatPanel deviceId={DEVICE} osType={osType} agentVersion={agentVersion} />);
     expect(screen.getByTestId('chat-unsupported').textContent).toBe(
-      'No chat on this device. Chat needs Breeze Assist on a Windows console session.',
+      'No chat on this device. Chat needs Breeze Assist in the signed-in desktop session on Windows, or on Linux with agent 0.131.1 or later.',
     );
     expect(screen.queryByTestId('chat-start-body')).toBeNull();
     expect(screen.queryByTestId('chat-message-body')).toBeNull();

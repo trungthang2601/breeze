@@ -4760,7 +4760,7 @@
   "endpointChat": {
     "tabLabel": "Live-Chat",
     "tabTitle": "Live-Chat mit der Person an diesem Gerät",
-    "unsupported": "Kein Chat auf diesem Gerät. Der Chat benötigt Breeze Assist in einer Windows-Konsolensitzung.",
+    "unsupported": "Auf diesem Gerät ist kein Chat möglich. Der Chat benötigt Breeze Assist in der angemeldeten Desktop-Sitzung unter Windows oder unter Linux mit Agent 0.131.1 oder neuer.",
     "footer": "Der Benutzer sieht dies als Chatfenster. Ein Chat gewährt nie Fernzugriff.",
     "startHeading": "Chat starten",
     "firstMessageLabel": "Erste Nachricht",

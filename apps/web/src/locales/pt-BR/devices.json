@@ -4760,7 +4760,7 @@
   "endpointChat": {
     "tabLabel": "Chat ao vivo",
     "tabTitle": "Chat ao vivo com a pessoa que usa este dispositivo",
-    "unsupported": "Sem chat neste dispositivo. O chat exige o Breeze Assist em uma sessão de console do Windows.",
+    "unsupported": "Sem chat neste dispositivo. O chat requer o Breeze Assist na sessão de desktop conectada no Windows, ou no Linux com o agente 0.131.1 ou posterior.",
     "footer": "O usuário vê isso como uma janela de chat. Um chat nunca concede acesso remoto.",
     "startHeading": "Iniciar um chat",
     "firstMessageLabel": "Primeira mensagem",

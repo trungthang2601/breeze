@@ -4760,7 +4760,7 @@
   "endpointChat": {
     "tabLabel": "Clavardage en direct",
     "tabTitle": "Chat en direct avec la personne devant cet appareil",
-    "unsupported": "Pas de chat sur cet appareil. Le chat nécessite Breeze Assist dans une session console Windows.",
+    "unsupported": "Pas de chat sur cet appareil. Le chat nécessite Breeze Assist dans la session de bureau ouverte sous Windows, ou sous Linux avec l’agent 0.131.1 ou plus récent.",
     "footer": "L'utilisateur le voit comme une fenêtre de chat. Un chat n'accorde jamais d'accès à distance.",
     "startHeading": "Démarrer un chat",
     "firstMessageLabel": "Premier message",
