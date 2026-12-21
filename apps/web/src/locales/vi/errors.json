@@ -31,9 +31,11 @@
   "ai_not_configured": "AI chưa được cấu hình trên máy chủ này. Quản trị viên cần thêm khóa nhà cung cấp mô hình.",
   "ACCESS_REVIEW_SELF_DECISION": "Bạn không thể tự quyết định quyền truy cập của mình — quản trị viên khác phải xem xét mục này",
   "NO_UPDATES_PROVIDED": "Không có thay đổi nào được cung cấp",
-  "PARTNER_GROUP_TARGET_UNSUPPORTED": "Nhóm thiết bị toàn đối tác chỉ có thể được áp dụng bởi chính sách cấu hình đối tác",
+  "PARTNER_GROUP_TARGET_UNSUPPORTED": "Partner-wide device groups cannot be used as a target here",
+  "REQUESTER_NO_SCRIPT_AUTHORITY": "Your account has no partner or organization membership that lets it run scripts on this device.",
   "PARTNER_GROUP_READ_ONLY": "Nhóm thiết bị toàn đối tác này không thể thay đổi ở đây",
   "PARTNER_GROUP_FILTER_UNSUPPORTED": "Không thể sử dụng nhóm thiết bị toàn đối tác trong bộ lọc nhóm và bộ lọc của chúng không được tham chiếu nhóm hoặc tổ chức",
+  "FOREIGN_TARGET_DEVICE_IDS": "Some of the targeted devices are outside this organization",
   "SCAN_ALREADY_QUEUED": "Đã có sẵn một lượt quét trong hàng đợi cho thiết bị này.",
   "PORTAL_INVITE_CONTACT_NOT_FOUND": "Liên hệ đó không còn tồn tại hoặc không khả dụng với bạn.",
   "PORTAL_INVITE_CONTACT_NO_EMAIL": "Liên hệ này chưa có địa chỉ email. Hãy thêm trước.",
@@ -42,5 +44,8 @@
   "PORTAL_INVITE_LOGIN_EMAIL_DIFFERS": "Tài khoản cổng thông tin của liên hệ này dùng địa chỉ email khác. Hãy cập nhật email của liên hệ hoặc hủy liên kết tài khoản trước.",
   "PORTAL_INVITE_ALREADY_ACTIVE": "Người này đã có tài khoản cổng thông tin đang hoạt động.",
   "PORTAL_INVITE_USER_DISABLED": "Tài khoản cổng thông tin của người này đã bị tắt. Hãy bật lại thay vì mời lại.",
-  "PORTAL_INVITE_EXTERNAL_IDENTITY": "Email này chỉ dùng để đăng nhập Microsoft Entra. Không thể gửi lời mời cổng thông tin qua trình duyệt cho email này."
+  "PORTAL_INVITE_EXTERNAL_IDENTITY": "Email này chỉ dùng để đăng nhập Microsoft Entra. Không thể gửi lời mời cổng thông tin qua trình duyệt cho email này.",
+  "approval_request_missing": "This action can no longer be approved from chat. Ask Breeze AI again in a new message.",
+  "GROUP_REFRESH_RATE_LIMITED": "This group was refreshed less than a minute ago. Try again shortly.",
+  "TENANT_INACTIVE": "This device's organization or partner is not active. It can only receive removal and stop commands."
 }

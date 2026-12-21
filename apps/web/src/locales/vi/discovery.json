@@ -193,7 +193,7 @@
     "tabs": {
       "assets": "Tài sản",
       "baselines": "Đường cơ sở",
-      "changes": "Thay đổi",
+      "changes": "Network changes",
       "jobs": "Tác vụ",
       "profiles": "Hồ sơ",
       "topology": "Sơ đồ mạng"
@@ -299,6 +299,7 @@
     "subnetsHelp": "Nhập dải CIDR cách nhau bằng dấu phẩy hoặc xuống dòng.",
     "validation": {
       "invalidCidr": "\"{{value}}\": không phải dải CIDR hoặc địa chỉ IP hợp lệ",
+      "nameRequired": "Enter a profile name.",
       "octet": "\"{{value}}\": giá trị octet vượt quá 255",
       "prefix": "\"{{value}}\": độ dài tiền tố phải từ 0–32",
       "subnetRequired": "Cần có ít nhất một subnet hoặc địa chỉ IP.",

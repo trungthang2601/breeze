@@ -12,6 +12,7 @@
     "adminAccountDeletionRequestsDetail": "Yêu cầu xóa tài khoản",
     "adminAccountDeletionRequests": "Yêu cầu xóa tài khoản",
     "adminAiKillSwitch": "Công tắc ngắt AI",
+    "adminPreviewFeatures": "Preview features",
     "adminConnectedApps": "Ứng dụng đã kết nối (quản trị viên)",
     "adminLlmProviderCatalog": "Danh mục nhà cung cấp LLM",
     "adminQuarantined": "Thiết bị bị cách ly",
@@ -29,7 +30,7 @@
     "aiAgentsRunsDetail": "Chi tiết chạy",
     "aiAgentsRuns": "Lượt chạy Agent",
     "aiForOffice": "Breeze AI for Office",
-    "aiRisk": "Công cụ rủi ro AI",
+    "aiRisk": "AI governance",
     "alertsDelivery": "Cảnh báo – Giao hàng",
     "alertsCorrelations": "Mối tương quan cảnh báo",
     "alertsDetail": "Chi tiết cảnh báo",
@@ -37,7 +38,7 @@
     "alertsMonitorDetail": "Cảnh báo – Trình giám sát",
     "alerts": "Cảnh báo",
     "analytics": "Phân tích",
-    "approvals": "Phê duyệt",
+    "approvals": "Action approvals",
     "auditBaselinesDetail": "Đường cơ sở kiểm toán",
     "auditBaselines": "Đường cơ sở kiểm toán",
     "audit": "Nhật ký kiểm toán",
@@ -76,7 +77,7 @@
     "fleet": "Phát hiện",
     "forgotPassword": "Quên mật khẩu",
     "incidentsDetail": "Chi tiết sự cố",
-    "incidents": "Sự cố bảo mật",
+    "incidents": "Security Response",
     "dashboard": "Tổng quan",
     "integrations": "Tích hợp",
     "integrationsPsa": "Tích hợp PSA",
@@ -84,6 +85,7 @@
     "login": "Đăng nhập",
     "logs": "Nhật ký",
     "monitoring": "Mạng",
+    "printers": "Printers",
     "oauthConsent": "Ủy quyền truy cập",
     "oauthError": "Kết nối ứng dụng thất bại",
     "onedrive": "OneDrive",
@@ -93,10 +95,6 @@
     "partner": "Cổng thông tin đối tác",
     "patches": "Bản vá",
     "peripherals": "Kiểm soát ngoại vi",
-    "policiesCompliance": "Tổng quan tuân thủ",
-    "policiesDetail": "Sửa chính sách",
-    "policies": "Chính sách",
-    "policiesNew": "Chính sách mới",
     "quick": "Hỗ trợ nhanh",
     "verify": "Xem xét yêu cầu hỗ trợ",
     "registerPartner": "Đăng ký công ty của bạn",
@@ -111,6 +109,7 @@
     "remoteTools": "Công cụ từ xa",
     "remoteVncTunnel": "Máyδ để bàn VNC từ xa",
     "reportsBuilder": "Trình tạo báo cáo",
+    "reportsAdhoc": "Ad-hoc Report",
     "reportsDetailEdit": "Sửa báo cáo",
     "reports": "Báo cáo",
     "reportsNew": "Tạo báo cáo",
@@ -132,7 +131,7 @@
     "securityScore": "Điểm số Bảo mật",
     "securityTrends": "Xu hướng Bảo mật",
     "securityUserRisk": "Rủi ro Người dùng",
-    "securityVulnerabilities": "Lỗ hổng",
+    "securityVulnerabilities": "Threats",
     "sensitiveData": "Dữ liệu Nhạy cảm",
     "settingsAccessReviews": "Đánh giá Truy cập",
     "settingsAiAgents": "Tác nhân AI",
@@ -146,7 +145,6 @@
     "settingsDeliverableTemplates": "Mẫu Bàn giao",
     "settingsCustomFields": "Trường Tùy chỉnh",
     "settingsEnrollmentKeys": "Khóa Đăng ký",
-    "settingsFilters": "Bộ lọc Đã lưu",
     "settings": "Cài đặt",
     "settingsOfficeAddinBindings": "Liên kết Tiện ích Outlook",
     "settingsOrganizationsDetail": "Cài đặt Tổ chức",
@@ -301,9 +299,6 @@
       "partnerServicePrincipals": {
         "title": "Service principal"
       },
-      "alertTemplates": {
-        "title": "Mẫu cảnh báo"
-      },
       "plan": {
         "title": "Gói & tính năng",
         "description": "Gói của bạn, các tính năng bao gồm và nguồn gốc của từng tính năng."
@@ -354,6 +349,10 @@
     "heading": "Trình tạo báo cáo",
     "description": "Thiết kế, lên lịch và phân phối báo cáo với bản xem trước trực tiếp."
   },
+  "reportsAdhocPage": {
+    "breadcrumbReports": "Reports",
+    "breadcrumbAdhoc": "Ad-hoc"
+  },
   "reportsNewPage": {
     "breadcrumbReports": "Báo cáo",
     "breadcrumbNew": "Báo cáo mới",
@@ -385,5 +384,9 @@
     "breadcrumbGroups": "Nhóm",
     "breadcrumbFleetPosture": "Trạng thái đội máy",
     "breadcrumbUnassigned": "Chưa gán"
+  },
+  "maturity": {
+    "beta": "Beta",
+    "betaDisclaimer": "This feature is in beta. It works, but it may change, and it has not been tested on every configuration."
   }
 }

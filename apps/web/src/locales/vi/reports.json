@@ -42,9 +42,6 @@
           "severity": "Mức độ nghiêm trọng",
           "title": "Thống kê cảnh báo"
         },
-        "capacity": {
-          "title": "Dự báo dung lượng ổ đĩa"
-        },
         "complianceGauge": {
           "policiesEvaluated": "{{count}} chính sách đã đánh giá",
           "title": "Tuân thủ chính sách"
@@ -68,16 +65,6 @@
           "title": "Thời gian hoạt động"
         }
       }
-    },
-    "capacityForecast": {
-      "actual": "Thực tế",
-      "critical": "Nghiêm trọng",
-      "criticalValue": "Nghiêm trọng {{value}}{{unit}}",
-      "current": "Hiện tại",
-      "description": "Dự báo năng lực dựa trên mức sử dụng gần đây",
-      "trend": "Xu hướng",
-      "warnValue": "Cảnh báo {{value}}{{unit}}",
-      "warning": "Cảnh báo"
     },
     "chartWidget": {
       "noData": "Không có dữ liệu"
@@ -200,6 +187,36 @@
       "noPermission": "Yêu cầu quản trị viên có quyền quản lý tổ chức tạo định nghĩa SLA.",
       "title": "Chưa có định nghĩa SLA nào"
     },
+    "storageRunway": {
+      "title": "Storage runway",
+      "description": "Volumes projected to fill, soonest first",
+      "windowLabel": "Fills within",
+      "windowDays_one": "{{count}} day",
+      "windowDays_other": "{{count}} days",
+      "windowAll": "All growing",
+      "columns": {
+        "device": "Device",
+        "organization": "Organization",
+        "volume": "Volume",
+        "used": "Used",
+        "pace": "Pace",
+        "projected": "Projected full"
+      },
+      "pacePerMonth": "{{pace}}/mo",
+      "dueNow": "{{date}} (due now)",
+      "inDays_one": "{{date}} (in {{count}} day)",
+      "inDays_other": "{{date}} (in {{count}} days)",
+      "asOf": "as of {{date}}",
+      "estimated": "Estimated",
+      "estimatedTitle": "This forecast rests partly on estimated history: usage from before disk recording began",
+      "empty": "No volumes are projected to fill in this window",
+      "gathering_one": "{{count}} volume still gathering history",
+      "gathering_other": "{{count}} volumes still gathering history",
+      "range": "{{from}}–{{to}} of {{total}}",
+      "previous": "Previous",
+      "next": "Next",
+      "loadError": "Could not load the storage runway."
+    },
     "tableWidget": {
       "filterPlaceholder": "Lọc",
       "noMatchingRecords": "Không có bản ghi phù hợp"
@@ -295,6 +312,13 @@
         "run": "Tạo bản xem trước",
         "error": "Không thể tạo bản xem trước."
       },
+      "lifecyclePreview": {
+        "title": "Preview",
+        "description": "Builds the current lifecycle report, including the Storage section, with the options above. It runs only when you ask.",
+        "run": "Generate preview",
+        "error": "Could not generate the preview.",
+        "empty": "No computers or other equipment match this report."
+      },
       "description": "Cập nhật cấu hình cho \"{{name}}\".",
       "errors": {
         "fetchReport": "Không thể lấy báo cáo",
@@ -341,6 +365,23 @@
         "otherEquipment": "Thiết bị khác",
         "recommendations": "Khuyến nghị của chúng tôi",
         "replaceNow": "Thay thế ngay",
+        "storage": {
+          "asOf": "Projections as of {{date}}.",
+          "drive": "Drive {{drive}}",
+          "estimated": "Estimated",
+          "estimatedNote": "Estimated: based partly on system-drive measurements from before daily disk history began.",
+          "full": "Full {{when}}",
+          "gathering": "Still gathering history",
+          "growth": "Growth {{pace}}",
+          "inUse": "{{used}} of {{total}} in use",
+          "more_one": "and {{count}} more.",
+          "more_other": "and {{count}} more.",
+          "notAvailable": "Storage forecasts are not available yet. Each drive needs about three weeks of daily history.",
+          "nothingProjected": "No drives are projected to fill within 180 days.",
+          "title": "Storage",
+          "within180": "Projected to fill in 91 to 180 days",
+          "within90": "Projected to fill within 90 days"
+        },
         "unknownAge": "Không rõ ngày mua"
       },
       "backupStatus": {
@@ -795,6 +836,7 @@
       "emailDistributionList": "Danh sách phân phối email",
       "errors": {
         "generatePreview": "Không thể tạo bản xem trước",
+        "generateReport": "Failed to generate report",
         "generic": "Đã xảy ra lỗi",
         "loadLivePreview": "Không thể tải bản xem trước trực tiếp",
         "reportNameRequired": "Tên báo cáo là bắt buộc.",

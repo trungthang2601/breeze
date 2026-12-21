@@ -1,6 +1,7 @@
 import { Fragment, useCallback, useMemo, useState, useEffect, useLayoutEffect, useRef } from "react";
 import { usePermissions } from "../../lib/permissions";
 import { ENABLE_ENDPOINT_MESSAGING } from "../../lib/featureFlags";
+import { useFeatureAvailable } from "../../lib/featureMaturity";
 import { createPortal } from "react-dom";
 import {
   ChevronLeft,
@@ -89,6 +90,7 @@ import {
   getVpnProviderLabel,
   getVpnBadgeClass,
   formatVpnTooltip,
+  isVpnTunnelStateUnknown,
 } from "@/lib/vpnProviders";
 import {
   PAGE_SIZE_OPTIONS,
@@ -1020,6 +1022,8 @@ export default function DeviceList({
   fleetView = false,
 }: DeviceListProps) {
   const { t } = useTranslation("devices");
+  // Compare is a hidden feature (device_compare): the bulk item shows only while the server previews it.
+  const { available: compareAvailable } = useFeatureAvailable("device_compare");
   // Tooltip copy follows the reason the server is withholding update offers;
   // edition_unconfirmed and any unrecognized reason keep the edition copy.
   const withheldTooltip = (reason: string | null | undefined): string => {
@@ -2874,8 +2878,8 @@ export default function DeviceList({
       header: () =>
         sortHeader(
           "helperVersion",
-          "Helper Version",
-          "Sort by helper version",
+          "Assist version",
+          "Sort by Assist version",
         ),
       cell: (device) => (
         <td
@@ -3194,7 +3198,11 @@ export default function DeviceList({
         const shown = active.slice(0, VPN_CHIP_CAP);
         const overflow = active.length - shown.length;
         const stateLabel = (vpn: (typeof active)[number]) =>
-          vpn.active ? undefined : t("deviceList.vpnDisconnected");
+          vpn.active
+            ? undefined
+            : isVpnTunnelStateUnknown(vpn)
+              ? t("deviceList.vpnClientRunning")
+              : t("deviceList.vpnDisconnected");
         // Full list on the cell title so hover reveals every provider/IP/DNS.
         const fullTitle = active
           .map((vpn) => formatVpnTooltip(vpn, stateLabel(vpn)))
@@ -3337,6 +3345,7 @@ export default function DeviceList({
   // instead of disappearing (#5023 paper cut). Shared by the active and the
   // all-removed branches of the menu.
   const renderCompareItem = () => {
+    if (!compareAvailable) return null;
     // Only agents can be compared, so the cap counts agents, not rows.
     const overCap = selectedAgentCount > COMPARE_MAX_DEVICES;
     const capLabel = t("deviceList.compareMaxDevices", { count: COMPARE_MAX_DEVICES });

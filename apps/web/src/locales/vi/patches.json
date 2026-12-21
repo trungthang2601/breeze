@@ -570,6 +570,7 @@
     "featureUpdates": {
       "title": "Bản cập nhật tính năng Windows",
       "description": "Liệu các thiết bị trong vòng này có nhận các bản phát hành tính năng Windows hay không (ví dụ: 25H2). Breeze chỉ cài đặt chúng thông qua các quy tắc phê duyệt bên dưới; hãy thêm tùy chọn ghi đè Bản cập nhật tính năng để tự động phê duyệt chúng.",
+      "windowsOnly": "These apply to Windows. macOS major upgrades always need manual approval.",
       "modeBlock": "Chặn",
       "modeAllow": "Cho phép bản mới nhất",
       "modePin": "Ghim vào một bản phát hành",
