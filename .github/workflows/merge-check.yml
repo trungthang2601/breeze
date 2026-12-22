@@ -51,6 +51,8 @@ jobs:
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
         with:
           go-version-file: agent/go.mod
+      - name: Install libpcap (heartbeat links gopacket/pcap via cgo)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libpcap-dev
       - name: Principal / Linux chat tests
         working-directory: agent
         run: go test ./internal/sessionbroker/... && go test ./internal/heartbeat/ -run 'TestPrincipal|TestLinux(Chat|Message)' -v -count=1
