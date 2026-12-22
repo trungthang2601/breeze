@@ -2,7 +2,6 @@
   "backupDashboard": {
     "loading": "Đang tải...",
     "loadingBackupOverview": "Đang tải tổng quan sao lưu...",
-    "alpha": "Alpha",
     "tryAgain": "Thử lại",
     "activeInstantBoots": "Phiên khởi động tức thời đang hoạt động",
     "monitorInstantBootSessionsThatAreStillPending": "Theo dõi các phiên khởi động tức thời đang chờ hoặc đang chạy."
@@ -52,6 +51,7 @@
     "policyId": "ID Chính sách",
     "featureLinkId": "ID Liên kết tính năng",
     "errorLog": "Nhật ký lỗi",
+    "warningLabel": "Warning",
     "errorCount_one": "{{count}} lỗi",
     "errorCount_other": "{{count}} lỗi",
     "failedCount_one": "{{count}} thất bại",
@@ -184,6 +184,7 @@
     "lastBackupFailed": "Sao lưu gần nhất thất bại",
     "lastBackupFailedWithCategory": "Lần sao lưu gần nhất thất bại: {{category}}",
     "lastBackupCompletedWithWarnings": "Sao lưu gần nhất hoàn thành với cảnh báo",
+    "warningLabel": "Warning",
     "lastBackupCompletedWithErrors": "Sao lưu gần nhất hoàn thành với lỗi",
     "writer": "Trình ghi",
     "state": "Trạng thái",
@@ -208,8 +209,6 @@
     "reason": "Lý do:",
     "protectionControls": "Điều khiển bảo vệ",
     "theseActionsApplyOnlyToTheSelectedRestore": "Các thao tác này chỉ áp dụng cho điểm khôi phục đã chọn. Bảo vệ ứng dụng được thực thi bởi tính năng dọn dẹp lưu giữ của Breeze. Hủy bảo vệ có thể khiến ảnh chụp nhanh đã hết hạn đủ điều kiện xóa ngay lập tức.",
-    "retentionCleanupIsCurrentlyBlockedBy": "Tính năng dọn dẹp lưu giữ hiện đang bị chặn bởi",
-    "forThisRestorePoint": "đối với điểm khôi phục này.",
     "reason2": "Lý do",
     "reasonForApplyingOrReleasingProtection": "Lý do áp dụng hoặc hủy bảo vệ",
     "immutableForDays": "Bất biến trong (ngày)",
@@ -290,6 +289,7 @@
     "aProtectedHyperVHostExistsButDiscovery": "Có máy chủ Hyper-V được bảo vệ, nhưng việc phát hiện yêu cầu máy chủ phải trực tuyến.",
     "hyperVBackup": "Sao lưu Hyper-V",
     "manageVmsCheckpointsRestoreAsVmAndInstant": "Quản lý máy ảo, điểm khôi phục, khôi phục thành máy ảo và các thao tác khởi động tức thì.",
+    "manageVmsCheckpointsAndRestoreAsVm": "Manage VMs, checkpoints, and restore-as-VM operations.",
     "discoverHyperVHost": "Phát hiện máy chủ Hyper-V",
     "selectProtectedHost": "Chọn máy chủ được bảo vệ",
     "noProtectedHyperVHosts": "Không có máy chủ Hyper-V được bảo vệ",
@@ -389,7 +389,7 @@
     "selective": "Có chọn lọc",
     "expiresInHours": "Hết hạn sau (giờ)",
     "optionalTargetConfigJson": "JSON cấu hình mục tiêu tùy chọn",
-    "targetpathsNotesOptional": "{\"targetPaths\":[...],\"notes\":\"optional\"}",
+    "targetpathsNotesOptional": "{\"targetPaths\":{\"/home\":\"/restore/home\",\"C:\\\\Users\":\"D:\\\\Restored\\\\Users\"},\"notes\":\"optional\"}",
     "storedOnTheTokenForTheRecoveryAgent": "Được lưu trữ trên mã thông báo cho tác nhân khôi phục. Để trống nếu bạn không cần ghi đè.",
     "createToken": "Tạo mã thông báo",
     "thePlaintextTokenIsOnlyReturnedOnceSo": "Mã thông báo dạng văn bản thuần túy chỉ được trả về một lần, vì vậy hãy sao chép lệnh ngay sau khi tạo.",
@@ -606,7 +606,8 @@
     "sendAlertWhenSlaIsBreached": "Gửi cảnh báo khi vi phạm SLA",
     "active": "Hoạt động",
     "enableSlaMonitoring": "Bật giám sát SLA",
-    "cancel": "Hủy"
+    "cancel": "Hủy",
+    "scopeRequired": "Choose at least one device or device group."
   },
   "sLADashboard": {
     "loadingSlaData": "Đang tải dữ liệu SLA...",
@@ -630,7 +631,12 @@
     "device": "Thiết bị",
     "eventType": "Loại sự kiện",
     "detected": "Đã phát hiện",
-    "resolved": "Đã xử lý"
+    "resolved": "Đã xử lý",
+    "notMeasured": "Not measured",
+    "noSlaConfiguredPrompt": "No SLA configured. Add an SLA config to start measuring backup compliance.",
+    "noTargetedConfigsPrompt": "No active SLA config targets a device or group, so nothing is being measured.",
+    "unscopedConfigsWarning": "{{count}} SLA config(s) target no devices or groups. They are not measured and do not count toward compliance. Edit them to choose a scope.",
+    "noTargets": "No targets"
   },
   "snapshotBrowser": {
     "loadingSnapshots": "Đang tải bản chụp...",
@@ -657,8 +663,6 @@
     "reason": "Lý do:",
     "protectionControls": "Điều khiển bảo vệ",
     "theseActionsApplyToTheSelectedSnapshotOnly": "Các hành động này chỉ áp dụng cho bản chụp đã chọn. Bảo vệ ứng dụng được thực thi bởi quá trình dọn dẹp lưu trữ của Breeze. Việc gỡ bỏ bảo vệ có thể khiến bản chụp hết hạn đủ điều kiện bị xóa ngay lập tức.",
-    "retentionCleanupIsCurrentlyBlockedBy": "Quá trình dọn dẹp lưu trữ hiện đang bị chặn bởi",
-    "forThisSnapshot": "đối với bản chụp này.",
     "reason2": "Lý do",
     "reasonForApplyingOrReleasingProtection": "Lý do áp dụng hoặc gỡ bỏ bảo vệ",
     "applicationImmutabilityDays": "Số ngày bất biến ứng dụng",
@@ -723,6 +727,7 @@
     "loadingVmRestoreOptions": "Đang tải tùy chọn khôi phục VM...",
     "vmRestoreWizard": "Trình hướng dẫn khôi phục VM",
     "restoreABackupAsAHyperVVirtual": "Khôi phục bản sao lưu dưới dạng máy ảo Hyper-V hoặc khởi động tức thì.",
+    "restoreABackupAsAHyperVVirtualMachine": "Restore a backup as a Hyper-V virtual machine.",
     "selectBackupSnapshot": "Chọn bản chụp sao lưu",
     "chooseTheSnapshotToRestoreAsAVirtual": "Chọn bản chụp để khôi phục thành máy ảo.",
     "noSnapshotsAvailable": "Không có bản chụp nào.",
@@ -772,7 +777,8 @@
     "rebuildErrorSnapshotNotFound": "Bản chụp này không còn tồn tại. Làm mới trang và chọn bản chụp khác.",
     "rebuildErrorHostNotFound": "Máy chủ xây dựng lại đã chọn không còn tồn tại. Hãy chọn máy chủ khác.",
     "enterAVmNameToContinue": "Nhập tên VM để tiếp tục.",
-    "enterAVmNameOnTheVmNameStep": "Nhập tên VM ở bước Tên VM để bắt đầu khôi phục."
+    "enterAVmNameOnTheVmNameStep": "Nhập tên VM ở bước Tên VM để bắt đầu khôi phục.",
+    "noRestoreModeAvailable": "This snapshot can't be restored as a VM. Only the rebuild engine is available, and it needs a whole-machine snapshot marked Bare-metal restorable. Pick one of those."
   },
   "vaultConfigDialog": {
     "device": "Thiết bị",
@@ -848,7 +854,8 @@
     "executeErrorInvalidSourceReference": "Không thể bắt đầu: nhóm khôi phục tham chiếu đến nguồn khôi phục không phải là định danh hợp lệ. Sửa nhóm và chọn lại nguồn.",
     "executeErrorInvalidStepConfig": "Không thể bắt đầu: nhóm khôi phục có cấu hình bước không hợp lệ. Sửa nhóm và chỉnh sửa lại cài đặt.",
     "executeErrorResourceNotFound": "Không thể bắt đầu: bản chụp mà kế hoạch này tham chiếu không còn tồn tại. Sửa nhóm bị ảnh hưởng và chọn bản chụp hiện tại.",
-    "executeErrorBackupWriteRequired": "Không thể bắt đầu: kế hoạch này chứa nhóm dựng lại bare-metal, yêu cầu quyền ghi bản sao lưu."
+    "executeErrorBackupWriteRequired": "Không thể bắt đầu: kế hoạch này chứa nhóm dựng lại bare-metal, yêu cầu quyền ghi bản sao lưu.",
+    "executeErrorStepTypeUnavailable": "Cannot start: this plan has a group whose step type is not available on this server. Change that group's step type, then start the plan again."
   },
   "dRExecutionView": {
     "executionDetails": "Chi tiết thực thi",
@@ -1034,6 +1041,14 @@
     "hypervConsistencyLabel": "Tính nhất quán",
     "hypervConsistencyApp": "Nhất quán với ứng dụng (VSS)",
     "hypervConsistencyCrash": "Nhất quán khi sự cố",
+    "hypervMethodLabel": "Backup method",
+    "hypervMethodExport": "Export (copies the VM locally first)",
+    "hypervMethodCheckpoint": "Checkpoint (no local copy)",
+    "hypervMethodHelp": "Checkpoint takes a production checkpoint and uploads the VM's disks from where they are. Some VMs cannot use it (pass-through or shared disks, Hyper-V Replica); those backups fail with the reason.",
+    "hypervMethodOffNote": "This is set to the checkpoint method, but the server has that method turned off for this organization. The setting is kept, and Hyper-V backups use the export method until it is turned on.",
+    "hypervMethodCheckFailedNote": "Could not check whether the checkpoint method is available. The stored setting is kept; reopen this page to check again.",
+    "hypervConsistencyCheckpointNote": "The checkpoint method always tries an application-consistent checkpoint first.",
+    "hypervConsistencyExportHelp": "Application-consistent quiesces the guest through its backup integration service (Volume Shadow Copy in Windows, hv_vss_daemon in Linux) and copies the VM without its memory. If the guest cannot be quiesced, or the VM is Saved or Paused, the backup fails with the reason instead of falling back. Crash-consistent saves a running VM for the copy, then starts it again.",
     "hypervExcludeVmsLabel": "Loại trừ máy ảo",
     "hypervExcludeVmsPlaceholder": "VM-Dev-01",
     "noExcludedVms": "Không có máy ảo nào bị loại trừ.",
@@ -1092,6 +1107,7 @@
       "no_backups": "Không có bản sao lưu",
       "completed": "Hoàn tất",
       "overdue": "Không có bản sao lưu gần đây",
+      "firstBackupRunning": "First backup in progress",
       "completed_with_errors": "Hoàn tất có lỗi",
       "in_progress": "Đang xử lý",
       "unsuccessful": "Thất bại",
@@ -1136,6 +1152,7 @@
       "history": "28 ngày qua",
       "errors": "Lỗi",
       "verifiedBootable": "Đã xác minh khởi động được",
+      "lastTestRestore": "Last test restore",
       "agent": "Agent"
     },
     "verifiedBootable": {
@@ -1143,6 +1160,14 @@
       "failed": "Thất bại",
       "never_run": "Chưa từng chạy",
       "not_applicable": "không áp dụng"
+    },
+    "testRestore": {
+      "passed": "Passed",
+      "failed": "Failed",
+      "partial": "Partial",
+      "pending": "Pending",
+      "running": "Running",
+      "never": "Never"
     },
     "dataSource": {
       "files": "Tệp & thư mục",
@@ -1242,6 +1267,10 @@
       "label": "Sự cố lưu trữ",
       "hint": "Breeze không thể ghi vào đích sao lưu, hoặc quyền tải lên đã hết hạn. Hãy kiểm tra cấu hình lưu trữ, thông tin xác thực và dung lượng trống."
     },
+    "staging_volume_low": {
+      "label": "Staging drive low on space",
+      "hint": "The Hyper-V host ran out of room for the temporary copy it makes of each VM before uploading. Free up space on the volume named in the message, or move staging to a volume with more room (see the Hyper-V backup docs)."
+    },
     "agent": {
       "label": "Sự cố agent",
       "hint": "Thành phần sao lưu trên thiết bị đã dừng đột ngột. Hãy cập nhật agent và chạy lại bản sao lưu. Nếu vẫn tiếp diễn, hãy kiểm tra nhật ký agent của thiết bị."
@@ -1257,6 +1286,10 @@
     "cancelled": {
       "label": "Đã hủy",
       "hint": "Bị người dùng hoặc Breeze dừng trước khi hoàn tất."
+    },
+    "skipped": {
+      "label": "Skipped",
+      "hint": "A previous backup of this selection was still running, so this scheduled run was skipped. Nothing failed."
     },
     "unknown": {
       "label": "Lỗi khác",
@@ -1330,5 +1363,12 @@
     "explainer": "Chỉ tệp mới hoặc đã thay đổi được tải lên. Tệp không thay đổi được tái sử dụng từ các bản sao lưu trước của thiết bị này tới cùng đích.",
     "learnMore": "Cách hoạt động của sao lưu gia tăng",
     "resumedAt": "Lượt chạy này đã tiếp tục bản sao lưu bị gián đoạn lúc {{time}}."
+  },
+  "retentionBlocked": {
+    "legalHold": "Retention cleanup is blocked by this snapshot's legal hold.",
+    "policyLegalHold": "Retention cleanup is blocked by a legal hold set in a policy that applies to this device. Releasing the hold on this snapshot alone does not lift it.",
+    "immutable": "Retention cleanup is blocked by this snapshot's immutability window.",
+    "lastRestorePoint": "Retention keeps this snapshot past its expiry because it is the last restore point for this device and configuration.",
+    "unknown": "Retention cleanup is currently blocked for this snapshot."
   }
 }

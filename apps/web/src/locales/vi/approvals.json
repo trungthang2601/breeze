@@ -1,6 +1,6 @@
 {
-  "title": "Phê duyệt",
-  "description": "Xem xét các hành động có tác động lớn đang chờ bạn quyết định.",
+  "title": "Action approvals",
+  "description": "Review AI actions and other high-impact requests waiting for your decision.",
   "loading": "Đang tải phê duyệt…",
   "loadError": "Không thể tải phê duyệt. Thử lại.",
   "retry": "Thử lại",
@@ -91,11 +91,17 @@
     "codeThrottled": "Đã thử quá nhiều mã. Hãy đợi vài phút rồi thử lại.",
     "codeUnavailable": "Hiện không thể kiểm tra mã. Hãy thử lại sau giây lát.",
     "codeNotPermitted": "Tổ chức của bạn không cho phép dùng mã xác thực cho thao tác này. Hãy đăng xuất và đăng nhập lại bằng yếu tố thứ hai, rồi phê duyệt.",
+    "reauthRequired": "This is a critical request. Confirm it's you with your password or a code from your authenticator app, then approve again.",
+    "reauthElsewhere": "This is a critical request. Approve it from the Approvals page, where you can confirm your password or a code from your authenticator app.",
+    "passwordRejected": "That password was not accepted. Check it and try again.",
+    "passwordThrottled": "Too many password attempts. Wait a few minutes and try again.",
+    "passwordUnavailable": "Your password can't be checked right now. Try again in a moment.",
     "batchMfaRequired": "Phê duyệt đồng thời các yêu cầu này cần phiên đăng nhập bằng xác thực đa yếu tố. Hãy phê duyệt từng yêu cầu bằng mã từ ứng dụng xác thực, hoặc đăng xuất và đăng nhập lại bằng yếu tố thứ hai.",
     "approverScopeRequired": "Phê duyệt này ảnh hưởng đến mọi tổ chức thuộc đối tác, nên cần người phê duyệt cấp đối tác có quyền truy cập tất cả tổ chức.",
     "verificationFailed": "Quá trình xác minh đã bị hủy hoặc thất bại. Thử lại.",
     "alreadyDecided": "Yêu cầu này đã được quyết định.",
     "expired": "Yêu cầu này đã hết hạn trước khi có thể được quyết định.",
+    "targetRemoved": "The device, session or request this approval was for has been removed.",
     "decisionFailed": "Không thể gửi quyết định. Thử lại.",
     "batchStepUp": "Lô này cần đăng nhập bảo mật hơn. Phê duyệt từng yêu cầu một.",
     "batchNotHomogeneous": "Các yêu cầu này không thể được quyết định cùng nhau nữa.",
@@ -107,6 +113,15 @@
     "label": "Mã từ ứng dụng xác thực",
     "hint": "Mỗi mã chỉ dùng được một lần và chỉ được kiểm tra cho lần phê duyệt này.",
     "spent": "Mã bạn nhập đã được dùng. Để phê duyệt lại, hãy nhập mã tiếp theo từ ứng dụng xác thực."
+  },
+  "reauth": {
+    "passwordLabel": "Your password, to approve a critical request",
+    "codeLabel": "Code from your authenticator app, to approve a critical request",
+    "usePassword": "Use your password instead",
+    "useCode": "Use an authenticator code instead",
+    "hint": "Checked for this approval only and not saved.",
+    "unavailable": "Critical requests need your password or a code from an authenticator app, and this account has neither. Set up an authenticator app in your profile, then approve again.",
+    "openProfile": "Open profile"
   },
   "registerDevice": "Đăng ký thiết bị",
   "alwaysAllow": {
@@ -206,5 +221,6 @@
       "expired": "Đã hết hạn",
       "cancelled": "Đã hủy"
     }
-  }
+  },
+  "ticketLink": "Ticket {{number}}"
 }

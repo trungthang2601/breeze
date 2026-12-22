@@ -53,6 +53,7 @@
       "providerUnavailable": "Công cụ truy cập từ xa đó không còn khả dụng cho thiết bị này. Hãy làm mới và thử lại."
     },
     "fallback": {
+      "linuxLimitation": "The Linux viewer cannot yet open a remote desktop on a device whose agent runs as a service, which includes every Windows device.",
       "linuxFirstRun": "Trên Linux, hãy đặt tệp tải xuống thành tệp thực thi (chmod +x) và chạy một lần. Thao tác đó sẽ đăng ký trình xem để các phiên tự động mở từ lần sau trở đi.",
       "linuxFuse": "Nếu thoát mà không mở cửa sổ, chương trình cần FUSE 2: cài đặt libfuse2t64 (Debian 13 / Ubuntu 24.04+) hoặc libfuse2 trên các phiên bản cũ hơn, hoặc chạy bằng --appimage-extract-and-run.",
       "title": "Trình xem không mở?",
@@ -104,11 +105,11 @@
       "manualInstall": "Màn hình đăng nhập chỉ được hỗ trợ cho cài đặt được quản lý",
       "missingEntitlement": "Màn hình đăng nhập bị chặn cho đến khi quyền Apple yêu cầu được phê duyệt",
       "missingPermission": "Vẫn thiếu các quyền macOS cần thiết để truy cập màn hình không cần giám sát",
-      "noDisplaySession": "Không có phiên đồ họa hoạt động — vui lòng đăng nhập qua RDP hoặc bảng điều khiển trước",
+      "noDisplaySession": "No active graphical session — sign in to a desktop session at the device's console first",
       "remoteAccessPermission": "Màn hình từ xa cần quyền Truy cập từ xa (remote:access) mà vai trò của bạn không có. Hãy nhờ quản trị viên thêm quyền này vào vai trò của bạn.",
       "unsupportedOs": "macOS chặn đầu vào bàn phím và chuột từ xa ở cửa sổ đăng nhập, do đó Màn hình Từ xa không thể điều khiển máy Mac này tại đó. Bật VNC Relay trong chính sách cấu hình của thiết bị để kết nối tại màn hình đăng nhập.",
       "virtualDisplay": "Không có màn hình khả dụng nào cho máy Mac này. Bật VNC Relay để kết nối qua macOS Screen Sharing.",
-      "waylandUnsupported": "Đây là màn hình Wayland — màn hình từ xa cần agent mới hơn",
+      "waylandUnsupported": "Remote desktop isn't supported on Wayland sessions yet",
       "x11AuthFailed": "Không thể xác thực với máy chủ hiển thị (X authority)",
       "x11ConnectFailed": "Không thể kết nối với máy chủ hiển thị trên thiết bị này"
     },
@@ -664,7 +665,9 @@
     "agentRestartConfirm": "Khởi động lại agent Breeze sẽ khiến thiết bị này tạm ngắt kết nối khỏi Breeze. Tiếp tục?",
     "agentStopBlocked": "Không thể dừng agent Breeze từ đây — dừng agent sẽ cắt quyền quản lý từ xa thiết bị này.",
     "allStatus": "Tất cả trạng thái",
+    "cannotStartMasked": "Masked units cannot be started. Unmask the unit on the device first.",
     "cannotStopAgent": "Không thể dừng Agent",
+    "cannotStopWatchdog": "The Breeze watchdog cannot be stopped. Use Restart instead.",
     "changeStartupType": "Thay đổi kiểu khởi động",
     "confirmAction": "Xác nhận thao tác",
     "dependencies": "Phụ thuộc",
@@ -691,8 +694,6 @@
     "stopService": "Dừng dịch vụ",
     "summary": "{{shown}} / {{total}} dịch vụ trên {{device}}",
     "title": "Tiêu đề",
-    "windowsOnlyDescription": "Trình quản lý dịch vụ chỉ khả dụng trên thiết bị Windows. {{device}} đang chạy {{os}}.",
-    "windowsOnlyTitle": "Chỉ dành cho Windows",
     "monitorThis": "Giám sát mục này"
   },
   "sessionHistory": {

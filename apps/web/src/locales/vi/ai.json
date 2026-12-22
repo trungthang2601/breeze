@@ -62,6 +62,8 @@
     "notSoleApprover": "Cần có người phê duyệt khác — bạn không thể tự phê duyệt yêu cầu của chính mình.",
     "siteCeiling": "Phê duyệt này cấp quyền trên toàn tổ chức. Quyền của bạn chỉ giới hạn ở các chi nhánh cụ thể, do đó cần người phê duyệt khác quyết định.",
     "mfaRequired": "Phê duyệt thao tác này cần yếu tố xác thực thứ hai. Hãy đăng xuất và đăng nhập lại bằng yếu tố thứ hai, hoặc phê duyệt trên trang Phê duyệt bằng mã từ ứng dụng xác thực.",
+    "policyRefused": "Your organization's approval policy needs a stronger verification to approve this action. It is still waiting: approve it on the Approvals page.",
+    "openInApprovals": "Open in Approvals",
     "codeRejected": "Mã đó không được chấp nhận. Mỗi mã chỉ dùng được một lần, hãy đợi mã tiếp theo từ ứng dụng xác thực rồi thử lại.",
     "approverScopeRequired": "Phê duyệt này ảnh hưởng đến mọi tổ chức thuộc đối tác, nên cần người phê duyệt cấp đối tác có quyền truy cập tất cả tổ chức.",
     "noApproverDevice": "Tự phê duyệt yêu cầu đòi hỏi Touch ID / Windows Hello.",
@@ -198,7 +200,8 @@
     "stepCount_one": "{{count}} bước",
     "stepCount_other": "{{count}} bước",
     "approveAll": "Phê duyệt tất cả",
-    "reject": "Từ chối"
+    "reject": "Từ chối",
+    "policyRefused": "Your organization's approval policy needs a stronger verification to approve this plan. It is still waiting: approve it on the Approvals page."
   },
   "aiToolCallCard": {
     "running": "Đang chạy...",
@@ -717,7 +720,12 @@
       "open": "Mở",
       "opening": "Đang mở…",
       "grantEnded": "Wisp không còn bật cho phạm vi này. Xác nhận đó là bạn để bật lại.",
-      "unattendedReadsTitle": "Bật đọc không cần giám sát"
+      "unattendedReadsTitle": "Bật đọc không cần giám sát",
+      "actingTitle": "Let Wisp act within policy",
+      "actingExplain": "This lets Wisp restart a stopped service without asking, but only where your AI agent policy allows it and two people have promoted that kind of restart. You can lower this at any time.",
+      "actingNeedsFactor": "Turning this on needs a passkey or an authenticator app. Set one up in your profile first.",
+      "levelNotAvailable": "Acting within policy is not switched on for this organization.",
+      "grantChanged": "This Wisp grant changed while you were confirming. Close this and try again."
     },
     "header": {
       "scopeAll": "Tất cả tổ chức",
@@ -758,6 +766,18 @@
         "securityLog": "Tìm kiếm nhật ký sự kiện Security",
         "deviceNote": "Lưu ghi chú về thiết bị",
         "applies": "Áp dụng cho hội thoại mới và lượt chạy nền mới."
+      },
+      "autonomy": {
+        "title": "When Wisp finds something to fix",
+        "description": "Choose what happens to the fixes Wisp's background checks propose.",
+        "record_only": "Record only: Wisp records what it would do and sends nothing",
+        "ask": "Ask first: every fix becomes an approval card for a person",
+        "act_within_policy": "Act within policy: Breeze's policy may accept fixes that have earned trust",
+        "full_auto": "Full auto: Breeze's policy may accept every qualified fix you could do yourself",
+        "notAvailable": "Not available yet",
+        "applies": "Applies from the next check. Concerns, nudges and digests continue at every level.",
+        "actingUnavailable": "Not switched on for this organization yet.",
+        "actingHelp": "Wisp may restart one stopped service on its own, only where your policy allows it and two people have promoted that kind of restart. Turning this on asks you to confirm it is you."
       },
       "summaryRefine": {
         "title": "Ghi chú phiên do mô hình viết",
@@ -810,7 +830,11 @@
       "unattendedReadsOffFailed": "Không thể tắt đọc không cần giám sát",
       "summaryRefineOn": "Đã bật ghi chú phiên",
       "summaryRefineOff": "Đã tắt ghi chú phiên",
-      "summaryRefineFailed": "Không thể thay đổi ghi chú phiên"
+      "summaryRefineFailed": "Không thể thay đổi ghi chú phiên",
+      "autonomySaved": "Saved. Applies from the next check.",
+      "autonomyFailed": "Couldn't change how far Wisp may act",
+      "actingOn": "Wisp may now act within your policy",
+      "actingOnFailed": "Couldn't let Wisp act within policy"
     },
     "spend": {
       "meter": "{{spent}} / {{budget}} hôm nay",
@@ -967,7 +991,10 @@
       "unread": "Chưa đọc",
       "specialistResult": "Báo cáo chuyên gia",
       "firstLook": "Xem qua lần đầu",
-      "couldntLook": "Chưa thể xem"
+      "couldntLook": "Chưa thể xem",
+      "actionReport": "Action report",
+      "unknownKind": "Update",
+      "unknownBody": "Wisp posted an update this version of the app cannot show yet."
     },
     "checkIn": {
       "runNow": "Chạy ngay",
@@ -1078,6 +1105,8 @@
     "snoozeWeek": "7 ngày",
     "dismiss": "Bỏ qua",
     "resolve": "Giải quyết",
+    "discuss": "Discuss",
+    "discussDraft": "Let's work on this concern: {{summary}}",
     "resolveOutcomePlaceholder": "Đã có chuyện gì xảy ra?",
     "resolveSubmit": "Đánh dấu đã giải quyết",
     "snoozed": "Đã tạm hoãn",
@@ -1111,6 +1140,12 @@
       "readiness": "Mức độ sẵn sàng"
     },
     "reviewApproval": "Xem xét phê duyệt",
+    "ack": {
+      "button": "Acknowledge",
+      "notFound": "This attempt is no longer waiting for acknowledgement.",
+      "lookupFailed": "Could not read the attempt to acknowledge. Try again.",
+      "withheld": "You can only see part of this organization, so you cannot acknowledge this here."
+    },
     "openLink": "Mở",
     "useful": "Hữu ích",
     "notUseful": "Không hữu ích",
@@ -1118,7 +1153,95 @@
     "feedbackSend": "Gửi",
     "feedbackGivenUseful": "Bạn đã đánh dấu đây là hữu ích",
     "feedbackGivenNotUseful": "Bạn đã đánh dấu đây là không hữu ích",
-    "feedbackSaved": "Cảm ơn. Wisp sẽ ghi nhớ điều đó."
+    "feedbackSaved": "Cảm ơn. Wisp sẽ ghi nhớ điều đó.",
+    "proposal": {
+      "would_do": "Wisp would do this (not sent): {{target}}",
+      "refused": "Wisp wanted to do this: {{target}}",
+      "awaiting_approval": "Wisp proposes: {{target}}",
+      "accepted": "Approved, running: {{target}}",
+      "done": "Wisp did: {{target}}",
+      "failed": "Failed: {{target}}",
+      "not_run": {
+        "service_running": "Not run: {{target}}. The service was running when it was approved.",
+        "unconfirmed": "Not run: {{target}}. Monitoring could not confirm the service was down at release.",
+        "other": "Not run: {{target}}. Breeze stopped it before it ran, so nothing was sent.",
+        "withdrawn": "Not run: {{target}}. Wisp withdrew it before sending, so nothing was sent.",
+        "not_sent": "Not run: {{target}}. It could not be delivered, so nothing was sent."
+      },
+      "declined": "Denied: {{target}}",
+      "expired": "Not decided in time: {{target}}",
+      "withdrawn": "Withdrawn: {{target}}",
+      "notSent": "Not sent: {{reason}}",
+      "refusal": {
+        "propose_cap": "Wisp proposed more fixes in one check than it may.",
+        "concern_not_in_org": "The concern it named is not in this organization.",
+        "tier_not_proposable": "This only reads data, so there is nothing to approve.",
+        "tool_blocked": "This kind of action is never proposed by Wisp.",
+        "not_tier3": "This action cannot go on an approval card.",
+        "unknown_arguments": "The proposal had settings this action does not take.",
+        "outside_ceiling": "This is outside what your delegation allows.",
+        "standing_instruction": "A standing instruction says not to do this.",
+        "standing_instruction_unverified": "Standing instructions could not be checked, so it was held back.",
+        "target_unresolved": "It did not name exactly one device.",
+        "target_indirect": "This action cannot be tied to one device.",
+        "target_not_in_org": "The device is not in this organization.",
+        "target_outside_reach": "The device is outside the sites your delegation covers.",
+        "scope_argument_mismatch": "The device it named did not match the action.",
+        "agent_policy_denied": "The AI agent policy does not allow Wisp to propose this.",
+        "effect_unpinnable": "What this would change could not be pinned down.",
+        "script_not_runnable": "The script it proposed cannot be run.",
+        "create_refused": "Breeze would not create the approval card."
+      },
+      "verification": {
+        "checking": "Wisp did this: {{target}}. Checking whether it held.",
+        "held": "Wisp did this: {{target}}. It held.",
+        "did_not_hold": "Wisp did this: {{target}}. It did not hold: the problem came back.",
+        "unknown": "Wisp did this: {{target}}. Breeze could not tell whether it held.",
+        "not_checked": "Wisp did this: {{target}}. Breeze cannot check this kind of fix."
+      },
+      "attempt": {
+        "inProgress": "Handled by Wisp under your policy, in progress.",
+        "done": "Wisp did this on its own under your policy: {{target}}.",
+        "restarted": {
+          "checking": "Wisp did this on its own under your policy: {{target}}. Checking whether it held.",
+          "held": "Wisp did this on its own under your policy: {{target}}. It held.",
+          "did_not_hold": "Wisp did this on its own under your policy: {{target}}. It did not hold: the problem came back.",
+          "unknown": "Wisp did this on its own under your policy: {{target}}. Breeze could not tell whether it held.",
+          "not_checked": "Wisp did this on its own under your policy: {{target}}. Breeze cannot check this kind of fix."
+        },
+        "failed": "Wisp tried this under your policy and it failed: {{target}}.",
+        "withdrawn": "Wisp did not do this: {{target}}. {{reason}}",
+        "notSent": "Wisp did not do this: {{target}}. The device could not be reached, so nothing was sent.",
+        "unconfirmed": "Wisp could not confirm whether this ran: {{target}}. Unattended restarts are paused here until someone reviews it.",
+        "why": {
+          "switchedOff": "Acting on its own was switched off before it could be sent.",
+          "shape": "It no longer matched what Wisp is allowed to do on its own.",
+          "policy": "Your AI agent policy did not allow it when it was checked.",
+          "runStopped": "The check that proposed it was stopped.",
+          "runSlotUsed": "Wisp had already acted once for this check.",
+          "kill": "The AI kill switch was on.",
+          "wispOff": "Wisp was switched off for this partner.",
+          "agent": "The AI agent was turned off or changed.",
+          "grant": "Your delegation to Wisp changed.",
+          "standing": "A standing instruction says not to do this.",
+          "promotion": "Wisp's permission to act on its own here had changed.",
+          "pausedHere": "Unattended restarts here are paused until someone reviews an earlier attempt.",
+          "history": "An earlier restart of this service has not been proven to hold yet.",
+          "repeat": "Wisp already acted on this device in the last 24 hours.",
+          "cap": "A limit on how much Wisp may do on its own was reached.",
+          "deviceUnreachable": "The device was not reachable.",
+          "observation": "The service was no longer seen stopped.",
+          "level": "Wisp's level for this check was lower than acting.",
+          "finalCheck": "A final check before sending did not pass.",
+          "expired": "The time allowed to send it ran out.",
+          "other": "Something changed before it could be sent."
+        }
+      }
+    },
+    "review": {
+      "heading": "From this digest",
+      "seeAll": "See everything that needs you"
+    }
   },
   "transcriptRetention": {
     "removedOn": "Bản ghi đã bị xóa theo chính sách lưu trữ vào {{date}}",

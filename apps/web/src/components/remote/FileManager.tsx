@@ -59,6 +59,7 @@ import {
 } from '@breeze/shared';
 import { i18n } from '@/lib/i18n';
 import '@/lib/i18n';
+import { randomUuid } from '@/lib/randomUuid';
 
 export type FileEntry = {
   name: string;
@@ -372,7 +373,7 @@ export default function FileManager({
 
   // Initiate file download
   const initiateDownload = useCallback(async (entry: FileEntry) => {
-    const transferId = crypto.randomUUID();
+    const transferId = randomUuid();
 
     // Pre-flight the agent's 1MB read cap. The directory listing already carries
     // every entry's size, so an over-cap file can be refused here — with the
@@ -497,7 +498,7 @@ export default function FileManager({
     if (!canWriteToCurrentFolder) return;
 
     for (const file of Array.from(files)) {
-      const transferId = crypto.randomUUID();
+      const transferId = randomUuid();
 
       if (file.size > AGENT_MAX_CHUNKED_TRANSFER_BYTES) {
         setTransfers(prev => [...prev, {
@@ -740,7 +741,7 @@ export default function FileManager({
   // Add activity log entry
   const addActivity = useCallback((action: FileActivity['action'], paths: string[], result: FileActivity['result'], error?: string) => {
     setActivities(prev => [{
-      id: crypto.randomUUID(),
+      id: randomUuid(),
       timestamp: new Date().toISOString(),
       action,
       paths,

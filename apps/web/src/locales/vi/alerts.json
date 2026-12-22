@@ -1006,5 +1006,13 @@
     "label": "Tiêu đề",
     "backupWorkload": "Khối lượng công việc sao lưu",
     "topologySite": "Chi nhánh cấu trúc"
+  },
+  "alertResolution": {
+    "automatically": "Automatically",
+    "reason": {
+      "condition_cleared": "The condition cleared.",
+      "source_retired": "The monitor no longer applies to this device.",
+      "expired": "The alert expired."
+    }
   }
 }

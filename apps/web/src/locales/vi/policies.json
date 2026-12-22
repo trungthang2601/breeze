@@ -117,7 +117,10 @@
       "deleting": "Đang xóa..."
     },
     "featureTabs": {
+      "featureHidden": "This option is not available on this server.",
       "automationTab": {
+        "executeRequired": "Automations that run scripts or commands or deploy software act on every device this policy reaches, so adding or changing them needs the devices:execute permission and MFA. You can still rename, disable or remove them, and edit automations that only notify or raise alerts. Ask someone who has that permission to save this change.",
+        "revertExecuteRequired": "Reset to parent would put the parent policy's automations, which run scripts or commands or deploy software, on the devices this policy reaches. That needs the devices:execute permission and MFA. Ask someone who has that permission to reset it.",
         "schedule": "Lịch trình",
         "event": "Sự kiện",
         "manual": "Thủ công",
@@ -172,6 +175,8 @@
         "selectAChannel": "Chọn kênh...",
         "selectSoftware": "Chọn phần mềm...",
         "installsTheLatestVersionOfTheSelected": "Cài đặt phiên bản mới nhất của phần mềm đã chọn; bỏ qua các thiết bị đã có sẵn.",
+        "actionFieldRequired": "{{field}} is required",
+        "actionsRequired": "Add at least one action.",
         "onFailure": "Khi Thất Bại",
         "untitledAutomation": "Tự Động Hóa Không Tên",
         "schedule2": "lịch chạy",
@@ -230,6 +235,18 @@
         "allDiscoveredVMsAreBackedUpAutomatically": "Tất cả máy ảo được phát hiện sẽ sao lưu tự động. Loại trừ các máy cụ thể bên dưới.",
         "backupsAreStoredInTheConfiguredStorage": "Bản sao lưu được lưu tại đích lưu trữ đã cấu hình. Agent lưu tạm tệp cục bộ và tải lên tự động.",
         "consistencyType": "Kiểu Nhất Quán",
+        "hypervMethod": "Backup method",
+        "hypervMethodExport": "Export (copies the VM locally first)",
+        "hypervMethodCheckpoint": "Checkpoint (no local copy)",
+        "hypervMethodHelp": "Checkpoint takes a production checkpoint and uploads the VM's disks from where they are. Some VMs cannot use it (pass-through or shared disks, Hyper-V Replica); those backups fail with the reason.",
+        "hypervMethodOffNote": "This is set to the checkpoint method, but the server has that method turned off for this organization. The setting is kept, and Hyper-V backups use the export method until it is turned on.",
+        "hypervMethodCheckFailedNote": "Could not check whether the checkpoint method is available. The stored setting is kept; reopen this page to check again.",
+        "hypervConsistencyCheckpointNote": "The checkpoint method always tries an application-consistent checkpoint first.",
+        "hypervConsistencyExportHelp": "Application-consistent quiesces the guest through its backup integration service (Volume Shadow Copy in Windows, hv_vss_daemon in Linux) and copies the VM without its memory. If the guest cannot be quiesced, or the VM is Saved or Paused, the backup fails with the reason instead of falling back. Crash-consistent saves a running VM for the copy, then starts it again.",
+        "stagingLocation": "Staging location",
+        "stagingLocationHelp": "Optional. Where the Hyper-V host keeps its temporary copy of each VM before uploading. Leave empty to let Breeze choose a local volume with room. Use a local path such as D:\\BackupStaging; network paths are not supported. If the location does not have room, the backup fails rather than staging somewhere else.",
+        "stagingLocationPlaceholder": "D:\\BackupStaging",
+        "stagingLocationInvalid": "Enter a local Windows path such as D:\\BackupStaging. Network (UNC) paths are not supported, and the path can be at most 260 characters.",
         "applicationConsistentVSS": "Nhất Quán Ứng Dụng (VSS)",
         "crashConsistent": "Nhất Quán Sự Cố",
         "excludeVMs": "Loại Trừ Máy Ấo",
@@ -307,12 +324,12 @@
         "yearly": "Hàng năm",
         "weeklyBackupDay": "Ngày sao lưu hàng tuần",
         "snapshotProtection": "Bảo vệ bản chụp",
-        "theseSettingsStampFutureSnapshotsAtCreation": "Các cài đặt này áp dụng cho các bản chụp trong tương lai tại thời điểm tạo. Giữ pháp lý được kết hợp thận trọng giữa các chính sách sao lưu hiện hành và thời gian bất biến dài nhất sẽ được áp dụng. Bảo vệ ứng dụng được thực thi bởi các tác vụ dọn dẹp của Breeze trừ khi tính năng WORM của nhà cung cấp được xác minh rõ ràng.",
+        "legalHoldCoversExistingAndFutureSnapshots": "Legal hold covers every existing and future snapshot of the devices this policy applies to, and merges conservatively across applicable backup policies. Snapshots created while a hold was set keep it after the hold is removed. Each new snapshot gets its immutability window when it is created, and the longest window wins. Application protection is enforced by Breeze cleanup jobs unless provider-enforced WORM is explicitly verified.",
         "providerImmutabilityIsConfiguredButTheSelected": "Tính bất biến của nhà cung cấp đã được cấu hình, nhưng cấu hình lưu trữ được chọn hiện chưa được xác minh hỗ trợ khóa đối tượng.",
         "retestConfig": "Kiểm tra lại cấu hình",
         "saveWithApplicationProtection": "Lưu kèm bảo vệ ứng dụng",
         "legalHoldReason": "Lý do giữ pháp lý",
-        "reasonForPreservingFutureSnapshots": "Lý do bảo lưu các bản chụp trong tương lai",
+        "legalHoldReasonPlaceholder": "Why these snapshots are being preserved",
         "immutability": "Tính bất biến",
         "applicationLevelProtection": "Bảo vệ cấp ứng dụng",
         "providerEnforcedWORM": "WORM do nhà cung cấp thực thi",
@@ -371,7 +388,7 @@
         "gfsYearlyRetention": "gfsYearlyRetention",
         "gfsWeeklyDayOfWeek": "gfsWeeklyDayOfWeek",
         "legalHold": "Giữ pháp lý",
-        "preventRetentionCleanupFromDeletingFutureSnapshots": "Ngăn chặn tính năng dọn dẹp lưu trữ xóa các bản chụp trong tương lai cho đến khi vận hành viên chủ động gỡ bỏ lệnh giữ.",
+        "preventRetentionCleanupFromDeletingDeviceSnapshots": "Prevent retention cleanup from deleting existing and future snapshots of these devices until an operator explicitly releases the hold.",
         "legalHoldEnabled": "legalHoldEnabled",
         "legalHoldReason2": "legalHoldReason",
         "immutabilityMode": "immutabilityMode",
@@ -631,18 +648,42 @@
         "enableDeployBreezeAssistToDevicesAbove": "Bật \"Triển khai Breeze Assist tới thiết bị\" ở trên để áp dụng các tùy chọn này.",
         "openBreezePortal": "Mở Breeze Portal",
         "opensTheWebPortalInTheUser": "Mở cổng thông tin web trong trình duyệt của người dùng.",
-        "deviceInfo": "Thông tin thiết bị",
-        "showsDeviceHostnameOSStatusAndLast": "Hiển thị tên máy, HĐH, trạng thái và thời gian kết nối gần nhất của thiết bị.",
-        "requestSupport": "Yêu cầu hỗ trợ",
-        "opensTheBreezeAssistChatWindowFor": "Mở cửa sổ chat Breeze Assist để được hỗ trợ qua AI.",
+        "computerTabSwitch": "This computer tab",
+        "computerTabSwitchHelp": "Shows the This computer tab in Assist, with this computer's name, IP addresses and serial number, and This computer in the menu of the Assist icon.",
+        "requestsSwitch": "Requests in Assist",
+        "requestsSwitchHelp": "Adds Send a request to the menu of the Assist icon. Where requests are available, it opens the request form; otherwise it opens Assist on its Assistant tab.",
         "customPortalURL": "URL cổng thông tin tùy chỉnh",
         "httpsPortalExampleComDefaultsToServer": "https://portal.example.com (mặc định là URL máy chủ)",
         "leaveBlankToUseTheDefaultBreeze": "Để trống nếu muốn sử dụng URL máy chủ Breeze mặc định.",
-        "lifecycleMode": "Vòng đời trợ lý trên RD Session Host",
+        "lifecycleMode": "Assist lifecycle on RD Session Hosts",
         "lifecycleModeAuto": "Tự động (theo yêu cầu trên máy chủ RDS)",
         "lifecycleModeAlwaysOn": "Luôn bật (trợ lý cho mỗi phiên)",
         "lifecycleModeOnDemand": "Theo yêu cầu (khởi chạy khi được nhắm mục tiêu)",
         "lifecycleModeHelp": "Chế độ theo yêu cầu giúp RD Session Host giữ số lượng trợ lý ở trạng thái chờ bằng 0 và khởi chạy một trợ lý khi kỹ thuật viên nhắm mục tiêu vào phiên làm việc. Cài đặt rõ ràng trong tệp cấu hình cục bộ của tác nhân sẽ ghi đè chính sách này.",
+        "assistantSwitch": "Assistant",
+        "assistantSwitchHelp": "Breeze AI in Assist's Assistant tab. Turning it off keeps Assist, the This computer tab and your contact card.",
+        "firstTab": "Tab that opens first",
+        "firstTabHelp": "If that tab is not available on a device, Assist opens on Home.",
+        "firstTabHome": "Home",
+        "firstTabAssistant": "Assistant",
+        "firstTabRequests": "Requests",
+        "firstTabComputer": "This computer",
+        "firstRunNotice": "First-run notice",
+        "firstRunNoticeHelp": "Shows a one-time notification on each person's first start, saying who provides support and that Assist is in the tray. It does not open Assist.",
+        "customLinks": "Custom links",
+        "customLinksHelp": "Up to 8 links in the menu of the Assist icon. Links must start with https:// and open in the default browser.",
+        "customLinkLabelNumbered": "Link {{n}} label",
+        "customLinkUrlNumbered": "Link {{n}} address",
+        "customLinkLabelPlaceholder": "Status page",
+        "customLinkLabelRequired": "Enter a label.",
+        "customLinkLabelTooLong": "Use at most {{max}} characters.",
+        "customLinkLabelInvisible": "Remove control and invisible characters from the label.",
+        "customLinkUrlRule": "Use an https:// address with a host name, no user name or password, and no spaces, quotes or < > { } | ^ ` characters.",
+        "addCustomLink": "Add link",
+        "removeCustomLinkNamed": "Remove {{label}}",
+        "removeCustomLinkNumbered": "Remove link {{n}}",
+        "customLinksCount": "{{n}} of {{max}} links",
+        "customLinksFull": "Assist shows at most {{max}} links. Remove one to add another.",
         "enabled": "đã bật",
         "showOpenPortal": "showOpenPortal",
         "showDeviceInfo": "showDeviceInfo",
@@ -652,8 +693,8 @@
         "endpointMessagingHelp": "Cho phép kỹ thuật viên gửi tin nhắn cho người dùng tại thiết bị.",
         "allowUserReply": "Cho phép người dùng trả lời",
         "allowUserReplyHelp": "Cho phép người dùng tại thiết bị trả lời trong phiên chat do kỹ thuật viên bắt đầu. Khi tắt, chat sẽ là một chiều.",
-        "brandingTitle": "Thương hiệu Helper",
-        "brandingHelp": "Văn bản và màu sắc hiển thị trong Helper. Để trống một trường để kế thừa. Không hỗ trợ logo, liên kết và kiểu tùy chỉnh.",
+        "brandingTitle": "Assist branding",
+        "brandingHelp": "Text and colors shown in Assist. Leave a field blank to inherit. Logos, links and custom styles are not supported.",
         "brandingDisplayName": "Tên hiển thị",
         "brandingCompanyName": "Tên công ty",
         "brandingWelcomeTitle": "Tiêu đề chào mừng",
@@ -668,7 +709,7 @@
         "brandingErrorTooLong": "Dùng tối đa {{max}} ký tự.",
         "brandingErrorControl": "Hãy xóa ký tự điều khiển hoặc ký tự định dạng ẩn.",
         "brandingErrorColor": "Dùng màu theo dạng #RRGGBB, ví dụ #1A3C8F.",
-        "brandingErrorContrast": "Màu này khó đọc trên nền của Helper. Hãy chọn màu tối hơn hoặc sáng hơn."
+        "brandingErrorContrast": "This color is hard to read on the Assist background. Choose a darker or lighter color."
       },
       "inlineEntityPicker": {
         "search": "Tìm kiếm...",
@@ -762,7 +803,8 @@
         "theAgentObservesUACConsentPromptsAnd": "Agent quan sát các lời nhắc đồng thuận UAC và ghi lại thành yêu cầu nâng quyền để xem xét qua PAM. Tính năng ghi nhận đang tắt theo mặc định — hãy bật tại đây để đưa phạm vi của thiết bị vào PAM.",
         "approvalRulesLiveInThePAMConsole": "Quy tắc phê duyệt nằm trong bảng điều khiển PAM",
         "thisPolicyOnlyControlsWhetherDevicesCapture": "Chính sách này chỉ kiểm soát việc thiết bị có ghi nhận lời nhắc nâng quyền hay không. Quyết định (tự động duyệt, từ chối, yêu cầu phê duyệt), hàng đợi yêu cầu và lịch sử kiểm toán được quản lý trong",
-        "privilegedAccessConsole": "Bảng điều khiển Truy cập Đặc quyền"
+        "privilegedAccessConsole": "Bảng điều khiển Truy cập Đặc quyền",
+        "requiresManagePolicy": "Only users with the pam.manage_policy permission can change these settings."
       },
       "patchTab": {
         "daily": "Hàng ngày",
@@ -945,7 +987,7 @@
         "promptNotify": "Thông báo — hiển thị thông báo kết nối",
         "promptConsent": "Yêu cầu đồng thuận — người dùng phải phê duyệt",
         "consentUnavailable": "Nếu không ai có thể phản hồi",
-        "consentUnavailableHelp": "Áp dụng khi không có ai đăng nhập, khi không thể hiển thị lời nhắc đồng thuận (ví dụ: Breeze Assist không chạy hoặc không phản hồi), hoặc khi người dùng đang đăng nhập không trả lời trong vòng 30 giây.",
+        "consentUnavailableHelp": "Applies when no one is signed in, or when the signed-in user doesn't answer within 30 seconds. Block is the default; choose Proceed only where a session must start without an answer. If someone is signed in but the prompt can't be shown to them (for example, Breeze Assist isn't running), the session is refused whatever this is set to.",
         "consentVncNote": "VNC không thể yêu cầu sự đồng thuận, vì vậy các phiên VNC sẽ bị từ chối trên các thiết bị yêu cầu đồng thuận. Vui lòng sử dụng trình xem điều khiển từ xa thay thế.",
         "unavailableProceed": "Tiếp tục phiên làm việc",
         "unavailableBlock": "Chặn phiên làm việc",
@@ -1359,6 +1401,7 @@
         "hpCmslConsentExplainer": "Dữ liệu bảo hành HP được đọc trên thiết bị bằng Thư viện tập lệnh quản lý máy khách của HP. Việc tích vào ô này đồng nghĩa với việc chấp nhận giấy phép của HP thay cho khách hàng này và HP có thể thu thập thông tin kỹ thuật từ thiết bị, bao gồm cả địa chỉ IP. Nếu để trống, các thiết bị HP giữ nguyên trạng thái bảo hành hiện tại.",
         "hpCmslNoAcceptanceRecordedYet": "Chưa ghi nhận sự chấp nhận nào. Lưu với ô này được tích sẽ ghi lại người dùng và thời gian máy chủ.",
         "hpCmslAcceptedByOn": "Được chấp nhận bởi {{user}} vào {{date}}",
+        "hpCmslAcceptedOn": "Accepted on {{date}}",
         "hpCmslTermsChangedSaveAgain": "HP đã thay đổi điều khoản cấp phép kể từ lần chấp nhận này. Lưu lại để chấp nhận lại.",
         "hpCmslInheritanceReplacesTheWholeLink": "Chính sách này thay thế toàn bộ cài đặt bảo hành được kế thừa, không hợp nhất theo từng trường. Lưu với tính năng thu thập thiết bị đã tắt sẽ dừng việc thu thập bảo hành HP trên mọi thiết bị mà chính sách này tiếp cận."
       },
@@ -1512,6 +1555,7 @@
       "precedenceLegend": "Cụ thể nhất sẽ thắng, theo từng tính năng: Thiết bị › Nhóm thiết bị › Chi nhánh › Tổ chức › Tất cả tổ chức. Chính sách gần hơn thay thế toàn bộ tính năng, không gộp.",
       "reload": "Tải lại",
       "zeroMatching": "0 thiết bị khớp. Sau thay đổi này, chính sách không áp dụng cho thiết bị nào bạn thấy được.",
+      "selfReportedGroupWarningHeading": "Some of this policy's features apply differently through these device groups",
       "counting": "Đang đếm thiết bị…",
       "countUnavailable": "Không thể đếm số thiết bị bị ảnh hưởng bởi thay đổi này.",
       "estimateNote": "Ước tính: quá nhiều đối tượng để đếm chính xác.",
@@ -1524,7 +1568,14 @@
       "applyWithDelta_one": "Áp dụng · thêm {{added}} thiết bị, gỡ {{removed}}",
       "applyWithDelta_other": "Áp dụng · thêm {{added}} thiết bị, gỡ {{removed}}",
       "applyWithEstimate_one": "Áp dụng · thêm khoảng {{added}} thiết bị, gỡ khoảng {{removed}}",
-      "applyWithEstimate_other": "Áp dụng · thêm khoảng {{added}} thiết bị, gỡ khoảng {{removed}}"
+      "applyWithEstimate_other": "Áp dụng · thêm khoảng {{added}} thiết bị, gỡ khoảng {{removed}}",
+      "selfReportedGroup": {
+        "intro": "The group \"{{group}}\" matches on details the device reports about itself ({{fields}}).",
+        "restrictOnly": "Through this group, {{features}} can only make a device stricter: each setting applies only where it is stricter than what the device otherwise gets.",
+        "helperCeiling": "Through this group, the Helper applies only its permission level, and only where it is lower than what the device otherwise gets.",
+        "notApplied": "{{features}} will not apply to devices through this group.",
+        "advice": "Match the group on details Breeze controls (site, organization, operating system) for these features to apply in full."
+      }
     },
     "targetPicker": {
       "levelGroupLabel": "Cấp đối tượng",
@@ -1639,6 +1690,7 @@
       "deactivateImpactNoneVisible": "Chính sách không nhắm trực tiếp thiết bị nào bạn thấy được.",
       "deactivateImpactChildren": "Các chính sách dựa trên nó vẫn giữ cài đặt: {{policies}}, {{devices}}.",
       "activateExecuteRequired": "Kích hoạt chính sách này sẽ bật cập nhật của nhà cung cấp trên các thiết bị được áp dụng. Việc này cần quyền devices.execute và MFA. Hãy nhờ người có quyền đó kích hoạt chính sách này.",
+      "activateAutomationExecuteRequired": "Activating this policy starts its automations that run scripts or commands or deploy software on the devices it applies to. That needs the devices:execute permission and MFA. Ask someone who has it to activate this policy.",
       "changeFailed": "Trạng thái chính sách chưa được thay đổi.",
       "activatedToast": "Đã kích hoạt chính sách",
       "deactivatedToast": "Đã hủy kích hoạt chính sách",
@@ -1689,6 +1741,11 @@
       "capped": "Quá nhiều thiết bị để đếm những nơi chính sách khác thắng tính năng này.",
       "openDevice": "Mở tab Cấu hình của thiết bị để xem chính sách nào áp dụng cho thiết bị đó."
     },
+    "restricting": {
+      "line_one": "Applies as a restriction on {{count}} device",
+      "line_other": "Applies as a restriction on {{count}} devices",
+      "detail": "It reaches them through {{groups}}, which matches on details the device reports about itself, so here it can only make settings stricter: each device gets the stricter value of this policy and the one that otherwise applies."
+    },
     "copyPolicy": {
       "action": "Sao chép",
       "title": "Sao chép chính sách",
@@ -1701,11 +1758,13 @@
       "reasons": {
         "org_only_feature": "chỉ chính sách do một tổ chức quản lý mới có thể đặt tính năng này.",
         "linked_item_unavailable": "tính năng dùng một mục mà chủ sở hữu mới không thể dùng.",
-        "settings_not_valid": "cài đặt đã lưu không còn vượt qua các kiểm tra hiện tại."
+        "settings_not_valid": "cài đặt đã lưu không còn vượt qua các kiểm tra hiện tại.",
+        "protected_values_withheld": "the MSP keeps its commands, script parameters and delivery settings private, so this feature is not copied."
       },
       "noticesHeading": "Đã sao chép kèm thay đổi",
       "notices": {
-        "consent_required": "“Thu thập bảo hành HP từ thiết bị” được sao chép ở trạng thái tắt: bản sao không bao giờ chấp nhận giấy phép của HP thay cho bất kỳ ai. Hãy đánh dấu tùy chọn này trong bản sao để chấp nhận lại giấy phép."
+        "consent_required": "“Thu thập bảo hành HP từ thiết bị” được sao chép ở trạng thái tắt: bản sao không bao giờ chấp nhận giấy phép của HP thay cho bất kỳ ai. Hãy đánh dấu tùy chọn này trong bản sao để chấp nhận lại giấy phép.",
+        "consent_required_not_offered": "“Collect HP warranty from the device” is copied switched off: a copy never accepts HP's licence for anyone."
       },
       "confirm": "Sao chép chính sách",
       "copying": "Đang sao chép…",
@@ -1714,6 +1773,7 @@
       "previewFailed": "Không thể kiểm tra những gì có thể sao chép. Hãy thử lại.",
       "invalidParent": "Không thể dùng chính sách cha đó cho chủ sở hữu bạn đã chọn. Hãy chọn chính sách cha khác hoặc không chọn.",
       "executeRequired": "Chính sách này bật các tính năng cài đặt phần mềm hoặc di chuyển tệp trên thiết bị, nên việc sao chép cần quyền devices:execute.",
+      "automationExecuteRequired": "This policy, or the parent you chose, has automations that run scripts or commands or deploy software, so copying it needs the devices:execute permission and MFA.",
       "mfaRequired": "Xác nhận danh tính bằng MFA để sao chép chính sách này.",
       "copyToOrganization": "Sao chép sang một tổ chức",
       "changeWithCopy": "Sao chép với chủ sở hữu hoặc chính sách cha khác",
@@ -1856,7 +1916,6 @@
       "addedPackageVersion": "Đã thêm {{name}} — v{{version}}"
     },
     "builtinPackageDetail": {
-      "managedBuiltIn": "Tích hợp sẵn được quản lý",
       "website": "trang web",
       "checkingSetup": "Đang kiểm tra thiết lập…",
       "couldnTVerifySetupDeployWillConfirm": "Không thể xác minh thiết lập — quá trình triển khai sẽ xác nhận trên máy chủ.",
@@ -2346,7 +2405,8 @@
       "policyStatusCleared": "Đã xóa trạng thái chính sách của \"{{name}}\"",
       "errors": {
         "loadData": "Không thể tải dữ liệu"
-      }
+      },
+      "defaultListNotLinked": "\"{{policy}}\" was saved, but it was not linked to this organization's default configuration policy: {{reason}}"
     },
     "softwareInventoryView": {
       "failedToFetchSoftwareInventory": "Không thể lấy kho phần mềm",
@@ -2505,27 +2565,21 @@
     },
     "builtinPackagesPanel": {
       "title": "Gói tích hợp",
-      "description": "Các máy khách lọc DNS được ghim và xác minh bởi Breeze. Thêm vào danh mục, đặt biến cho từng tổ chức, sau đó triển khai như mọi gói khác.",
-      "colPackage": "Gói",
-      "colPlatform": "Nền tảng",
-      "colPinnedVersion": "Phiên bản được ghim",
-      "colRequiredVariables": "Biến bắt buộc",
-      "colUninstallCommand": "Lệnh gỡ cài đặt",
-      "colStatus": "Trạng thái",
+      "description": "Packages Breeze maintains for you. Add one to your catalog, or connect its integration, then deploy it like any other package.",
       "addToCatalog": "Thêm vào danh mục",
       "adding": "Đang thêm...",
-      "inCatalog": "Trong danh mục",
       "archived": "Đã lưu trữ",
       "restoreToCatalog": "Khôi phục",
       "addedToCatalog": "Đã thêm {{name}} vào danh mục",
       "couldNotAddToCatalog": "Không thể thêm {{name}} vào danh mục",
       "couldNotLoadBuiltinPackages": "Không thể tải các gói tích hợp",
-      "loadingBuiltinPackages": "Đang tải gói tích hợp...",
       "setVariablesPerOrganization": "Đặt cho mỗi tổ chức trong Cài đặt → Biến",
       "copyUninstallCommand": "Sao chép lệnh gỡ cài đặt",
       "uninstallCommandCopied": "Đã sao chép lệnh gỡ cài đặt",
       "breezeDoesNotUninstall": "Breeze không gỡ cài đặt các máy khách này. Chạy lệnh trên thiết bị để xóa.",
-      "copyFailed": "Sao chép thất bại. Hãy chọn lệnh và sao chép thủ công."
+      "copyFailed": "Sao chép thất bại. Hãy chọn lệnh và sao chép thủ công.",
+      "addedWhenConnected": "Added to your catalog when you connect {{provider}}.",
+      "connectInIntegrations": "Connect in Integrations"
     },
     "policyCoverage": {
       "appliesTo_one": "Áp dụng cho {{count}} thiết bị",

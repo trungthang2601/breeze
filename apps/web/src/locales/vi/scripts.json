@@ -213,8 +213,8 @@
     "empty": {
       "noActions": "Chưa có hành động nào. Nhấp vào \"Thêm hành động\" để tạo."
     },
-    "partnerGroupsNote": "Tự động hóa toàn đối tác không thể nhắm mục tiêu vào các nhóm thiết bị hoặc thiết bị cụ thể, vì mỗi thiết bị thuộc về một tổ chức riêng lẻ. Hãy sử dụng Tất cả thiết bị hoặc Bộ lọc nâng cao.",
-    "partnerTargetBlocked": "Tự động hóa toàn đối tác này nhắm mục tiêu vào các nhóm thiết bị hoặc thiết bị cụ thể, điều này không được hỗ trợ. Hãy thay đổi mục tiêu thành Tất cả thiết bị hoặc Bộ lọc nâng cao trước khi lưu."
+    "partnerTargetBlocked": "This partner-wide automation targets specific devices or an organization's device groups, which is not supported. Remove them, or change the target to All Devices, the partner's device groups or an Advanced Filter, before saving.",
+    "groupsTargetEmpty": "Select at least one device group, or change the target to All Devices or an Advanced Filter, before saving."
   },
   "automationList": {
     "elevated": "Nâng quyền",
@@ -385,298 +385,6 @@
       "event-rules": "Luồng cảnh báo"
     }
   },
-  "complianceDashboard": {
-    "relativeTime": {
-      "justNow": "Vừa xong",
-      "minutesAgo": "{{count}} phút trước",
-      "hoursAgo": "{{count}} giờ trước",
-      "daysAgo": "{{count}} ngày trước"
-    },
-    "noData": "Không có dữ liệu",
-    "status": {
-      "compliant": "Tuân thủ",
-      "nonCompliant": "Không tuân thủ",
-      "unknown": "Không xác định"
-    },
-    "trend": {
-      "notEnoughData": "Không đủ dữ liệu để xem xu hướng",
-      "noChange": "Không thay đổi",
-      "vsLastPeriod": "so với kỳ trước"
-    },
-    "overview": {
-      "overall": "Mức độ tuân thủ chung",
-      "deviceRatio": "{{compliant}} / {{total}} thiết bị",
-      "passingAllPolicies": "thiết bị đạt mọi chính sách",
-      "withViolations": "thiết bị vi phạm",
-      "pendingEvaluation": "thiết bị chờ đánh giá"
-    },
-    "sections": {
-      "byStatus": "Tuân thủ theo trạng thái",
-      "trend": "Xu hướng tuân thủ",
-      "policyBreakdown": "Chi tiết chính sách",
-      "nonCompliantDevices": "Thiết bị không tuân thủ"
-    },
-    "legend": {
-      "compliant": "Tuân thủ ({{count}})",
-      "nonCompliant": "Không tuân thủ ({{count}})",
-      "unknown": "Không xác định ({{count}})"
-    },
-    "empty": {
-      "noPolicies": "Chưa cấu hình chính sách nào",
-      "allCompliant": "Tất cả thiết bị đều tuân thủ!",
-      "notEvaluated": "Chưa có thiết bị nào được đánh giá.",
-      "noViolationsPending_one": "Không tìm thấy vi phạm; {{count}} thiết bị vẫn đang chờ đánh giá.",
-      "noViolationsPending_other": "Không tìm thấy vi phạm; {{count}} thiết bị vẫn đang chờ đánh giá.",
-      "noMatchingDevices": "Không tìm thấy thiết bị phù hợp."
-    },
-    "policyComplianceRatio": "{{compliant}} / {{total}} tuân thủ",
-    "searchDevices": "Tìm kiếm thiết bị...",
-    "violationCount_one": "{{count}} vi phạm",
-    "violationCount_other": "{{count}} vi phạm",
-    "moreViolations_one": "+{{count}} vi phạm khác",
-    "moreViolations_other": "+{{count}} vi phạm khác",
-    "lastChecked": "Kiểm tra lần cuối: {{date}}",
-    "pagination": {
-      "showing": "Hiển thị từ {{start}} đến {{end}} của {{total}}",
-      "page": "Trang {{page}} / {{total}}"
-    }
-  },
-  "compliancePage": {
-    "errors": {
-      "fetch": "Không thể tải dữ liệu tuân thủ",
-      "generic": "Đã xảy ra lỗi"
-    },
-    "loading": "Đang tải dữ liệu tuân thủ...",
-    "backToPolicies": "Quay lại danh sách chính sách",
-    "policyTitle": "Tuân thủ: {{policy}}",
-    "policyFallback": "Chính sách",
-    "title": "Tổng quan tuân thủ",
-    "description": {
-      "policy": "Xem trạng thái tuân thủ cho chính sách này.",
-      "overview": "Tổng quan về mức độ tuân thủ chính sách trên tất cả thiết bị."
-    }
-  },
-  "policiesPage": {
-    "errors": {
-      "fetch": "Không thể tải chính sách",
-      "generic": "Đã xảy ra lỗi",
-      "enable": "Không thể bật chính sách",
-      "disable": "Không thể tắt chính sách",
-      "delete": "Không thể xóa chính sách"
-    },
-    "loading": "Đang tải chính sách...",
-    "title": "Chính sách",
-    "description": "Xác định và thực thi các chính sách tuân thủ trên thiết bị của bạn.",
-    "actions": {
-      "complianceDashboard": "Tổng quan tuân thủ",
-      "new": "Chính sách mới",
-      "deleting": "Đang xóa..."
-    },
-    "stats": {
-      "activePolicies": "Chính sách đang hoạt động",
-      "overallCompliance": "Mức độ tuân thủ chung",
-      "devicesMonitored": "Thiết bị được giám sát"
-    },
-    "deleteDialog": {
-      "title": "Xóa chính sách",
-      "confirmPrefix": "Bạn có chắc chắn muốn xóa",
-      "confirmSuffix": "Hành động này không thể hoàn tác."
-    }
-  },
-  "policyEditPage": {
-    "errors": {
-      "fetch": "Không thể tải chính sách",
-      "generic": "Đã xảy ra lỗi",
-      "save": "Không thể lưu chính sách"
-    },
-    "loading": "Đang tải chính sách...",
-    "breadcrumb": {
-      "policies": "Chính sách",
-      "new": "Chính sách mới",
-      "edit": "Sửa chính sách"
-    },
-    "title": {
-      "create": "Tạo chính sách",
-      "edit": "Sửa chính sách"
-    },
-    "description": {
-      "create": "Xác định quy tắc tuân thủ và hành vi thực thi.",
-      "edit": "Sửa đổi cấu hình chính sách."
-    },
-    "actions": {
-      "create": "Tạo chính sách",
-      "saveChanges": "Lưu thay đổi",
-      "backToPolicies": "Quay lại danh sách chính sách"
-    }
-  },
-  "policyForm": {
-    "validation": {
-      "softwareNameRequired": "Tên phần mềm là bắt buộc",
-      "versionRequired": "Phiên bản là bắt buộc đối với toán tử chính xác/tối thiểu/tối đa",
-      "diskSpacePositive": "Dung lượng trống tối thiểu phải lớn hơn 0",
-      "registryPathRequired": "Đường dẫn registry là bắt buộc",
-      "registryValueRequired": "Tên giá trị registry là bắt buộc",
-      "configPathRequired": "Đường dẫn tệp cấu hình là bắt buộc",
-      "configKeyRequired": "Khóa cấu hình là bắt buộc",
-      "nameRequired": "Tên chính sách là bắt buộc",
-      "ruleRequired": "Cần ít nhất một quy tắc",
-      "minimumInterval": "Khoảng thời gian tối thiểu là 5 phút",
-      "maximumInterval": "Khoảng thời gian tối đa là 24 giờ"
-    },
-    "enforcement": {
-      "monitor": {
-        "label": "Giám sát",
-        "description": "Theo dõi trạng thái tuân thủ mà không cần hành động. Lý tưởng cho việc triển khai chính sách ban đầu."
-      },
-      "warn": {
-        "label": "Cảnh báo",
-        "description": "Tạo cảnh báo khi phát hiện vi phạm. Thông báo cho quản trị viên nhưng không tự động khắc phục."
-      },
-      "enforce": {
-        "label": "Thực thi",
-        "description": "Tự động chạy tập lệnh khắc phục khi phát hiện vi phạm. Sử dụng thận trọng."
-      }
-    },
-    "ruleTypes": {
-      "requiredSoftware": "Phần mềm bắt buộc",
-      "prohibitedSoftware": "Phần mềm cấm",
-      "minimumDiskSpace": "Dung lượng đĩa tối thiểu",
-      "osVersion": "Yêu cầu phiên bản HĐH",
-      "registryCheck": "Kiểm tra Registry (Windows)",
-      "configFileCheck": "Kiểm tra tệp cấu hình"
-    },
-    "targetTypes": {
-      "allDevices": "Tất cả thiết bị",
-      "specificSites": "Chi nhánh cụ thể",
-      "specificGroups": "Nhóm cụ thể",
-      "specificTags": "Thẻ cụ thể"
-    },
-    "versionOperators": {
-      "any": "Mọi phiên bản",
-      "exact": "Phiên bản chính xác",
-      "minimum": "Phiên bản tối thiểu",
-      "maximum": "Phiên bản tối đa"
-    },
-    "osTypes": {
-      "any": "Mọi HĐH",
-      "windows": "Windows",
-      "macos": "macOS",
-      "linux": "Linux"
-    },
-    "actions": {
-      "savePolicy": "Lưu chính sách",
-      "addRule": "Thêm quy tắc",
-      "removeRule": "Xóa quy tắc"
-    },
-    "fields": {
-      "name": "Tên chính sách",
-      "ruleType": "Loại quy tắc",
-      "targetType": "Loại đối tượng",
-      "softwareName": "Tên phần mềm",
-      "versionCheck": "Kiểm tra phiên bản",
-      "version": "Phiên bản",
-      "minimumFreeSpace": "Dung lượng trống tối thiểu (GB)",
-      "diskPath": "Ổ đĩa/Đường dẫn (tùy chọn)",
-      "operatingSystem": "Hệ điều hành",
-      "minimumVersion": "Phiên bản tối thiểu",
-      "registryPath": "Đường dẫn Registry",
-      "valueName": "Tên giá trị",
-      "expectedValue": "Giá trị mong đợi",
-      "configFilePath": "Đường dẫn file cấu hình",
-      "configKey": "Khóa cấu hình",
-      "remediationScript": "Script khắc phục",
-      "evaluateEvery": "Đánh giá định kỳ"
-    },
-    "placeholders": {
-      "name": "Chính sách chuẩn bảo mật",
-      "description": "Mô tả nội dung chính sách này...",
-      "softwareNameRequired": "VD: Google Chrome",
-      "version": "Phiên bản",
-      "softwareNameProhibited": "VD: BitTorrent",
-      "diskPath": "C: hoặc /home",
-      "minimumVersion": "VD: 10.0 hoặc 22.04",
-      "registryPath": "HKLM\\SOFTWARE\\Policies\\...",
-      "remediationScript": "Chọn script khắc phục..."
-    },
-    "sections": {
-      "targetDevices": "Thiết bị mục tiêu",
-      "targetDevicesDescription": "Chọn thiết bị áp dụng chính sách này",
-      "rules": "Quy tắc chính sách",
-      "rulesDescription": "Xác định nội dung kiểm tra của chính sách",
-      "enforcement": "Mức độ thực thi",
-      "enforcementDescription": "Chọn cách xử lý vi phạm",
-      "checkInterval": "Tần suất kiểm tra"
-    },
-    "selectTargets": "Chọn {{target}}",
-    "targetLabels": {
-      "sites": "Chi nhánh",
-      "groups": "Nhóm",
-      "tags": "Thẻ",
-      "sitesLower": "chi nhánh",
-      "groupsLower": "nhóm",
-      "tagsLower": "thẻ"
-    },
-    "empty": {
-      "noTargets": "Không có {{target}}.",
-      "noRules": "Chưa có quy tắc. Nhấp \"Thêm quy tắc\" để tạo."
-    },
-    "hints": {
-      "prohibitedSoftware": "Vi phạm nếu phát hiện phần mềm này được cài đặt",
-      "checkInterval": "Tần suất kiểm tra tuân thủ trên thiết bị"
-    },
-    "remediation": {
-      "title": "Tự động khắc phục",
-      "description": "Khi bật thực thi, script khắc phục sẽ tự động chạy trên các thiết bị không tuân thủ."
-    }
-  },
-  "policyList": {
-    "relativeTime": {
-      "justNow": "Vừa xong",
-      "minutesAgo": "{{count}} phút trước",
-      "hoursAgo": "{{count}} giờ trước",
-      "daysAgo": "{{count}} ngày trước"
-    },
-    "notAvailable": "N/A",
-    "title": "Chính sách",
-    "summary": "{{shown}} / {{total}} chính sách",
-    "searchPlaceholder": "Tìm kiếm chính sách...",
-    "filters": {
-      "allEnforcement": "Tất cả mức thực thi",
-      "allStatus": "Tất cả trạng thái",
-      "enforcementLabel": "Thực thi",
-      "statusLabel": "Trạng thái"
-    },
-    "enforcement": {
-      "monitor": {
-        "label": "Giám sát"
-      },
-      "warn": {
-        "label": "Cảnh báo"
-      },
-      "enforce": {
-        "label": "Thực thi"
-      }
-    },
-    "headers": {
-      "enforcement": "Thực thi",
-      "compliance": "Tuân thủ",
-      "lastEvaluated": "Đánh giá lần cuối"
-    },
-    "empty": "Không tìm thấy chính sách. Hãy thử điều chỉnh tìm kiếm hoặc bộ lọc.",
-    "partnerWideTitle": "Chính sách toàn đối tác — đánh giá thiết bị ở mọi tổ chức",
-    "allOrgs": "Toàn đối tác",
-    "ruleCount": "{{count}} quy tắc",
-    "moreTargets": " +{{count}} mục khác",
-    "actions": {
-      "viewDetails": "Xem chi tiết",
-      "viewCompliance": "Xem mức tuân thủ"
-    },
-    "never": "Không bao giờ",
-    "pagination": {
-      "showing": "Hiển thị từ {{start}} đến {{end}} của {{total}}",
-      "page": "Trang {{page}} / {{total}}"
-    }
-  },
   "executionDetails": {
     "output": {
       "emptyMarker": "(trống)",
@@ -725,11 +433,13 @@
       "queuedAwaitingPickup": "Chưa có phiên agent hoạt động nào nhận script này. Script sẽ được phân phối trong lần kết nối tiếp theo của agent thiết bị.",
       "deviceOffline": "Thiết bị đang ngoại tuyến. Script sẽ được phân phối khi thiết bị kết nối lại.",
       "cancelling": "Đã yêu cầu dừng — đang chờ thiết bị xác nhận.",
-      "cancelled": "Script đã bị dừng trên thiết bị"
+      "cancelled": "Script đã bị dừng trên thiết bị",
+      "cancelledBeforeDelivery": "Cancelled before it reached the device — nothing ran"
     },
     "fields": {
       "startedAt": "Bắt đầu lúc",
       "duration": "Thời lượng",
+      "durationNotRun": "Did not run",
       "exitCode": "Mã thoát",
       "completedAt": "Hoàn thành lúc",
       "runAs": "Ngữ cảnh chạy"
@@ -825,7 +535,9 @@
     "approval": {
       "title": "Cần Phê duyệt",
       "approve": "Phê duyệt",
-      "reject": "Từ chối"
+      "reject": "Từ chối",
+      "policyRefused": "Your organization's approval policy needs a stronger verification to approve this action. It is still waiting: approve it on the Approvals page.",
+      "openInApprovals": "Open in Approvals"
     },
     "empty": {
       "title": "Breeze AI",
@@ -982,7 +694,21 @@
         "script_org_mismatch": "Tập lệnh này thuộc về tổ chức khác với thiết bị",
         "os_incompatible": "Tập lệnh không tương thích với hệ điều hành của thiết bị này",
         "device_decommissioned": "Thiết bị đã ngừng hoạt động",
-        "maintenance_suppressed": "Đã bỏ qua: thiết bị đang trong khung thời gian bảo trì"
+        "maintenance_suppressed": "Đã bỏ qua: thiết bị đang trong khung thời gian bảo trì",
+        "secret_delivery_unavailable": "Secret delivery is not configured on this server (no active secret-encryption key); script not executed",
+        "secrets_unsupported_run_as": "This script uses secret variables, which require system-context execution; it is configured to run as a user and was not executed",
+        "secret_gate_unavailable": "The server could not verify this device's secret-delivery capability, and this script uses secret variables; script not executed",
+        "agent_upgrade_required": "Agent upgrade required: this script uses secret variables and the device agent does not support secure secret delivery; script not executed",
+        "agent_upgrade_required_recorded": "Agent upgrade required: this script uses secret variables and the device agent does not support secure secret delivery; script not executed",
+        "unresolved_variables": "This script references variables that are not defined for this device; script not executed",
+        "unresolved_parameters": "This script has parameters that could not be filled in; script not executed",
+        "unknown": "The server refused to run this script on this device",
+        "device_offline": "Device is offline; script not queued",
+        "device_pending_assignment": "Device is waiting to be assigned to an organization; script not queued",
+        "maintenance_check_failed": "The server could not check this device's maintenance windows; script not queued",
+        "insert_failed": "The server could not record this script run; script not queued",
+        "delivery_cancelled_recorded": "The device is no longer eligible to receive this script; run cancelled",
+        "requester_no_authority": "Your account has no partner or organization membership that lets it run scripts on this device"
       }
     },
     "confirm": {
@@ -1038,7 +764,9 @@
         "tooManyTargets": "Các nhóm này phân giải thành {{count}} thiết bị, vượt quá giới hạn {{max}} mỗi lần chạy. Hãy bỏ chọn một nhóm hoặc chia nhỏ lần chạy.",
         "perGroup": "Số thiết bị mỗi nhóm: {{groups}}.",
         "groupNotFound": "{{count}} nhóm đã chọn không còn tồn tại hoặc không thể truy cập. Tải lại danh sách và thử lại.",
-        "noTargets": "Các nhóm đã chọn không chứa thiết bị nào mà lần chạy này có thể nhắm tới; không có gì được chạy."
+        "noTargets": "Các nhóm đã chọn không chứa thiết bị nào mà lần chạy này có thể nhắm tới; không có gì được chạy.",
+        "partnerGroupNeedsAllOrgs": "Running a script on a partner-wide device group requires access to all of the partner's organizations.",
+        "partnerGroupNotForThisRun": "Partner-wide device groups cannot be used for this run."
       }
     }
   },

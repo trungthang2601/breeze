@@ -497,6 +497,8 @@
       "confirm": "Gỡ"
     },
     "runScript": "Chạy tập lệnh",
+    "runScriptQueuedLabel": "Run script when online",
+    "runScriptQueuedHint": "{{reason}}. The script is queued and runs when the device next checks in.",
     "remoteTools": "Công cụ từ xa",
     "reRunAgentInventoryCollectorsSo": "Thu thập kiểm kê mới ngay",
     "refresh": "Làm mới",
@@ -557,7 +559,8 @@
       "automation": "Tự động hóa",
       "ticket": "Phiếu hỗ trợ",
       "anomaly": "Điểm bất thường",
-      "api": "API"
+      "api": "API",
+      "wisp_assessment": "Wisp check"
     }
   },
   "deviceAlertHistory": {
@@ -1078,6 +1081,57 @@
       "more_specific_level": "được đặt ở cấp cụ thể hơn",
       "lower_priority_number": "cùng cấp, số ưu tiên nhỏ hơn",
       "assigned_earlier": "cùng cấp và ưu tiên, được gán sớm hơn"
+    },
+    "restriction": {
+      "restrictedBy": "{{feature}} is restricted by",
+      "throughGroup": "through the group \"{{group}}\".",
+      "explain": "The group matches on details the device reports about itself, so this policy can only make settings stricter. The device gets the stricter value of each setting:",
+      "promptUnreadable": "The session prompt settings could not be read, so remote sessions will not start until the policy is saved again.",
+      "restrictionUnreadable": "The restricting policy's settings could not be read, so the device gets no extra destinations while isolated.",
+      "remoteRestrictionUnreadable": "The restricting policy's settings could not be read, so every remote capability is off for this device until the policy is saved again.",
+      "value": {
+        "minutes": "{{value}} min",
+        "hours": "{{value}} h",
+        "none": "None",
+        "never": "Never"
+      },
+      "on": "On",
+      "off": "Off",
+      "settings": {
+        "webrtcDesktop": "Remote desktop",
+        "vncRelay": "VNC relay",
+        "remoteTools": "Remote tools",
+        "enableProxy": "Network proxy",
+        "clipboardHostToViewer": "Clipboard from the device",
+        "clipboardViewerToHost": "Clipboard to the device",
+        "sessionPromptMode": "Session prompt",
+        "consentUnavailableBehavior": "When nobody answers",
+        "requireSignedReleaseToken": "Signed release token required",
+        "autoEnableProxy": "Auto-enable proxy for discovered devices",
+        "defaultAllowedPorts": "Default allowed ports",
+        "maxConcurrentTunnels": "Max concurrent tunnels",
+        "idleTimeoutMinutes": "Idle timeout",
+        "maxSessionDurationHours": "Max session duration",
+        "notifyOnSessionEnd": "Session-ended notice",
+        "showActiveIndicator": "Active-session indicator",
+        "technicianIdentityLevel": "Technician identity",
+        "allowUserEndSession": "Let the user end the session",
+        "deadManMinutes": "Dead-man release"
+      },
+      "promptMode": {
+        "off": "Off",
+        "notify": "Notify",
+        "consent": "Ask for consent"
+      },
+      "noAnswer": {
+        "block": "Block the session",
+        "proceed": "Start the session"
+      },
+      "identity": {
+        "name_email": "Name and email",
+        "name": "Name only",
+        "generic": "Generic"
+      }
     }
   },
   "deviceEventLogViewer": {
@@ -1276,7 +1330,8 @@
     },
     "previewSummary": "{{count}} đối tượng · có thể thu hồi {{size}}",
     "historyReclaimable": "Có thể thu hồi {{size}}",
-    "filesystemScanFinished": "Quét hệ thống tệp hoàn tất"
+    "filesystemScanFinished": "Quét hệ thống tệp hoàn tất",
+    "storageHistoryLink": "Storage history"
   },
   "deviceFilterToolbar": {
     "searchDevices": "Tìm kiếm thiết bị",
@@ -1337,8 +1392,6 @@
     "deviceGroups2": "Nhóm thiết bị",
     "organizeDevicesIntoStaticAndDynamic": "Tổ chức thiết bị thành các nhóm tĩnh và động để thực hiện thao tác mục tiêu.",
     "createGroup": "Tạo nhóm",
-    "group": "nhóm",
-    "s": "s",
     "selected": "đã chọn",
     "runScript": "Chạy tập lệnh",
     "applyPolicy": "Áp dụng chính sách",
@@ -1349,12 +1402,10 @@
     "selectGroup": "Chọn nhóm {{name}}",
     "dynamic": "Động",
     "static": "Tĩnh",
-    "device": "thiết bị",
     "policy": "Chính sách:",
     "edit": "Sửa",
     "delete": "Xóa",
     "autoMembershipRules": "Quy tắc tự động thêm thành viên",
-    "matches": "Khớp",
     "noRulesDefined": "Chưa có quy tắc nào.",
     "devices": "Thiết bị",
     "dragDevicesBetweenGroups": "Kéo thả thiết bị giữa các nhóm",
@@ -1378,21 +1429,15 @@
     "createGroup2": "Tạo nhóm",
     "saveChanges": "Lưu thay đổi",
     "deleteGroup": "Xóa nhóm",
-    "areYouSureYouWantTo": "Bạn có chắc chắn muốn xóa",
-    "thisWillRemove": "? Thao tác này sẽ xóa",
-    "fromTheGroup": "khỏi nhóm.",
     "reassignDevicesOptional": "Gán lại thiết bị (tùy chọn)",
     "leaveUnassigned": "Để trống không gán",
     "deleting": "Đang xóa...",
     "deleteGroup2": "Xóa nhóm",
     "runScriptOnGroups": "Chạy tập lệnh trên nhóm",
-    "chooseAScriptToRunOn": "Chọn tập lệnh để chạy trên",
-    "selectedGroup": "nhóm đã chọn",
     "script": "Tập lệnh",
     "selectAScript": "Chọn tập lệnh",
     "running": "Đang chạy...",
     "applyPolicyToGroups": "Áp dụng chính sách cho nhóm",
-    "assignAPolicyTo": "Gán chính sách cho",
     "policy2": "Chính sách",
     "selectAPolicy": "Chọn chính sách",
     "applying": "Đang áp dụng...",
@@ -1403,7 +1448,27 @@
     "managedByPartner": "Được quản lý bởi nhà cung cấp dịch vụ của bạn. Không hiển thị quy tắc thành viên; bạn thấy các thiết bị từ tổ chức của mình.",
     "partnerDynamicType": "Động · Tất cả tổ chức",
     "partnerDeleteWarning": "Thao tác này sẽ xóa nhóm khỏi mọi tổ chức và xóa các phân công chính sách của nhóm đó.",
-    "policyRefusedForGroup": "Không có gì được áp dụng. {{group}}: {{reason}}"
+    "policyRefusedForGroup": "Không có gì được áp dụng. {{group}}: {{reason}}",
+    "monitorThisGroup": "Monitor this group",
+    "moreActionsFor": "More actions for {{name}}",
+    "groupsSelected_one": "{{count}} group selected",
+    "groupsSelected_many": "{{count}} groups selected",
+    "groupsSelected_other": "{{count}} groups selected",
+    "deviceCount_one": "{{count}} device",
+    "deviceCount_many": "{{count}} devices",
+    "deviceCount_other": "{{count}} devices",
+    "matchesDevices_one": "Matches {{count}} device",
+    "matchesDevices_many": "Matches {{count}} devices",
+    "matchesDevices_other": "Matches {{count}} devices",
+    "deleteConfirm_one": "Are you sure you want to delete {{name}}? This will remove {{count}} device from the group.",
+    "deleteConfirm_many": "Are you sure you want to delete {{name}}? This will remove {{count}} devices from the group.",
+    "deleteConfirm_other": "Are you sure you want to delete {{name}}? This will remove {{count}} devices from the group.",
+    "scriptOnGroupsPrompt_one": "Choose a script to run on {{count}} selected group.",
+    "scriptOnGroupsPrompt_many": "Choose a script to run on {{count}} selected groups.",
+    "scriptOnGroupsPrompt_other": "Choose a script to run on {{count}} selected groups.",
+    "policyOnGroupsPrompt_one": "Assign a policy to {{count}} selected group.",
+    "policyOnGroupsPrompt_many": "Assign a policy to {{count}} selected groups.",
+    "policyOnGroupsPrompt_other": "Assign a policy to {{count}} selected groups."
   },
   "deviceHardwareInventory": {
     "failedToFetchHardwareInventory": "Không thể lấy thông tin kiểm kê phần cứng",
@@ -1446,7 +1511,8 @@
     "partNumber": "Mã linh kiện",
     "serialNumber": "Số sê-ri",
     "emptySlot": "Trống",
-    "ratedSpeed": "định mức {{speed}}"
+    "ratedSpeed": "định mức {{speed}}",
+    "storageHistoryLink": "Storage history"
   },
   "deviceInfoTab": {
     "updateStuck": "Bản cập nhật agent lên {{target}} có vẻ bị kẹt: {{attempts}} lần thử từ {{since}} và thiết bị vẫn ở phiên bản cũ. Trình cập nhật thử lại ở mỗi nhịp tim (heartbeat); hãy kiểm tra nhật ký agent, hoặc chính thiết bị nếu không có nhật ký nào được gửi.",
@@ -1608,11 +1674,12 @@
     "vpnState": "Trạng thái",
     "vpnConnected": "Đã kết nối",
     "vpnDisconnected": "Đã ngắt kết nối",
+    "vpnClientRunning": "Client running",
     "detectionSource": "Nguồn phát hiện",
     "agent": "Agent",
     "agentVersion": "Phiên bản Agent",
     "watchdogVersion": "Phiên bản Watchdog",
-    "helperVersion": "Phiên bản Helper",
+    "helperVersion": "Assist version",
     "status": "Trạng thái",
     "lastSeen": "Hoạt động lần cuối",
     "enrolled": "Đã đăng ký",
@@ -1719,7 +1786,29 @@
     "thisDevice": "(thiết bị này)",
     "fillSuccess": "fill-success",
     "fillMutedForeground": "fill-muted-foreground",
-    "online": "Trực tuyến"
+    "online": "Trực tuyến",
+    "addMember": {
+      "addGuest": "Add guest VM",
+      "addProfile": "Add boot profile",
+      "titleGuest": "Add guest VMs to this host",
+      "titleProfile": "Add boot profiles to this machine",
+      "descriptionGuest": "Pick devices in this organization that are not linked yet. Each one becomes a guest VM nested under the host server.",
+      "descriptionProfile": "Pick devices in this organization that are not linked yet. Each one becomes another boot profile of this machine.",
+      "remaining_one": "You can add {{count}} more device.",
+      "remaining_other": "You can add up to {{count}} more devices.",
+      "search": "Search devices",
+      "loading": "Loading devices…",
+      "loadFailed": "Could not load devices.",
+      "empty": "No unlinked devices found in this organization.",
+      "truncated": "Showing the first {{max}} matches. Search to narrow the list.",
+      "cancel": "Cancel",
+      "confirm_one": "Add {{count}} device",
+      "confirm_other": "Add {{count}} devices",
+      "groupFull": "This group already has the maximum of {{max}} devices.",
+      "added_one": "Added {{count}} device to the group.",
+      "added_other": "Added {{count}} devices to the group.",
+      "addFailed": "Could not add devices to this group"
+    }
   },
   "deviceList": {
     "diskUsage": "Dung lượng đĩa",
@@ -1840,6 +1929,7 @@
     "allVpn": "Tất cả VPN",
     "anyActiveVpn": "Bất kỳ VPN nào đang hoạt động",
     "vpnDisconnected": "đã ngắt kết nối",
+    "vpnClientRunning": "client running",
     "off": "tắt",
     "on": "bật",
     "multiBootMachinesTuckExpectedOffline": "Máy đa khởi động: thu gọn các cấu hình khởi động ngoại tuyến bên dưới bản sao trực tuyến dưới dạng dải mỏng. Tắt = danh sách phẳng.",
@@ -2189,6 +2279,7 @@
     "perUserBadge": "Mỗi người dùng",
     "perUserBadgeTitle": "Được cài đặt trong hồ sơ của người dùng đang đăng nhập; chưa thể vá từ ngữ cảnh hệ thống",
     "perUserNotScanned": "Các ứng dụng cho từng người dùng chưa được quét (không có phiên người dùng tương tác) — có thể thiếu bản cập nhật theo người dùng.",
+    "thirdPartyScanFailed": "Third-party scan failed: {{reason}}",
     "rebootRequired": "Cần khởi động lại",
     "table": {
       "approval": "Phê duyệt",
@@ -2231,6 +2322,7 @@
       "pending": "Chờ phê duyệt",
       "needsApprovalRingTitle": "Vòng cập nhật {{ring}} không tự động phê duyệt bản vá này. Hãy phê duyệt thủ công để cài đặt.",
       "needsApprovalNoRingTitle": "Không có vòng cập nhật nào liên kết với chính sách bản vá của thiết bị này, do đó bản vá này chỉ cài đặt sau khi được phê duyệt thủ công.",
+      "needsApprovalDeviceReportTitle": "Waiting for this device to report this update again: its category is not known yet, so category rules and automatic approval do not apply to it. After a manual approval, Install on this device installs it now. Scheduled installs leave it out if the device's update ring has category lists, or if feature updates are blocked or pinned (blocked is the default, also for a device with no ring) and it is a Windows update whose title this device has not reported or that names a Windows release. The first scheduled run after the device's next scan includes it if the reported category is allowed.",
       "unnamedRing": "vòng cập nhật được liên kết",
       "ringLine": "Phê duyệt theo vòng cập nhật: {{ring}}",
       "noRingLine": "Không có vòng cập nhật nào áp dụng cho thiết bị này. Bản vá chỉ cài đặt sau khi được phê duyệt thủ công.",
@@ -2266,6 +2358,38 @@
     "title": "Biểu đồ hiệu suất",
     "noSamples": "Không có mẫu nào trong {{range}} qua",
     "offlineSince": "Thiết bị ngoại tuyến · lần cuối thấy {{ago}}"
+  },
+  "deviceStorageCard": {
+    "title": "Storage",
+    "rangeAll": "All",
+    "rangeAria": "Storage history range",
+    "usedFree": "{{used}} used · {{free}} free",
+    "usedFreeAsOf": "{{used}} used · {{free}} free · as of {{date}}",
+    "growing": "Filling at {{pace}} a month · full around {{date}}",
+    "growingRange": "Filling at {{pace}} a month · full around {{date}} ({{earliest}} to {{latest}})",
+    "growingEarliest": "Filling at {{pace}} a month · full around {{date}} (as early as {{earliest}})",
+    "fullNow": "Full now · filling at {{pace}} a month",
+    "variable": "No steady trend",
+    "variableEarliest": "No steady trend · could fill as early as {{earliest}}",
+    "stable": "Stable · {{pace}} a month",
+    "stableNoChange": "Stable · no measurable change",
+    "stale": "No usage recorded since {{date}}",
+    "insufficientDays_one": "Recording since {{since}} · trend available in about {{count}} day",
+    "insufficientDays_other": "Recording since {{since}} · trend available in about {{count}} days",
+    "insufficientWeeks_one": "Recording since {{since}} · trend available in about {{count}} week",
+    "insufficientWeeks_other": "Recording since {{since}} · trend available in about {{count}} weeks",
+    "sharesCapacity": "Shares space with {{mountPoint}}, whose forecast covers both",
+    "sharesCapacityUnknown": "Shares space with another volume on this disk",
+    "estimatedForecast": "Estimate: uses system-drive metrics from before recording began",
+    "need": "At this pace: {{need1y}} needed in 1 year, {{need3y}} in 3 years",
+    "estimatedNote": "Estimated from system-drive metrics before {{date}}",
+    "legendUsed": "Used",
+    "legendCapacity": "Capacity",
+    "legendEstimated": "Estimated",
+    "legendProjection": "Projection",
+    "empty": "No volume history yet. It starts with the device's next disk report.",
+    "noDataInRange": "No history in this range.",
+    "loadError": "Could not load storage history."
   },
   "devicePeripheralsTab": {
     "actions": {
@@ -2578,14 +2702,29 @@
     "toasts": {
       "actionQueued": "Đã đưa {{action}} vào hàng đợi cho \"{{name}}\"",
       "couldNotQueue": "Không thể đưa {{action}} vào hàng đợi",
-      "updateVersionQueued": "Đã đưa bản cập nhật lên {{version}} vào hàng đợi cho \"{{name}}\""
+      "updateVersionQueued": "Đã đưa bản cập nhật lên {{version}} vào hàng đợi cho \"{{name}}\"",
+      "uninstallFailed": "Uninstall of \"{{name}}\" failed",
+      "uninstallSucceeded": "Uninstalled \"{{name}}\""
     },
     "uninstallTitle": "Gỡ cài đặt gói này",
     "unknownSoftware": "Phần mềm không xác định",
     "updateTitle": "Xếp hàng cập nhật cho gói này",
     "updatesAvailable": "{{count}} bản cập nhật có sẵn",
     "updatesAvailable_one": "{{count}} bản cập nhật có sẵn",
-    "updatesAvailable_other": "{{count}} bản cập nhật có sẵn"
+    "updatesAvailable_other": "{{count}} bản cập nhật có sẵn",
+    "failureHints": {
+      "anotherInstall": "Another installation is already in progress on the device. Wait for it to finish and try again.",
+      "cancelledOrInUse": "The installer was cancelled or the app was in use. Close it and try again.",
+      "noSilentMode": "This uninstaller has no silent mode, so it was not run.",
+      "perUser": "No machine-wide uninstall entry was found. The app may be installed for one user only.",
+      "timeout": "The uninstall timed out before it finished."
+    },
+    "uninstallState": {
+      "failed": "Uninstall failed",
+      "noReason": "The device did not report a reason.",
+      "running": "Uninstalling…",
+      "succeeded": "Uninstalled"
+    }
   },
   "deviceUserIdleStat": {
     "active": "Đang hoạt động",
@@ -2926,6 +3065,19 @@
       "theHostServer": "máy chủ host",
       "linkFailed": "Không thể liên kết thiết bị",
       "selectAtLeastTwo": "Chọn ít nhất hai thiết bị — một máy chủ host và các máy ảo khách của nó."
+    },
+    "linkGroup": {
+      "spansGroups": "These devices are already in different link groups: {{names}}. Select devices from one group at most, or unlink one first.",
+      "alreadyMultiboot": "Already linked as multi-boot profiles: {{names}}. Unlink them first to use them in a VM host + guests group.",
+      "alreadyVmHost": "Already in a VM host + guests group: {{names}}. Unlink them first to link them as multi-boot profiles.",
+      "nothingToAdd": "Every selected device is already in this link group.",
+      "tooMany": "Add at most {{max}} devices to a link group at a time.",
+      "addFailed": "Could not add the devices to the link group",
+      "theHost": "the host server",
+      "guestsAdded_one": "Added {{count}} guest VM under {{host}}.",
+      "guestsAdded_other": "Added {{count}} guest VMs under {{host}}.",
+      "profilesAdded_one": "Added {{count}} boot profile to the linked group.",
+      "profilesAdded_other": "Added {{count}} boot profiles to the linked group."
     }
   },
   "filterAddDropdown": {
@@ -3008,7 +3160,7 @@
       "networkIsolation": {
         "active": "Đã cô lập"
       },
-      "helperVersion": "Phiên bản Helper",
+      "helperVersion": "Assist version",
       "deviceFunction": "Chức năng thiết bị",
       "hostsWorkloads": "Chạy workload",
       "workloadRuntimes": "Runtime workload",
@@ -3183,6 +3335,13 @@
       "logShippingFailing": "Gửi nhật ký thất bại",
       "networkIsolation": {
         "active": "Đã cách ly"
+      },
+      "helperVersion": "Assist version",
+      "deviceFunction": "Device Function",
+      "hostsWorkloads": "Hosts Workloads",
+      "workloadRuntimes": "Workload Runtimes",
+      "warranty": {
+        "status": "Warranty Status"
       }
     }
   },
@@ -3718,6 +3877,7 @@
     },
     "printer": {
       "low": "Thấp",
+      "someRemaining": "Some remaining",
       "supplyFallback": "Vật tư {{instance}}",
       "pageCount": "Tổng số trang in",
       "sinceYesterday": "{{count}} kể từ hôm qua",
@@ -3860,27 +4020,6 @@
       "markFailedFailed": "Không thể đánh dấu lệnh là thất bại"
     }
   },
-  "savedViewsMenu": {
-    "applyTitle": "Áp dụng \"{{name}}\"",
-    "buildFilterFirst": "Hãy tạo bộ lọc trước",
-    "defaultAppliedTitle": "Giao diện mặc định — áp dụng khi tải",
-    "deleteTitle": "Xóa \"{{name}}\"",
-    "empty": "Chưa có giao diện đã lưu. Hãy tạo bộ lọc, sau đó lưu thành giao diện.",
-    "manageAll": "Quản lý tất cả giao diện",
-    "ownerOrgHint": "Mỗi chế độ xem thuộc về một tổ chức. Chọn tổ chức sở hữu chế độ xem này.",
-    "saveCurrent": "Lưu hiện tại thành giao diện…",
-    "saveCurrentTitle": "Lưu bộ lọc hiện tại thành giao diện",
-    "setDefaultTitle": "Đặt làm giao diện mặc định",
-    "title": "Giao diện đã lưu",
-    "toasts": {
-      "deleteFailed": "Không thể xóa giao diện",
-      "deleted": "Đã xóa giao diện \"{{name}}\"",
-      "saveFailed": "Không thể lưu giao diện",
-      "saved": "Đã lưu giao diện \"{{name}}\""
-    },
-    "viewNamePlaceholder": "Xem tên...",
-    "views": "Chế độ xem"
-  },
   "scriptPickerModal": {
     "allCategories": "Tất cả danh mục",
     "availableCount": "Có sẵn {{count}} tập lệnh",
@@ -3895,14 +4034,9 @@
     "generalCategory": "Chung",
     "paramCount": "{{count}} tham số",
     "boundParamCount": "{{count}} tự động điền",
-    "runAs": {
-      "system": "Chạy với quyền: System",
-      "user": "Chạy với quyền: Người dùng đang đăng nhập"
-    },
     "runOnDevice": "Chạy tập lệnh trên {{hostname}}",
     "runScript": "Chạy tập lệnh",
     "searchPlaceholder": "Tìm kiếm tập lệnh...",
-    "sessionAny": "Mọi phiên (console)",
     "title": "Chọn tập lệnh",
     "unnamedScript": "Tập lệnh chưa đặt tên"
   },
@@ -3912,6 +4046,8 @@
     "loading": "Đang tải phiên...",
     "fetchFailed": "Không thể tải phiên",
     "noSessions": "Không tìm thấy phiên tương tác nào",
+    "signInScreen": "Sign-in screen (console)",
+    "signInScreenHint": "Connect to the console session, even when nobody is signed in",
     "sessionLabel": "phiên {{id}}",
     "idleMinutes": "nhàn rỗi {{count}}p",
     "disconnectedNotShadowable": "Không thể xem các phiên đã ngắt kết nối — không có desktop hoạt động để chụp",
@@ -4275,7 +4411,11 @@
   },
   "unassignedDevices": {
     "title": "Thiết bị chưa gán",
-    "description": "Các thiết bị được đăng ký bằng khóa triển khai đối tác đang chờ ở đây cho đến khi bạn gán chúng cho tổ chức khách hàng.",
+    "description": "This is your holding area. Devices enrolled with a partner deploy key wait here until you assign them to a customer organization.",
+    "tabs": {
+      "devices": "Waiting devices",
+      "deployKeys": "Deploy keys"
+    },
     "refresh": "Làm mới",
     "bulkAssign": "Gán các mục đã chọn ({{count}})",
     "reportedCaption": "Tên máy chủ, hệ điều hành, số sê-ri, địa chỉ MAC và model được báo cáo bởi từng thiết bị và không được xác minh.",
@@ -4295,7 +4435,128 @@
       "parkedAt": "Đang chờ từ",
       "lastSeen": "Thấy lần cuối"
     },
-    "selectionCap": "Chỉ có thể gán tối đa {{max}} thiết bị trong một lần."
+    "selectionCap": "Chỉ có thể gán tối đa {{max}} thiết bị trong một lần.",
+    "partnerRequired": "The holding area belongs to one partner. Choose an organization of that partner to see its waiting devices and deploy keys.",
+    "mfaRequired": {
+      "title": "Multi-factor sign-in required",
+      "setUp": "The holding area needs a session signed in with multi-factor authentication. <link>Set up MFA in your profile</link>, then sign in again.",
+      "signInAgain": "The holding area needs a session signed in with multi-factor authentication. Sign out and sign in again with your second factor.",
+      "sso": "The holding area needs a session signed in with multi-factor authentication. Your organization signs you in through an identity provider — ask your administrator to enable MFA trust for it, or enroll a factor in your profile settings.",
+      "action": "This action needs a session signed in with multi-factor authentication. Sign in again with your second factor, then try again."
+    }
+  },
+  "deployKeys": {
+    "title": "Deploy keys",
+    "description": "These are the holding area's image-key settings. A deploy key goes inside a machine image. A machine imaged with it enrolls with <cmd>{{command}}</cmd> and waits here until you assign it. Treat every key as public: anyone with the image has it.",
+    "usage": "{{active}} of {{maxActive}} active keys · {{parked}} of {{cap}} devices waiting",
+    "loading": "Loading deploy keys…",
+    "loadFailed": "Could not load deploy keys.",
+    "rotatedSuccessor": "Rotation successor",
+    "neverUsed": "Never used",
+    "anySource": "Any network",
+    "state": {
+      "active": "Active",
+      "expired": "Expired",
+      "revoked": "Revoked"
+    },
+    "columns": {
+      "name": "Name",
+      "imageLabel": "Image label",
+      "status": "Status",
+      "expires": "Expires",
+      "uses": "Enrollments",
+      "parked": "Waiting",
+      "lastUsed": "Last used",
+      "sources": "Source networks",
+      "actions": "Actions"
+    },
+    "actions": {
+      "mint": "New deploy key",
+      "rotate": "Rotate",
+      "rotateDescription": "Issue a successor for a rebuilt image; this key keeps working until you revoke it.",
+      "revoke": "Revoke",
+      "expireRemaining": "Expire remaining devices",
+      "menu": "Actions for {{name}}"
+    },
+    "empty": {
+      "title": "No deploy keys yet",
+      "description": "Create a deploy key, put it in your machine image, and new machines will wait here for assignment."
+    },
+    "switch": {
+      "title": "Deploy-key enrollment",
+      "description": "While this is off, no deploy key can enroll a machine, and new keys cannot be created. Turning it on needs a second factor; turning it off takes effect at once.",
+      "on": "On",
+      "off": "Off",
+      "turnOn": "Turn on",
+      "turnOff": "Turn off",
+      "turnedOn": "Deploy-key enrollment is on.",
+      "turnedOff": "Deploy-key enrollment is off. No deploy key can enroll a machine.",
+      "failed": "Could not change deploy-key enrollment."
+    },
+    "revoke": {
+      "title": "Revoke {{name}}?",
+      "retryTitle": "Expire the devices {{name}} still holds?",
+      "messageNone": "The key stops working at once. No device it parked is waiting now. Machines imaged with this key can no longer enroll. This cannot be undone.",
+      "message_one": "The key stops working at once, and the device it parked that is still waiting is expired and told to uninstall the agent. Machines imaged with this key can no longer enroll. This cannot be undone.",
+      "message_other": "The key stops working at once, and the {{count}} devices it parked that are still waiting are expired and told to uninstall the agent. Machines imaged with this key can no longer enroll. This cannot be undone.",
+      "done_one": "{{name}} revoked; {{count}} waiting device expired.",
+      "done_other": "{{name}} revoked; {{count}} waiting devices expired.",
+      "partial_one": "{{count}} device could not be expired. Revoke the key again to retry.",
+      "partial_other": "{{count}} devices could not be expired. Revoke the key again to retry.",
+      "failed": "Could not revoke the deploy key. Try again to finish expiring its devices."
+    },
+    "issue": {
+      "mintTitle": "New deploy key",
+      "rotateTitle": "Rotate {{name}}",
+      "mintDescription": "Choose the limits this key enrolls machines under. Creating it needs a second factor.",
+      "rotateDescription": "The successor keeps the image label. Put it in the rebuilt image; the old key keeps working until you revoke it.",
+      "revealTitle": "Copy the deploy key now",
+      "revealWarning": "This is the only time the key is shown. Store it in the image now; it cannot be shown again. If you lose it, rotate the key.",
+      "copied": "Copied",
+      "copyFailed": "Could not copy automatically. Select the key and copy it by hand.",
+      "revealUsage": "The image enrolls with:",
+      "imageLabelHelp": "The image this key goes into. An image holds at most {{max}} active keys: the current one and its rotation successor.",
+      "lifetime": "Lifetime (days)",
+      "maxUsage": "Enrollments allowed",
+      "maxParked": "Devices waiting at once",
+      "atMost": "At most {{max}}",
+      "sourceCidrs": "Source networks (optional)",
+      "sourceCidrsHelp": "Addresses or CIDR ranges, one per line. When set, only machines enrolling from them are accepted. Leave empty for any network.",
+      "rotateNote": "The lifetime starts again today. The other limits start from the current key's.",
+      "mintSubmit": "Create key",
+      "rotateSubmit": "Rotate key",
+      "mintFailed": "Could not create the deploy key.",
+      "rotateFailed": "Could not rotate the deploy key.",
+      "minted": "Deploy key {{name}} created.",
+      "rotated": "Successor for {{name}} created."
+    },
+    "ineligible": {
+      "platformDisabled": "Deploy-key enrollment is not enabled on this Breeze instance.",
+      "partnerNotTrusted": "Deploy keys need a partner account in good standing.",
+      "enrollmentSwitchOff": "Turn deploy-key enrollment on to create or rotate keys.",
+      "paymentMethodMissing": "Deploy keys need a payment method on file.",
+      "billingStatus": "Deploy keys are unavailable while the subscription is not in good standing.",
+      "unknown": "Deploy keys are not available for this partner right now."
+    },
+    "errors": {
+      "activeKeyLimit": "This image already has its two active keys: the current one and its rotation successor. Revoke one before creating or rotating another.",
+      "partnerActiveKeyLimit": "Your partner has reached its limit of active deploy keys. Revoke keys no image uses before creating another.",
+      "keyRevoked": "A revoked key cannot be rotated. Create a new one.",
+      "keyNotFound": "This deploy key no longer exists. Refresh the list.",
+      "platformDisabled": "Deploy-key enrollment is not enabled on this Breeze instance, so it cannot be turned on."
+    },
+    "stepUp": {
+      "heading": "Confirm it is you",
+      "intro": "This opens a way for machines to enroll, so it needs your second factor.",
+      "code": "Authenticator code",
+      "passkey": "Use your passkey to continue.",
+      "noFactor": "Set up a passkey or an authenticator app to do this.",
+      "confirm": "Verify and continue",
+      "failed": "Verification failed.",
+      "retry": "The verification expired. Verify again.",
+      "unavailable": "Could not start verification. Try again.",
+      "twoFactorUnavailable": "Two-factor authentication is off on this server, so this action cannot be verified."
+    }
   },
   "assignParkedDialog": {
     "titleSingle": "Gán {{hostname}}",
@@ -4659,6 +4920,7 @@
       "cap_exceeded": "Lần gửi này vượt quá giới hạn cho phép.",
       "feature_disabled": "Nhắn tin điểm cuối chưa được bật cho tổ chức này.",
       "queue_failed": "Không thể xếp hàng tin nhắn cho thiết bị này.",
+      "TENANT_INACTIVE": "This device's organization or partner is not active, so the message was not sent.",
       "in_progress": "Tin nhắn này đang được gửi. Vui lòng đợi một lát rồi kiểm tra kết quả.",
       "unavailable": "Tính năng gửi tin nhắn tạm thời không khả dụng. Vui lòng thử lại sau.",
       "no_devices_resolved": "Không có thiết bị nào khớp với lựa chọn này.",
@@ -5587,5 +5849,93 @@
   },
   "softwareInventory": {
     "fetchFailed": "Không thể lấy danh mục phần mềm"
+  },
+  "deviceGroupForm": {
+    "description": "Description (optional)",
+    "partnerRefusedReason": "Not available: the rule uses an organization or device group condition, which a partner-wide group cannot use.",
+    "lagHint": "This rule's time window is shorter than {{minutes}} minutes. Rules that depend on time are re-evaluated every {{minutes}} minutes, so membership can be up to {{minutes}} minutes late.",
+    "notSavedTitle": "Not saved with the group",
+    "nameRequired": "Group name is required.",
+    "conditionRequired": "Add at least one filter condition to a dynamic group."
+  },
+  "groupEvaluation": {
+    "evaluated": "Evaluated {{time}}",
+    "pending": "Not evaluated yet · an evaluation is queued",
+    "pendingSince": "Evaluation queued · last evaluated {{time}}",
+    "evaluating": "Evaluating…",
+    "refresh": "Refresh",
+    "refreshFailed": "Could not refresh the group",
+    "stillQueued": "Still queued. Check back shortly.",
+    "retryAfter_one": "Refreshed less than a minute ago. Try again in {{count}} second.",
+    "retryAfter_other": "Refreshed less than a minute ago. Try again in {{count}} seconds."
+  },
+  "unconvertedFilters": {
+    "title_one": "{{count}} saved filter was not converted to a device group",
+    "title_other": "{{count}} saved filters were not converted to device groups",
+    "intro": "Saved filters are becoming device groups. These could not be converted. Open one in the editor to fix its rule and save it as a group, or download it.",
+    "openInEditor": "Open in editor",
+    "download": "Download JSON",
+    "loadFailed": "Could not load the saved filters that were not converted.",
+    "retry": "Retry",
+    "truncated": "More saved filters were not converted than are listed here. Pick an organization to narrow the list.",
+    "retryStateUnavailable": "Some saved filters that failed conversion may not be listed right now.",
+    "reasons": {
+      "invalid_json": "Its stored rule could not be read.",
+      "invalid_filter": "Its rule uses a field, comparison or value that device groups do not accept.",
+      "partner_group_reference": "Its rule refers to a partner-wide group, which an organization group cannot use.",
+      "cycle": "Its rule refers to groups that refer back to it.",
+      "id_conflict": "A device group with the same id already exists.",
+      "evaluation_failed": "It could not be evaluated yet; it is retried automatically.",
+      "classification_failed": "This saved filter could not be checked. Open it in the editor and save it again; if it still appears here, contact support.",
+      "unknown": "It could not be converted."
+    }
+  },
+  "deviceGroupMenu": {
+    "trigger": "Groups",
+    "title": "Device groups",
+    "showing": "Showing",
+    "searchPlaceholder": "Search groups",
+    "createdByMe": "Created by me",
+    "all": "All",
+    "savedFilters": "Saved filters",
+    "empty": "No device groups yet. Build a filter, then save it as a group.",
+    "noMatches": "No groups match your search.",
+    "loadFailed": "Could not load device groups.",
+    "retry": "Retry",
+    "applyTitle": "Show the devices in \"{{name}}\"",
+    "applySavedFilterTitle": "Apply the saved filter \"{{name}}\"",
+    "editRuleTitle": "Edit the rule of \"{{name}}\" as a filter",
+    "setDefaultTitle": "Show this group when the Devices list opens",
+    "defaultSetTitle": "Shown when the Devices list opens. Select to stop.",
+    "manage": "Manage device groups",
+    "saveAsGroup": "Save as group…",
+    "saveAsGroupTitle": "Save the current filter as a device group",
+    "buildFilterFirst": "Build a filter first",
+    "listShowsGroup": "The list shows a group. To start a new group from it, edit the group's rule first.",
+    "notSaved": {
+      "search": "Search text",
+      "vpn": "VPN filter",
+      "deviceClass": "Device class",
+      "sort": "Sort order",
+      "columns": "Column choice",
+      "pageSize": "Page size"
+    },
+    "makePartnerWide": "Make partner-wide…",
+    "makePartnerWideTitle": "Create a group for all organizations with the same rule",
+    "makePartnerWideConfirmTitle": "Make \"{{name}}\" partner-wide?",
+    "makePartnerWideMessage": "This creates a new group for all organizations with the same rule. The organization group \"{{name}}\" stays as it is, and everything that uses it keeps using it.",
+    "makePartnerWideConfirm": "Create partner-wide group",
+    "partnerWideCreated": "Created the partner-wide group \"{{name}}\"",
+    "partnerWideFailed": "Could not create the partner-wide group",
+    "editingRule": "Editing the rule of \"{{name}}\"",
+    "ruleChanged": "The filter no longer matches the group's rule.",
+    "saveAsNewGroup": "Save as new group…",
+    "updateGroup": "Update group…",
+    "updateConfirmTitle": "Update the rule of \"{{name}}\"?",
+    "updateConfirmMessage": "The new rule applies everywhere this group is used. Every policy, automation and target that names the group will act on the devices the new rule matches.",
+    "updateConfirmStale": "Someone changed this group's rule after you started editing it. Updating replaces their change with your filter.",
+    "updateConfirm": "Update group",
+    "updated": "Updated the rule of \"{{name}}\"",
+    "updateFailed": "Could not update the group"
   }
 }

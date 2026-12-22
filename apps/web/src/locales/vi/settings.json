@@ -84,6 +84,22 @@
     "headerLinks": {
       "fixMemoryReport": "Khắc phục bộ nhớ",
       "fleetDesignReport": "Thiết kế hệ thống"
+    },
+    "stop": {
+      "action": "Stop",
+      "ariaLabel": "Stop the {{agent}} run",
+      "confirmTitle": "Stop this run?",
+      "confirmBody": "The run stops at its next step and nothing further runs. Anything it has already done is not undone.",
+      "confirmBodyAwaitingApproval": "Its pending approval steps are left for an approver to decide or let expire.",
+      "confirm": "Stop run",
+      "stopped": "Run stopped. Nothing further will run.",
+      "failed": "Could not stop the run.",
+      "alreadyStopped": "This run was already stopped.",
+      "alreadyFinished": "This run had already finished, so there was nothing to stop.",
+      "reasons": {
+        "stoppedByUser": "Stopped by a person",
+        "agentDisabled": "Stopped because the agent was switched off"
+      }
     }
   },
   "aiDataPolicy": {
@@ -281,9 +297,9 @@
       "off": "Tắt cho mọi tổ chức"
     },
     "aiAccessHelp": "Đây là công tắc bật/tắt AI cho khách hàng của bạn, không phải cài đặt ngân sách. Khi được đặt, nó thay thế công tắc AI riêng của từng tổ chức. Các trường ngân sách bên dưới vẫn áp dụng trong cả hai trường hợp.",
-    "offWarning": "AI đang tắt cho mọi tổ chức thuộc đối tác này. Chat, trợ lý helper, Office add-in, AI agent và làm giàu dữ liệu đều bị từ chối cho đến khi bạn thay đổi cài đặt này.",
+    "offWarning": "AI is off for every organization under this partner. Chat, Breeze Assist, Office add-ins, AI agents and enrichment are refused until you change this.",
     "offConfirmTitle": "Tắt AI cho mọi tổ chức?",
-    "offConfirmMessage": "Mọi tổ chức thuộc đối tác này sẽ mất AI: chat, trợ lý helper, Office add-in, AI agent và làm giàu dữ liệu đều bị từ chối, và các tổ chức không thể tự bật lại. Không có gì thay đổi cho đến khi bạn lưu.",
+    "offConfirmMessage": "Every organization under this partner loses AI: chat, Breeze Assist, Office add-ins, AI agents and enrichment are refused, and organizations can't turn it back on themselves. Nothing changes until you save.",
     "offConfirmAction": "Tắt AI",
     "monthlyBudget": "Ngân sách hàng tháng ($)",
     "dailyBudget": "Ngân sách hàng ngày ($)",
@@ -418,7 +434,7 @@
     },
     "surfaces": {
       "chat": "Trò chuyện",
-      "helper": "Trợ giúp",
+      "helper": "Breeze Assist",
       "script_builder": "Trình tạo tập lệnh",
       "script_reviewer": "Trình xem xét tập lệnh",
       "office_chat": "Trò chuyện tiện ích bổ sung Office",
@@ -618,7 +634,7 @@
         "profileHint": {
           "auto": "Breeze chọn hồ sơ lớn nhất vừa với cửa sổ ngữ cảnh đã biết của mô hình. Khi chưa biết cửa sổ, mọi công cụ vẫn khả dụng.",
           "full": "Mọi công cụ mà mỗi tính năng hiện cung cấp.",
-          "standard": "Các công cụ helpdesk thường dùng và prompt ngắn hơn (khoảng 40 công cụ trong chat, ít hơn trong helper, trình tạo script và Office).",
+          "standard": "Everyday helpdesk tools and a shorter prompt (about 40 tools in chat, fewer in Breeze Assist, script builder and Office).",
           "minimal": "Khoảng một chục công cụ chỉ đọc và prompt ngắn, dành cho mô hình cục bộ nhỏ.",
           "custom": "Chỉ các nhóm công cụ và công cụ bạn liệt kê, trên mọi tính năng dùng mô hình này."
         },
@@ -940,6 +956,7 @@
     "country": "Quốc gia",
     "contact": "Liên hệ",
     "contactDescription": "Liên hệ chính cho MSP của bạn.",
+    "supportFallback": "End users see the support phone and email on their devices and in the customer portal. When a support field is blank, devices show the company phone or email for that field.",
     "contactName": "Tên liên hệ",
     "email": "Email",
     "phone": "Điện thoại",
@@ -996,11 +1013,25 @@
     }
   },
   "partnerBranding": {
+    "trayIcon": "Assist tray icon",
+    "trayIconPreview": "Tray icon preview",
+    "trayIconDefault": "Breeze icon",
+    "uploadTrayIcon": "Upload tray icon",
+    "removeTrayIcon": "Remove tray icon",
+    "trayIconRule": "PNG, square, 64 to 1,024 px per side, at most 64 KB.",
+    "trayIconHelp": "Assist shows this icon in the notification area on your customers' computers. It is set here for the partner only: a customer's portal logo never becomes the tray icon.",
+    "trayIconErrors": {
+      "not_png": "The tray icon must be a PNG file.",
+      "not_square": "The tray icon must be square: the same width and height.",
+      "too_small": "The tray icon must be at least 64 × 64 px.",
+      "too_large": "The tray icon must be at most 1,024 × 1,024 px and 64 KB."
+    },
     "notSet": "Chưa đặt — các tổ chức tự cấu hình riêng",
     "imageTooLarge": "Ảnh quá lớn sau khi mã hóa (tối đa 400 KB). Hãy thử ảnh nhỏ hơn hoặc đơn giản hơn.",
     "readError": "Không thể đọc ảnh. Vui lòng thử tệp khác.",
     "blobError": "URL blob chỉ là tạm thời và không thể lưu. Thay vào đó, hãy tải tệp lên.",
     "urlError": "URL không được hỗ trợ. Hãy dùng URL https:// hoặc tải tệp lên.",
+    "colorError": "Enter a hex colour such as #2563eb (3 or 6 digits), or clear the field.",
     "primaryColor": "Màu chính",
     "secondaryColor": "Màu phụ",
     "theme": "Giao diện",
@@ -1963,6 +1994,7 @@
       "saved": "Đã lưu chính sách lưu trữ kiểm toán."
     },
     "unconfiguredWarning": "Chưa có chính sách lưu trữ nào được cấu hình cho tổ chức này — nhật ký kiểm toán không bao giờ bị xóa cho đến khi bạn lưu một chính sách.",
+    "pendingReduction": "Retention will be shortened to {{pendingDays}} days on {{date}}. Until then, {{currentDays}} days still applies. The partner's admins are notified by email where possible.",
     "retentionDays": "Thời gian lưu trữ (ngày)",
     "readOnly": "Bạn không có quyền thay đổi cài đặt này.",
     "lastCleanup": "Lần dọn dẹp cuối chạy lúc {{date}}",
@@ -2395,6 +2427,8 @@
       "email": "Email hỗ trợ",
       "phone": "Số điện thoại hỗ trợ",
       "welcomeMessage": "Thông điệp chào mừng",
+      "deviceContact": "Devices show the support contact for {{partnerName}}, set in partner settings.",
+      "deviceContactGeneric": "Devices show the support contact set in partner settings.",
       "welcomeMessageHelp": "Hiển thị ở đầu trang chủ của khách hàng trong cổng thông tin, và trên trang đăng nhập cổng thông tin khi tổ chức sử dụng tên miền tùy chỉnh đã xác minh. Văn bản thuần túy; các dấu ngắt dòng được giữ nguyên.",
       "footerText": "Văn bản chân trang",
       "footerTextHelp": "Hiển thị ở cuối cổng thông tin khách hàng và in trên các báo giá và hóa đơn của tổ chức này, thay thế chân trang tài liệu đối tác. Để trống để in chân trang đối tác.",
@@ -2911,7 +2945,7 @@
     "runNowNoOrg": "Chọn một tổ chức để chạy kế hoạch vá lỗi.",
     "disableDialog": {
       "title": "Tắt {{name}}?",
-      "message": "Các lần chạy trong tương lai sẽ dừng lại, lịch đính kèm ngừng kích hoạt và các bản ghi đè tổ chức của tác nhân này ngừng áp dụng. Lần chạy đang diễn ra sẽ tiếp tục đến giới hạn thời gian của nó.",
+      "message": "Future runs stop, attached schedules stop firing, and organization overrides of this agent stop applying. Queued and running runs are stopped. A run waiting for approval stays until its approval is decided or expires.",
       "retained": "Lịch sử chạy và bằng chứng được giữ lại. Bạn có thể bật lại tác nhân sau từ danh sách Đã tắt; nó sẽ quay lại ở trạng thái tắt."
     },
     "unsavedSchedule": {
@@ -2943,6 +2977,7 @@
       "noPatchAgent": "Không có tác nhân vá lỗi nào áp dụng cho tổ chức này.",
       "actRecipientsUnreachable": "Các vai trò thông báo được chọn không có thành viên hoạt động nào, nên không thể hỏi ý kiến ai. Hãy chọn vai trò có thành viên trước khi bật chế độ hành động.",
       "invalidScriptIds": "Một hoặc nhiều tập lệnh không thể được ủy quyền cho tác nhân này.",
+      "toolAllowlistTooLong": "This agent can have at most {{max}} tool permissions. You selected {{selected}}. Untick capabilities this agent doesn't need.",
       "scriptRejected": "Tập lệnh {{id}}: {{reason}}",
       "scriptReject": {
         "not_found": "không phải tập lệnh mà chủ sở hữu của tác nhân này có thể thấy",
@@ -3040,7 +3075,6 @@
       "protectedServices": "Dịch vụ được bảo vệ",
       "protectedPaths": "Đường dẫn được bảo vệ",
       "protectedRegistryKeys": "Khóa registry được bảo vệ",
-      "maxDevicesPerRun": "Số thiết bị tối đa mỗi lần chạy",
       "maxRunsPerHour": "Số lần chạy tối đa mỗi giờ",
       "maxBudgetCentsPerDay": "Ngân sách hàng ngày (xu)",
       "wallClockSeconds": "Thời lượng chạy tối đa (giây)",
@@ -3069,6 +3103,12 @@
       "supervisedActionKeysFailed": "Không thể tải danh sách hành động quyết định bằng chính sách, do đó không thể thay đổi quyền tự động lúc này.",
       "ticketAutonomousWrites": "Tự động tạo phiếu hỗ trợ",
       "ticketAutonomousWritesHint": "Chỉ ghi đè cấp tổ chức — tính năng tự động tạo phiếu yêu cầu chế độ thực thi và bật tùy chọn này ở cấp tổ chức",
+      "ticketWorkRuns": "Diagnose ticket devices",
+      "ticketWorkRunsHint": "Org override only. When a ticket's device is confirmed, the helpdesk agent reads that device and adds a private findings note. It changes nothing without an approval. Its notes are visible to everyone who can read the ticket's private notes.",
+      "ticketReplyMode": "Customer replies",
+      "ticketReplyModeDraft": "Draft for a technician to send",
+      "ticketReplyModeReview": "Send as the AI assistant after a technician approves",
+      "ticketReplyModeHint": "Org only. A technician approves every reply. The customer is told an AI assistant wrote it.",
       "alertCategories": "Danh mục cảnh báo",
       "alertCategoriesHint": "Chỉ các cảnh báo có danh mục mẫu được liệt kê ở đây mới đánh thức tác vụ này. Để trống nếu áp dụng cho mọi danh mục. Cảnh báo bản vá mang nhãn \"patching\".",
       "alertCategoriesPlaceholder": "ví dụ: patching, monitor",
@@ -3140,6 +3180,7 @@
         "needs_attention": "Cần chú ý",
         "partial": "Một phần",
         "no_action": "Không cần hành động",
+        "none": "No verdict",
         "pending": "Đang chờ xử lý"
       },
       "triggers": {
@@ -3277,6 +3318,7 @@
           "blocked_by_app_rule": "Bị chặn bởi quy tắc ứng dụng",
           "blocked_by_feature_update_policy": "Đã bị loại trừ bởi chính sách cập nhật tính năng Windows của vòng",
           "awaiting_manual_approval": "Đang chờ phê duyệt thủ công",
+          "awaiting_device_report": "Waiting for the device to report the update again",
           "explicitly_declined": "Đã từ chối rõ ràng",
           "no_ring_resolved": "Thiết bị không có vòng cập nhật nào",
           "ring_reference_invalid": "Vòng cập nhật của chính sách không hợp lệ",
@@ -3665,6 +3707,228 @@
           "insufficientAuthority": "Bạn không có quyền nhập thời gian cần thiết để xem số phút kỹ thuật viên đã ghi nhận.",
           "siteRestricted": "Dữ liệu so sánh đo lường không được hiển thị đối với quyền truy cập bị giới hạn theo chi nhánh, vì dữ liệu này tổng hợp trên toàn bộ tổ chức."
         }
+      },
+      "helpdesk": {
+        "title": "Helpdesk drafts and approvals",
+        "loading": "Loading helpdesk drafts and approvals…",
+        "error": "Could not load helpdesk drafts and approvals.",
+        "draftsHeading": "AI reply drafts by type",
+        "agent": "Agent",
+        "replyClass": "Reply type",
+        "acceptance": "Sent unchanged",
+        "acceptanceHint": "Share of drafts a technician decided on that were sent without changes. Edited sends are counted separately.",
+        "sentEdited": "Sent after edits",
+        "discarded": "Discarded",
+        "superseded": "Replaced by a newer draft",
+        "pending": "Not decided yet",
+        "approvalsHeading": "Approvals on ticket runs",
+        "cardsPerTicket": "Approvals per ticket",
+        "minutesToDecision": "Median minutes to a decision",
+        "expiredUndecided": "Expired without a decision",
+        "agentFallback": "Helpdesk agent",
+        "omittedSiteRestricted": "Hidden because your access is limited to some sites.",
+        "empty": "No AI drafts or ticket approvals in this period.",
+        "truncated": "Showing the 100 busiest rows."
+      }
+    },
+    "wispTrust": {
+      "title": "What Wisp proposed",
+      "intro": "What Wisp proposed in this organization, who accepted it, and whether the fixes held. Read this before letting Wisp do more on its own.",
+      "noOrg": "Choose an organization to see what Wisp proposed there.",
+      "withheld": "Wisp's record is shown only to people who can see the whole organization.",
+      "loading": "Loading Wisp's record…",
+      "error": "Couldn't load Wisp's record.",
+      "retry": "Try again",
+      "empty": "Wisp proposed nothing in this organization in this period.",
+      "totals": "All kinds of fix",
+      "pausedBadge": "Paused",
+      "unclassified": "Older proposals that could not be sorted by kind of fix: {{n}}.",
+      "legacyOmitted": "Older proposals not counted here: {{n}}.",
+      "droppedOperations": "Kinds of fix that could not be shown: {{n}}. The totals still count them.",
+      "groups": {
+        "proposals": "Proposals",
+        "outcomes": "What happened",
+        "held": "Whether fixes held"
+      },
+      "columns": {
+        "proposed": "Proposed",
+        "notSent": "Not sent (Record only or held back)",
+        "awaitingApproval": "Waiting for approval",
+        "acceptedByPerson": "Approved by a person",
+        "acceptedByPolicy": "Approved by policy",
+        "declined": "Denied",
+        "expiredOrWithdrawn": "Expired or withdrawn",
+        "done": "Done",
+        "failed": "Failed after it was sent",
+        "indeterminate": "May have run; no result came back",
+        "notRunRunning": "Not run: the service was running",
+        "notRunUnconfirmed": "Not run: could not confirm the service was down",
+        "notRunOther": "Approved, not run for another reason",
+        "held": "Held",
+        "didNotHold": "Did not hold",
+        "unknown": "Could not tell",
+        "checking": "Still checking",
+        "notChecked": "Cannot be checked",
+        "notRunWithdrawn": "Withdrawn by Wisp before sending",
+        "notRunNotDelivered": "Not sent: the device could not be reached"
+      },
+      "operation": {
+        "restartService": "Restart a service",
+        "other": "Other fix {{n}}"
+      },
+      "bar": {
+        "progress": "{{verified}} of {{bar}} verified fixes from Wisp's own assessments, over the last 30 days.",
+        "promoted": "People have approved this fix for decisions by policy.",
+        "blocked": {
+          "not_policy_decidable": "Policy never decides this kind of fix.",
+          "needs_partner_baseline": "It needs a baseline set for every organization first.",
+          "has_failures": "Held back: a recent attempt failed or did not hold.",
+          "below_assessment_threshold": "Not enough verified fixes yet.",
+          "too_recent": "The first verified fix is too recent.",
+          "not_pilot": "Only restarting a service can be promoted for now."
+        }
+      },
+      "suspended": {
+        "heading": "Paused fixes",
+        "label": "Paused: a fix Wisp ran here failed or did not hold. Wisp will not apply it on its own until someone reviews the failures.",
+        "failed": "Failed after it was sent, on {{device}}, {{when}}",
+        "didNotHold": "Did not hold, on {{device}}, {{when}}",
+        "unknownDevice": "a device that is no longer listed",
+        "none": "No fix is paused.",
+        "error": "Couldn't load the paused fixes.",
+        "incomplete": "Some paused fixes could not be shown. Try again before deciding anything.",
+        "more": "Show more",
+        "moreError": "Couldn't load more. Try again.",
+        "unconfirmed": "Could not confirm whether it ran, on {{device}}, {{when}}.",
+        "lateCompleted": "The device has since reported that it ran.",
+        "lateFailed": "The device has since reported that it failed."
+      },
+      "ack": {
+        "button": "Acknowledge {{n}} selected",
+        "max": "You can acknowledge at most {{max}} at a time.",
+        "title": "Acknowledge failures",
+        "body": "Acknowledging these failures lets Wisp's policy consider this fix again. It does not apply anything now. Say what you checked.",
+        "listHeading": "You are acknowledging:",
+        "reasonLabel": "What you checked",
+        "code": "Code from your authenticator app",
+        "passkey": "Breeze will ask for your passkey when you confirm.",
+        "noFactor": "Acknowledging failures needs a second factor. Set one up first.",
+        "profileLink": "Open your profile",
+        "confirm": "Acknowledge",
+        "confirming": "Acknowledging…",
+        "cancel": "Cancel",
+        "success": "Failures acknowledged.",
+        "failed": "Couldn't acknowledge these failures.",
+        "stepUp": "Breeze needs you to confirm it is you again. Try again.",
+        "changed": "Something changed since you opened this list. Reload and review again.",
+        "reload": "Reload the list",
+        "invalidCode": "That code did not work. Enter a new one.",
+        "stepUpUnavailable": "Breeze could not confirm it is you. Try again.",
+        "done": "Acknowledged: {{n}}.",
+        "sentUnread": "Sent. The list below is what Breeze holds now.",
+        "alreadyAcknowledged": "Someone else had already acknowledged {{n}} of them.",
+        "stillSuspended": "This fix is still paused: other failures still need review.",
+        "twoFactorOff": "Acknowledging failures needs two-factor authentication, which is not available on this server.",
+        "reasonCount": "{{n}} of {{max}} characters",
+        "noWrite": "Only people who can manage AI agents can acknowledge these failures.",
+        "systemScope": "Failures are acknowledged from an organization or partner session, not a system session."
+      },
+      "promotion": {
+        "heading": "Promotion",
+        "intro": "A promotion records that two people trust Wisp to restart services here. It does not let Wisp act on its own yet.",
+        "progress": "Proven restarts: {{n}} of {{bar}}.",
+        "earliest": "First proven restart: {{date}}.",
+        "blocked": {
+          "not_pilot": "Only restarting a service can be promoted for now.",
+          "has_failures": "A promotion cannot be requested now: a fix in this period failed or did not hold.",
+          "below_assessment_threshold": "Not enough proven restarts yet to request a promotion.",
+          "too_recent": "The first proven restart is less than {{days}} days old, so a promotion cannot be requested yet.",
+          "already_promoted": "This fix is already promoted."
+        },
+        "secondPerson": "A second person must approve a promotion. One person alone cannot promote this fix.",
+        "request": "Request promotion",
+        "requesting": "Requesting…",
+        "requested": "Promotion requested. It is waiting for a second person to approve it.",
+        "pending": "{{requestedBy}} requested a promotion on {{date}}. It is waiting for a second person to approve it.",
+        "evidenceOff": "Collecting proof is switched off on this server. New restarts are not proven, so a promotion cannot be requested.",
+        "removeFirst": "Remove this promotion before requesting a new one.",
+        "baselineOff": "A promotion can be requested only while your partner's triage agent is switched on and is the one this organization uses.",
+        "noSecondPerson": "Nobody else here can approve a promotion, so you cannot request one.",
+        "requestFailed": "Couldn't request the promotion.",
+        "current": "Promoted by {{requestedBy}} and {{approvedBy}} on {{date}}. Unattended action is off.",
+        "ended": "Promoted by {{requestedBy}} and {{approvedBy}} on {{date}}. This promotion no longer counts.",
+        "endedBy": {
+          "revoked": "It was removed.",
+          "adverse_after": "A failure after the promotion ended it.",
+          "baseline_replaced": "The agent it was granted to has been replaced."
+        },
+        "noWrite": "Only people who can manage AI agents can request or remove a promotion.",
+        "remove": "Remove promotion",
+        "removeTitle": "Remove this promotion?",
+        "removeBody": "Wisp's restarts here will no longer count as promoted. A new promotion needs enough proven restarts and two people again. Nothing changes on any device.",
+        "removeReasonLabel": "Why (optional)",
+        "removeConfirm": "Remove",
+        "removing": "Removing…",
+        "removeCancel": "Cancel",
+        "removed": "Promotion removed.",
+        "removeFailed": "Couldn't remove the promotion.",
+        "errors": {
+          "disabled": "Promotions are switched off on this server.",
+          "noPromotion": "That promotion no longer exists. The record below shows what is current.",
+          "alreadyRevoked": "Someone already removed this promotion.",
+          "personRequired": "Only a signed-in person can remove a promotion.",
+          "notAccepted": "The server did not accept this request. It may be running an older version of Breeze.",
+          "noSecondApprover": "No second person can approve this promotion here, so it was not requested."
+        }
+      },
+      "unattended": {
+        "heading": "Acting on its own",
+        "notAvailable": "Acting on its own is not available here.",
+        "blocked": "Wisp is paused from acting on its own here until someone reviews an earlier attempt.",
+        "on": "Wisp can restart a stopped service here on its own, under your policy.",
+        "off": "Wisp is not acting on its own here yet.",
+        "needPolicy": "Your AI agent policy has not allowed it.",
+        "needPromotion": "This kind of restart is not promoted.",
+        "needLevel": "The Wisp level is lower than acting within policy.",
+        "numberUnavailable": "not available",
+        "ofTotal": "{{value}} of {{total}}",
+        "missing": "({{n}} could not be counted)",
+        "canaryUnavailable": "The numbers for acting on its own are not available.",
+        "canaryIntro": "Attempts Wisp's policy authorised in this period: {{n}}.",
+        "suspensions": "Pauses waiting for a person: {{open}}. Reviewed too slowly: {{breaches}}.",
+        "unattributed": "Counted for this organization and kind of restart in this period, but not tied to this grant: {{proposals}} proposals, {{candidates}} eligible, {{askRows}} sent to a person.",
+        "rows": {
+          "provenHolds": "Proven restarts that held, against the bar of {{bar}}",
+          "authorized": "Authorised by policy",
+          "claimed": "Claimed for sending",
+          "deviceResult": "The device reported a result",
+          "provenHold": "Held, as proven afterwards",
+          "failedResults": "The device reported a failure",
+          "didNotHold": "Did not hold, as proven afterwards",
+          "socketAccepted": "Accepted by the connection to the device",
+          "notSent": "Authorised but never sent",
+          "couldNotConfirm": "Could not confirm whether it ran",
+          "withdrawn": "Withdrawn before sending",
+          "deviceTimeouts": "The device did not answer in time",
+          "handedToPerson": "Handed to a person instead",
+          "lateFailureRevocations": "Promotions ended by a late failure",
+          "proposedAnyway": "Proposed although Wisp could not act",
+          "exposureUsed": "How much of the allowed exposure was used",
+          "auditComplete": "Attempts with a complete record"
+        },
+        "unavailable": {
+          "not_persisted": "not recorded",
+          "stored_as_failed": "recorded as a failure",
+          "external": "measured outside Breeze"
+        },
+        "caveat": {
+          "different_population": "counts a different group",
+          "point_in_time": "as of now",
+          "external": "measured outside Breeze",
+          "first_gate_only": "first check only",
+          "individually_eligible_when_sampled": "each was eligible when sampled",
+          "claim_not_write": "counted when claimed, not when written"
+        }
       }
     },
     "graduation": {
@@ -4037,7 +4301,6 @@
         "manage_processes": "Quản lý tiến trình",
         "manage_quotes": "Quản lý báo giá",
         "manage_recovery_keys": "Quản lý khóa khôi phục",
-        "manage_saved_filters": "Quản lý bộ lọc đã lưu",
         "manage_scheduled_tasks": "Quản lý tác vụ định kỳ",
         "manage_security_policies": "Quản lý chính sách bảo mật",
         "manage_security_recommendations": "Quản lý khuyến nghị bảo mật",
@@ -4615,12 +4878,6 @@
           "list": "Liệt kê khóa khôi phục",
           "rotate": "Đổi khóa khôi phục"
         },
-        "manage_saved_filters": {
-          "create": "Tạo bộ lọc đã lưu",
-          "delete": "Xóa bộ lọc đã lưu",
-          "get": "Chi tiết bộ lọc đã lưu",
-          "list": "Liệt kê bộ lọc đã lưu"
-        },
         "manage_scheduled_tasks": {
           "disable": "Vô hiệu hóa tác vụ định lịch",
           "enable": "Bật tác vụ định lịch",
@@ -4933,6 +5190,14 @@
       "operationsCount_other": "{{selected}} / {{total}} thao tác",
       "capabilityCount_one": "{{count}} tính năng",
       "capabilityCount_other": "{{count}} tính năng",
+      "allowlistCapRefused_one": "That would add {{count}} tool permission, and this agent has room for {{left}} more. An agent can have at most {{max}} tool permissions. Untick capabilities it doesn't need first.",
+      "allowlistCapRefused_other": "That would add {{count}} tool permissions, and this agent has room for {{left}} more. An agent can have at most {{max}} tool permissions. Untick capabilities it doesn't need first.",
+      "highImpactConfirm": {
+        "title": "Grant {{capability}} operations?",
+        "message_one": "{{capability}} is a high-impact capability. This adds {{count}} operation this agent can use.",
+        "message_other": "{{capability}} is a high-impact capability. This adds {{count}} operations this agent can use.",
+        "confirm": "Grant"
+      },
       "summary": {
         "shadow_one": "Đọc dữ liệu thiết bị, cảnh báo và đội máy; có thể đề xuất {{operations}} thao tác qua {{capabilityPhrase}} ({{breakdown}}); không thực thi bất kỳ gì tự động.",
         "shadow_other": "Đọc dữ liệu thiết bị, cảnh báo và đội máy; có thể đề xuất {{operations}} thao tác qua {{capabilityPhrase}} ({{breakdown}}); không thực thi bất kỳ gì tự động.",
@@ -4977,7 +5242,8 @@
         "patch": "Chạy theo lịch trình hoặc khi kích hoạt thủ công để xem xét các bản vá còn thiếu.",
         "helpdesk": "Chạy khi phiếu hỗ trợ được tạo, có phản hồi đầu tiên hoặc được đánh dấu đã giải quyết.",
         "maintenanceWindows": "Chờ hết thời gian bảo trì.",
-        "ticketWrites": "Ghi cập nhật phiếu hỗ trợ mà không cần đợi kỹ thuật viên."
+        "ticketWrites": "Ghi cập nhật phiếu hỗ trợ mà không cần đợi kỹ thuật viên.",
+        "ticketReplyReview": "Customer replies are sent as the AI assistant after a technician approves"
       },
       "canRead": "Dữ liệu thiết bị, cảnh báo và đội máy cho {{scope}}: kiểm kê, chỉ số, nhật ký, bản vá, sao lưu, phiếu hỗ trợ và lịch sử kiểm toán ({{count}} công cụ chỉ đọc, luôn bật).",
       "mayProposeNone": "Tác nhân này chưa đề xuất bất kỳ thao tác nào.",
@@ -4987,7 +5253,7 @@
       "executesUnattendedList": "Thực thi {{list}} mà không cần kỹ thuật viên phê duyệt.",
       "preauthorizedNote": "Một số thao tác này đã được cấp phép trước thông qua quy trình đánh giá chéo.",
       "neverTouchesEmpty": "Chưa có gì được bảo vệ.",
-      "limits": "Lên tới {{devices}} mỗi lần chạy, {{runs}}, {{minutes}} mỗi lần chạy, ngân sách hàng ngày là {{budget}}, không quá {{fleetPercent}} đội máy bị tác động mỗi ngày và {{cooldown}} giữa các lần chạy trên cùng một thiết bị.",
+      "limits": "Up to {{sweepDevices}} per sweep can be acted on without a person, {{runs}}, {{minutes}} per run, a daily budget of {{budget}}, no more than {{fleetPercent}} of the fleet touched per day, and {{cooldown}} between runs on the same device.",
       "approversNone": "Chưa có vai trò nào được cấu hình, vì vậy sẽ không có thông báo nào được gửi.",
       "mayPropose_one": "{{count}} thao tác qua {{capabilityPhrase}}: {{breakdown}}.",
       "mayPropose_other": "{{count}} thao tác qua {{capabilityPhrase}}: {{breakdown}}.",
@@ -5144,6 +5410,11 @@
       "errors": {
         "mfaRequired": "Đặt lại cầu dao cần một phiên đăng nhập bằng xác thực hai yếu tố. Hãy đăng nhập lại với yếu tố thứ hai."
       }
+    },
+    "spendToday": {
+      "split": "Spent today in {{org}}: {{total}} (alert verdicts {{verdict}}, alert triage {{alertTriage}}, Wisp assessments {{assessment}}, other runs {{other}}).",
+      "total": "Spent today in {{org}}: {{total}}.",
+      "shareRule": "Alert verdicts, alert triage and Wisp assessments can each use up to {{percent}}% of the daily budget. Once one reaches its share, only that type is refused; other runs continue until the daily budget is used up."
     }
   },
   "apiKeyForm": {
@@ -5929,10 +6200,6 @@
     "failedToDeleteRole": "Không thể xóa vai trò",
     "anErrorOccurred": "Đã xảy ra lỗi"
   },
-  "savedFiltersPage": {
-    "savedFilters": "Bộ lọc đã lưu",
-    "createAndManageReusableFiltersForDevicesTheseFiltersCanB": "Tạo và quản lý các bộ lọc có thể tái sử dụng cho thiết bị. Các bộ lọc này có thể được sử dụng trên danh sách thiết bị, nhóm động và mục tiêu triển khai."
-  },
   "settingsSectionNav": {
     "settingsSection": "Mục cài đặt",
     "settingsSections": "Các mục cài đặt",
@@ -6093,6 +6360,30 @@
     "providerDeleted": "Đã xóa nhà cung cấp",
     "providerEnabled": "Đã bật nhà cung cấp",
     "providerDisabled": "Đã tắt nhà cung cấp"
+  },
+  "ssoCallbackAddress": {
+    "title": "Redirect URI",
+    "registerOwnOnly": "Register this redirect URI at your identity provider. Sign-ins for this provider return only to this address.",
+    "registerBeforeSwitch": "This provider has its own redirect URI. Register it at your identity provider, run a test sign-in, then switch the provider to it.",
+    "stillOnShared": "Sign-ins for this provider currently return to the shared redirect URI:",
+    "afterSwitch": "After you switch, the shared redirect URI no longer completes sign-ins for this provider, and you cannot switch back.",
+    "sharedStopsOn": "The shared redirect URI stops working on {{date}}.",
+    "testSignIn": "Test sign-in",
+    "testing": "Starting test…",
+    "testExplainer": "A test sign-in uses this provider's own redirect URI. It checks the round trip with your identity provider and does not sign you in or change any account.",
+    "switch": "Switch to this redirect URI",
+    "confirmTitle": "Switch to this provider's redirect URI?",
+    "confirmBody": "Confirm the redirect URI above is registered at your identity provider. Sign-ins already in progress will need to start again.",
+    "repointMoves": "Changing the issuer or type moves this provider to its own redirect URI when you save. The shared redirect URI then no longer completes its sign-ins, and you cannot switch back. This provider's redirect URI:",
+    "confirmSwitch": "Switch",
+    "switched": "Provider switched to its own redirect URI",
+    "switchFailed": "Failed to switch the redirect URI",
+    "testFailedToStart": "Failed to start the test sign-in",
+    "copyFailed": "Could not copy the redirect URI",
+    "testPassed": "Test sign-in succeeded. Your identity provider accepted this provider's redirect URI.",
+    "testFailed": "Test sign-in failed. Check that the redirect URI is registered at your identity provider, then try again.",
+    "newProviderNote": "Each provider gets its own redirect URI. It appears when you edit the provider after creating it. Register it at your identity provider.",
+    "sharedBadge": "Shared redirect URI"
   },
   "tdSynnexCatalogPanel": {
     "marginUnavailableCostIn": "Chi phí tính bằng {{currency}} — không có sẵn biên lợi nhuận",
@@ -6257,7 +6548,17 @@
     "tDSYNNEXPriceFileSyncQueued": "Đã xếp hàng đồng bộ Tệp giá TD SYNNEX",
     "tDSYNNEXPriceFileSyncCouldNotBeQueued": "Không thể xếp hàng đồng bộ Tệp giá TD SYNNEX.",
     "tDSYNNEXPriceFileSearchFailed": "Tìm kiếm Tệp giá TD SYNNEX thất bại.",
-    "tDSYNNEXPriceFileSearchFailedInvalidResponse": "Tìm kiếm Tệp giá TD SYNNEX thất bại (phản hồi không hợp lệ)."
+    "tDSYNNEXPriceFileSearchFailedInvalidResponse": "Tìm kiếm Tệp giá TD SYNNEX thất bại (phản hồi không hợp lệ).",
+    "serverKey": "Server key (SHA256)",
+    "serverKeyPinnedOnFirstConnection": "Pinned on the first successful connection",
+    "serverKeyChanged": "The SFTP server presented a different key than the pinned one. Connections are refused until an administrator accepts the new key.",
+    "serverKeyPinned": "Pinned:",
+    "serverKeyPresented": "Presented:",
+    "serverKeyAcceptOnlyIfConfirmed": "Accept the new key only if TD SYNNEX has confirmed that its server key changed.",
+    "serverKeyAccept": "Accept new key",
+    "serverKeyAccepting": "Accepting...",
+    "serverKeyAccepted": "TD SYNNEX server key accepted.",
+    "serverKeyCouldNotBeAccepted": "TD SYNNEX server key could not be accepted."
   },
   "themingSettings": {
     "light": "Sáng",
@@ -8025,6 +8326,14 @@
         "invite": "Không thể cấp quyền truy cập cổng.",
         "bulkInvite": "Không thể cấp quyền truy cập cổng cho các liên hệ đã chọn."
       }
+    },
+    "requesterConfirm": {
+      "badge": "Unconfirmed",
+      "confirm": "Confirm",
+      "confirmSelected": "Confirm {{count}} selected",
+      "confirmed": "Contact confirmed",
+      "hint": "Applies to new tickets from this contact.",
+      "failed": "The contact could not be confirmed."
     }
   },
   "scriptAuthoringPage": {
@@ -8412,7 +8721,13 @@
       }
     },
     "loadError": "Không thể tải gói của bạn.",
-    "retry": "Thử lại"
+    "retry": "Thử lại",
+    "previews": {
+      "heading": "Preview features",
+      "description": "A platform administrator switched these features on for your account before they are finished.",
+      "unsupported": "Unsupported preview: it may not work and may change.",
+      "since": "Since {{date}}"
+    }
   },
   "ticketRouting": {
     "title": "Điều phối phiếu hỗ trợ",
@@ -8462,7 +8777,8 @@
       "alert": "Cảnh báo",
       "manual": "Thủ công",
       "api": "API",
-      "ai": "AI"
+      "ai": "AI",
+      "assist": "Breeze Assist"
     },
     "priorities": {
       "low": "Thấp",
@@ -9071,6 +9387,21 @@
     "errors": {
       "save": "Không thể lưu công cụ điều khiển từ xa ưu tiên",
       "load": "Không thể tải các công cụ điều khiển từ xa hiện có. Hãy tải lại trang để thử lại."
+    }
+  },
+  "ticketing": {
+    "aiReplyDisclosure": {
+      "title": "AI reply disclosure",
+      "description": "Every reply sent as the AI assistant ends with this line. The prefix is fixed so customers always know an AI assistant wrote it.",
+      "label": "Disclosure sentence",
+      "placeholder": "Your company uses an AI assistant to answer routine requests. Reply to this message to reach our team.",
+      "orgNote": "Applies to every organization",
+      "save": "Save",
+      "lockedPrefix": "AI assistant ·",
+      "invalid": "Enter one plain sentence of 20 to 250 characters, with no links or double curly braces.",
+      "saved": "Disclosure saved",
+      "saveError": "Failed to save the disclosure",
+      "loadFailed": "Failed to load the disclosure"
     }
   }
 }

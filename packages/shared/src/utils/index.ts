@@ -9,6 +9,7 @@ export * from './assuranceLevel';
 export * from './ticketTemplate';
 export * from './alertTemplate';
 export * from './emailTemplates';
+export * from './customerTicketNumber';
 export * from './paymentMethodLabel';
 export * from './hrefSafety';
 export * from './quoteMath';
@@ -55,6 +56,8 @@ export {
   type ExclusionPatternProblem,
 } from './backupExclusionGlob';
 export * from './hardwareLifecycle';
+export * from './hardwareLifecycleStorage';
+export * from './storageFormat';
 export * from './backupHealth';
 export * from './backupReparseSkips';
 export * from './backupFailureCategory';
@@ -82,3 +85,6 @@ export * from './alertSubject';
 export * from './oemUpdates';
 export * from './alertLifecycle';
 export * from './orgNameMatch';
+export * from './printerMib';
+export * from './printerDerivations';
+export * from './wispConcernFold';
