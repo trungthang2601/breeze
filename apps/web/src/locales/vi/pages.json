@@ -12,7 +12,7 @@
     "adminAccountDeletionRequestsDetail": "Yêu cầu xóa tài khoản",
     "adminAccountDeletionRequests": "Yêu cầu xóa tài khoản",
     "adminAiKillSwitch": "Công tắc ngắt AI",
-    "adminPreviewFeatures": "Preview features",
+    "adminPreviewFeatures": "Tính năng xem trước",
     "adminConnectedApps": "Ứng dụng đã kết nối (quản trị viên)",
     "adminLlmProviderCatalog": "Danh mục nhà cung cấp LLM",
     "adminQuarantined": "Thiết bị bị cách ly",
@@ -30,7 +30,7 @@
     "aiAgentsRunsDetail": "Chi tiết chạy",
     "aiAgentsRuns": "Lượt chạy Agent",
     "aiForOffice": "Breeze AI for Office",
-    "aiRisk": "AI governance",
+    "aiRisk": "Quản trị AI",
     "alertsDelivery": "Cảnh báo – Giao hàng",
     "alertsCorrelations": "Mối tương quan cảnh báo",
     "alertsDetail": "Chi tiết cảnh báo",
@@ -38,7 +38,7 @@
     "alertsMonitorDetail": "Cảnh báo – Trình giám sát",
     "alerts": "Cảnh báo",
     "analytics": "Phân tích",
-    "approvals": "Action approvals",
+    "approvals": "Phê duyệt hành động",
     "auditBaselinesDetail": "Đường cơ sở kiểm toán",
     "auditBaselines": "Đường cơ sở kiểm toán",
     "audit": "Nhật ký kiểm toán",
@@ -77,7 +77,7 @@
     "fleet": "Phát hiện",
     "forgotPassword": "Quên mật khẩu",
     "incidentsDetail": "Chi tiết sự cố",
-    "incidents": "Security Response",
+    "incidents": "Ứng phó bảo mật",
     "dashboard": "Tổng quan",
     "integrations": "Tích hợp",
     "integrationsPsa": "Tích hợp PSA",
@@ -85,7 +85,7 @@
     "login": "Đăng nhập",
     "logs": "Nhật ký",
     "monitoring": "Mạng",
-    "printers": "Printers",
+    "printers": "Máy in",
     "oauthConsent": "Ủy quyền truy cập",
     "oauthError": "Kết nối ứng dụng thất bại",
     "onedrive": "OneDrive",
@@ -109,7 +109,7 @@
     "remoteTools": "Công cụ từ xa",
     "remoteVncTunnel": "Máyδ để bàn VNC từ xa",
     "reportsBuilder": "Trình tạo báo cáo",
-    "reportsAdhoc": "Ad-hoc Report",
+    "reportsAdhoc": "Báo cáo tùy chỉnh",
     "reportsDetailEdit": "Sửa báo cáo",
     "reports": "Báo cáo",
     "reportsNew": "Tạo báo cáo",
@@ -131,7 +131,7 @@
     "securityScore": "Điểm số Bảo mật",
     "securityTrends": "Xu hướng Bảo mật",
     "securityUserRisk": "Rủi ro Người dùng",
-    "securityVulnerabilities": "Threats",
+    "securityVulnerabilities": "Mối đe dọa",
     "sensitiveData": "Dữ liệu Nhạy cảm",
     "settingsAccessReviews": "Đánh giá Truy cập",
     "settingsAiAgents": "Tác nhân AI",
@@ -350,8 +350,8 @@
     "description": "Thiết kế, lên lịch và phân phối báo cáo với bản xem trước trực tiếp."
   },
   "reportsAdhocPage": {
-    "breadcrumbReports": "Reports",
-    "breadcrumbAdhoc": "Ad-hoc"
+    "breadcrumbReports": "Báo cáo",
+    "breadcrumbAdhoc": "Tùy chỉnh"
   },
   "reportsNewPage": {
     "breadcrumbReports": "Báo cáo",
@@ -387,6 +387,6 @@
   },
   "maturity": {
     "beta": "Beta",
-    "betaDisclaimer": "This feature is in beta. It works, but it may change, and it has not been tested on every configuration."
+    "betaDisclaimer": "Tính năng này đang ở giai đoạn beta. Tính năng hoạt động được, nhưng có thể thay đổi và chưa được kiểm thử trên mọi cấu hình."
   }
 }

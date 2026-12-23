@@ -213,8 +213,8 @@
     "empty": {
       "noActions": "Chưa có hành động nào. Nhấp vào \"Thêm hành động\" để tạo."
     },
-    "partnerTargetBlocked": "This partner-wide automation targets specific devices or an organization's device groups, which is not supported. Remove them, or change the target to All Devices, the partner's device groups or an Advanced Filter, before saving.",
-    "groupsTargetEmpty": "Select at least one device group, or change the target to All Devices or an Advanced Filter, before saving."
+    "partnerTargetBlocked": "Tự động hóa toàn đối tác này đang nhắm tới các thiết bị cụ thể hoặc nhóm thiết bị của một tổ chức, điều này không được hỗ trợ. Hãy xóa chúng, hoặc đổi mục tiêu thành Tất cả thiết bị, nhóm thiết bị của đối tác hoặc Bộ lọc nâng cao, trước khi lưu.",
+    "groupsTargetEmpty": "Chọn ít nhất một nhóm thiết bị, hoặc đổi mục tiêu thành Tất cả thiết bị hoặc Bộ lọc nâng cao, trước khi lưu."
   },
   "automationList": {
     "elevated": "Nâng quyền",
@@ -434,12 +434,12 @@
       "deviceOffline": "Thiết bị đang ngoại tuyến. Script sẽ được phân phối khi thiết bị kết nối lại.",
       "cancelling": "Đã yêu cầu dừng — đang chờ thiết bị xác nhận.",
       "cancelled": "Script đã bị dừng trên thiết bị",
-      "cancelledBeforeDelivery": "Cancelled before it reached the device — nothing ran"
+      "cancelledBeforeDelivery": "Đã hủy trước khi đến thiết bị — không có gì được chạy"
     },
     "fields": {
       "startedAt": "Bắt đầu lúc",
       "duration": "Thời lượng",
-      "durationNotRun": "Did not run",
+      "durationNotRun": "Không chạy",
       "exitCode": "Mã thoát",
       "completedAt": "Hoàn thành lúc",
       "runAs": "Ngữ cảnh chạy"
@@ -536,8 +536,8 @@
       "title": "Cần Phê duyệt",
       "approve": "Phê duyệt",
       "reject": "Từ chối",
-      "policyRefused": "Your organization's approval policy needs a stronger verification to approve this action. It is still waiting: approve it on the Approvals page.",
-      "openInApprovals": "Open in Approvals"
+      "policyRefused": "Chính sách phê duyệt của tổ chức bạn yêu cầu xác minh mạnh hơn để phê duyệt hành động này. Hành động vẫn đang chờ: hãy phê duyệt trên trang Phê duyệt.",
+      "openInApprovals": "Mở trong Phê duyệt"
     },
     "empty": {
       "title": "Breeze AI",
@@ -695,20 +695,20 @@
         "os_incompatible": "Tập lệnh không tương thích với hệ điều hành của thiết bị này",
         "device_decommissioned": "Thiết bị đã ngừng hoạt động",
         "maintenance_suppressed": "Đã bỏ qua: thiết bị đang trong khung thời gian bảo trì",
-        "secret_delivery_unavailable": "Secret delivery is not configured on this server (no active secret-encryption key); script not executed",
-        "secrets_unsupported_run_as": "This script uses secret variables, which require system-context execution; it is configured to run as a user and was not executed",
-        "secret_gate_unavailable": "The server could not verify this device's secret-delivery capability, and this script uses secret variables; script not executed",
-        "agent_upgrade_required": "Agent upgrade required: this script uses secret variables and the device agent does not support secure secret delivery; script not executed",
-        "agent_upgrade_required_recorded": "Agent upgrade required: this script uses secret variables and the device agent does not support secure secret delivery; script not executed",
-        "unresolved_variables": "This script references variables that are not defined for this device; script not executed",
-        "unresolved_parameters": "This script has parameters that could not be filled in; script not executed",
-        "unknown": "The server refused to run this script on this device",
-        "device_offline": "Device is offline; script not queued",
-        "device_pending_assignment": "Device is waiting to be assigned to an organization; script not queued",
-        "maintenance_check_failed": "The server could not check this device's maintenance windows; script not queued",
-        "insert_failed": "The server could not record this script run; script not queued",
-        "delivery_cancelled_recorded": "The device is no longer eligible to receive this script; run cancelled",
-        "requester_no_authority": "Your account has no partner or organization membership that lets it run scripts on this device"
+        "secret_delivery_unavailable": "Máy chủ này chưa cấu hình truyền bí mật (không có khóa mã hóa bí mật đang hoạt động); tập lệnh không được thực thi",
+        "secrets_unsupported_run_as": "Tập lệnh này dùng biến bí mật, vốn yêu cầu thực thi trong ngữ cảnh hệ thống; tập lệnh được cấu hình chạy dưới quyền người dùng nên không được thực thi",
+        "secret_gate_unavailable": "Máy chủ không thể xác minh khả năng nhận bí mật của thiết bị này, trong khi tập lệnh này dùng biến bí mật; tập lệnh không được thực thi",
+        "agent_upgrade_required": "Cần nâng cấp tác nhân: tập lệnh này dùng biến bí mật và tác nhân trên thiết bị không hỗ trợ truyền bí mật an toàn; tập lệnh không được thực thi",
+        "agent_upgrade_required_recorded": "Cần nâng cấp tác nhân: tập lệnh này dùng biến bí mật và tác nhân trên thiết bị không hỗ trợ truyền bí mật an toàn; tập lệnh không được thực thi",
+        "unresolved_variables": "Tập lệnh này tham chiếu các biến chưa được định nghĩa cho thiết bị này; tập lệnh không được thực thi",
+        "unresolved_parameters": "Tập lệnh này có tham số không thể điền giá trị; tập lệnh không được thực thi",
+        "unknown": "Máy chủ đã từ chối chạy tập lệnh này trên thiết bị này",
+        "device_offline": "Thiết bị đang ngoại tuyến; tập lệnh không được đưa vào hàng đợi",
+        "device_pending_assignment": "Thiết bị đang chờ được gán vào một tổ chức; tập lệnh không được đưa vào hàng đợi",
+        "maintenance_check_failed": "Máy chủ không thể kiểm tra khung giờ bảo trì của thiết bị này; tập lệnh không được đưa vào hàng đợi",
+        "insert_failed": "Máy chủ không thể ghi nhận lần chạy tập lệnh này; tập lệnh không được đưa vào hàng đợi",
+        "delivery_cancelled_recorded": "Thiết bị không còn đủ điều kiện nhận tập lệnh này; lần chạy đã bị hủy",
+        "requester_no_authority": "Tài khoản của bạn không có tư cách thành viên đối tác hoặc tổ chức nào cho phép chạy tập lệnh trên thiết bị này"
       }
     },
     "confirm": {
@@ -765,8 +765,8 @@
         "perGroup": "Số thiết bị mỗi nhóm: {{groups}}.",
         "groupNotFound": "{{count}} nhóm đã chọn không còn tồn tại hoặc không thể truy cập. Tải lại danh sách và thử lại.",
         "noTargets": "Các nhóm đã chọn không chứa thiết bị nào mà lần chạy này có thể nhắm tới; không có gì được chạy.",
-        "partnerGroupNeedsAllOrgs": "Running a script on a partner-wide device group requires access to all of the partner's organizations.",
-        "partnerGroupNotForThisRun": "Partner-wide device groups cannot be used for this run."
+        "partnerGroupNeedsAllOrgs": "Chạy tập lệnh trên nhóm thiết bị toàn đối tác yêu cầu quyền truy cập vào tất cả tổ chức của đối tác.",
+        "partnerGroupNotForThisRun": "Không thể dùng nhóm thiết bị toàn đối tác cho lần chạy này."
       }
     }
   },

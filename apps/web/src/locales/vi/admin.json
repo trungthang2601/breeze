@@ -969,7 +969,7 @@
       "automation.create": "Đã tạo tự động hóa",
       "automation.update": "Đã cập nhật tự động hóa",
       "automation.delete": "Đã xóa tự động hóa",
-      "ticket.assist_conversation.view": "Opened the assistant conversation",
+      "ticket.assist_conversation.view": "Đã mở cuộc trò chuyện với trợ lý",
       "unifi.controller.register": "Đã đăng ký UniFi controller",
       "unifi.controller.remove": "Đã gỡ UniFi controller",
       "unifi.site.map": "Đã ánh xạ site UniFi",
@@ -989,7 +989,7 @@
       "ai_agent": "Agent AI",
       "ai_agent_impact": "Tác động của Agent AI",
       "ai_agent_impact_weights": "Trọng số tác động của Agent AI",
-      "ai_agent_run": "AI agent run",
+      "ai_agent_run": "Lượt chạy tác nhân AI",
       "ai_agent_schedule": "Lịch trình Agent AI",
       "ai_alert_verdict": "Nhận định cảnh báo AI",
       "ai_budget": "Ngân sách AI",
@@ -1140,10 +1140,10 @@
       "pam_rule": "Quy tắc PAM",
       "pam_signer_group": "Nhóm ký PAM",
       "partner": "Đối tác",
-      "partner_deploy_key": "Partner deploy key",
+      "partner_deploy_key": "Khóa triển khai của đối tác",
       "partner_entitlement": "Quyền lợi của đối tác",
       "partner_export": "Xuất dữ liệu đối tác",
-      "partner_feature_preview": "Partner preview feature",
+      "partner_feature_preview": "Tính năng xem trước của đối tác",
       "partner_login_branding": "Thương hiệu đăng nhập đối tác",
       "partner_sender_identity": "Danh tính người gửi của đối tác",
       "partner_sending_domain": "Miền gửi của đối tác",
@@ -1210,7 +1210,7 @@
       "sso_provider": "Nhà cung cấp SSO",
       "sso_verified_domain": "Miền đã xác minh SSO",
       "system": "Hệ thống",
-      "td_synnex_sftp_integration": "TD SYNNEX SFTP integration",
+      "td_synnex_sftp_integration": "Tích hợp SFTP TD SYNNEX",
       "tenant_variable": "Biến đối tượng thuê",
       "ticket": "Phiếu hỗ trợ",
       "ticket_approval_request": "Yêu cầu phê duyệt phiếu hỗ trợ",
@@ -1257,7 +1257,7 @@
       "webhook": "Webhook",
       "wisp_concern": "Vấn đề Wisp",
       "wisp_grant": "Cấp quyền Wisp",
-      "wisp_operation_promotion": "Wisp promotion",
+      "wisp_operation_promotion": "Nâng cấp Wisp",
       "wisp_thread": "Luồng Wisp",
       "wisp_thread_attachment": "Tệp đính kèm luồng Wisp",
       "wisp_watch": "Theo dõi Wisp",
@@ -1444,104 +1444,104 @@
     }
   },
   "previewFeatures": {
-    "title": "Preview features",
-    "description": "Switch an unfinished feature on for one partner. Previews are unsupported.",
-    "serverCount_one": "Server: {{count}} preview on for everyone",
-    "serverCount_other": "Server: {{count}} previews on for everyone",
-    "partnerLabel": "Partner",
-    "searchPartners": "Search partners…",
+    "title": "Tính năng xem trước",
+    "description": "Bật một tính năng chưa hoàn thiện cho một đối tác. Tính năng xem trước không được hỗ trợ.",
+    "serverCount_one": "Máy chủ: {{count}} tính năng xem trước bật cho mọi người",
+    "serverCount_other": "Máy chủ: {{count}} tính năng xem trước bật cho mọi người",
+    "partnerLabel": "Đối tác",
+    "searchPartners": "Tìm đối tác…",
     "noPartner": {
-      "title": "No partner selected",
-      "description": "Choose a partner to see its previews and switch them on or off."
+      "title": "Chưa chọn đối tác",
+      "description": "Chọn một đối tác để xem các tính năng xem trước và bật hoặc tắt chúng."
     },
     "columns": {
-      "feature": "Feature",
-      "everyone": "Everyone",
-      "thisPartner": "This partner",
-      "switchedOn": "Switched on"
+      "feature": "Tính năng",
+      "everyone": "Mọi người",
+      "thisPartner": "Đối tác này",
+      "switchedOn": "Người bật"
     },
     "everyone": {
-      "on": "On (server)",
-      "off": "Off"
+      "on": "Bật (máy chủ)",
+      "off": "Tắt"
     },
     "thisPartner": {
-      "onForAll": "On for all",
-      "notYet": "Not yet",
-      "switchLabel": "{{feature}} for this partner"
+      "onForAll": "Bật cho tất cả",
+      "notYet": "Chưa bật",
+      "switchLabel": "{{feature}} cho đối tác này"
     },
     "switchedOn": {
       "line": "{{who}} · {{date}} · \"{{reason}}\"",
       "none": "–",
-      "unknownUser": "Unknown user"
+      "unknownUser": "Người dùng không xác định"
     },
     "where": {
-      "title": "Where previews are on",
-      "partnerCount_one": "{{count}} partner",
-      "partnerCount_other": "{{count}} partners",
-      "serverWide": "On for everyone (server)",
-      "serverOnly": "Server-wide only for now"
+      "title": "Nơi tính năng xem trước đang bật",
+      "partnerCount_one": "{{count}} đối tác",
+      "partnerCount_other": "{{count}} đối tác",
+      "serverWide": "Bật cho mọi người (máy chủ)",
+      "serverOnly": "Hiện chỉ bật toàn máy chủ"
     },
     "dialog": {
-      "onTitle": "Switch {{feature}} on for {{partner}}?",
-      "onConfirm": "Switch on",
-      "unsupported": "Unsupported preview: it may not work and may change",
-      "offTitle": "Switch {{feature}} off for {{partner}}?",
-      "offConfirm": "Switch off",
-      "offMessage": "The feature disappears for this partner. Its data is kept, and work already running finishes.",
-      "reasonLabel": "Reason",
-      "reasonHint": "At least {{min}} characters. The reason is kept in the audit log."
+      "onTitle": "Bật {{feature}} cho {{partner}}?",
+      "onConfirm": "Bật",
+      "unsupported": "Tính năng xem trước không được hỗ trợ: có thể không hoạt động và có thể thay đổi",
+      "offTitle": "Tắt {{feature}} cho {{partner}}?",
+      "offConfirm": "Tắt",
+      "offMessage": "Tính năng sẽ biến mất với đối tác này. Dữ liệu của nó được giữ lại và công việc đang chạy sẽ hoàn tất.",
+      "reasonLabel": "Lý do",
+      "reasonHint": "Tối thiểu {{min}} ký tự. Lý do được lưu trong nhật ký kiểm tra."
     },
     "notice": {
-      "on": "{{feature}} is on for {{partner}}",
-      "off": "{{feature}} is off for {{partner}}"
+      "on": "{{feature}} đã bật cho {{partner}}",
+      "off": "{{feature}} đã tắt cho {{partner}}"
     },
     "errors": {
-      "load": "Could not load preview features.",
-      "loadPartner": "Could not load this partner's previews.",
-      "search": "Could not search partners.",
-      "partnerNotFound": "That partner was not found. It may have been deleted.",
-      "save": "Could not change the preview.",
-      "mfaRequired": "Switching a preview feature on or off requires multi-factor authentication. Enable MFA in your profile security settings, then try again.",
-      "notPreviewable": "This feature cannot be switched on per partner yet.",
-      "unknownFeature": "This server does not know that feature."
+      "load": "Không thể tải tính năng xem trước.",
+      "loadPartner": "Không thể tải tính năng xem trước của đối tác này.",
+      "search": "Không thể tìm đối tác.",
+      "partnerNotFound": "Không tìm thấy đối tác đó. Có thể đối tác đã bị xóa.",
+      "save": "Không thể thay đổi tính năng xem trước.",
+      "mfaRequired": "Bật hoặc tắt tính năng xem trước cần xác thực đa yếu tố. Hãy bật MFA trong cài đặt bảo mật hồ sơ của bạn rồi thử lại.",
+      "notPreviewable": "Chưa thể bật tính năng này theo từng đối tác.",
+      "unknownFeature": "Máy chủ này không nhận ra tính năng đó."
     },
-    "accessDenied": "Only platform administrators can switch preview features.",
+    "accessDenied": "Chỉ quản trị viên nền tảng mới có thể bật/tắt tính năng xem trước.",
     "features": {
       "c2c_backup": {
-        "name": "Cloud Backup",
-        "description": "Cloud-to-cloud backup of Microsoft 365 data."
+        "name": "Sao lưu đám mây",
+        "description": "Sao lưu đám mây sang đám mây cho dữ liệu Microsoft 365."
       },
       "device_compare": {
-        "name": "Device comparison",
-        "description": "Compare the hardware and software of selected devices side by side."
+        "name": "So sánh thiết bị",
+        "description": "So sánh song song phần cứng và phần mềm của các thiết bị đã chọn."
       },
       "session_recording": {
-        "name": "Session recording link",
-        "description": "A link to a remote session's recording in session history."
+        "name": "Liên kết bản ghi phiên",
+        "description": "Liên kết tới bản ghi của phiên từ xa trong lịch sử phiên."
       },
       "asset_circuits": {
-        "name": "Asset circuits",
-        "description": "WAN circuits on devices and network assets, with provider and served sites."
+        "name": "Đường truyền tài sản",
+        "description": "Đường truyền WAN trên thiết bị và tài sản mạng, kèm nhà cung cấp và các chi nhánh được phục vụ."
       },
       "backup_client_encryption": {
-        "name": "Backup encryption",
-        "description": "The Encryption tab of the backup page."
+        "name": "Mã hóa sao lưu",
+        "description": "Tab Mã hóa của trang sao lưu."
       },
       "backup_vm_restore_new": {
-        "name": "VM restore",
-        "description": "Restore a backup as a new Hyper-V virtual machine."
+        "name": "Khôi phục VM",
+        "description": "Khôi phục bản sao lưu thành một máy ảo Hyper-V mới."
       },
       "backup_instant_boot": {
-        "name": "Instant boot",
-        "description": "Start a virtual machine directly from a backup."
+        "name": "Khởi động tức thì",
+        "description": "Khởi động máy ảo trực tiếp từ bản sao lưu."
       },
       "hp_warranty_collection": {
-        "name": "HP warranty collection",
-        "description": "Collect HP warranty details from the device."
+        "name": "Thu thập bảo hành HP",
+        "description": "Thu thập thông tin bảo hành HP từ thiết bị."
       },
       "remote_multi_monitor": {
-        "name": "Display picker (viewer)",
-        "description": "Choose which display to view in the remote desktop viewer."
+        "name": "Chọn màn hình (trình xem)",
+        "description": "Chọn màn hình cần xem trong trình xem điều khiển từ xa."
       }
     }
   }

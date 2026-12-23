@@ -553,7 +553,7 @@
       },
       "partner_wide_group_target": {
         "title": "Tác vụ toàn tổ chức nhắm mục tiêu các nhóm",
-        "line": "All-orgs flows can't target device groups yet, so this job can't become a flow."
+        "line": "Quy trình cho mọi tổ chức chưa thể nhắm tới nhóm thiết bị, nên tác vụ này không thể chuyển thành quy trình."
       },
       "run_as_elevated": {
         "title": "Chạy với quyền nâng cao",
@@ -604,8 +604,8 @@
         "line": "Phê duyệt trước không áp dụng cho các lần chạy webhook, vì vậy mỗi lần chạy đều phải chờ người phê duyệt."
       },
       "approval_not_preapprovable": {
-        "title": "Approval on every run",
-        "line": "A step in this job can't be pre-approved, so each run waits for a person."
+        "title": "Phê duyệt ở mỗi lần chạy",
+        "line": "Một bước trong tác vụ này không thể phê duyệt trước, nên mỗi lần chạy sẽ chờ một người phê duyệt."
       },
       "command_becomes_script": {
         "title": "Lệnh trở thành tập lệnh",

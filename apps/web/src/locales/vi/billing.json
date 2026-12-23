@@ -1928,7 +1928,7 @@
       "overdue": "Quá hạn",
       "paid": "Đã thanh toán",
       "void": "Đã hủy",
-      "refunded": "Refunded"
+      "refunded": "Đã hoàn tiền"
     }
   },
   "invoiceEditor": {

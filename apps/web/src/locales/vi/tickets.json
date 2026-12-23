@@ -1,9 +1,9 @@
 {
   "source": {
-    "portal": "Portal",
+    "portal": "Cổng thông tin",
     "email": "Email",
-    "alert": "Alert",
-    "manual": "Manual",
+    "alert": "Cảnh báo",
+    "manual": "Thủ công",
     "api": "API",
     "ai": "AI",
     "assist": "Breeze Assist"
@@ -97,7 +97,7 @@
     "merged": "Đã hợp nhất",
     "ageTitle": "Mở {{created}} · Cập nhật {{updated}}",
     "imported": "Đã nhập",
-    "wantsPerson": "Wants a person"
+    "wantsPerson": "Muốn gặp người thật"
   },
   "ticketArchivedList": {
     "emptyTitle": "Không có phiếu hỗ trợ đã lưu trữ.",
@@ -171,8 +171,8 @@
     }
   },
   "ticketFeed": {
-    "aiReplyBadge": "AI assistant",
-    "aiReplyApprovedBy": "approved by {{name}}",
+    "aiReplyBadge": "Trợ lý AI",
+    "aiReplyApprovedBy": "được {{name}} phê duyệt",
     "empty": "Chưa có hoạt động nào.",
     "commentDeleted": "{{author}} — đã xóa",
     "commentFallback": "Một bình luận",
@@ -272,7 +272,7 @@
     "includedMinutes": "{{hours}} h đã bao gồm trong hợp đồng",
     "laborBreakdown": "{{hours}} h × {{rate}} = {{amount}}",
     "laborRule": "Mỗi mục tính phí theo số phút làm tròn thành giờ (2 chữ số thập phân) × đơn giá.",
-    "noTimeAccess": "You don't have permission to view time entries on this ticket.",
+    "noTimeAccess": "Bạn không có quyền xem các mục thời gian trên phiếu hỗ trợ này.",
     "missingRateCount_one": "1 mục không có đơn giá theo giờ — không được tính vào tổng tiền trên",
     "missingRateCount_other": "{{count}} mục không có đơn giá theo giờ — không được tính vào tổng tiền trên",
     "deleteEntry": "Xóa mục thời gian {{duration}} của {{tech}}",
@@ -568,8 +568,8 @@
         "MERGE_IMPORT_WINDOW": "Không thể gộp phiếu hỗ trợ đang trong cửa sổ nhập liệu mở.",
         "MERGE_APPROVAL_STATE": "Không thể gộp phiếu hỗ trợ có yêu cầu phê duyệt hoặc ngân sách.",
         "MERGE_WORK_KIND_MISMATCH": "Không thể gộp chung công việc hỗ trợ và công việc dự án.",
-        "MERGE_ASSIST_OWNER_MISMATCH": "A request sent from Breeze Assist can only be merged with another request from the same person on the same computer.",
-        "MERGE_ASSIST_REPLY_NONCE_CONFLICT": "These two requests cannot be merged because the same reply was sent to both. Ask the requester to send it again, or keep them separate.",
+        "MERGE_ASSIST_OWNER_MISMATCH": "Yêu cầu gửi từ Breeze Assist chỉ có thể hợp nhất với yêu cầu khác của cùng một người trên cùng một máy tính.",
+        "MERGE_ASSIST_REPLY_NONCE_CONFLICT": "Không thể hợp nhất hai yêu cầu này vì cùng một phản hồi đã được gửi cho cả hai. Hãy nhờ người yêu cầu gửi lại, hoặc giữ chúng riêng biệt.",
         "MERGE_PENDING_INTENTS": "Phiếu hỗ trợ này có các tác vụ AI đang chờ. Đợi chúng hoàn tất hoặc hủy chúng.",
         "ORG_MERGING": "Tổ chức này đang được gộp. Thử lại sau.",
         "MERGE_SCOPE_DENIED": "Bạn không có quyền truy cập vào thiết bị hoặc chi nhánh trên một trong các phiếu hỗ trợ này."
@@ -653,37 +653,37 @@
       "sent": "Đã gửi bản nháp",
       "discardFailed": "Không thể hủy bản nháp AI.",
       "discarded": "Đã hủy bản nháp",
-      "sendAsAi": "Send as AI assistant",
-      "sendingAsAi": "Sending…",
-      "reviewHint": "Sent as the AI assistant, approved by you",
-      "recipient": "To: {{recipient}}",
-      "notApprover": "You can't approve this reply. Use Send as me.",
-      "heldTitle": "Not sent as the AI assistant",
-      "stepUpHint": "Confirm on your approver device to send.",
-      "stepUpNeedsDevice": "Set up an approver device to send as the AI assistant, or use Send as me.",
-      "pendingSent": "Approved. The reply will appear in a moment.",
-      "sentAsAi": "Sent as the AI assistant.",
+      "sendAsAi": "Gửi với tư cách trợ lý AI",
+      "sendingAsAi": "Đang gửi…",
+      "reviewHint": "Gửi với tư cách trợ lý AI, được bạn phê duyệt",
+      "recipient": "Đến: {{recipient}}",
+      "notApprover": "Bạn không thể phê duyệt phản hồi này. Hãy dùng \"Gửi với tư cách là tôi\".",
+      "heldTitle": "Chưa gửi với tư cách trợ lý AI",
+      "stepUpHint": "Xác nhận trên thiết bị phê duyệt của bạn để gửi.",
+      "stepUpNeedsDevice": "Hãy thiết lập thiết bị phê duyệt để gửi với tư cách trợ lý AI, hoặc dùng \"Gửi với tư cách là tôi\".",
+      "pendingSent": "Đã phê duyệt. Phản hồi sẽ xuất hiện trong giây lát.",
+      "sentAsAi": "Đã gửi với tư cách trợ lý AI.",
       "hold": {
-        "reply_requester_unverified": "The requester's identity is not verified, so a technician should reply.",
-        "reply_sensitive_topic": "The ticket mentions a sensitive topic, so a technician should reply.",
-        "reply_class_not_allowed": "This kind of reply is not allowed to be sent by the AI assistant.",
-        "reply_recipient_mismatch": "The reply would not go to the ticket requester, so it was not sent.",
-        "reply_consecutive_limit": "The AI assistant has already sent several replies in a row on this ticket.",
-        "reply_daily_cap": "Today's limit of AI assistant replies has been reached.",
-        "reply_loop_suspected": "The conversation looks like an automated loop, so a technician should reply.",
-        "reply_multi_requester_ticket": "This ticket has more than one requester, so a technician should reply.",
-        "reply_claim_unsupported": "The draft makes a claim the ticket does not support.",
-        "reply_intent_invalid": "The approval no longer matches this reply. Review it and try again.",
-        "reply_mode_inactive": "AI assistant replies are no longer in review mode for this organization.",
-        "reply_channel_unpinned": "This ticket's email channel is not set up for AI assistant replies.",
-        "reply_content_disallowed": "The reply contains a link or content that is not allowed."
+        "reply_requester_unverified": "Danh tính người yêu cầu chưa được xác minh, nên kỹ thuật viên cần phản hồi.",
+        "reply_sensitive_topic": "Phiếu hỗ trợ đề cập đến chủ đề nhạy cảm, nên kỹ thuật viên cần phản hồi.",
+        "reply_class_not_allowed": "Loại phản hồi này không được phép gửi bởi trợ lý AI.",
+        "reply_recipient_mismatch": "Phản hồi sẽ không đến người yêu cầu của phiếu hỗ trợ, nên đã không được gửi.",
+        "reply_consecutive_limit": "Trợ lý AI đã gửi nhiều phản hồi liên tiếp trên phiếu hỗ trợ này.",
+        "reply_daily_cap": "Đã đạt giới hạn phản hồi của trợ lý AI trong hôm nay.",
+        "reply_loop_suspected": "Cuộc trò chuyện có vẻ là một vòng lặp tự động, nên kỹ thuật viên cần phản hồi.",
+        "reply_multi_requester_ticket": "Phiếu hỗ trợ này có nhiều hơn một người yêu cầu, nên kỹ thuật viên cần phản hồi.",
+        "reply_claim_unsupported": "Bản nháp đưa ra khẳng định mà phiếu hỗ trợ không chứng minh được.",
+        "reply_intent_invalid": "Phê duyệt không còn khớp với phản hồi này. Hãy xem lại và thử lại.",
+        "reply_mode_inactive": "Phản hồi của trợ lý AI không còn ở chế độ xem xét cho tổ chức này.",
+        "reply_channel_unpinned": "Kênh email của phiếu hỗ trợ này chưa được thiết lập cho phản hồi của trợ lý AI.",
+        "reply_content_disallowed": "Phản hồi chứa liên kết hoặc nội dung không được phép."
       },
       "replyClass": {
-        "info_request": "Asks for information",
-        "status_update": "Status update",
-        "fix_confirmation": "Asks whether the fix worked",
-        "resolution_summary": "Resolution summary",
-        "other": "Other"
+        "info_request": "Yêu cầu thông tin",
+        "status_update": "Cập nhật trạng thái",
+        "fix_confirmation": "Hỏi cách khắc phục có hiệu quả không",
+        "resolution_summary": "Tóm tắt cách giải quyết",
+        "other": "Khác"
       }
     },
     "aiProposal": {
@@ -747,34 +747,34 @@
     },
     "typeLabel": "Loại phiếu",
     "continuedNotice": {
-      "text": "This conversation continues on ticket {{number}}.",
-      "open": "Open {{number}}"
+      "text": "Cuộc trò chuyện này được tiếp tục trên phiếu hỗ trợ {{number}}.",
+      "open": "Mở {{number}}"
     },
     "assistLive": {
-      "join": "Join live",
-      "joining": "Joining…",
-      "leave": "Leave",
-      "status": "You are live with {{name}}. Your public replies appear in Assist right away.",
-      "statusUnnamed": "You are live. Your public replies appear in Assist right away.",
-      "internalNote": "Internal notes stay internal.",
-      "tookOver": "You took over from {{name}}.",
-      "anotherTechnician": "Another technician",
-      "joinFailed": "Could not join live",
-      "leaveFailed": "You have left. Assist may show you for up to a minute longer.",
+      "join": "Tham gia trực tiếp",
+      "joining": "Đang tham gia…",
+      "leave": "Rời đi",
+      "status": "Bạn đang trực tiếp với {{name}}. Phản hồi công khai của bạn xuất hiện ngay trong Assist.",
+      "statusUnnamed": "Bạn đang trực tiếp. Phản hồi công khai của bạn xuất hiện ngay trong Assist.",
+      "internalNote": "Ghi chú nội bộ vẫn chỉ hiển thị nội bộ.",
+      "tookOver": "Bạn đã tiếp quản từ {{name}}.",
+      "anotherTechnician": "Một kỹ thuật viên khác",
+      "joinFailed": "Không thể tham gia trực tiếp",
+      "leaveFailed": "Bạn đã rời đi. Assist có thể vẫn hiển thị bạn thêm tối đa một phút.",
       "refused": {
-        "ticket_closed": "This ticket is closed, so it cannot be joined live.",
-        "not_assist_ticket": "This ticket has no open Assist request to join.",
-        "presence_unavailable": "Join live is not available right now. Try again in a moment."
+        "ticket_closed": "Phiếu hỗ trợ này đã đóng, nên không thể tham gia trực tiếp.",
+        "not_assist_ticket": "Phiếu hỗ trợ này không có yêu cầu Assist nào đang mở để tham gia.",
+        "presence_unavailable": "Hiện không thể tham gia trực tiếp. Hãy thử lại sau giây lát."
       },
       "ended": {
-        "not_found": "You are no longer live: this ticket is no longer available to you.",
-        "forbidden": "You are no longer live: you can no longer reply on this ticket.",
-        "not_assist_ticket": "You are no longer live: this ticket is no longer linked to an Assist request.",
-        "ticket_closed": "You are no longer live: the ticket is closed.",
-        "unavailable": "You are no longer live: live presence is unavailable right now. Join again in a moment.",
-        "connection": "You are no longer live: the connection to Breeze was lost. Join again once it is back.",
-        "away": "You are no longer live because this tab was in the background for a while.",
-        "presence_taken": "{{name}} joined live. You are no longer live."
+        "not_found": "Bạn không còn trực tiếp: phiếu hỗ trợ này không còn khả dụng với bạn.",
+        "forbidden": "Bạn không còn trực tiếp: bạn không còn có thể phản hồi trên phiếu hỗ trợ này.",
+        "not_assist_ticket": "Bạn không còn trực tiếp: phiếu hỗ trợ này không còn liên kết với yêu cầu Assist.",
+        "ticket_closed": "Bạn không còn trực tiếp: phiếu hỗ trợ đã đóng.",
+        "unavailable": "Bạn không còn trực tiếp: hiện diện trực tiếp tạm thời không khả dụng. Hãy tham gia lại sau giây lát.",
+        "connection": "Bạn không còn trực tiếp: mất kết nối tới Breeze. Hãy tham gia lại khi kết nối được khôi phục.",
+        "away": "Bạn không còn trực tiếp vì tab này đã ở chế độ nền một lúc.",
+        "presence_taken": "{{name}} đã tham gia trực tiếp. Bạn không còn trực tiếp."
       }
     }
   },
@@ -909,7 +909,7 @@
     "incident": "Sự cố",
     "service_request": "Yêu cầu dịch vụ",
     "problem": "Vấn đề",
-    "change": "Change request"
+    "change": "Yêu cầu thay đổi"
   },
   "ticketLinks": {
     "title": "Phiếu hỗ trợ liên quan",
@@ -991,42 +991,42 @@
     "requester": {
       "noEmail": "Không có email",
       "contactConfirm": {
-        "badge": "Unconfirmed contact",
-        "confirm": "Confirm contact",
-        "hint": "Applies to new tickets from this contact.",
-        "confirmed": "Contact confirmed",
-        "failed": "The contact could not be confirmed."
+        "badge": "Liên hệ chưa xác nhận",
+        "confirm": "Xác nhận liên hệ",
+        "hint": "Áp dụng cho phiếu hỗ trợ mới từ liên hệ này.",
+        "confirmed": "Đã xác nhận liên hệ",
+        "failed": "Không thể xác nhận liên hệ."
       },
       "assist": {
-        "account": "OS account {{name}} on {{host}}, confirmed by the Breeze agent.",
-        "accountNoHost": "OS account {{name}}, confirmed by the Breeze agent.",
-        "accountNoName": "An OS account on {{host}}, confirmed by the Breeze agent.",
-        "accountUnknown": "An OS account, confirmed by the Breeze agent.",
-        "notLinked": "Not linked to a contact.",
-        "contactHint": "Best way to reach them: {{hint}}",
-        "blocking": "Stopping their work",
+        "account": "Tài khoản hệ điều hành {{name}} trên {{host}}, đã được tác nhân Breeze xác nhận.",
+        "accountNoHost": "Tài khoản hệ điều hành {{name}}, đã được tác nhân Breeze xác nhận.",
+        "accountNoName": "Một tài khoản hệ điều hành trên {{host}}, đã được tác nhân Breeze xác nhận.",
+        "accountUnknown": "Một tài khoản hệ điều hành, đã được tác nhân Breeze xác nhận.",
+        "notLinked": "Chưa liên kết với liên hệ nào.",
+        "contactHint": "Cách tốt nhất để liên lạc: {{hint}}",
+        "blocking": "Đang làm gián đoạn công việc",
         "conversation": {
-          "open": "View the assistant conversation",
-          "title": "Assistant conversation",
-          "provenance": "Written by the end user and the assistant on the device.",
-          "scope": "Shows the conversation up to when the request was sent.",
-          "loading": "Loading the conversation…",
-          "empty": "This conversation has no messages.",
-          "truncated": "Showing the most recent messages.",
-          "shortened": "Long messages are shortened.",
-          "notAvailable": "This conversation is not available.",
-          "failed": "The conversation could not be loaded.",
-          "roleUser": "End user",
-          "roleAssistant": "Assistant",
-          "fromTicket": "From ticket <link>{{number}}</link>",
-          "fromTicketUnknown": "From an earlier ticket",
-          "relatedHeading": "Other conversations on this request",
-          "relatedTicket": "Ticket {{number}}",
-          "relatedTicketUnknown": "An earlier ticket",
-          "back": "Back to this ticket's conversation",
-          "showingRelated": "Showing the conversation on ticket {{number}}.",
-          "showingRelatedUnknown": "Showing the conversation on an earlier ticket.",
-          "showingHome": "Showing this ticket's conversation."
+          "open": "Xem cuộc trò chuyện với trợ lý",
+          "title": "Cuộc trò chuyện với trợ lý",
+          "provenance": "Do người dùng cuối và trợ lý trên thiết bị viết.",
+          "scope": "Hiển thị cuộc trò chuyện đến thời điểm yêu cầu được gửi.",
+          "loading": "Đang tải cuộc trò chuyện…",
+          "empty": "Cuộc trò chuyện này không có tin nhắn nào.",
+          "truncated": "Đang hiển thị các tin nhắn gần đây nhất.",
+          "shortened": "Tin nhắn dài đã được rút gọn.",
+          "notAvailable": "Cuộc trò chuyện này không khả dụng.",
+          "failed": "Không thể tải cuộc trò chuyện.",
+          "roleUser": "Người dùng cuối",
+          "roleAssistant": "Trợ lý",
+          "fromTicket": "Từ phiếu hỗ trợ <link>{{number}}</link>",
+          "fromTicketUnknown": "Từ một phiếu hỗ trợ trước đó",
+          "relatedHeading": "Các cuộc trò chuyện khác về yêu cầu này",
+          "relatedTicket": "Phiếu hỗ trợ {{number}}",
+          "relatedTicketUnknown": "Một phiếu hỗ trợ trước đó",
+          "back": "Quay lại cuộc trò chuyện của phiếu hỗ trợ này",
+          "showingRelated": "Đang hiển thị cuộc trò chuyện trên phiếu hỗ trợ {{number}}.",
+          "showingRelatedUnknown": "Đang hiển thị cuộc trò chuyện trên một phiếu hỗ trợ trước đó.",
+          "showingHome": "Đang hiển thị cuộc trò chuyện của phiếu hỗ trợ này."
         }
       }
     },
@@ -1049,17 +1049,17 @@
       "alertCount_other": "{{count}} cảnh báo",
       "openDetails": "{{device}}: mở chi tiết thiết bị",
       "link": {
-        "confirmedBy": "Confirmed by {{name}} {{ago}}",
-        "confirmedBySomeone": "Confirmed {{ago}}",
-        "fromAlert": "From the alert",
-        "fromAssist": "Linked by Breeze Assist on this computer.",
-        "unconfirmedAi": "Chosen by AI. Not confirmed.",
-        "unconfirmedApi": "Set by an integration. Not confirmed.",
-        "unconfirmedOther": "Not confirmed.",
-        "confirm": "Confirm device",
-        "confirmedToast": "Device confirmed",
-        "confirmFailed": "The device could not be confirmed.",
-        "changed": "The device changed. Check it again before confirming."
+        "confirmedBy": "Được {{name}} xác nhận {{ago}}",
+        "confirmedBySomeone": "Đã xác nhận {{ago}}",
+        "fromAlert": "Từ cảnh báo",
+        "fromAssist": "Được Breeze Assist liên kết trên máy tính này.",
+        "unconfirmedAi": "Do AI chọn. Chưa xác nhận.",
+        "unconfirmedApi": "Do một tích hợp thiết lập. Chưa xác nhận.",
+        "unconfirmedOther": "Chưa xác nhận.",
+        "confirm": "Xác nhận thiết bị",
+        "confirmedToast": "Đã xác nhận thiết bị",
+        "confirmFailed": "Không thể xác nhận thiết bị.",
+        "changed": "Thiết bị đã thay đổi. Hãy kiểm tra lại trước khi xác nhận."
       }
     },
     "details": {
@@ -1078,21 +1078,21 @@
     }
   },
   "ticketWork": {
-    "title": "AI diagnosis",
-    "diagnose": "Diagnose",
-    "tryAgain": "Try again",
-    "limitReached": "This ticket has used its 3 diagnosis runs.",
+    "title": "Chẩn đoán bằng AI",
+    "diagnose": "Chẩn đoán",
+    "tryAgain": "Thử lại",
+    "limitReached": "Phiếu hỗ trợ này đã dùng hết 3 lượt chẩn đoán.",
     "refused": {
-      "device_link_untrusted": "Confirm the device on this ticket first.",
-      "no_device": "Link a device to this ticket first.",
-      "stage_disabled": "AI diagnosis is not turned on for this organization.",
-      "agent_off": "The helpdesk agent is turned off for this organization.",
-      "run_active": "A diagnosis is already running.",
-      "ticket_run_ceiling": "This ticket has used its 3 diagnosis runs.",
-      "ticket_closed": "This ticket is resolved or closed.",
-      "ticket_work_run_active": "A diagnosis is already running.",
-      "ticket_work_ceiling": "This ticket has used its 3 diagnosis runs.",
-      "other": "AI diagnosis could not start."
+      "device_link_untrusted": "Hãy xác nhận thiết bị trên phiếu hỗ trợ này trước.",
+      "no_device": "Hãy liên kết một thiết bị với phiếu hỗ trợ này trước.",
+      "stage_disabled": "Chẩn đoán bằng AI chưa được bật cho tổ chức này.",
+      "agent_off": "Tác nhân hỗ trợ (helpdesk) đã bị tắt cho tổ chức này.",
+      "run_active": "Một lượt chẩn đoán đang chạy.",
+      "ticket_run_ceiling": "Phiếu hỗ trợ này đã dùng hết 3 lượt chẩn đoán.",
+      "ticket_closed": "Phiếu hỗ trợ này đã được giải quyết hoặc đã đóng.",
+      "ticket_work_run_active": "Một lượt chẩn đoán đang chạy.",
+      "ticket_work_ceiling": "Phiếu hỗ trợ này đã dùng hết 3 lượt chẩn đoán.",
+      "other": "Không thể bắt đầu chẩn đoán bằng AI."
     }
   }
 }
