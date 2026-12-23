@@ -1,0 +1,250 @@
+# Fork: one-click KResLab Breeze Viewer release (Windows only).
+#
+# Builds the viewer MSI from this checkout, Authenticode-signs it with the
+# KResLab code-signing cert, wraps it in the stored zip the Tauri updater
+# expects, minisigns that zip with the fork's own updater key and publishes
+# GitHub release kreslab-viewer-v<version>. It then refreshes latest.json on
+# the rolling release kreslab-viewer-latest, which is where fork-built viewers
+# look for updates.
+#
+# The fork's updater endpoint and public key are injected at build time, so
+# apps/viewer/src-tauri/tauri.conf.json stays identical to upstream (fewer
+# merge conflicts). A viewer built by upstream keeps updating from upstream;
+# install a fork MSI once to switch a machine over.
+#
+# Version: use <upstream base>.<100 + n>, e.g. 0.132.101. It is newer than the
+# upstream 0.132.x already installed (so the MSI upgrades it) and older than the
+# next upstream minor (0.133.0), so going back to upstream later is a plain
+# upgrade.
+#
+# Needs:
+#   secrets KRESLAB_VIEWER_SIGNING_KEY, KRESLAB_VIEWER_SIGNING_KEY_PASSWORD
+#           (from `tauri signer generate`; never commit the private key)
+#   variable KRESLAB_VIEWER_UPDATER_PUBKEY (the matching .pub content; public)
+#   secrets KRESLAB_CODESIGN_PFX_BASE64, KRESLAB_CODESIGN_PFX_PASSWORD
+#           (same cert as the agent release)
+name: Release KResLab Viewer
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: >-
+          Viewer version, plain numeric semver (e.g. 0.132.101). Must be higher
+          than the viewer installed on the technician PCs.
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  PNPM_VERSION: '10.34.5'
+  ROLLING_TAG: kreslab-viewer-latest
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check version, release and signing inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ inputs.version }}
+          HAS_KEY: ${{ secrets.KRESLAB_VIEWER_SIGNING_KEY != '' }}
+          HAS_PFX: ${{ secrets.KRESLAB_CODESIGN_PFX_BASE64 != '' }}
+          PUBKEY: ${{ vars.KRESLAB_VIEWER_UPDATER_PUBKEY }}
+        run: |
+          [[ "$V" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::version must be plain semver like 0.132.101"; exit 1; }
+          if gh release view "kreslab-viewer-v$V" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::release kreslab-viewer-v$V already exists - pick a new version"; exit 1
+          fi
+          [ "$HAS_KEY" = "true" ] || { echo "::error::secret KRESLAB_VIEWER_SIGNING_KEY is not set"; exit 1; }
+          [ "$HAS_PFX" = "true" ] || { echo "::error::secret KRESLAB_CODESIGN_PFX_BASE64 is not set"; exit 1; }
+          [ -n "$PUBKEY" ] || { echo "::error::variable KRESLAB_VIEWER_UPDATER_PUBKEY is not set"; exit 1; }
+
+  windows:
+    needs: validate
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .node-version
+          cache: 'pnpm'
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8 # stable
+
+      - name: Rust cache
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: apps/viewer/src-tauri -> target
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Inject version and the fork updater into the viewer config
+        shell: bash
+        working-directory: apps/viewer
+        env:
+          V: ${{ inputs.version }}
+          PUBKEY: ${{ vars.KRESLAB_VIEWER_UPDATER_PUBKEY }}
+          ENDPOINT: ${{ github.server_url }}/${{ github.repository }}/releases/download/${{ env.ROLLING_TAG }}/latest.json
+        run: |
+          set -euo pipefail
+          # Same version/title injection as upstream release.yml.
+          sed -i 's/"version": "[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*"/"version": "'"$V"'"/' src-tauri/tauri.conf.json
+          sed -i 's/"title": "Breeze Remote Desktop"/"title": "Breeze Remote Desktop '"$V"'"/' src-tauri/tauri.conf.json
+          sed -i 's/^version = "[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*"/version = "'"$V"'"/' src-tauri/Cargo.toml
+          sed -i 's/"version": "[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*"/"version": "'"$V"'"/' package.json
+          # Point the updater at the fork's rolling release and trust only the fork key.
+          node -e '
+            const fs = require("fs");
+            const p = "src-tauri/tauri.conf.json";
+            const c = JSON.parse(fs.readFileSync(p, "utf8"));
+            c.plugins.updater.endpoints = [process.env.ENDPOINT];
+            c.plugins.updater.pubkey = process.env.PUBKEY.trim();
+            fs.writeFileSync(p, JSON.stringify(c, null, 2) + "\n");
+          '
+          grep -n '"version"\|"title"\|releases/download' src-tauri/tauri.conf.json
+
+      - name: Build Tauri app
+        working-directory: apps/viewer
+        shell: bash
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.KRESLAB_VIEWER_SIGNING_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.KRESLAB_VIEWER_SIGNING_KEY_PASSWORD }}
+        run: pnpm tauri build --target x86_64-pc-windows-msvc --bundles msi
+
+      - name: Collect MSI
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p staging
+          msi=$(ls apps/viewer/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/msi/*.msi | head -1)
+          [ -n "$msi" ] || { echo "::error::no MSI built"; exit 1; }
+          cp "$msi" staging/breeze-viewer-windows.msi
+
+      - name: Import KResLab code-signing cert
+        env:
+          PFX_BASE64: ${{ secrets.KRESLAB_CODESIGN_PFX_BASE64 }}
+          PFX_PASSWORD: ${{ secrets.KRESLAB_CODESIGN_PFX_PASSWORD }}
+        run: |
+          $bytes = [Convert]::FromBase64String($env:PFX_BASE64)
+          [IO.File]::WriteAllBytes("$env:RUNNER_TEMP\kreslab-codesign.pfx", $bytes)
+          $securePw = ConvertTo-SecureString -String $env:PFX_PASSWORD -Force -AsPlainText
+          $imported = Import-PfxCertificate -FilePath "$env:RUNNER_TEMP\kreslab-codesign.pfx" `
+            -CertStoreLocation Cert:\CurrentUser\My -Password $securePw
+          Remove-Item "$env:RUNNER_TEMP\kreslab-codesign.pfx" -Force
+          $thumb = ($imported | Where-Object { $_.HasPrivateKey } | Select-Object -First 1).Thumbprint
+          if (-not $thumb) { throw "PFX has no certificate with a private key" }
+          "SIGN_THUMBPRINT=$thumb" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Sign the MSI
+        run: |
+          $cert = Get-Item "Cert:\CurrentUser\My\$env:SIGN_THUMBPRINT"
+          $f = "staging\breeze-viewer-windows.msi"
+          Set-AuthenticodeSignature -FilePath $f `
+            -Certificate $cert -HashAlgorithm SHA256 -TimestampServer "http://timestamp.digicert.com" | Out-Null
+          $sig = Get-AuthenticodeSignature $f
+          Write-Host "$f signature status: $($sig.Status) — signer: $($sig.SignerCertificate.Subject)"
+          if ($sig.Status -ne 'UnknownError' -and $sig.Status -ne 'Valid' -and $sig.Status -ne 'NotTrusted') {
+            throw "Unexpected signature status: $($sig.Status)"
+          }
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: viewer-msi
+          path: staging/breeze-viewer-windows.msi
+          retention-days: 30
+
+  publish:
+    needs: windows
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .node-version
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: viewer-msi
+          path: staging/
+
+      # Stored, not deflated: the updater's Windows extractor has no Deflate
+      # decoder (upstream #7681). The script fails closed on a compressed entry.
+      - name: Create updater zip
+        run: |
+          bash scripts/release/package-viewer-windows-updater.sh \
+            staging/breeze-viewer-windows.msi \
+            staging/breeze-viewer-windows.msi.zip
+
+      - name: Minisign the zip with the fork updater key
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.KRESLAB_VIEWER_SIGNING_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.KRESLAB_VIEWER_SIGNING_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          key_file=$(mktemp)
+          trap 'rm -f "$key_file"' EXIT
+          printf '%s' "$TAURI_SIGNING_PRIVATE_KEY" > "$key_file"
+          unset TAURI_SIGNING_PRIVATE_KEY
+          cd apps/viewer
+          pnpm exec tauri signer sign -f "$key_file" "$GITHUB_WORKSPACE/staging/breeze-viewer-windows.msi.zip"
+          [ -s "$GITHUB_WORKSPACE/staging/breeze-viewer-windows.msi.zip.sig" ] || { echo "::error::no .sig produced"; exit 1; }
+
+      - name: Write latest.json
+        env:
+          V: ${{ inputs.version }}
+          BASE: ${{ github.server_url }}/${{ github.repository }}/releases/download/kreslab-viewer-v${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          jq -n \
+            --arg version "$V" \
+            --arg notes "KResLab Breeze Viewer $V" \
+            --arg pub_date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --arg sig "$(cat staging/breeze-viewer-windows.msi.zip.sig)" \
+            --arg url "$BASE/breeze-viewer-windows.msi.zip" \
+            '{version: $version, notes: $notes, pub_date: $pub_date,
+              platforms: {"windows-x86_64": {signature: $sig, url: $url}}}' > staging/latest.json
+          cat staging/latest.json
+
+      - name: Publish release and refresh the rolling manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          cd staging
+          sha256sum breeze-viewer-windows.msi breeze-viewer-windows.msi.zip > SHA256SUMS
+          gh release create "kreslab-viewer-v$V" -R "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --latest=false \
+            --title "KResLab Breeze Viewer $V" \
+            --notes "Fork build of Breeze Viewer $V (Windows). Install breeze-viewer-windows.msi once; later fork builds arrive through the viewer's own updater." \
+            breeze-viewer-windows.msi breeze-viewer-windows.msi.zip breeze-viewer-windows.msi.zip.sig latest.json SHA256SUMS
+          if ! gh release view "$ROLLING_TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$ROLLING_TAG" -R "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" --latest=false --prerelease \
+              --title "KResLab Breeze Viewer update manifest" \
+              --notes "Holds latest.json for fork-built viewers. Do not delete."
+          fi
+          gh release upload "$ROLLING_TAG" latest.json --clobber -R "$GITHUB_REPOSITORY"
