@@ -5058,10 +5058,10 @@
       "failed": "Thất bại"
     },
     "errors": {
-      "chat_requires_assist": "Tính năng trò chuyện cần có Breeze Assist trong phiên console Windows.",
+      "chat_requires_assist": "Tính năng trò chuyện cần Breeze Assist đang chạy trong phiên của người đang dùng máy (phiên console trên Windows, phiên desktop đang hoạt động trên Linux).",
       "agent_unsupported": "Agent trên thiết bị này chưa hỗ trợ trò chuyện.",
       "device_offline": "Thiết bị ngoại tuyến. Thử lại khi thiết bị trực tuyến.",
-      "platform_unsupported": "Trò chuyện chỉ khả dụng trên thiết bị Windows.",
+      "platform_unsupported": "Trò chuyện chỉ khả dụng trên thiết bị Windows và Linux.",
       "conversation_active": "Đang có một cuộc trò chuyện với thiết bị này.",
       "rate_limited": "Đã gửi quá nhiều trò chuyện hoặc tin nhắn gần đây. Thử lại sau.",
       "open_timeout": "Thiết bị không phản hồi kịp thời nên cuộc trò chuyện không được bắt đầu.",
