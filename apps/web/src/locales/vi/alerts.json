@@ -1008,11 +1008,11 @@
     "topologySite": "Chi nhánh cấu trúc"
   },
   "alertResolution": {
-    "automatically": "Automatically",
+    "automatically": "Tự động",
     "reason": {
-      "condition_cleared": "The condition cleared.",
-      "source_retired": "The monitor no longer applies to this device.",
-      "expired": "The alert expired."
+      "condition_cleared": "Điều kiện đã hết.",
+      "source_retired": "Trình theo dõi không còn áp dụng cho thiết bị này.",
+      "expired": "Cảnh báo đã hết hạn."
     }
   }
 }

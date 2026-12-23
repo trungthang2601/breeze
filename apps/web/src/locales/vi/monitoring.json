@@ -185,8 +185,8 @@
       "orgRule": "Quy tắc tổ chức: {{name}}",
       "partnerDefault": "Mặc định đối tác: {{name}}",
       "orgDefault": "Mặc định tổ chức: {{name}}",
-      "everythingElse": "Everything else",
-      "inboxOnly": "Inbox only",
+      "everythingElse": "Mọi thứ khác",
+      "inboxOnly": "Chỉ hộp thư đến",
       "monitorOverride": "Ghi đè bộ giám sát",
       "escalation": "Leo thang qua {{name}}",
       "withoutSite": "Chưa chọn chi nhánh; các hàng định tuyến theo chi nhánh sẽ bị loại trừ.",
@@ -262,7 +262,7 @@
     "hardware_health": "Tình trạng phần cứng",
     "time_sync": "Đồng bộ hóa thời gian",
     "container_image_currency": "Tính cập nhật của hình ảnh container",
-    "disk_runway": "Disk projected to fill"
+    "disk_runway": "Ổ đĩa dự kiến đầy"
   },
   "fields": {
     "operator": "So sánh",
@@ -384,10 +384,10 @@
   },
   "deploy": {
     "title": "Triển khai màn hình theo dõi",
-    "monitor": "Monitor to deploy",
-    "selectMonitor": "Select a monitor",
-    "noMonitorsForPartnerGroup": "No monitor can watch this group. A partner-wide group takes only partner-wide monitors, and there are none.",
-    "noMonitorsForOrganizationGroup": "No monitor can watch this group. An organization group takes only that organization's monitors and partner-wide monitors, and there are none.",
+    "monitor": "Trình theo dõi cần triển khai",
+    "selectMonitor": "Chọn trình theo dõi",
+    "noMonitorsForPartnerGroup": "Không có trình theo dõi nào có thể theo dõi nhóm này. Nhóm toàn đối tác chỉ nhận trình theo dõi toàn đối tác, và hiện chưa có trình nào.",
+    "noMonitorsForOrganizationGroup": "Không có trình theo dõi nào có thể theo dõi nhóm này. Nhóm của tổ chức chỉ nhận trình theo dõi của tổ chức đó và trình theo dõi toàn đối tác, và hiện chưa có trình nào.",
     "existingPolicy": "Gắn vào chính sách cấu hình hiện có",
     "newPolicy": "Tạo chính sách cho",
     "levels": {
@@ -409,7 +409,7 @@
       "attach": "Gắn màn hình theo dõi thất bại",
       "detach": "Gỡ màn hình theo dõi thất bại",
       "linkedFeature": "Màn hình theo dõi của chính sách này đến từ một chính sách tính năng chia sẻ. Hãy sửa chính sách đó hoặc chọn chính sách khác.",
-      "loadMonitors": "Couldn't load monitors."
+      "loadMonitors": "Không thể tải trình theo dõi."
     },
     "partnerWideGroups": "Tất cả tổ chức (toàn đối tác)",
     "organizationGroups": "Nhóm tổ chức"
@@ -731,8 +731,8 @@
         "minDaysBehind": "Số ngày tối thiểu chậm hơn"
       },
       "disk_runway": {
-        "withinDays": "Projected to fill within (days)",
-        "withinDaysHint": "Checked once a day after the nightly storage forecast. Only volumes with about three weeks of recorded history and a steady trend can alert."
+        "withinDays": "Dự kiến đầy trong vòng (ngày)",
+        "withinDaysHint": "Kiểm tra mỗi ngày một lần sau dự báo dung lượng hằng đêm. Chỉ những ổ đĩa có khoảng ba tuần lịch sử ghi nhận và xu hướng ổn định mới có thể cảnh báo."
       }
     }
   },
@@ -752,153 +752,153 @@
     "NS": "NS (máy chủ tên miền)"
   },
   "printers": {
-    "pages30dPartial": "Readings do not cover the full 30 days",
-    "title": "Printers",
-    "subtitle": "Toner levels, run-out estimates and page counts across your printers.",
-    "loading": "Loading printers…",
+    "pages30dPartial": "Dữ liệu đo không bao phủ đủ 30 ngày",
+    "title": "Máy in",
+    "subtitle": "Mức mực, ước tính thời điểm hết và số trang in trên tất cả máy in của bạn.",
+    "loading": "Đang tải máy in…",
     "cards": {
-      "monitored": "Monitored",
-      "low": "Low supplies",
-      "runsOutSoon": "Runs out in 14 days",
-      "notReporting": "Not reporting",
-      "notMonitored": "Not monitored"
+      "monitored": "Đang theo dõi",
+      "low": "Sắp hết vật tư",
+      "runsOutSoon": "Hết trong 14 ngày",
+      "notReporting": "Không báo cáo",
+      "notMonitored": "Không theo dõi"
     },
     "tabs": {
-      "supplies": "Supplies",
-      "usage": "Usage"
+      "supplies": "Vật tư",
+      "usage": "Sử dụng"
     },
     "filters": {
-      "allSites": "All sites",
-      "allStates": "All printers",
-      "search": "Search printers",
-      "clear": "Clear filters",
-      "site": "Filter by site",
-      "state": "Filter by state"
+      "allSites": "Tất cả chi nhánh",
+      "allStates": "Tất cả máy in",
+      "search": "Tìm máy in",
+      "clear": "Xóa bộ lọc",
+      "site": "Lọc theo chi nhánh",
+      "state": "Lọc theo trạng thái"
     },
     "columns": {
-      "printer": "Printer",
-      "organization": "Organization",
-      "site": "Site",
-      "supplies": "Supplies",
-      "lowest": "Lowest",
-      "runsOut": "Runs out",
-      "pages30d": "Pages, 30 days",
-      "lastReading": "Last reading"
+      "printer": "Máy in",
+      "organization": "Tổ chức",
+      "site": "Chi nhánh",
+      "supplies": "Vật tư",
+      "lowest": "Thấp nhất",
+      "runsOut": "Hết sau",
+      "pages30d": "Số trang, 30 ngày",
+      "lastReading": "Lần đo gần nhất"
     },
     "state": {
-      "notMonitored": "Not monitored",
-      "noSupplyData": "No supply data",
-      "notReporting": "Not reporting",
-      "paused": "Monitoring paused",
-      "notReportingSince": "Not reporting since {{date}}"
+      "notMonitored": "Không theo dõi",
+      "noSupplyData": "Không có dữ liệu vật tư",
+      "notReporting": "Không báo cáo",
+      "paused": "Đã tạm dừng theo dõi",
+      "notReportingSince": "Không báo cáo từ {{date}}"
     },
     "reason": {
-      "failing": "Polling is failing",
-      "noAgent": "No agent can reach it",
-      "noTemplate": "No SNMP template",
-      "assetMoved": "The device moved",
-      "neverPolled": "Not polled yet"
+      "failing": "Truy vấn đang thất bại",
+      "noAgent": "Không có tác nhân nào kết nối được",
+      "noTemplate": "Không có mẫu SNMP",
+      "assetMoved": "Thiết bị đã di chuyển",
+      "neverPolled": "Chưa được truy vấn"
     },
     "supply": {
-      "ok": "Some remaining",
-      "unknown": "Level unknown",
-      "spaceLeft": "{{percent}} % space left",
-      "level": "{{label}}: {{percent}} % left"
+      "ok": "Vẫn còn",
+      "unknown": "Không rõ mức",
+      "spaceLeft": "Còn trống {{percent}} %",
+      "level": "{{label}}: còn {{percent}} %"
     },
     "flags": {
-      "lowToner": "Low toner",
-      "noToner": "Out of toner"
+      "lowToner": "Sắp hết mực",
+      "noToner": "Hết mực"
     },
     "runsOut": {
-      "days_one": "~{{count}} day",
-      "days_other": "~{{count}} days",
-      "days_many": "~{{count}} days",
-      "capped": "180+ days",
-      "basis": "{{from}} % to {{to}} % over {{days}} days",
-      "learning": "Needs at least 7 days of readings"
+      "days_one": "~{{count}} ngày",
+      "days_other": "~{{count}} ngày",
+      "days_many": "~{{count}} ngày",
+      "capped": "Trên 180 ngày",
+      "basis": "Từ {{from}} % xuống {{to}} % trong {{days}} ngày",
+      "learning": "Cần ít nhất 7 ngày dữ liệu đo"
     },
     "actions": {
-      "setUp": "Set up monitoring",
-      "exportCsv": "Export CSV",
-      "retry": "Try again"
+      "setUp": "Thiết lập theo dõi",
+      "exportCsv": "Xuất CSV",
+      "retry": "Thử lại"
     },
     "empty": {
-      "noPrinters": "No printers found yet",
-      "noPrintersHint": "Run a network discovery to find printers",
-      "noMatch": "No printers match these filters"
+      "noPrinters": "Chưa tìm thấy máy in nào",
+      "noPrintersHint": "Chạy dò tìm mạng để tìm máy in",
+      "noMatch": "Không có máy in nào khớp với bộ lọc"
     },
-    "truncated": "Showing the first {{count}} printers. Pick an organization to see the rest.",
-    "error": "Could not load printers",
+    "truncated": "Đang hiển thị {{count}} máy in đầu tiên. Chọn một tổ chức để xem phần còn lại.",
+    "error": "Không thể tải máy in",
     "errors": {
-      "forbidden": "You don't have access to printers in this scope."
+      "forbidden": "Bạn không có quyền truy cập máy in trong phạm vi này."
     },
     "export": {
-      "truncated": "This export holds the first {{count}} printers only. Narrow the organization or site to export the rest."
+      "truncated": "Bản xuất này chỉ gồm {{count}} máy in đầu tiên. Thu hẹp tổ chức hoặc chi nhánh để xuất phần còn lại."
     },
     "usage": {
       "period": {
-        "label": "Period",
-        "last30": "Last 30 days",
-        "thisMonth": "This month",
-        "lastMonth": "Last month",
-        "last90": "Last 90 days",
-        "custom": "Custom"
+        "label": "Khoảng thời gian",
+        "last30": "30 ngày qua",
+        "thisMonth": "Tháng này",
+        "lastMonth": "Tháng trước",
+        "last90": "90 ngày qua",
+        "custom": "Tùy chỉnh"
       },
-      "from": "From",
-      "to": "To",
-      "pickRange": "Pick a start and end date, with the start on or before the end.",
-      "utcHint": "Days are counted in UTC.",
+      "from": "Từ",
+      "to": "Đến",
+      "pickRange": "Chọn ngày bắt đầu và ngày kết thúc, với ngày bắt đầu không sau ngày kết thúc.",
+      "utcHint": "Ngày được tính theo giờ UTC.",
       "columns": {
-        "serial": "Serial",
-        "startCount": "Start count",
-        "endCount": "End count",
-        "pages": "Pages",
-        "perDay": "Per day",
-        "replaced": "Replaced",
-        "coverage": "Coverage"
+        "serial": "Số sê-ri",
+        "startCount": "Số đầu kỳ",
+        "endCount": "Số cuối kỳ",
+        "pages": "Số trang",
+        "perDay": "Mỗi ngày",
+        "replaced": "Đã thay",
+        "coverage": "Mức bao phủ"
       },
       "orgTotal": {
-        "pages_one": "{{formatted}} page",
-        "pages_other": "{{formatted}} pages",
-        "pages_many": "{{formatted}} pages",
-        "printers_one": "{{formatted}} printer",
-        "printers_other": "{{formatted}} printers",
-        "printers_many": "{{formatted}} printers",
-        "replaced_one": "{{formatted}} supply replaced",
-        "replaced_other": "{{formatted}} supplies replaced",
-        "replaced_many": "{{formatted}} supplies replaced"
+        "pages_one": "{{formatted}} trang",
+        "pages_other": "{{formatted}} trang",
+        "pages_many": "{{formatted}} trang",
+        "printers_one": "{{formatted}} máy in",
+        "printers_other": "{{formatted}} máy in",
+        "printers_many": "{{formatted}} máy in",
+        "replaced_one": "Đã thay {{formatted}} vật tư",
+        "replaced_other": "Đã thay {{formatted}} vật tư",
+        "replaced_many": "Đã thay {{formatted}} vật tư"
       },
-      "coverage": "{{covered}} of {{days}} days",
-      "partial": "Readings begin {{date}}",
+      "coverage": "{{covered}} trên {{days}} ngày",
+      "partial": "Dữ liệu đo bắt đầu từ {{date}}",
       "break": {
-        "reset": "Counter reset on {{date}}",
-        "implausibleJump": "Counter jumped on {{date}}, not counted"
+        "reset": "Bộ đếm được đặt lại vào {{date}}",
+        "implausibleJump": "Bộ đếm tăng vọt vào {{date}}, không được tính"
       },
-      "empty": "No readings in this period",
-      "truncated": "Showing part of this report. Pick an organization to see the rest.",
-      "error": "Could not load the usage report"
+      "empty": "Không có dữ liệu đo trong khoảng thời gian này",
+      "truncated": "Đang hiển thị một phần báo cáo. Chọn một tổ chức để xem phần còn lại.",
+      "error": "Không thể tải báo cáo sử dụng"
     },
     "csv": {
-      "organization": "Organization",
-      "site": "Site",
-      "printer": "Printer",
-      "model": "Model",
-      "serial": "Serial number",
-      "state": "State",
-      "lowestSupply": "Lowest supply",
-      "lowestPercent": "Lowest percent",
-      "runsOutDays": "Runs out in days",
-      "pages30d": "Pages, 30 days",
-      "lifeCount": "Lifetime page count",
-      "lastReading": "Last reading",
-      "startCount": "Start count",
-      "endCount": "End count",
-      "pages": "Pages printed",
-      "pagesPerDay": "Pages per day",
-      "daysCovered": "Days with readings",
-      "partial": "Partial period",
-      "replaced": "Supplies replaced",
-      "notes": "Counter notes"
+      "organization": "Tổ chức",
+      "site": "Chi nhánh",
+      "printer": "Máy in",
+      "model": "Mẫu máy",
+      "serial": "Số sê-ri",
+      "state": "Trạng thái",
+      "lowestSupply": "Vật tư thấp nhất",
+      "lowestPercent": "Phần trăm thấp nhất",
+      "runsOutDays": "Số ngày đến khi hết",
+      "pages30d": "Số trang, 30 ngày",
+      "lifeCount": "Tổng số trang trọn đời",
+      "lastReading": "Lần đo gần nhất",
+      "startCount": "Số đầu kỳ",
+      "endCount": "Số cuối kỳ",
+      "pages": "Số trang đã in",
+      "pagesPerDay": "Số trang mỗi ngày",
+      "daysCovered": "Số ngày có dữ liệu đo",
+      "partial": "Khoảng thời gian không đầy đủ",
+      "replaced": "Vật tư đã thay",
+      "notes": "Ghi chú bộ đếm"
     }
   }
 }

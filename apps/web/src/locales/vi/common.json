@@ -17,12 +17,12 @@
     "dashboard": "Tổng quan",
     "devices": "Thiết bị & Tài sản",
     "alerts": "Cảnh báo",
-    "approvals": "Action approvals",
+    "approvals": "Phê duyệt hành động",
     "pendingApprovals": "{{count}} chờ phê duyệt",
     "pendingApprovals_one": "{{count}} chờ phê duyệt",
     "pendingApprovals_other": "{{count}} chờ phê duyệt",
     "tickets": "Phiếu hỗ trợ",
-    "incidents": "Security Response",
+    "incidents": "Ứng phó bảo mật",
     "remoteAccess": "Truy cập từ xa",
     "scripts": "Script",
     "patches": "Bản vá",
@@ -30,7 +30,7 @@
     "oneDrive": "OneDrive",
     "aiForOffice": "Breeze AI for Office",
     "networkMonitor": "Mạng",
-    "printers": "Printers",
+    "printers": "Máy in",
     "jobs": "Tác vụ",
     "flows": "Quy trình",
     "previewTag": "Xem trước",
@@ -100,7 +100,7 @@
     "softwareInventory": "Kho phần mềm",
     "softwarePolicies": "Chính sách phần mềm",
     "securityOverview": "Tổng quan",
-    "aiRisk": "AI governance",
+    "aiRisk": "Quản trị AI",
     "deviceBackup": "Sao lưu thiết bị",
     "sectionServiceDesk": "Bộ phận hỗ trợ",
     "serviceManagement": "Quản lý dịch vụ",
@@ -109,7 +109,7 @@
     "securityScans": "Quét IOC",
     "system": "Hệ thống",
     "monitorConversion": "Chuyển đổi bộ giám sát",
-    "previewFeatures": "Preview Features",
+    "previewFeatures": "Tính năng xem trước",
     "timeSync": "Đồng bộ thời gian",
     "aiModels": "Mô hình AI",
     "autopay": "Thanh toán tự động",
@@ -117,7 +117,7 @@
     "ticketsIncidents": "Sự cố",
     "ticketsServiceRequests": "Yêu cầu dịch vụ",
     "ticketsProblems": "Vấn đề",
-    "ticketsChanges": "Change Requests",
+    "ticketsChanges": "Yêu cầu thay đổi",
     "endpointMessages": "Tin nhắn",
     "securityDetectionRules": "Quy tắc phát hiện",
     "planAndFeatures": "Gói & tính năng",
@@ -531,9 +531,9 @@
       "deviceCount": "{{count}} thiết bị",
       "dynamic": "Động",
       "refusedGroup": "Không khả dụng làm mục tiêu: quy tắc của nhóm này khớp với các trường mà thiết bị tự báo cáo ({{fields}}).",
-      "savedGroupNotSelected": "\"{{name}}\" was saved as a device group but not selected: the target is still this filter.",
-      "unavailableGroup": "Not available as a target here (group {{id}}). Untick it to remove it.",
-      "savedGroupNotPartnerWide": "Only partner-wide device groups can be targets here."
+      "savedGroupNotSelected": "\"{{name}}\" đã được lưu thành nhóm thiết bị nhưng chưa được chọn: mục tiêu vẫn là bộ lọc này.",
+      "unavailableGroup": "Không khả dụng làm mục tiêu ở đây (nhóm {{id}}). Bỏ chọn để xóa.",
+      "savedGroupNotPartnerWide": "Chỉ nhóm thiết bị toàn đối tác mới có thể làm mục tiêu ở đây."
     },
     "preview": {
       "title": "Thiết bị khớp",
@@ -736,8 +736,8 @@
         "switched": "Đã chuyển sang {{name}}",
         "linkedOrgUnavailable": "Tổ chức được liên kết không khả dụng. Đang hiển thị lựa chọn hiện tại của bạn."
       },
-      "fleetView_one": "Fleet view · {{count}} organization",
-      "fleetView_other": "Fleet view · {{count}} organizations",
+      "fleetView_one": "Xem toàn đội máy · {{count}} tổ chức",
+      "fleetView_other": "Xem toàn đội máy · {{count}} tổ chức",
       "noSelection": "Chọn tổ chức",
       "searchOrganizations": "Tìm kiếm tổ chức…",
       "noMatches": "Không có tổ chức nào khớp",
@@ -1373,7 +1373,7 @@
           "successTitle": "Kết nối thành công",
           "testing": "Đang kiểm tra {{name}}",
           "title": "Kết quả kiểm tra kết nối",
-          "verifyHelp": "Check this connection's server address, credentials and API permissions."
+          "verifyHelp": "Kiểm tra địa chỉ máy chủ, thông tin đăng nhập và quyền API của kết nối này."
         },
         "title": "Tích hợp PSA"
       },
@@ -2418,7 +2418,7 @@
         },
         "loading": "Đang tải sự cố...",
         "tryAgain": "Thử lại",
-        "title": "Security Response",
+        "title": "Ứng phó bảo mật",
         "description": "Các sự cố được theo dõi và kết quả EDR trên các tổ chức của bạn.",
         "filters": {
           "tracked": "Đã theo dõi",
@@ -2549,7 +2549,7 @@
           "requestFailed": "Yêu cầu thất bại ({{status}})",
           "submissionFailed": "Gửi thất bại ({{status}})",
           "network": "Lỗi mạng",
-          "notThisBrowser": "This authorization request can't be completed in this browser. It was started in another browser, was replaced by a newer request started in this browser, or the session it was started in has ended or changed. Start the connection again from this browser."
+          "notThisBrowser": "Không thể hoàn tất yêu cầu ủy quyền này trong trình duyệt này. Yêu cầu đã được bắt đầu ở trình duyệt khác, đã bị thay thế bởi một yêu cầu mới hơn bắt đầu trong trình duyệt này, hoặc phiên khởi tạo yêu cầu đã kết thúc hay thay đổi. Hãy bắt đầu kết nối lại từ trình duyệt này."
         },
         "loading": "Đang tải yêu cầu ủy quyền…",
         "signInTitle": "Đăng nhập để tiếp tục",
@@ -2573,8 +2573,8 @@
         "approving": "Đang phê duyệt…",
         "approve": "Phê duyệt",
         "deny": "Từ chối",
-        "mfaNextStep": "To approve, sign in again with your second factor, or set one up first:",
-        "mfaSetupAction": "Set up a second factor",
+        "mfaNextStep": "Để phê duyệt, hãy đăng nhập lại bằng yếu tố xác thực thứ hai, hoặc thiết lập một yếu tố trước:",
+        "mfaSetupAction": "Thiết lập yếu tố xác thực thứ hai",
         "revokeHint": "Bạn có thể thu hồi quyền truy cập này bất kỳ lúc nào từ Cài đặt → Ứng dụng đã kết nối.",
         "scopeIntro": "Thao tác này sẽ cho phép ứng dụng:",
         "scopes": {
