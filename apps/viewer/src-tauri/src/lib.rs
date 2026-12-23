@@ -910,7 +910,13 @@ fn update_session_hostname(
 ) {
     // Update the window title from Rust (more reliable than JS setTitle)
     if let Some(win) = app.get_webview_window(window.label()) {
-        let title = format!("{} — Breeze Viewer", hostname);
+        // Fork: show the running viewer version, so a technician can tell which
+        // build a session window is from (the pre-connect window already does).
+        let title = format!(
+            "{} — Breeze Viewer {}",
+            hostname,
+            app.package_info().version
+        );
         if let Err(err) = win.set_title(&title) {
             eprintln!("Failed to set window title to '{}': {}", title, err);
         }
