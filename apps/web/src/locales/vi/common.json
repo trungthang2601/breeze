@@ -129,7 +129,8 @@
     "findings": "Phát hiện",
     "impact": "Tác động",
     "aiKnowledgeSources": "Nguồn kiến thức",
-    "wispLockedServer": "Wisp chạy trên Breeze Cloud. Không khả dụng trên máy chủ này."
+    "wispLockedServer": "Wisp chạy trên Breeze Cloud. Không khả dụng trên máy chủ này.",
+    "patchAdvisories": "Khuyến cáo bản vá"
   },
   "documentTitles": {
     "dashboard": "Tổng quan",
@@ -198,6 +199,8 @@
     "offline": "Ngoại tuyến",
     "pending": "Đang chờ",
     "unknown": "Không rõ",
+    "resultUnknown": "Không có phản hồi, nên chưa rõ kết quả. Trang đang được đọc lại: hãy kiểm tra trước khi thử lại.",
+    "missingFields": "Còn thiếu: {{fields}}",
     "processing": "Đang xử lý…",
     "copied": "Đã sao chép",
     "resolving": "Đang phân giải…"
@@ -222,6 +225,7 @@
     "required": "Bắt buộc"
   },
   "runContext": {
+    "needsScriptWrite": "Để chạy tập lệnh với danh tính khác danh tính đã lưu, bạn cần quyền chỉnh sửa tập lệnh.",
     "label": "Chạy với tư cách",
     "scriptDefault": "Mặc định của script",
     "scriptDefaultNamed": "Mặc định của script ({{context}})",
@@ -232,6 +236,7 @@
     "userInSession": "Người dùng đang đăng nhập (phiên {{session}})",
     "sessionLabel": "Phiên mục tiêu",
     "sessionAny": "Mọi phiên hoạt động",
+    "sessionForUserScripts": "Phiên này áp dụng cho các tập lệnh được lưu để chạy dưới người dùng đang đăng nhập.",
     "effectiveLabel": "Ngữ cảnh chạy"
   },
   "shared": {
@@ -271,6 +276,23 @@
       "searchPlaceholder": "Tìm kiếm múi giờ…",
       "noResults": "Không tìm thấy múi giờ phù hợp",
       "invalidStored": "“{{value}}” không phải là múi giờ hợp lệ. Hãy chọn một múi giờ trong danh sách — cài đặt này không thể lưu cho đến khi bạn chọn."
+    },
+    "sortableTh": {
+      "ascending": "Tăng dần",
+      "descending": "Giảm dần",
+      "sortBy": "Sắp xếp theo {{label}}",
+      "sortByWithDirection": "Sắp xếp theo {{label}}, {{direction}}"
+    },
+    "siteScope": {
+      "label": "Chi nhánh: {{name}}",
+      "loading": "Đang tải chi nhánh…",
+      "remove": "Bỏ bộ lọc chi nhánh",
+      "forbidden": "Bạn không có quyền truy cập chi nhánh này",
+      "notFound": "Không tìm thấy chi nhánh này",
+      "error": "Không thể tải chi nhánh này",
+      "mismatch": "{{site}} không thuộc {{orgName}}",
+      "mismatchAll": "{{site}} không thuộc tổ chức đã chọn",
+      "noRows": "Bỏ bộ lọc chi nhánh để xem danh sách của tổ chức này."
     }
   },
   "dashboard": {
@@ -295,14 +317,15 @@
     "refresh": "Làm mới tổng quan",
     "stats": {
       "totalDevices": "Tổng thiết bị",
-      "warnings": "Cảnh báo",
       "critical": "Nghiêm trọng",
       "openTickets": "Phiếu đang mở",
       "unassignedCount": "{{count}} chưa gán",
       "unassignedCount_one": "{{count}} chưa gán",
       "unassignedCount_other": "{{count}} chưa gán",
       "patchCompliance": "Tuân thủ bản vá",
-      "loadFailed": "Không thể tải"
+      "loadFailed": "Không thể tải",
+      "high": "Cao",
+      "medium": "Trung bình"
     },
     "emptyDevices": {
       "title": "Chưa có thiết bị nào được đăng ký",
@@ -337,6 +360,17 @@
         "page": "Trang"
       }
     },
+    "groups": {
+      "title": "Nhóm thiết bị",
+      "empty": "Hiển thị ở đây các nhóm thiết bị bạn theo dõi.",
+      "emptyAction": "Mở Nhóm thiết bị",
+      "remove": "Gỡ khỏi tổng quan",
+      "otherOrgs_one": "Thêm {{count}} trong các tổ chức khác",
+      "otherOrgs_other": "Thêm {{count}} trong các tổ chức khác",
+      "evaluated": "Đánh giá lúc {{time}}",
+      "loadFailed": "Không thể tải số lượng thiết bị của các nhóm này.",
+      "saveFailed": "Không thể cập nhật trang tổng quan của bạn."
+    },
     "alerts": {
       "title": "Cảnh báo gần đây",
       "viewAll": "Xem tất cả",
@@ -346,7 +380,8 @@
       "noDevicesTitle": "Chưa có thiết bị nào báo cáo",
       "noDevicesHint": "Cảnh báo sẽ xuất hiện sau khi thiết bị được đăng ký.",
       "noActiveAlerts": "Không có cảnh báo nào",
-      "deviceStatusUnavailable": "Trạng thái thiết bị không khả dụng — không thể xác nhận phạm vi giám sát hệ thống."
+      "deviceStatusUnavailable": "Trạng thái thiết bị không khả dụng — không thể xác nhận phạm vi giám sát hệ thống.",
+      "shownOfTotal": "{{shown}} / {{total}}"
     },
     "customizer": {
       "title": "Trình tùy chỉnh tổng quan",
@@ -446,7 +481,7 @@
       "title": "Tuân thủ bản vá",
       "installed": "Đã cài đặt",
       "failed": "Thất bại",
-      "devicesCompliant": "{{compliant}} / {{total}} thiết bị đã vá đầy đủ",
+      "devicesCompliant": "{{compliant}} trên {{total}} thiết bị đã quét được vá đầy đủ",
       "criticalPending": "{{count}} bản vá quan trọng đang chờ",
       "criticalPending_one": "{{count}} bản vá quan trọng đang chờ",
       "criticalPending_other": "{{count}} bản vá quan trọng đang chờ",
@@ -460,7 +495,10 @@
       "devicesNeedPatches_other": "{{count}} thiết bị cần vá lỗi",
       "viewPendingDevices": "Xem thiết bị có bản vá đang chờ",
       "viewFailedDevices": "Xem thiết bị có bản vá thất bại",
-      "viewCriticalDevices": "Xem thiết bị có bản vá quan trọng"
+      "viewCriticalDevices": "Xem thiết bị có bản vá quan trọng",
+      "noneScanned": "Chưa có thiết bị nào được quét bản vá",
+      "devicesNotScanned_one": "{{count}} thiết bị chưa được quét",
+      "devicesNotScanned_other": "{{count}} thiết bị chưa được quét"
     },
     "vuln": {
       "title": "Lỗ hổng bảo mật",
@@ -488,7 +526,6 @@
     "refreshFailed": "Không thể làm mới — đang hiển thị dữ liệu cũ hơn"
   },
   "filters": {
-    "advanced": "Bộ lọc nâng cao",
     "collapse": "Thu gọn",
     "computed": "Đã tính toán",
     "match": "Khớp",
@@ -501,9 +538,6 @@
     "conditionCount": "{{count}} điều kiện",
     "conditionCount_one": "{{count}} điều kiện",
     "conditionCount_other": "{{count}} điều kiện",
-    "activeConditionCount": "{{count}} điều kiện đang hoạt động",
-    "activeConditionCount_one": "{{count}} điều kiện đang hoạt động",
-    "activeConditionCount_other": "{{count}} điều kiện đang hoạt động",
     "selectField": "Chọn trường",
     "searchFields": "Tìm kiếm trường…",
     "noFields": "Không có trường nào khớp với tìm kiếm",
@@ -522,7 +556,6 @@
         "filter": "Bộ lọc nâng cao"
       },
       "allManaged": "Áp dụng cho tất cả thiết bị được quản lý",
-      "totalDevices": "Tổng số {{count}} thiết bị",
       "selectedDevices": "Đã chọn {{count}} thiết bị",
       "searchDevices": "Tìm kiếm thiết bị…",
       "noDevices": "Không tìm thấy thiết bị nào",
@@ -530,10 +563,39 @@
       "noGroups": "Không có nhóm thiết bị nào",
       "deviceCount": "{{count}} thiết bị",
       "dynamic": "Động",
-      "refusedGroup": "Không khả dụng làm mục tiêu: quy tắc của nhóm này khớp với các trường mà thiết bị tự báo cáo ({{fields}}).",
       "savedGroupNotSelected": "\"{{name}}\" đã được lưu thành nhóm thiết bị nhưng chưa được chọn: mục tiêu vẫn là bộ lọc này.",
       "unavailableGroup": "Không khả dụng làm mục tiêu ở đây (nhóm {{id}}). Bỏ chọn để xóa.",
-      "savedGroupNotPartnerWide": "Chỉ nhóm thiết bị toàn đối tác mới có thể làm mục tiêu ở đây."
+      "savedGroupNotPartnerWide": "Chỉ nhóm thiết bị toàn đối tác mới có thể làm mục tiêu ở đây.",
+      "conditionRequired": "Thêm ít nhất một điều kiện lọc, hoặc chọn mục tiêu khác.",
+      "conditionIncompleteNext": "Hoàn tất hoặc xóa điều kiện \"{{field}}\" trước khi tiếp tục.",
+      "conditionGroupEmptyNext": "Thêm điều kiện vào nhóm điều kiện trống, hoặc xóa nhóm đó, trước khi tiếp tục.",
+      "selectedGroups_one": "Đã chọn {{count}} nhóm",
+      "selectedGroups_other": "Đã chọn {{count}} nhóm",
+      "selectedDevices_one": "Đã chọn {{count}} thiết bị",
+      "selectedDevices_other": "Đã chọn {{count}} thiết bị",
+      "count": {
+        "label": "Số thiết bị",
+        "loading": "Đang đếm thiết bị…",
+        "devices_one": "{{count}} thiết bị",
+        "devices_other": "{{count}} thiết bị",
+        "inOrganizations_one": "{{devices}} trong {{count}} tổ chức",
+        "inOrganizations_other": "{{devices}} trong {{count}} tổ chức",
+        "atLeastOrganizations": "Ít nhất {{devices}}, trong các tổ chức bạn xem được",
+        "atLeastSites": "Ít nhất {{devices}}, trong các chi nhánh bạn xem được",
+        "failed": "Không thể tải số thiết bị",
+        "chooseOrganization": "Chọn một tổ chức để xem bộ lọc này áp dụng cho bao nhiêu thiết bị.",
+        "refusedFields": "Bộ lọc này không áp dụng cho thiết bị nào khi chạy: {{fields}} do chính thiết bị báo cáo, nên lượt chạy không dùng trường này.",
+        "refusedGroup": "Bộ lọc này không áp dụng cho thiết bị nào khi chạy: nó dùng một nhóm thiết bị không thể làm mục tiêu của lượt chạy.",
+        "runReaches": "Lượt chạy bắt đầu ngay bây giờ sẽ áp dụng cho:"
+      },
+      "refusedFilter": "Không thể dùng bộ lọc này làm mục tiêu: nó so khớp theo thông tin do chính thiết bị báo cáo ({{fields}}), nên thiết bị có thể tự quyết định mình có là mục tiêu hay không. Hãy dùng các trường khác, như chi nhánh hoặc hệ điều hành, hoặc chọn một nhóm thiết bị.",
+      "groupsLoading": "Đang tải nhóm thiết bị…",
+      "groupsFailed": "Không thể tải nhóm thiết bị",
+      "ownerChange": {
+        "title": "Thay đổi chủ sở hữu?",
+        "message": "Các thiết bị, nhóm thiết bị và chi nhánh được chọn làm mục tiêu thuộc về chủ sở hữu hiện tại. Chúng sẽ bị gỡ bỏ, và bạn cần chọn lại.",
+        "confirm": "Thay đổi và gỡ bỏ"
+      }
     },
     "preview": {
       "title": "Thiết bị khớp",
@@ -543,22 +605,24 @@
       "matchCount_other": "thiết bị khớp",
       "showing": "Hiển thị {{shown}} / {{total}}",
       "noMatches": "Không có thiết bị nào khớp với tiêu chí lọc hiện tại",
-      "fetchFailed": "Không thể tải bản xem trước"
+      "fetchFailed": "Không thể tải bản xem trước",
+      "loadFailed": "Không thể tải các thiết bị phù hợp",
+      "finishCondition": "Hoàn tất điều kiện đang mở để xem các thiết bị phù hợp"
     },
     "operators": {
-      "equals": "bằng",
-      "notEquals": "không bằng",
-      "greaterThan": "lớn hơn",
-      "greaterThanOrEquals": "lớn hơn hoặc bằng",
-      "lessThan": "nhỏ hơn",
-      "lessThanOrEquals": "nhỏ hơn hoặc bằng",
+      "equals": "là",
+      "notEquals": "không phải là",
+      "greaterThan": ">",
+      "greaterThanOrEquals": ">=",
+      "lessThan": "<",
+      "lessThanOrEquals": "<=",
       "contains": "chứa",
       "notContains": "không chứa",
       "startsWith": "bắt đầu bằng",
       "endsWith": "kết thúc bằng",
       "matches": "khớp với regex",
       "in": "là một trong",
-      "notIn": "không là một trong",
+      "notIn": "không thuộc",
       "hasAny": "có bất kỳ",
       "hasAll": "có tất cả",
       "isEmpty": "trống",
@@ -584,6 +648,9 @@
       "hostnameExample": "ví dụ: srv-web-01",
       "softwareExample": "ví dụ: Chrome",
       "enterValue": "Nhập giá trị",
+      "selectValue": "Chọn một giá trị",
+      "unknownGroup": "Nhóm không xác định",
+      "unknownSite": "Chi nhánh không xác định",
       "units": {
         "minutes": "phút",
         "hours": "giờ",
@@ -595,7 +662,11 @@
         "decommissioned": "Đã xóa"
       },
       "softwareName": "Tên phần mềm",
-      "softwareVersion": "Phiên bản phần mềm"
+      "softwareVersion": "Phiên bản phần mềm",
+      "watchdogStatus": {
+        "connected": "Đã kết nối",
+        "failover": "Chuyển dự phòng"
+      }
     },
     "deviceOptionPicker": {
       "search": "Tìm kiếm thiết bị",
@@ -609,6 +680,42 @@
       "choices": "Danh sách thiết bị để chọn",
       "loadMore": "Tải thêm",
       "selectAll": "Chọn tất cả"
+    },
+    "groupExecution": {
+      "skip": "Tập lệnh, tự động hóa và triển khai phần mềm sẽ bỏ qua nhóm này.",
+      "skipFields": "Tập lệnh, tự động hóa và triển khai phần mềm sẽ bỏ qua nhóm này: quy tắc của nhóm dùng {{fields}}, do chính thiết bị báo cáo.",
+      "skipFieldsReferenced": "Tập lệnh, tự động hóa và triển khai phần mềm sẽ bỏ qua nhóm này: một nhóm được quy tắc của nhóm này tham chiếu dùng {{fields}}, do chính thiết bị báo cáo.",
+      "reasons": {
+        "unavailable": "Không thể xác định nhóm này: nhóm không còn tồn tại hoặc không hiển thị ở đây.",
+        "unavailableReferenced": "Không thể xác định một nhóm được quy tắc của nhóm này tham chiếu: nhóm đó không còn tồn tại hoặc không cùng tổ chức. Hãy xóa tham chiếu, hoặc trỏ nó tới một nhóm cùng tổ chức.",
+        "unavailableUnnamed": "Không thể xác định nhóm này: nhóm này, hoặc một nhóm mà quy tắc của nó tham chiếu, không khả dụng với bạn ở đây. Hãy xem lại các nhóm mà quy tắc tham chiếu.",
+        "cycle": "Quy tắc của nhóm này tham chiếu các nhóm theo một chuỗi dẫn ngược về một trong số chúng. Hãy xóa một trong các tham chiếu.",
+        "limit": "Quy tắc của nhóm này tham chiếu nhiều nhóm thiết bị hơn mức cho phép của một mục tiêu, trực tiếp hoặc qua các nhóm khác. Hãy giảm độ sâu tham chiếu giữa các nhóm.",
+        "unexplainedMembers": "Nhóm này có thành viên mà định nghĩa của nhóm không giải thích được: hãy lưu lại nhóm động không có quy tắc, hoặc gỡ các thiết bị khỏi nhóm tĩnh rồi thêm lại.",
+        "unexplainedMembersReferenced": "Một nhóm được quy tắc của nhóm này tham chiếu có thành viên mà định nghĩa của nó không giải thích được: hãy lưu lại nhóm động không có quy tắc, hoặc gỡ các thiết bị khỏi nhóm tĩnh rồi thêm lại.",
+        "unreadableRules": "Không thể đọc quy tắc của nhóm này. Hãy mở nhóm và lưu lại quy tắc.",
+        "unreadableRulesReferenced": "Không thể đọc quy tắc của một nhóm mà nhóm này tham chiếu. Hãy mở nhóm đó và lưu lại quy tắc."
+      },
+      "policy": {
+        "fields": "Quy tắc của nhóm này dùng {{fields}}, do chính thiết bị báo cáo.",
+        "fieldsReferenced": "Một nhóm được quy tắc của nhóm này tham chiếu dùng {{fields}}, do chính thiết bị báo cáo.",
+        "skips_one": "{{features}} sẽ bỏ qua nhóm này.",
+        "skips_other": "{{features}} sẽ bỏ qua nhóm này.",
+        "applies_one": "{{features}} vẫn được áp dụng.",
+        "applies_other": "{{features}} vẫn được áp dụng."
+      },
+      "admissions": {
+        "runsOn_one": "Chạy trên {{count}} thiết bị đã được chấp nhận.",
+        "runsOn_other": "Chạy trên {{count}} thiết bị đã được chấp nhận.",
+        "runsOnNone": "Chạy trên 0 thiết bị cho đến khi có thành viên được chấp nhận.",
+        "policyRunsOn_one": "Tập lệnh và tự động hóa từ chính sách này chạy trên {{count}} thiết bị đã được chấp nhận.",
+        "policyRunsOn_other": "Tập lệnh và tự động hóa từ chính sách này chạy trên {{count}} thiết bị đã được chấp nhận.",
+        "policyRunsOnNone": "Tập lệnh và tự động hóa từ chính sách này chạy trên 0 thiết bị cho đến khi có thành viên được chấp nhận.",
+        "policyPeripheral": "Kiểm soát thiết bị ngoại vi từ chính sách này áp dụng đầy đủ khi thiết bị được chấp nhận. Trước đó, nó chỉ áp dụng cho các loại thiết bị mà nó nghiêm ngặt hơn.",
+        "proposed_one": "{{count}} đề xuất chưa được chấp nhận.",
+        "proposed_other": "{{count}} đề xuất chưa được chấp nhận.",
+        "review": "Xem xét"
+      }
     }
   },
   "account": {
@@ -712,7 +819,6 @@
   "layout": {
     "logoAlt": "Logo {{brand}}",
     "breadcrumb": "Đường dẫn điều hướng",
-    "redirectingToLogin": "Đang chuyển hướng đến trang đăng nhập…",
     "scope": {
       "catalogLine": "Danh mục — giống nhau cho mọi tổ chức",
       "fleetLine": "Đang hiển thị tất cả các tổ chức · {{count}}",
@@ -753,6 +859,7 @@
           "billing": "Thanh toán"
         },
         "offlineCount": "{{count}} ngoại tuyến",
+        "noneOnline": "không có thiết bị trực tuyến",
         "openCount": "{{count}} đang mở",
         "criticalCount": "{{count}} nghiêm trọng",
         "noCritical": "không có",
@@ -765,6 +872,7 @@
       "ai": "Breeze AI",
       "aiTitle": "Breeze AI (⌘⇧A)",
       "help": "Trợ giúp và tài liệu",
+      "ticketReply": "Phản hồi phiếu hỗ trợ",
       "helpTitle": "Trợ giúp & Tài liệu (Cmd+Shift+H)",
       "theme": "Giao diện",
       "themeOptions": {
@@ -815,9 +923,9 @@
     },
     "search": {
       "prompt": "Tìm kiếm Breeze",
-      "placeholder": "Tìm kiếm thiết bị, tập lệnh, cảnh báo, cài đặt…",
+      "placeholder": "Tìm thiết bị, phiếu hỗ trợ, tập lệnh, cảnh báo, cài đặt…",
       "searching": "Đang tìm kiếm…",
-      "startTyping": "Bắt đầu gõ để tìm kiếm trên thiết bị, tập lệnh, cảnh báo và cài đặt.",
+      "startTyping": "Bắt đầu nhập để tìm trong thiết bị, phiếu hỗ trợ, tập lệnh, cảnh báo và cài đặt.",
       "noResults": "Không tìm thấy kết quả. Hãy thử truy vấn khác.",
       "navigationHint": "Dùng phím mũi tên để điều hướng, Enter để mở",
       "closeHint": "Esc để đóng",
@@ -849,9 +957,16 @@
       },
       "numberHint": "{{mod}}1–9 để mở",
       "thisCustomerOnly": "Chỉ khách hàng này",
-      "partnerWide": "Toàn đối tác"
+      "partnerWide": "Toàn đối tác",
+      "siteTabs": {
+        "policies": "Chính sách cấu hình",
+        "details": "Chi tiết"
+      }
     },
     "notifications": {
+      "replyToast": {
+        "open": "Mở"
+      },
       "title": "Thông báo",
       "ariaUnread": "Thông báo, {{count}} chưa đọc",
       "ariaUnread_one": "Thông báo, {{count}} chưa đọc",
@@ -980,7 +1095,10 @@
         },
         "noResults": "Không tìm thấy mục danh mục phù hợp.",
         "placeholder": "Tìm kiếm danh mục theo tên hoặc SKU",
-        "noPriceInCurrency": "Không có giá {{currency}}"
+        "noPriceInCurrency": "Không có giá {{currency}}",
+        "searching": "Đang tìm trong danh mục…",
+        "searchFailed": "Không thể tìm trong danh mục.",
+        "more": "Đang hiển thị {{count}} kết quả đầu tiên — tiếp tục gõ để thu hẹp."
       },
       "PolishButton": {
         "actions": {
@@ -1076,9 +1194,13 @@
           "action": "Tạo trình giám sát.",
           "prefix": "Chưa có kiểm tra mạng nào."
         },
+        "emptySite": {
+          "filteredTitle": "Không có kiểm tra mạng nào tại chi nhánh này khớp với các bộ lọc khác",
+          "hint": "Các kiểm tra chạy cho mọi tổ chức, và các kiểm tra không gắn với chi nhánh hay tài sản nào, không được liệt kê ở đây.",
+          "title": "Không có kiểm tra mạng nào để hiển thị tại chi nhánh này"
+        },
         "errors": {
           "fetchMonitors": "Không thể lấy danh sách giám sát",
-          "generic": "Đã xảy ra lỗi",
           "triggerCheck": "Không thể kích hoạt kiểm tra"
         },
         "filters": {
@@ -1113,7 +1235,8 @@
           "icmpPing": "ICMP Ping",
           "tcpPort": "Cổng TCP"
         },
-        "notConverted": "Chưa chuyển đổi"
+        "notConverted": "Chưa chuyển đổi",
+        "regionLabel": "Kết quả kiểm tra mạng"
       },
       "NetworkCheckConversionBanner": {
         "pending_one": "{{count}} kiểm tra mạng cần xem xét.",
@@ -1155,7 +1278,8 @@
           "companyLinksUnverified": "Xác nhận liên kết công ty cho phiên bản PSA này.",
           "invalidConfig": "Cài đặt phiếu cảnh báo đã lưu không hợp lệ. Vui lòng xem lại và lưu lại.",
           "unsupportedProvider": "Phiếu cảnh báo không khả dụng cho nhà cung cấp PSA này.",
-          "credentialsUnusable": "Thông tin xác thực của kết nối này không đầy đủ hoặc không đọc được. Sửa kết nối và nhập lại."
+          "credentialsUnusable": "Thông tin xác thực của kết nối này không đầy đủ hoặc không đọc được. Sửa kết nối và nhập lại.",
+          "connectionPaused": "Kết nối này đang tạm dừng, nên không có phiếu hỗ trợ cảnh báo mới nào được tạo. Tiếp tục kết nối để tạo lại."
         },
         "fields": {
           "enabled": "Bật phiếu cảnh báo",
@@ -1331,7 +1455,9 @@
         "title": "Kết nối PSA",
         "allOrgs": "Tất cả tổ chức",
         "partnerWideTitle": "Kết nối toàn bộ đối tác — được chia sẻ bởi mọi tổ chức",
-        "partnerWideLocked": "Kết nối toàn bộ đối tác — yêu cầu quyền truy cập toàn bộ tổ chức đối tác để sửa đổi"
+        "partnerWideLocked": "Kết nối toàn bộ đối tác — yêu cầu quyền truy cập toàn bộ tổ chức đối tác để sửa đổi",
+        "pauseHelp": "Tạm dừng sẽ ngừng tạo phiếu hỗ trợ cảnh báo mới. Các phiếu đã có vẫn được cập nhật và đóng, và kiểm tra kết nối cũng như nhập công ty vẫn hoạt động. Sau khi Tiếp tục, các cảnh báo trong thời gian tạm dừng sẽ được tạo phiếu nếu vẫn còn mở và không cũ hơn khoảng thời gian xem lại trong cài đặt phiếu hỗ trợ cảnh báo.",
+        "pauseHelpNoTickets": "Các kết nối này không tạo phiếu hỗ trợ cảnh báo, nên Tạm dừng không ngừng gì cả. Kiểm tra kết nối và nhập công ty vẫn hoạt động."
       },
       "PsaConnectionsPage": {
         "actions": {
@@ -1356,7 +1482,8 @@
           "saveConnection": "Không thể lưu kết nối",
           "startSync": "Không thể bắt đầu đồng bộ",
           "testFailed": "Kiểm tra thất bại",
-          "updateStatus": "Không thể cập nhật trạng thái kết nối"
+          "updateStatus": "Không thể cập nhật trạng thái kết nối",
+          "loadDetails": "Không thể tải chi tiết của {{name}}, nên không thể chỉnh sửa"
         },
         "loading": "Đang tải kết nối PSA...",
         "modal": {
@@ -1373,7 +1500,8 @@
           "successTitle": "Kết nối thành công",
           "testing": "Đang kiểm tra {{name}}",
           "title": "Kết quả kiểm tra kết nối",
-          "verifyHelp": "Kiểm tra địa chỉ máy chủ, thông tin đăng nhập và quyền API của kết nối này."
+          "verifyHelp": "Kiểm tra địa chỉ máy chủ, thông tin đăng nhập và quyền API của kết nối này.",
+          "ticketsNotResumed": "Thông tin đăng nhập hoạt động, nhưng phiếu hỗ trợ cảnh báo vẫn đang tạm dừng. Kiểm tra lại kết nối để tiếp tục."
         },
         "title": "Tích hợp PSA"
       },
@@ -1395,7 +1523,8 @@
         "searchPlaceholder": "Tìm kiếm phiếu hỗ trợ",
         "ticketCount": "{{filtered}} trên {{total}} phiếu hỗ trợ",
         "title": "Phiếu hỗ trợ cảnh báo",
-        "unlinked": "Chưa liên kết"
+        "unlinked": "Chưa liên kết",
+        "loadFailed": "Không thể tải phiếu hỗ trợ cảnh báo"
       },
       "PsaAlertTicketingActivity": {
         "title": "Hoạt động phiếu hỗ trợ",
@@ -1719,13 +1848,9 @@
         },
         "consentSuccess": "Đã tạo kết nối Microsoft 365 thành công",
         "errors": {
-          "fetchConnections": "Không thể lấy danh sách kết nối",
           "loadConnections": "Không thể tải kết nối",
-          "fetchConfigs": "Không thể lấy cấu hình",
           "loadConfigs": "Không thể tải cấu hình",
-          "fetchJobs": "Không thể lấy tác vụ",
           "loadJobs": "Không thể tải tác vụ",
-          "fetchItems": "Không thể lấy mục",
           "loadItems": "Không thể tải mục"
         },
         "tabs": {
@@ -1738,7 +1863,6 @@
           "microsoft365": "Microsoft 365",
           "googleWorkspace": "Google Workspace"
         },
-        "loading": "Đang tải dữ liệu sao lưu đám mây...",
         "alphaDisclaimer": "Sao lưu đám mây sang đám mây đang trong giai đoạn truy cập sớm. Có thể thiết lập kết nối để đánh giá, nhưng tác vụ đồng bộ và khôi phục chưa được triển khai.",
         "consentFailed": "Cấp quyền M365 thất bại: {{error}}",
         "title": "Sao Lưu Đám Mây sang Đám Mây",
@@ -1763,10 +1887,60 @@
           "connections": "Chưa cấu hình kết nối nào. Nhấp vào \"Thêm Kết Nối\" để bắt đầu.",
           "configs": "Chưa có cấu hình sao lưu nào. Hãy thêm kết nối trước, sau đó cấu hình sao lưu.",
           "jobs": "Chưa có tác vụ đồng bộ nào chạy.",
-          "items": "Không tìm thấy mục nào. Chạy đồng bộ để tạo các mục sao lưu."
+          "items": "Không tìm thấy mục nào. Các mục sẽ xuất hiện ở đây sau khi một lần sao lưu đám mây đã chạy."
+        },
+        "jobsLimit": "Danh sách này chỉ hiển thị tối đa {{limit}} công việc mới nhất. Có thể còn các công việc cũ hơn.",
+        "jobNames": {
+          "connection": "Kết nối: {{name}}",
+          "connectionUnread": "Kết nối {{id}}: không rõ tên",
+          "configUnread": "Cấu hình {{id}}: không thể đọc tên",
+          "configNotListed": "Cấu hình {{id}}: không có trong danh sách cấu hình"
+        },
+        "jobReasons": {
+          "none": "Không có lý do được báo cáo",
+          "syncNotImplemented": "Đồng bộ chưa khả dụng, nên chưa có gì được sao lưu.",
+          "restoreNotImplemented": "Khôi phục chưa khả dụng, nên chưa có gì được khôi phục."
         },
         "syncNotImplemented": "Tác vụ đồng bộ chưa được triển khai",
+        "connectionActions": {
+          "sync": "Đồng bộ",
+          "syncName": "Đồng bộ {{name}}",
+          "test": "Kiểm tra",
+          "testName": "Kiểm tra {{name}}",
+          "testFailed": "Không thể kiểm tra kết nối \"{{name}}\"",
+          "testUnknown": "Không có phản hồi cho lượt kiểm tra \"{{name}}\". Chưa rõ kết quả.",
+          "testNoMessage": "Máy chủ không trả về thông báo nào.",
+          "resultFailed": "Kiểm tra thất bại: {{message}}",
+          "triedToken": "Breeze đã kiểm tra xem có mã truy cập hợp lệ từ Microsoft hoặc có thể lấy mã mới hay không. Không đọc hộp thư hay tệp nào.",
+          "triedStatus": "Breeze chỉ xem trạng thái đã lưu. Không liên hệ nhà cung cấp và không thử thông tin đăng nhập.",
+          "checkedAt": "Đã kiểm tra: {{time}}",
+          "removeName": "Gỡ {{name}}",
+          "removeTitle": "Gỡ kết nối \"{{name}}\"?",
+          "removeMessage": "Breeze đánh dấu kết nối là đã thu hồi. Kết nối vẫn nằm trong danh sách này. Breeze không rút quyền truy cập tại nhà cung cấp. Không thể hoàn tác việc gỡ: để dùng lại, bạn phải thêm lại kết nối.",
+          "uses": "Các cấu hình sau đang dùng kết nối này. Chúng không bị thay đổi hay xóa: cấu hình đang hoạt động vẫn hoạt động. Hãy tắt hoặc xóa chúng trong \"{{tab}}\":",
+          "usesNone": "Không có cấu hình nào dùng kết nối này.",
+          "usesLoading": "Đang đọc các cấu hình dùng kết nối này…",
+          "usesUnknown": "Chưa rõ cấu hình nào dùng kết nối này, vì không thể đọc danh sách cấu hình. Không cấu hình nào bị thay đổi hay xóa: cấu hình đang hoạt động vẫn hoạt động. Hãy tắt hoặc xóa chúng trong \"{{tab}}\".",
+          "removed": "Kết nối \"{{name}}\" đã được đánh dấu là đã thu hồi",
+          "removeFailed": "Không thể gỡ kết nối \"{{name}}\"",
+          "removeUnknown": "Không có phản hồi cho \"{{name}}\". Chưa rõ kết nối đã được gỡ hay chưa; danh sách đang được đọc lại."
+        },
         "targetUsersCount": "{{count}} người dùng",
+        "targetUsersUnreadable": "Không thể hiển thị",
+        "configActions": {
+          "new": "Cấu hình mới",
+          "needsConnection": "Hãy thêm kết nối trước: cấu hình cần một kết nối chưa bị thu hồi.",
+          "connectionsUnread": "Không thể đọc danh sách kết nối, nên hiện không thể tạo cấu hình.",
+          "connectionRemoved": "Kết nối \"{{name}}\" của cấu hình này đã bị gỡ.",
+          "switchOffRemoved": "Hãy tắt hoặc xóa cấu hình này.",
+          "editName": "Sửa {{name}}",
+          "deleteName": "Xóa {{name}}",
+          "deleteTitle": "Xóa cấu hình \"{{name}}\"?",
+          "deleteMessage": "Cấu hình sẽ bị xóa và không thể khôi phục. Nếu cấu hình đã có công việc hoặc mục đã sao lưu, máy chủ sẽ từ chối và không có gì bị xóa.",
+          "deleted": "Đã xóa cấu hình \"{{name}}\"",
+          "deleteFailed": "Không thể xóa cấu hình \"{{name}}\"",
+          "deleteUnknown": "Không có phản hồi cho \"{{name}}\". Chưa rõ cấu hình đã được xóa hay chưa; danh sách đang được đọc lại."
+        },
         "searchItemsPlaceholder": "Tìm kiếm mục...",
         "filters": {
           "allTypes": "Tất cả loại"
@@ -1778,15 +1952,83 @@
           "contact": "Liên hệ",
           "chat": "Trò chuyện"
         },
-        "filterByUserEmail": "Lọc theo email người dùng",
-        "restoreSelected": "Khôi Phục Mục Đã Chọn"
+        "filterByUserEmail": "Địa chỉ email đầy đủ của người dùng",
+        "browseItems": "Duyệt mục",
+        "userFilterHint": "Bộ lọc người dùng chỉ tìm theo toàn bộ địa chỉ, không theo một phần.",
+        "olderRows": "Các dòng này là từ lần tìm kiếm trước."
+      },
+      "configForm": {
+        "editTitle": "Sửa cấu hình \"{{name}}\"",
+        "connection": "Kết nối",
+        "unknownConnection": "Không có trong danh sách kết nối ({{id}})",
+        "unreadConnection": "{{id}} (không đọc được danh sách kết nối, nên không rõ tên)",
+        "choose": "Chọn…",
+        "notSet": "Chưa đặt",
+        "storedOption": "{{value}} (giá trị đã lưu, không có trong danh sách)",
+        "storedOptionUnread": "{{value}} (giá trị đã lưu)",
+        "scope": "Nội dung cần sao lưu",
+        "scopes": {
+          "mail": "Thư",
+          "calendar": "Lịch",
+          "contacts": "Danh bạ",
+          "gcalendar": "Google Calendar",
+          "gcontacts": "Google Contacts"
+        },
+        "parts": {
+          "targetUsers": "Người dùng",
+          "schedule": "Lịch",
+          "retention": "Thời gian lưu giữ"
+        },
+        "usersHint": "Mỗi dòng một địa chỉ email đầy đủ.",
+        "activeAtOnce": "Cấu hình mới sẽ hoạt động ngay khi được tạo.",
+        "storage": "Lưu trữ",
+        "storageUnread": "Không thể đọc danh sách nơi lưu trữ.",
+        "storedKept": "Lựa chọn đã lưu được giữ nguyên.",
+        "frequencies": {
+          "hourly": "Hằng giờ",
+          "daily": "Hằng ngày",
+          "weekly": "Hằng tuần"
+        },
+        "time": "Thời gian (UTC)",
+        "day": "Ngày",
+        "weekdays": {
+          "0": "Chủ nhật",
+          "1": "Thứ hai",
+          "2": "Thứ ba",
+          "3": "Thứ tư",
+          "4": "Thứ năm",
+          "5": "Thứ sáu",
+          "6": "Thứ bảy"
+        },
+        "keepDays": "Số ngày lưu giữ",
+        "keepVersions": "Số phiên bản lưu giữ",
+        "keptValue": "Biểu mẫu không thể hiển thị giá trị đã lưu. Giá trị này được giữ nguyên khi bạn lưu:",
+        "setNew": "Đặt giá trị mới",
+        "keepStored": "Giữ giá trị đã lưu",
+        "problems": {
+          "name": "Nhập tên tối đa 200 ký tự.",
+          "connectionId": "Chọn một kết nối.",
+          "backupScope": "Chọn nội dung cần sao lưu.",
+          "targetUsers": "\"{{value}}\" không phải địa chỉ email đầy đủ.",
+          "noUsers": "Nhập ít nhất một địa chỉ.",
+          "frequency": "Chọn tần suất chạy.",
+          "time": "Nhập thời gian.",
+          "dayOfWeek": "Chọn một ngày.",
+          "retention": "Nhập số ngày hoặc số phiên bản cần lưu giữ.",
+          "wholeNumber": "Nhập số nguyên từ 1 đến {{max}}, hoặc để trống."
+        },
+        "saved": "Đã lưu cấu hình \"{{name}}\"",
+        "saveFailed": "Không thể lưu cấu hình \"{{name}}\"",
+        "saveUnknown": "Không có phản hồi cho \"{{name}}\". Chưa rõ cấu hình đã được lưu hay chưa.",
+        "checkFirst": "Chưa rõ mục này đã được lưu hay chưa. Hãy đóng biểu mẫu và xem danh sách trước khi lưu lại."
       },
       "C2CConnectionWizard": {
         "errors": {
           "generateConsentUrl": "Không thể tạo URL cấp quyền",
           "noConsentUrl": "Không có URL cấp quyền nào được trả về",
           "initiateConsentFlow": "Không thể khởi tạo luồng cấp quyền",
-          "saveConnection": "Không thể lưu kết nối"
+          "saveConnection": "Không thể lưu kết nối",
+          "saveUnknown": "Không có phản hồi. Chưa rõ kết nối đã được lưu hay chưa. Hãy xem danh sách trước khi lưu lại."
         },
         "steps": {
           "provider": "Nhà cung cấp",
@@ -1821,6 +2063,7 @@
         "useOwnAppRegistration": "Hoặc sử dụng đăng ký ứng dụng của riêng bạn",
         "switchToManual": "Chuyển sang nhập thông tin xác thực thủ công",
         "switchToGrantAccess": "Chuyển sang Cấp quyền bằng một cú nhấp chuột (khuyên dùng)",
+        "platformCheckFailed": "Không thể kiểm tra xem có hỗ trợ truy cập một lần nhấp tới Microsoft 365 hay không.",
         "enterCredentials": "Nhập thông tin xác thực ứng dụng {{provider}} của bạn.",
         "tenantId": "ID Tenant",
         "clientId": "ID Client",
@@ -1843,17 +2086,11 @@
         "saveConnection": "Lưu kết nối"
       },
       "C2CRestoreDialog": {
-        "providers": {
-          "microsoft365": "Microsoft 365",
-          "googleWorkspace": "Google Workspace"
-        },
         "errors": {
-          "loadBackupItems": "Không thể tải các mục sao lưu",
-          "loadRestoreTargets": "Không thể tải các đích khôi phục",
-          "startRestore": "Không thể bắt đầu khôi phục"
+          "loadBackupItems": "Không thể tải các mục sao lưu"
         },
-        "title": "Khôi phục mục trên đám mây",
-        "description": "Tìm kiếm các mục đã sao lưu ngay; tính năng thực thi khôi phục chưa được tích hợp.",
+        "title": "Duyệt các mục đám mây",
+        "description": "Chưa hỗ trợ khôi phục. Bạn có thể tìm kiếm và xem các mục đã sao lưu.",
         "searchItems": "Tìm kiếm mục",
         "searchPlaceholder": "Tìm theo tiêu đề hoặc tên tệp",
         "allTypes": "Tất cả loại",
@@ -1864,35 +2101,20 @@
           "contact": "Liên hệ",
           "chat_message": "Trò chuyện"
         },
-        "filterByUserEmail": "Lọc theo email người dùng",
         "reset": "Đặt lại",
         "selectItems": "Chọn mục",
-        "resultCount": "{{count}} kết quả, đã chọn {{selected}}",
-        "resultCount_one": "{{count}} kết quả, đã chọn {{selected}}",
-        "resultCount_other": "{{count}} kết quả, đã chọn {{selected}}",
-        "restoreSetReady": "Bộ khôi phục đã sẵn sàng",
+        "shownOfTotal": "Đang hiển thị {{shown}} / {{total}} mục, đã chọn {{selected}}",
+        "shownTotalUnknown": "Đang hiển thị {{shown}} mục, đã chọn {{selected}}. Có thể còn nhiều hơn.",
         "table": {
           "item": "Mục",
           "path": "Đường dẫn",
           "size": "Kích thước",
           "date": "Ngày"
         },
-        "loadingItems": "Đang tải mục...",
         "emptySearch": "Không có mục sao lưu nào khớp với tìm kiếm hiện tại.",
         "untitledItem": "Mục không có tiêu đề",
-        "restoreTarget": "Đích khôi phục",
-        "restoreOriginalTenant": "Khôi phục về tenant gốc",
-        "restoreOriginalDescription": "Sử dụng kết nối nguồn đã bảo vệ các mục ban đầu.",
-        "restoreAnotherConnection": "Khôi phục sang kết nối khác",
-        "restoreAnotherDescription": "Chuyển hướng các mục đã chọn sang một đích đám mây hoạt động khác.",
-        "targetConnection": "Kết nối đích",
-        "selectConnection": "Chọn một kết nối",
         "selectedItems": "Các mục đã chọn",
-        "originalConnection": "Kết nối gốc",
-        "selectTarget": "Chọn đích",
-        "noUser": "Không có người dùng",
-        "restoreDisabled": "Việc gửi yêu cầu khôi phục bị vô hiệu hóa cho đến khi tính năng khôi phục giữa các đám mây được hoàn thiện.",
-        "restoreComingSoon": "Tính năng khôi phục sắp ra mắt"
+        "noUser": "Không có người dùng"
       }
     },
     "time": {
@@ -1919,7 +2141,8 @@
         "errors": {
           "bulkApprovalFailed": "Phê duyệt hàng loạt thất bại. Thử lại.",
           "saveEntryFailed": "Không thể lưu mục. Thử lại.",
-          "loadTimesheetFailed": "Không thể tải bảng chấm công. Thử lại.",
+          "loadTimesheetFailed": "Không thể tải bảng chấm công.",
+          "refreshTimesheetFailed": "Không thể làm mới bảng chấm công. Các mục bên dưới có thể đã cũ.",
           "deleteEntryFailed": "Không thể xóa mục. Thử lại."
         },
         "toasts": {
@@ -1929,8 +2152,17 @@
           "entryUpdated": "Đã cập nhật mục",
           "entryDeleted": "Đã xóa mục"
         },
+        "skipped": {
+          "running_one": "{{count}} mục vẫn đang chạy",
+          "running_other": "{{count}} mục vẫn đang chạy",
+          "notFound_one": "{{count}} mục không còn tồn tại",
+          "notFound_other": "{{count}} mục không còn tồn tại",
+          "other_one": "{{count}} mục không thể thay đổi",
+          "other_other": "{{count}} mục không thể thay đổi"
+        },
         "title": "Bảng chấm công",
         "selectTechnician": "Chọn kỹ thuật viên",
+        "techniciansFailed": "Không thể tải danh sách kỹ thuật viên.",
         "myTimesheet": "Bảng chấm công của tôi",
         "previousWeek": "Tuần trước",
         "weekOf": "Tuần từ {{week}}",
@@ -1944,16 +2176,20 @@
         "noEntries": "Không có mục nào",
         "billable": "Tính phí được",
         "rate": "Đơn giá",
-        "selectEntry": "Chọn mục {{id}}",
+        "selectEntry": "Chọn mục {{entry}}",
+        "selectDay": "Chọn tất cả của {{day}}",
+        "selectWeek": "Chọn tất cả các mục trong tuần có thể phê duyệt",
+        "selectRunning": "Bộ đếm giờ này vẫn đang chạy. Dừng nó để phê duyệt mục.",
+        "tooManySelected": "Chỉ có thể thay đổi tối đa {{max}} mục cùng lúc.",
         "noDescription": "Không có mô tả",
         "approved": "Đã duyệt",
         "nonBillable": "không tính phí",
         "running": "đang chạy",
-        "editEntry": "Sửa mục {{id}}",
+        "editEntry": "Sửa mục {{entry}}",
         "total": "Tổng: {{duration}}",
         "billableTotal": "Tính phí: {{duration}}",
         "billedVsWorked": "Đã làm {{worked}} h · Đã tính phí {{billed}} h",
-        "deleteEntry": "Xóa mục {{id}}",
+        "deleteEntry": "Xóa mục {{entry}}",
         "deleteConfirmTitle": "Xóa mục thời gian?",
         "deleteConfirmMessage": "Thao tác này sẽ xóa vĩnh viễn mục {{duration}} trên phiếu hỗ trợ {{ticket}}. Không thể hoàn tác.",
         "deleteConfirmMessageNoTicket": "Thao tác này sẽ xóa vĩnh viễn mục {{duration}}. Không thể hoàn tác.",
@@ -1997,7 +2233,6 @@
         },
         "oidList": "Danh sách OID",
         "oidListDescription": "Cấu hình các OID cung cấp chỉ số và ngưỡng.",
-        "importFromFile": "Nhập từ tệp",
         "addOid": "Thêm OID",
         "emptyOids": "Chưa cấu hình OID nào. Nhấp vào \"Thêm OID\" để bắt đầu.",
         "oid": "OID",
@@ -2023,9 +2258,10 @@
       },
       "SNMPTemplateList": {
         "errors": {
-          "fetchTemplates": "Không thể tải các mẫu SNMP",
           "loadTemplates": "Không thể tải các mẫu SNMP",
-          "deleteTemplate": "Không thể xóa mẫu"
+          "deleteTemplate": "Không thể xóa mẫu",
+          "loadUsage": "Không thể đọc tình trạng sử dụng của các mẫu",
+          "templateInUse": "Chưa xóa \"{{name}}\": vẫn có thiết bị SNMP dùng mẫu này. Hãy chọn mẫu khác cho chúng trước."
         },
         "toasts": {
           "templateDeleted": "Đã xóa mẫu \"{{name}}\""
@@ -2044,7 +2280,9 @@
           "title": "Xóa mẫu SNMP",
           "message": "Bạn có chắc chắn muốn xóa \"{{name}}\"? Mọi thiết bị sử dụng mẫu này sẽ cần được gán lại.",
           "confirmLabel": "Xóa mẫu"
-        }
+        },
+        "usageUnknown": "Không thể đọc tình trạng sử dụng",
+        "deleteHeld": "Chưa rõ có bao nhiêu thiết bị dùng mẫu này, nên hiện không thể xóa"
       }
     },
     "monitoring": {
@@ -2065,7 +2303,6 @@
         },
         "errors": {
           "fetchAssets": "Không thể tải tài sản giám sát",
-          "generic": "Đã xảy ra lỗi",
           "loadDetails": "Không thể tải chi tiết giám sát",
           "update": "Không thể cập nhật",
           "disableMonitoring": "Không thể tắt giám sát",
@@ -2079,9 +2316,6 @@
         "everyInterval": "mỗi {{interval}}",
         "lastPolled": "Đã thăm dò lần cuối {{time}}",
         "configureMonitoring": "Cấu hình giám sát",
-        "pauseSnmpPolling": "Tạm dừng thăm dò SNMP",
-        "resumeSnmpPolling": "Tiếp tục thăm dò SNMP",
-        "disableSnmpMonitoring": "Tắt giám sát SNMP",
         "needsOrgSelection": "Tài sản giám sát mạng được giới hạn trong một tổ chức duy nhất.",
         "loadingAssets": "Đang tải tài sản giám sát...",
         "showingAllDiscoveredAssets": "Hiển thị tất cả tài sản được phát hiện",
@@ -2104,6 +2338,11 @@
         "snmp": "SNMP",
         "networkChecks": "Kiểm tra mạng",
         "emptyAssets": "Không tìm thấy tài sản.",
+        "emptySite": {
+          "allTitle": "Không có tài sản mạng nào tại chi nhánh này",
+          "monitoredHint": "Các tài sản được phát hiện tại chi nhánh này nhưng không được theo dõi sẽ bị ẩn. Hiển thị tất cả tài sản đã phát hiện để xem chúng.",
+          "monitoredTitle": "Không có tài sản được theo dõi nào tại chi nhánh này"
+        },
         "lastSeen": "Hoạt động lần cuối {{time}}",
         "activeRatio": "{{active}}/{{total}} hoạt động",
         "loadingDetails": "Đang tải chi tiết giám sát...",
@@ -2151,7 +2390,6 @@
         "yesDisable": "Có, tắt",
         "monitoringNotActive": "Giám sát chưa được bật cho tài sản này.",
         "saving": "Đang lưu...",
-        "openSettings": "Cài đặt…",
         "reachability": {
           "responding": "Đang phản hồi",
           "notResponding": "Không phản hồi",
@@ -2275,7 +2513,10 @@
         "empty": {
           "title": "Hệ thống đang sạch",
           "noMatchesTitle": "Không có kết quả phù hợp",
-          "body": "Không có kết quả nào khớp với các bộ lọc này."
+          "body": "Không có kết quả nào khớp với các bộ lọc này.",
+          "orgTitle": "{{name}} không có phát hiện nào",
+          "orgTitleNameless": "Tổ chức này không có phát hiện nào",
+          "bodyClean": "Hiện không có phát hiện nào đang mở hoặc đã ghi nhận."
         },
         "errors": {
           "loadFailed": "Không thể tải kết quả hệ thống",
@@ -2299,9 +2540,8 @@
         "membersHeading": "Thiết bị bị ảnh hưởng",
         "membersEmpty": "Không có thiết bị thành viên nào được ghi nhận cho kết quả này.",
         "table": {
-          "device": "Thiết bị",
           "source": "Nguồn",
-          "lastSeen": "Hoạt động lần cuối"
+          "memberLastSeen": "Lần cuối thấy trong phát hiện"
         },
         "runsHeading": "Lịch sử khắc phục",
         "runsEmpty": "Chưa có quy trình khắc phục nào được chạy cho kết quả này.",
@@ -2334,6 +2574,11 @@
         },
         "resolutionReasons": {
           "sourceCleared": "tín hiệu cơ bản đã biến mất"
+        },
+        "sourceKinds": {
+          "metric_anomaly_episode": "Bất thường chỉ số",
+          "log_correlation": "Tương quan nhật ký",
+          "device_reliability": "Độ tin cậy thiết bị"
         }
       },
       "FixPicker": {
@@ -2416,8 +2661,6 @@
         "errors": {
           "fetchFailed": "Không thể lấy sự cố"
         },
-        "loading": "Đang tải sự cố...",
-        "tryAgain": "Thử lại",
         "title": "Ứng phó bảo mật",
         "description": "Các sự cố được theo dõi và kết quả EDR trên các tổ chức của bạn.",
         "filters": {
@@ -2426,13 +2669,13 @@
           "kindLabel": "Loại"
         },
         "emptyTitle": "Không tìm thấy sự cố nào",
-        "emptyFiltered": "Không có sự cố nào khớp với bộ lọc hiện tại.",
         "emptyDescription": "Chưa có sự cố hoặc kết quả EDR nào được ghi nhận.",
         "table": {
           "title": "Tiêu đề",
           "source": "Nguồn",
           "severity": "Mức độ nghiêm trọng",
-          "detected": "Đã phát hiện"
+          "detected": "Đã phát hiện",
+          "device": "Thiết bị"
         },
         "status": {
           "detected": "đã phát hiện",
@@ -2447,7 +2690,8 @@
         "promoteFromEdr": "Nâng cấp từ chế độ xem EDR",
         "pagination": "Trang {{page}} / {{totalPages}} (tổng số {{total}})",
         "previous": "Trang trước",
-        "genericEdrProvider": "Nhà cung cấp EDR"
+        "genericEdrProvider": "Nhà cung cấp EDR",
+        "anAffectedDevice": "Một thiết bị bị ảnh hưởng"
       },
       "IncidentDetailPage": {
         "actors": {
@@ -2455,13 +2699,9 @@
           "user": "Kỹ thuật viên",
           "system": "Hệ thống"
         },
-        "errors": {
-          "notFound": "Không tìm thấy sự cố",
-          "fetchFailed": "Không thể tải sự cố"
-        },
-        "loading": "Đang tải sự cố...",
-        "backToIncidents": "← Quay lại danh sách sự cố",
-        "tryAgain": "Thử lại",
+        "backToIncidents": "Quay lại danh sách sự cố",
+        "severity": "Mức độ nghiêm trọng",
+        "assignedTo": "Giao cho",
         "dates": {
           "detected": "Đã phát hiện",
           "contained": "Đã cô lập",
@@ -2469,32 +2709,113 @@
           "closed": "Đã đóng"
         },
         "tabs": {
+          "overview": "Tổng quan",
           "timeline": "Dòng thời gian",
           "evidence": "Bằng chứng"
         },
         "status": {
-          "detected": "đã phát hiện",
-          "analyzing": "đang phân tích",
-          "contained": "đã cô lập",
-          "recovering": "đang khôi phục",
-          "closed": "đã đóng"
+          "detected": "Đã phát hiện",
+          "analyzing": "Đang phân tích",
+          "contained": "Đã khoanh vùng",
+          "recovering": "Đang khôi phục",
+          "closed": "Đã đóng"
+        },
+        "classification": {
+          "malware": "Phần mềm độc hại",
+          "ransomware": "Mã độc tống tiền",
+          "phishing": "Lừa đảo (phishing)",
+          "data_breach": "Rò rỉ dữ liệu",
+          "unauthorized_access": "Truy cập trái phép",
+          "denial_of_service": "Từ chối dịch vụ",
+          "insider_threat": "Mối đe dọa nội bộ",
+          "other": "Khác"
+        },
+        "steps": {
+          "analyzing": "Bắt đầu phân tích",
+          "contained": "Đánh dấu đã ngăn chặn",
+          "containedConfirm": "Thao tác này ghi nhận sự cố đã được ngăn chặn và không thực hiện gì trên thiết bị. Sau đó bạn không thể quay lại bước phân tích.",
+          "recovering": "Bắt đầu khôi phục",
+          "done": "Đã đổi trạng thái thành {{status}}",
+          "failed": "Không thể thay đổi trạng thái"
+        },
+        "close": {
+          "action": "Đóng sự cố",
+          "notYet": "Chỉ có thể đóng sự cố khi đã được ngăn chặn hoặc đang khôi phục.",
+          "already": "Sự cố này đã được đóng.",
+          "summaryHelp": "Điều gì đã xảy ra và đã làm gì, tối thiểu 3 ký tự. Nội dung này sẽ thay cho phần tóm tắt trong hồ sơ.",
+          "lessons": "Bài học rút ra (không bắt buộc)",
+          "done": "Đã đóng sự cố",
+          "failed": "Không thể đóng sự cố"
+        },
+        "note": {
+          "action": "Thêm ghi chú",
+          "kind": "Ghi chú",
+          "help": "Ghi chú được thêm vào dòng thời gian kèm tên bạn và không thể thay đổi sau này.",
+          "done": "Đã thêm ghi chú",
+          "failed": "Không thể thêm ghi chú"
+        },
+        "maybeSaved": "Không có phản hồi, nên có thể nội dung vẫn đã được lưu. Hãy đóng hộp thoại này và xem dòng thời gian trước khi gửi lại. Nội dung vẫn được giữ ở đây.",
+        "report": {
+          "action": "Báo cáo",
+          "title": "Báo cáo sự cố",
+          "classification": "Phân loại",
+          "generated": "Báo cáo được tạo {{date}}",
+          "actions": "Tổng cộng {{total}}, {{completed}} hoàn tất, {{failed}} thất bại, {{reversible}} có thể đảo ngược",
+          "loadFailed": "Không thể tải báo cáo",
+          "download": "Tải xuống báo cáo",
+          "copy": "Sao chép báo cáo",
+          "copied": "Đã sao chép báo cáo",
+          "copyFailed": "Không thể sao chép báo cáo. Hãy tải xuống thay thế."
         },
         "summary": "Tóm tắt",
+        "lessonsLearned": "Bài học rút ra",
         "timeline": {
-          "empty": "Chưa có mục dòng thời gian nào."
+          "empty": "Chưa có mục dòng thời gian nào.",
+          "statusChanged": "Trạng thái đã đổi từ {{from}} sang {{to}}"
         },
         "actions": {
           "empty": "Không có hành động nào được ghi lại.",
           "action": "Hành động",
           "by": "Bởi",
-          "when": "Thời gian"
+          "when": "Thời gian",
+          "reversed": "Đã đảo ngược",
+          "reversedAt": "Đã đảo ngược {{date}}"
+        },
+        "actionType": {
+          "process_kill": "Kết thúc tiến trình",
+          "network_isolation": "Cô lập mạng",
+          "account_disable": "Vô hiệu hóa tài khoản",
+          "usb_block": "Chặn thiết bị USB"
+        },
+        "actionStatus": {
+          "pending": "Đang chờ",
+          "in_progress": "Đang thực hiện",
+          "completed": "Hoàn tất",
+          "failed": "Thất bại",
+          "cancelled": "Đã hủy"
         },
         "evidence": {
           "empty": "Không có bằng chứng nào được thu thập.",
           "collectedBy": "Thu thập bởi",
-          "hash": "Mã băm"
+          "hash": "Mã băm",
+          "hashNotCopied": "Không thể sao chép mã băm"
+        },
+        "evidenceType": {
+          "file": "Tệp",
+          "log": "Nhật ký",
+          "screenshot": "Ảnh chụp màn hình",
+          "memory": "Bộ nhớ",
+          "network": "Mạng"
+        },
+        "affectedDevices": {
+          "heading": "Thiết bị bị ảnh hưởng mà bạn xem được ({{total}})",
+          "none": "Không có thiết bị bị ảnh hưởng nào mà bạn xem được cho sự cố này.",
+          "gone": "Đã bị gỡ, hoặc không thể hiển thị",
+          "shownOfTotal": "Đang hiển thị {{shown}} / {{total}}",
+          "showMore": "Hiển thị thêm"
         }
-      }
+      },
+      "deviceNameUnavailable": "Thiết bị {{id}} (không có tên)"
     },
     "logs": {
       "LogSearch": {
@@ -2540,7 +2861,20 @@
         "empty": "Không có nhật ký nào khớp với bộ lọc hiện tại.",
         "pageCount": "Trang {{page}} / {{totalPages}}",
         "currentPage": "Trang {{page}}",
-        "previous": "Trang trước"
+        "previous": "Trang trước",
+        "timeRange": "Khoảng thời gian",
+        "endIsNow": "Hiện tại, cho đến khi bạn đặt thời điểm kết thúc",
+        "ranges": {
+          "lastHour": "Giờ qua",
+          "last24Hours": "24 giờ qua",
+          "last7Days": "7 ngày qua",
+          "last30Days": "30 ngày qua",
+          "custom": "Tùy chỉnh"
+        },
+        "resultsCountEstimate": "Đang hiển thị {{shown}} trên khoảng {{total}} (ước tính)",
+        "pageCountEstimate": "Trang {{page}} trên khoảng {{totalPages}}",
+        "exportShown_one": "Xuất {{formattedCount}} dòng đang hiển thị (CSV)",
+        "exportShown_other": "Xuất {{formattedCount}} dòng đang hiển thị (CSV)"
       }
     },
     "oauth": {
@@ -2596,7 +2930,7 @@
           },
           "search": {
             "title": "Tìm kiếm bất cứ thứ gì",
-            "description": "Nhấn Cmd+K để nhanh chóng tìm thiết bị, tập lệnh, cảnh báo hoặc cài đặt."
+            "description": "Nhấn Cmd+K để tìm ngay thiết bị, phiếu hỗ trợ, tập lệnh, cảnh báo hoặc cài đặt."
           },
           "switchOrgs": {
             "title": "Chuyển đổi tổ chức",
@@ -2911,6 +3245,47 @@
       "saving": "Đang lưu…",
       "saved": "Đã lưu danh sách công cụ MCP",
       "saveFailed": "Không thể lưu danh sách công cụ MCP"
+    },
+    "onedrive": {
+      "presetLabel": "Đang báo cáo trạng thái OneDrive",
+      "empty": "Chưa có thiết bị nào báo cáo trạng thái OneDrive. Hãy bật tính năng OneDrive Helper trên một chính sách cấu hình và gán nó cho các thiết bị của bạn — chúng sẽ báo cáo ở lần heartbeat tiếp theo sau khi chính sách được áp dụng.",
+      "deviceLoading": "Đang tải trạng thái OneDrive…",
+      "deviceLoadFailed": "Không thể tải trạng thái OneDrive",
+      "deviceEmpty": "Chưa có trạng thái OneDrive nào được báo cáo — tác nhân sẽ báo cáo ở lần heartbeat tiếp theo sau khi chính sách được áp dụng.",
+      "tiles": {
+        "devicesReporting": "Thiết bị đang báo cáo",
+        "devicesWithState": "thiết bị có trạng thái OneDrive",
+        "ofReporting": "trên {{total}} đang báo cáo",
+        "devicesWithDrift": "thiết bị bị lệch gắn kết"
+      },
+      "columns": {
+        "signIn": "Đăng nhập",
+        "filesOnDemand": "Files On-Demand",
+        "kfm": "Known Folder Move",
+        "mounted": "Đã gắn kết",
+        "entitled": "Được cấp quyền",
+        "drift": "Độ lệch",
+        "lastReported": "Báo cáo lần cuối"
+      },
+      "values": {
+        "signedIn": "Đã đăng nhập",
+        "notSignedIn": "Chưa đăng nhập",
+        "on": "Bật",
+        "off": "Tắt",
+        "noFolders": "Không có thư mục",
+        "redirected": "{{redirected}}/{{total}} đã chuyển hướng"
+      },
+      "filters": {
+        "kfmProtected": "Được KFM bảo vệ",
+        "kfmGap": "Thiếu KFM",
+        "hasDrift": "Có độ lệch",
+        "kfmFolders": "Thư mục KFM đã báo cáo",
+        "kfmRedirected": "Thư mục KFM đã chuyển hướng"
+      },
+      "driftReasons": {
+        "not_mounted": "Chưa gắn kết",
+        "not_mounted_ambiguous": "Chưa gắn kết (có nhiều hơn một thư viện trùng tên này)"
+      }
     }
   },
   "whatsNew": {
@@ -2947,6 +3322,10 @@
   },
   "inheritChoice": {
     "inherit": "Kế thừa — {{value}} ({{source}})"
+  },
+  "newRecordOrg": {
+    "elsewhere": "Mục này được lưu cho {{organization}}, kể cả khi thanh tiêu đề đang hiển thị tổ chức khác. Để thay đổi, hãy chọn một tổ chức khác tại đây.",
+    "listsFailed": "Không đọc được toàn bộ nội dung biểu mẫu này cung cấp cho {{organization}}, nên hiện chưa thể lưu."
   },
   "fixMemoryPage": {
     "title": "Khắc phục bộ nhớ",
@@ -3022,5 +3401,207 @@
     "errors": {
       "verificationFailed": "Xác minh thất bại."
     }
+  },
+  "list": {
+    "selection": {
+      "selectPage": "Chọn tất cả trên trang này",
+      "selectRow": "Chọn {{name}}",
+      "selectAllMatching": "Chọn tất cả {{formatted}} kết quả khớp",
+      "selectAllMatching_one": "Chọn {{formatted}} dòng khớp",
+      "selectAllMatching_other": "Chọn tất cả {{formatted}} kết quả khớp",
+      "pageSelected": "Đã chọn tất cả {{formatted}} mục trên trang này.",
+      "pageSelected_one": "Đã chọn {{formatted}} dòng trên trang này.",
+      "pageSelected_other": "Đã chọn tất cả {{formatted}} mục trên trang này.",
+      "clear": "Bỏ chọn",
+      "announceSelected": "Đã chọn {{formatted}}",
+      "announceSelected_one": "Đã chọn {{formatted}}",
+      "announceSelected_other": "Đã chọn {{formatted}}",
+      "announceAllMatching": "Đã chọn tất cả {{formatted}} kết quả khớp",
+      "announceCleared": "Đã bỏ chọn vì bộ lọc thay đổi"
+    },
+    "bulk": {
+      "toolbarLabel": "Thao tác hàng loạt",
+      "more": "Thêm thao tác hàng loạt",
+      "overCap": "{{action}} chỉ nhận tối đa {{max}}; có {{eligible}} mục đủ điều kiện. Hãy thu hẹp bộ lọc.",
+      "belowMin": "{{action}} cần ít nhất {{min}} mục đủ điều kiện.",
+      "noneEligible": "{{action}} không áp dụng cho dòng nào đã chọn.",
+      "skipped": "{{skipped}} trên {{selected}} mục đã chọn sẽ bị bỏ qua.",
+      "mixedOrg": "Các mục đã chọn thuộc nhiều hơn một tổ chức.",
+      "unavailable": "Thao tác hàng loạt chưa khả dụng cho đến khi danh sách tải xong.",
+      "counting": "Đang đếm các dòng đủ điều kiện…",
+      "countFailed": "Không thể tải số lượng mục đủ điều kiện. Hãy bỏ chọn rồi chọn lại."
+    },
+    "row": {
+      "actionsHeader": "Thao tác trên dòng",
+      "menuLabel": "Thao tác cho {{name}}"
+    },
+    "columns": {
+      "trigger": "Cột",
+      "title": "Cột",
+      "searchLabel": "Lọc cột",
+      "searchPlaceholder": "Lọc cột…",
+      "noMatches": "Không có cột nào khớp “{{query}}”",
+      "shown": "Đang hiển thị, theo thứ tự",
+      "hidden": "Đã ẩn",
+      "showColumn": "Hiện {{column}}",
+      "hideColumn": "Ẩn {{column}}",
+      "alwaysShown": "Luôn hiển thị",
+      "moveUp": "Chuyển {{column}} lên",
+      "moveDown": "Chuyển {{column}} xuống",
+      "reset": "Khôi phục mặc định"
+    },
+    "pager": {
+      "label": "Phân trang",
+      "range": "{{from}}–{{to}} trên {{total}}",
+      "pageOnly": "Trang {{page}}",
+      "first": "Trang đầu",
+      "previous": "Trang trước",
+      "next": "Trang sau",
+      "last": "Trang cuối",
+      "goTo": "Trang {{page}}",
+      "pageSize": "Số dòng mỗi trang"
+    },
+    "states": {
+      "emptyTitle": "Chưa có gì ở đây",
+      "clearFilters": "Xóa bộ lọc",
+      "errorTitle": "Không thể tải danh sách",
+      "timeoutTitle": "Danh sách tải quá lâu",
+      "timeoutDescription": "Hãy thu hẹp bộ lọc hoặc thử lại."
+    },
+    "sort": {
+      "label": "Sắp xếp theo",
+      "none": "Thứ tự mặc định",
+      "optionAsc": "{{column}}, tăng dần",
+      "optionDesc": "{{column}}, giảm dần",
+      "refused": "Danh sách này không thể sắp xếp theo cách đó tại đây, nên được hiển thị theo thứ tự mặc định."
+    },
+    "preset": {
+      "locked": "Bộ lọc này là một phần của danh sách và không thể gỡ bỏ."
+    },
+    "preferences": {
+      "saveFailed": "Không thể lưu cài đặt danh sách của bạn. Chúng được giữ lại trong trình duyệt này."
+    },
+    "actionFailed": "Không thể hoàn tất thao tác.",
+    "bulkResult": {
+      "succeeded": "Đã thay đổi {{formatted}}",
+      "succeeded_one": "Đã thay đổi {{formatted}}",
+      "succeeded_other": "Đã thay đổi {{formatted}}",
+      "partial": "Đã thay đổi {{changed}} trên {{total}}",
+      "nothingChanged": "Không có gì thay đổi: mọi mục đã được đặt như vậy từ trước",
+      "skippedReason": "Đã bỏ qua {{formatted}}: {{reason}}",
+      "skippedReason_one": "Đã bỏ qua {{formatted}}: {{reason}}",
+      "skippedReason_other": "Đã bỏ qua {{formatted}}: {{reason}}",
+      "skipped": "Đã bỏ qua {{formatted}}",
+      "skipped_one": "Đã bỏ qua {{formatted}}",
+      "skipped_other": "Đã bỏ qua {{formatted}}",
+      "failed": "Không thể thay đổi {{formatted}}",
+      "failed_one": "Không thể thay đổi {{formatted}}",
+      "failed_other": "Không thể thay đổi {{formatted}}",
+      "unchanged": "{{formatted}} đã được đặt như vậy từ trước",
+      "unchanged_one": "{{formatted}} đã được đặt như vậy từ trước",
+      "unchanged_other": "{{formatted}} đã được đặt như vậy từ trước",
+      "done": {
+        "deleted_one": "Đã xóa {{formatted}}",
+        "deleted_other": "Đã xóa {{formatted}}",
+        "enabled_one": "Đã bật {{formatted}}",
+        "enabled_other": "Đã bật {{formatted}}",
+        "disabled_one": "Đã tắt {{formatted}}",
+        "disabled_other": "Đã tắt {{formatted}}",
+        "moved_one": "Đã chuyển {{formatted}} vào danh mục",
+        "moved_other": "Đã chuyển {{formatted}} vào danh mục",
+        "deleted": "Đã xóa {{formatted}}",
+        "enabled": "Đã bật {{formatted}}",
+        "disabled": "Đã tắt {{formatted}}",
+        "moved": "Đã chuyển {{formatted}} vào danh mục"
+      },
+      "partialDone": {
+        "deleted": "Đã xóa {{changed}} trên {{total}}",
+        "enabled": "Đã bật {{changed}} trên {{total}}",
+        "disabled": "Đã tắt {{changed}} trên {{total}}",
+        "moved": "Đã chuyển {{changed}} trên {{total}} vào danh mục"
+      },
+      "namesMore": "{{names}} và {{more}} mục khác"
+    }
+  },
+  "stateParts": {
+    "loading": "Đang tải…",
+    "error": {
+      "title": "Không thể tải nội dung này",
+      "timeoutTitle": "Nội dung này tải quá lâu",
+      "timeoutHint": "Hãy thử lại sau giây lát.",
+      "retry": "Thử lại",
+      "refreshFailed": "Không thể làm mới nội dung này. Thông tin đang hiển thị có thể đã cũ."
+    },
+    "noMatch": {
+      "title": "Không có kết quả phù hợp",
+      "titleFor": "Không có {{object}} phù hợp",
+      "description": "Hãy thử bỏ một bộ lọc hoặc thay đổi từ khóa tìm kiếm.",
+      "clearFilters": "Xóa bộ lọc"
+    },
+    "notFound": {
+      "title": "Không tìm thấy {{object}} này",
+      "description": "Có thể mục này đã bị xóa, hoặc liên kết đã cũ.",
+      "home": "Về danh sách"
+    },
+    "missing": {
+      "notReported": "Chưa báo cáo",
+      "notApplicable": "Không áp dụng",
+      "unknown": "Không xác định",
+      "none": "Không có"
+    }
+  },
+  "filterBar": {
+    "addFilter": "Thêm bộ lọc",
+    "advanced": "Nâng cao",
+    "clear": "Xóa bộ lọc",
+    "filters": "Bộ lọc",
+    "filtersActive_one": "Bộ lọc ({{formatted}} đang áp dụng)",
+    "filtersActive_other": "Bộ lọc ({{formatted}} đang áp dụng)",
+    "quickFilters": "Bộ lọc nhanh",
+    "scrollLeft": "Cuộn bộ lọc sang trái",
+    "scrollRight": "Cuộn bộ lọc sang phải",
+    "remove": "Gỡ bộ lọc: {{filter}}",
+    "operator": "Cách so sánh {{field}}",
+    "or": "hoặc",
+    "values_one": "{{formatted}} giá trị",
+    "values_other": "{{formatted}} giá trị",
+    "nested_one": "Nhóm có {{formatted}} điều kiện",
+    "nested_other": "Nhóm có {{formatted}} điều kiện",
+    "openInAdvanced": "Mở trong Nâng cao",
+    "notApplied": "{{field}}: chưa có giá trị",
+    "unknownField": "Trường không xác định: {{field}}",
+    "noValue": "Điều kiện này chưa có giá trị",
+    "refused": "Không khả dụng tại đây:",
+    "announce": {
+      "added": "Đã thêm bộ lọc: {{filter}}",
+      "removed": "Đã gỡ bộ lọc",
+      "cleared": "Đã xóa bộ lọc"
+    },
+    "unreadable": {
+      "title": "Không thể áp dụng bộ lọc của liên kết này tại đây",
+      "description": "Chưa có gì được tải, nên bạn không thấy các dòng mà bộ lọc loại ra. Hãy xóa bộ lọc để tải danh sách, hoặc đặt bộ lọc mới.",
+      "chip": "Không đọc được bộ lọc",
+      "notice": "Bộ lọc này có phần không đọc được. Sẽ không có gì được tải hoặc lưu cho đến khi bạn thay đổi hoặc xóa nó.",
+      "missing": "Không đọc được:",
+      "condition": "Một điều kiện",
+      "group": "Một nhóm điều kiện"
+    }
+  },
+  "recordPage": {
+    "moreActions": "Thao tác khác",
+    "tabsLabel": "Các phần của bản ghi này",
+    "scopeLine": "Thanh tiêu đề hiển thị {{currentOrg}}; trang này hiển thị {{orgName}}",
+    "scopeLineAll": "Thanh tiêu đề hiển thị tất cả tổ chức; trang này hiển thị {{orgName}}",
+    "refreshFailed": "Không thể làm mới trang này. Trang đang hiển thị dữ liệu đã tải trước đó.",
+    "confirm": {
+      "message": "{{name}}: thao tác này không thể hoàn tác.",
+      "gone": "{{action}} không còn khả dụng cho {{name}}.",
+      "blocked": "{{action}} chưa chạy: {{reason}}"
+    },
+    "incidentObject": "sự cố bảo mật",
+    "siteObject": "chi nhánh"
+  },
+  "stepUp": {
+    "codeWrong": "Mã này không đúng. Mỗi mã chỉ dùng được một lần, vì vậy hãy chờ mã tiếp theo trong ứng dụng xác thực của bạn rồi thử lại."
   }
 }

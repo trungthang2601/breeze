@@ -6,7 +6,6 @@ import {
   endpointChatBodyIssues,
   endpointChatMessageSchema,
   endpointChatOpenSchema,
-  endpointChatUnsupportedReason,
 } from './endpointChat';
 import * as barrel from '../index';
 
@@ -53,26 +52,20 @@ describe('endpoint chat validators', () => {
     expect(agentSupportsEndpointChat('0.127.9')).toBe(false);
   });
 
+  it('the retired version and later are unsupported', () => {
+    expect(agentSupportsEndpointChat('0.132.9')).toBe(true);
+    for (const version of ['0.133.0', '0.133.1', '0.140.0', '1.0.0']) {
+      expect(agentSupportsEndpointChat(version), version).toBe(false);
+    }
+  });
+
+  it('a prerelease of the retired version is already unsupported', () => {
+    expect(agentSupportsEndpointChat('0.133.0-dev.1')).toBe(false);
+    expect(agentSupportsEndpointChat('0.132.2-dev.3')).toBe(true);
+  });
+
   it('is exported from the package barrel', () => {
     expect(barrel.endpointChatOpenSchema).toBe(endpointChatOpenSchema);
     expect(barrel.agentSupportsEndpointChat).toBe(agentSupportsEndpointChat);
-  });
-});
-
-describe('endpointChatUnsupportedReason (fork: Linux chat)', () => {
-  it.each([
-    ['windows', '0.128.0', null],
-    ['windows', '0.127.9', 'agent_version'],
-    ['linux', '0.131.1', null],
-    ['linux', '0.132.0', null],
-    ['linux', '0.131.0', 'agent_version'],
-    ['linux', '0.127.0', 'agent_version'],
-    ['linux', null, 'agent_version'],
-    ['linux', 'garbage', 'agent_version'],
-    ['macos', '999.0.0', 'platform'],
-    [null, '999.0.0', 'platform'],
-    ['', '999.0.0', 'platform'],
-  ] as const)('%s / %s -> %s', (osType, agentVersion, expected) => {
-    expect(endpointChatUnsupportedReason(osType, agentVersion)).toBe(expected);
   });
 });

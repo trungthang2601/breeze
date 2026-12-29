@@ -11,13 +11,14 @@ import type { DeviceDetailSummary, PostureSummary, ExecutiveSummary, OrgNarrativ
   ClientProfitabilitySummary,
   TicketSlaPerformanceSummary,
 } from '@breeze/shared';
-import { isTicketSlaPerformanceSummary, rowsToXlsx, sheetsToXlsx, ticketSlaPerformanceSheets, XLSX_MIME_TYPE } from '@breeze/shared';
+import { isTicketSlaPerformanceSummary, reportTooLargeForPdf, rowsToXlsx, sheetsToXlsx, ticketSlaPerformanceSheets, XLSX_MIME_TYPE } from '@breeze/shared';
 import { escapeCsvCell, escapeTsvCell, neutralizeSpreadsheetFormula, rowsToCsv, withUtf8Bom } from '@/lib/csvExport';
 import { downloadBlob } from '@/lib/downloadBlob';
+import { i18n } from '@/lib/i18n';
 import { loadPdfFont, pdfLocale } from '@/lib/pdfFont';
 import { sanitizeImageSrc } from '@/lib/safeImageSrc';
 import { fetchWithAuth } from '../../stores/auth';
-import { buildReportPdf, parseHexColor, partnerReportConventions, type ReportBranding } from '@breeze/shared/reportPdf';
+import { buildReportPdf, parseHexColor, partnerReportConventions, type BuildOpts, type ReportBranding } from '@breeze/shared/reportPdf';
 import { isDeviceDetailSummary } from '@breeze/shared';
 
 // Re-export the shared CSV + download helpers so existing importers of these
@@ -34,6 +35,9 @@ export function getBrowserTimezone(): string {
   return Intl.DateTimeFormat().resolvedOptions().timeZone;
 }
 
+/** The device groups a report is limited to, as its generated data carries them. */
+export type ReportDeviceGroups = BuildOpts['deviceGroups'];
+
 /**
  * Export report rows as CSV, Excel (.xlsx workbook), or PDF.
  *
@@ -42,6 +46,9 @@ export function getBrowserTimezone(): string {
  * before the per-device table; for ai_org_narrative it renders the stored
  * narrative instead of a table. PDFs are branded with the partner's uploaded
  * logo when available (fetched here unless `branding` is supplied by the caller).
+ *
+ * Resolves to the format it saved: a PDF of a software report above the row
+ * limit is saved as CSV instead, and the caller tells the user.
  */
 export async function exportReport(
   rows: unknown[],
@@ -77,9 +84,15 @@ export async function exportReport(
     /** Branding the API resolved for the run's org; used only when the
      *  partner branding cannot be loaded here (org-scoped users). */
     serverBranding?: ReportBranding;
+    /** The device groups the report is limited to; every format names them. */
+    deviceGroups?: ReportDeviceGroups;
   }
-): Promise<void> {
-  const { format, reportType, timezone, summary, previous } = opts;
+): Promise<'csv' | 'pdf' | 'excel'> {
+  const { reportType, timezone, summary, previous, deviceGroups } = opts;
+  const groupsLine = deviceGroups && deviceGroups.length > 0
+    ? i18n.t('reports:reports.reportExport.deviceGroups', { names: deviceGroups.map((group) => group.name).join(', ') })
+    : null;
+  const format = opts.format === 'pdf' && reportTooLargeForPdf(reportType, rows.length) ? 'csv' : opts.format;
   const dateStr = new Date().toISOString().split('T')[0];
   const fileType = format === 'pdf' && isDeviceDetailSummary(summary) ? 'device-detail' : reportType;
   const baseFilename = opts.filename ? `${opts.filename}-${dateStr}` : `${fileType}-report-${dateStr}`;
@@ -87,9 +100,9 @@ export async function exportReport(
   if (format === 'csv') {
     if (rows.length === 0) throw new Error('No data to export');
     // BOM so Excel reads Vietnamese site names as UTF-8, not the ANSI code page.
-    const csvContent = withUtf8Bom(rowsToCsv(rows));
+    const csvContent = withUtf8Bom(rowsToCsv(rows, { notes: groupsLine ? [groupsLine] : [] }));
     downloadBlob(new Blob([csvContent], { type: 'text/csv;charset=utf-8;' }), `${baseFilename}.csv`);
-    return;
+    return format;
   }
 
   if (format === 'excel') {
@@ -105,10 +118,10 @@ export async function exportReport(
       // Shared with the API's stored-run download (#11277) so the two cannot drift.
       workbook = sheetsToXlsx(ticketSlaPerformanceSheets(rows, summary));
     } else {
-      workbook = rowsToXlsx(rows);
+      workbook = rowsToXlsx(rows, { headLines: groupsLine ? [groupsLine] : [] });
     }
     downloadBlob(new Blob([workbook], { type: XLSX_MIME_TYPE }), `${baseFilename}.xlsx`);
-    return;
+    return format;
   }
 
   if (format !== 'pdf') {
@@ -130,8 +143,9 @@ export async function exportReport(
   }
   // Fork: embed the Unicode font (diacritics) and write the translated strings in the UI language.
   const font = await loadPdfFont();
-  const doc = buildReportPdf(rows, { reportType, generatedAt, timezone, summary, previous, branding, font, locale: pdfLocale() });
+  const doc = buildReportPdf(rows, { reportType, generatedAt, timezone, summary, previous, branding, deviceGroups, font, locale: pdfLocale() });
   downloadBlob(doc.output('blob'), `${baseFilename}.pdf`);
+  return format;
 }
 
 /**

@@ -4,6 +4,7 @@ const METHOD_KEYS: Record<string, string> = {
   bitlocker: "securityEncryptionPage.bitlocker",
   filevault: "securityEncryptionPage.filevault",
   luks: "securityEncryptionPage.luks",
+  zfs: "securityEncryptionPage.zfs",
   none: "securityEncryptionPage.none",
   unknown: "securityEncryptionPage.unknown",
 };
@@ -12,6 +13,7 @@ const STATUS_KEYS: Record<string, string> = {
   encrypted: "securityEncryptionPage.encrypted",
   partial: "securityEncryptionPage.partial",
   unencrypted: "securityEncryptionPage.unencrypted",
+  unknown: "securityEncryptionPage.unknown",
   fully_encrypted: "securityEncryptionPage.fullyEncrypted",
 };
 
@@ -42,7 +44,7 @@ export function encryptionStatusLabel(
   status: string | null | undefined,
   t: Translate,
 ): string {
-  if (!status) return "-";
+  if (!status) return t("security:securityDeviceList.notReported");
   const key = STATUS_KEYS[normalize(status)];
   return key ? t(/* i18n-dynamic */ key) : sentenceCase(status);
 }

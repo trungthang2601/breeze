@@ -1,4 +1,4 @@
-import { useMemo, useState, useCallback } from 'react';
+import { useEffect, useMemo, useState, useCallback } from 'react';
 import {
   Search,
   ChevronLeft,
@@ -22,9 +22,14 @@ import { cn } from '@/lib/utils';
 import { formatDateTime } from '@/lib/dateTimeFormat';
 import { ResponsiveTable, DataCard, CardField, CardActions } from '../shared/ResponsiveTable';
 import { FilterSelect } from '../shared/FilterSelect';
+import ReadFailed from '../shared/ReadFailed';
+import { EmptyState, LoadErrorState, LoadingState, NoMatchState, StateRegion, type LoadError } from '../shared/states';
 import { formatDateOnly } from '../../lib/dateOnly';
 import { usePatchSelection } from './usePatchSelection';
+import { PatchBulkApproveDialog } from './PatchBulkApproveDialog';
+import { PatchBulkDeclineDialog, type DeclineScope } from './PatchBulkDeclineDialog';
 import { PatchDevicesPopover, type LoadPatchDevices } from './PatchDevicesPopover';
+import { PATCH_CHIP, PATCH_SEVERITY_CHIP } from './patchChips';
 
 export type PatchSeverity = 'critical' | 'important' | 'moderate' | 'low' | 'unrated';
 export type PatchApprovalStatus = 'pending' | 'approved' | 'declined' | 'deferred';
@@ -48,6 +53,10 @@ export type Patch = {
   os: string;
   releaseDate: string;
   approvalStatus: PatchApprovalStatus;
+  /** When a deferral ends (ISO); null on a deferred patch: it waits until somebody decides. */
+  deferUntil?: string | null;
+  /** Pending only in the sense that nobody decided: the listed ring's own rules approve it. */
+  approvedByRing?: boolean;
   description?: string;
   vendor?: string | null;
   cveIds?: string[];
@@ -80,42 +89,73 @@ export type Patch = {
 type PatchListProps = {
   patches: Patch[];
   onReview?: (patch: Patch) => void;
-  onDeploy?: (patch: Patch) => void;
+  /** Deploy on one approved row, or once for all ticked approved rows. */
+  onDeploy?: (patches: Patch[]) => void;
   onView?: (patch: Patch) => void;
   /** Unapprove/decline a single already-approved row (#5585) — opens the
    * approval modal preselected on 'decline', distinct from onReview (which
    * opens on 'approve' and is only offered for non-approved rows). */
   onUnapprove?: (patch: Patch) => void;
+  /** Runs after the confirmation, which names the ring or the partner it counts for. */
   onBulkApprove?: (patchIds: string[]) => Promise<void>;
-  onBulkDecline?: (patchIds: string[]) => Promise<void>;
+  /** Runs after the confirmation; `allRings` is the choice made there. */
+  onBulkDecline?: (patchIds: string[], scope: DeclineScope) => Promise<void>;
+  /** Name of the selected update ring, for the approve and decline confirmations. */
+  ring?: { id: string; name: string | null } | null;
+  /** Set when the viewer may read patches but not approve, decline or defer
+   *  them (#14047, #14309): bulk approve/decline and row Unapprove render disabled,
+   *  with this as the reason in their title. */
+  approvalDisabledReason?: string;
   /** Initial rows-per-page; user can change it via the page-size selector. */
   initialPageSize?: number;
   loading?: boolean;
-  error?: string;
-  onRetry?: () => void;
+  /** Why the patches could not be read. */
+  error?: LoadError | null;
+  onRetry?: () => unknown;
+  /** The search text, when the page keeps it (in the address). Without it the list keeps its own. */
+  search?: string;
+  onSearchChange?: (search: string) => void;
+  /** A filter the page applied before passing `patches`. */
+  hostFilter?: { clear(): void };
+  /** The next step while there are no patches at all. */
+  onScan?: () => void;
+  scanning?: boolean;
   /** Loads the devices behind a row's outstanding count (#8728). The Devices
-   * column only renders when this is given — the ring view has no count. */
+   * column only renders when this is given. */
   loadPatchDevices?: LoadPatchDevices;
 };
 
 const severityConfig: Record<PatchSeverity, { labelKey: string; color: string }> = {
-  critical: { labelKey: 'patchList.severity.critical', color: 'bg-red-500/20 text-red-700 border-red-500/40' },
-  important: { labelKey: 'patchList.severity.important', color: 'bg-orange-500/20 text-orange-700 border-orange-500/40' },
-  moderate: { labelKey: 'patchList.severity.moderate', color: 'bg-yellow-500/20 text-yellow-700 border-yellow-500/40' },
-  low: { labelKey: 'patchList.severity.low', color: 'bg-blue-500/20 text-blue-700 border-blue-500/40' },
-  unrated: { labelKey: 'patchList.severity.unrated', color: 'bg-muted text-muted-foreground border-border' }
+  critical: { labelKey: 'patchList.severity.critical', color: PATCH_SEVERITY_CHIP.critical },
+  important: { labelKey: 'patchList.severity.important', color: PATCH_SEVERITY_CHIP.important },
+  moderate: { labelKey: 'patchList.severity.moderate', color: PATCH_SEVERITY_CHIP.moderate },
+  low: { labelKey: 'patchList.severity.low', color: PATCH_SEVERITY_CHIP.low },
+  unrated: { labelKey: 'patchList.severity.unrated', color: PATCH_SEVERITY_CHIP.unrated }
 };
 
 const approvalConfig: Record<PatchApprovalStatus, { labelKey: string; color: string; icon: typeof CheckCircle }> = {
-  pending: { labelKey: 'patchList.approval.pending', color: 'bg-warning/15 text-warning border-warning/30', icon: Clock },
-  approved: { labelKey: 'patchList.approval.approved', color: 'bg-success/15 text-success border-success/30', icon: CheckCircle },
-  declined: { labelKey: 'patchList.approval.declined', color: 'bg-destructive/15 text-destructive border-destructive/30', icon: XCircle },
-  deferred: { labelKey: 'patchList.approval.deferred', color: 'bg-blue-500/20 text-blue-700 border-blue-500/40', icon: Clock }
+  pending: { labelKey: 'patchList.approval.pending', color: PATCH_CHIP.warn, icon: Clock },
+  approved: { labelKey: 'patchList.approval.approved', color: PATCH_CHIP.good, icon: CheckCircle },
+  declined: { labelKey: 'patchList.approval.declined', color: PATCH_CHIP.bad, icon: XCircle },
+  deferred: { labelKey: 'patchList.approval.deferred', color: PATCH_CHIP.info, icon: Clock }
 };
 
 const formatDate = formatDateOnly;
 
 type SortKey = 'title' | 'severity' | 'source' | 'os' | 'releaseDate' | 'approvalStatus';
+
+// The name column takes the flexible width; secondary columns drop out below
+// the breakpoint where they would squeeze it to a few characters (#14316).
+// Severity, release and devices stay columns from 1400px (laptop width) up;
+// source and OS only from 2xl. Hidden fields repeat under the name.
+const WIDE_COLUMN = 'hidden min-[1400px]:table-cell';
+const COLUMN_CLASS: Partial<Record<SortKey, string>> = {
+  title: 'min-w-[16rem] w-full',
+  severity: WIDE_COLUMN,
+  source: 'hidden 2xl:table-cell',
+  os: 'hidden 2xl:table-cell',
+  releaseDate: WIDE_COLUMN,
+};
 type SortDir = 'asc' | 'desc';
 
 const PAGE_SIZE_OPTIONS = [25, 50, 100, 200] as const;
@@ -151,12 +191,20 @@ const approvalRank: Record<PatchApprovalStatus, number> = {
   declined: 3
 };
 
+/**
+ * The listed ring's own rules approve it. Not the same as an approval: Deploy
+ * takes only patches a person approved, the ring's go with the scheduled run.
+ */
+const isApprovedByRing = (patch: Patch): boolean => patch.approvalStatus === 'pending' && patch.approvedByRing === true;
+/** The status a row stands for in the filter and the sort. */
+const listedStatus = (patch: Patch): PatchApprovalStatus => (isApprovedByRing(patch) ? 'approved' : patch.approvalStatus);
+
 function compareBySort(a: Patch, b: Patch, key: SortKey): number {
   switch (key) {
     case 'severity':
       return severityRank[a.severity] - severityRank[b.severity];
     case 'approvalStatus':
-      return approvalRank[a.approvalStatus] - approvalRank[b.approvalStatus];
+      return approvalRank[listedStatus(a)] - approvalRank[listedStatus(b)];
     case 'releaseDate': {
       const at = new Date(a.releaseDate).getTime();
       const bt = new Date(b.releaseDate).getTime();
@@ -179,14 +227,23 @@ export default function PatchList({
   onUnapprove,
   onBulkApprove,
   onBulkDecline,
+  ring = null,
+  approvalDisabledReason,
   initialPageSize = DEFAULT_PAGE_SIZE,
   loading,
   error,
   onRetry,
+  search,
+  onSearchChange,
+  hostFilter,
+  onScan,
+  scanning,
   loadPatchDevices
 }: PatchListProps) {
   const { t } = useTranslation('patches');
-  const [query, setQuery] = useState('');
+  const [ownQuery, setOwnQuery] = useState('');
+  const query = search ?? ownQuery;
+  const setQuery = onSearchChange ?? setOwnQuery;
   const [severityFilter, setSeverityFilter] = useState<string>('all');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [osFilter, setOsFilter] = useState<string>('all');
@@ -233,13 +290,22 @@ export default function PatchList({
           : patch.title.toLowerCase().includes(normalizedQuery) ||
             patch.description?.toLowerCase().includes(normalizedQuery);
       const matchesSeverity = severityFilter === 'all' ? true : patch.severity === severityFilter;
-      const matchesStatus = statusFilter === 'all' ? true : patch.approvalStatus === statusFilter;
+      const matchesStatus = statusFilter === 'all' ? true : listedStatus(patch) === statusFilter;
       const matchesOs = osFilter === 'all' ? true : patch.os === osFilter;
       const matchesSource = sourceFilter === 'all' ? true : patch.source === sourceFilter;
 
       return matchesQuery && matchesSeverity && matchesStatus && matchesOs && matchesSource;
     });
   }, [patches, query, severityFilter, statusFilter, osFilter, sourceFilter]);
+
+  const filtered = query.trim() !== '' || hostFilter !== undefined
+    || [severityFilter, statusFilter, osFilter, sourceFilter].some((value) => value !== 'all');
+  const clearFilters = () => {
+    setQuery('');
+    for (const reset of [setSeverityFilter, setStatusFilter, setOsFilter, setSourceFilter]) reset('all');
+    hostFilter?.clear();
+    setCurrentPage(1);
+  };
 
   const sortedPatches = useMemo(() => {
     if (!sortKey) return filteredPatches;
@@ -281,6 +347,11 @@ export default function PatchList({
     () => selectedPatches.filter(p => p.approvalStatus !== 'approved' && p.approvalStatus !== 'declined').map(p => p.id),
     [selectedPatches]
   );
+  // Deferred rows are among them, and an approval is the newer decision: it ends the deferral.
+  const selectedDeferredUntil = useMemo(
+    () => selectedPatches.filter(p => p.approvalStatus === 'deferred').map(p => p.deferUntil ?? null),
+    [selectedPatches]
+  );
 
   // Decline is meaningful for anything not already declined — INCLUDING
   // approved rows (#5585: bulk decline used to exclude them entirely, which
@@ -298,6 +369,13 @@ export default function PatchList({
 
   const [bulkError, setBulkError] = useState<string>();
 
+  const [approveOpen, setApproveOpen] = useState(false);
+  // A question whose patches are gone is over: it must not come back by itself
+  // about others that are ticked later.
+  useEffect(() => {
+    if (selectedApprovableIds.length === 0) setApproveOpen(false);
+  }, [selectedApprovableIds.length]);
+
   const handleBulkApprove = useCallback(async () => {
     if (!onBulkApprove || selectedApprovableIds.length === 0) return;
     setBulkLoading(true);
@@ -309,20 +387,27 @@ export default function PatchList({
       setBulkError(err instanceof Error ? err.message : t('patchList.errors.approvePatches'));
     } finally {
       setBulkLoading(false);
+      setApproveOpen(false);
     }
   }, [onBulkApprove, selectedApprovableIds, clearSelection, t]);
 
-  const handleBulkDecline = useCallback(async () => {
+  const [declineOpen, setDeclineOpen] = useState(false);
+  useEffect(() => {
+    if (selectedDeclinableIds.length === 0) setDeclineOpen(false);
+  }, [selectedDeclinableIds.length]);
+
+  const handleBulkDecline = useCallback(async (scope: DeclineScope) => {
     if (!onBulkDecline || selectedDeclinableIds.length === 0) return;
     setBulkLoading(true);
     setBulkError(undefined);
     try {
-      await onBulkDecline(selectedDeclinableIds);
+      await onBulkDecline(selectedDeclinableIds, scope);
       clearSelection();
     } catch (err) {
       setBulkError(err instanceof Error ? err.message : t('patchList.errors.declinePatches'));
     } finally {
       setBulkLoading(false);
+      setDeclineOpen(false);
     }
   }, [onBulkDecline, selectedDeclinableIds, clearSelection, t]);
 
@@ -381,7 +466,7 @@ export default function PatchList({
               href={`https://nvd.nist.gov/vuln/detail/${cve}`}
               target="_blank"
               rel="noreferrer"
-              className="inline-block px-1.5 py-0.5 rounded text-[10px] bg-red-100 text-red-700 hover:bg-red-200"
+              className="inline-block px-1.5 py-0.5 rounded text-[10px] bg-destructive/15 text-destructive-ink hover:bg-destructive/25"
             >
               {cve}
             </a>
@@ -431,13 +516,25 @@ export default function PatchList({
   };
 
   const renderApprovalBadge = (patch: Patch) => {
-    const approval = approvalConfig[patch.approvalStatus];
+    const byRing = isApprovedByRing(patch);
+    const approval = approvalConfig[listedStatus(patch)];
     const ApprovalIcon = approval.icon;
+    const label = byRing
+      ? t('patchList.approval.approvedByRing')
+      : patch.approvalStatus !== 'deferred'
+        ? t(/* i18n-dynamic */ approval.labelKey)
+        : patch.deferUntil
+          ? t('patchList.approval.deferredUntil', { date: formatDateTime(patch.deferUntil) })
+          : t('patchList.approval.deferredUndated');
     const failure = patch.installFailure;
     const approvalBadge = (
-      <span className={cn('inline-flex w-fit items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium', approval.color)}>
-        <ApprovalIcon className="h-3.5 w-3.5" />
-        {t(/* i18n-dynamic */ approval.labelKey)}
+      <span
+        data-testid={`patch-row-${patch.id}-approval`}
+        title={byRing ? t('patchList.approval.approvedByRingHint') : undefined}
+        className={cn('inline-flex w-fit items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium', approval.color)}
+      >
+        <ApprovalIcon className="h-3.5 w-3.5 shrink-0" />
+        {label}
       </span>
     );
     if (!failure) return approvalBadge;
@@ -452,18 +549,18 @@ export default function PatchList({
         <span
           data-testid={`patch-row-${patch.id}-install-failed`}
           title={t('patchList.installFailure.failedAt', { when: formatDateTime(failure.failedAt) })}
-          className="inline-flex w-fit items-center gap-1 rounded-full border border-destructive/30 bg-destructive/15 px-2.5 py-1 text-xs font-medium text-destructive"
+          className="inline-flex w-fit items-center gap-1 rounded-full border border-destructive/30 bg-destructive/15 px-2.5 py-1 text-xs font-medium text-destructive-ink"
         >
           <AlertTriangle className="h-3.5 w-3.5" />
           {t('patchList.installFailure.badgeDevices', { count: failure.deviceCount })}
         </span>
         <span className="break-words text-xs text-muted-foreground">{reason}</span>
-        {patch.approvalStatus !== 'pending' && approvalBadge}
+        {listedStatus(patch) !== 'pending' && approvalBadge}
       </span>
     );
   };
 
-  const renderDevicesCell = (patch: Patch) => {
+  const renderDevicesCell = (patch: Patch, testId?: string) => {
     const count = patch.outstandingDeviceCount ?? 0;
     if (!loadPatchDevices || count === 0) {
       return (
@@ -482,6 +579,7 @@ export default function PatchList({
         patchTitle={patch.title}
         count={count}
         loadDevices={loadPatchDevices}
+        testId={testId}
       />
     );
   };
@@ -492,7 +590,7 @@ export default function PatchList({
         <>
           <button
             type="button"
-            onClick={() => onDeploy?.(patch)}
+            onClick={() => onDeploy?.([patch])}
             data-testid={`patch-row-${patch.id}-deploy`}
             className="inline-flex h-8 items-center gap-1 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground hover:opacity-90"
           >
@@ -503,8 +601,10 @@ export default function PatchList({
             <button
               type="button"
               onClick={() => onUnapprove(patch)}
+              disabled={approvalDisabledReason !== undefined}
+              title={approvalDisabledReason}
               data-testid={`patch-row-${patch.id}-unapprove`}
-              className="inline-flex h-8 items-center gap-1 rounded-md border border-destructive/40 px-3 text-xs font-medium text-destructive hover:bg-destructive/10"
+              className="inline-flex h-8 items-center gap-1 rounded-md border border-destructive/40 px-3 text-xs font-medium text-destructive hover:bg-destructive/10 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <XCircle className="h-3.5 w-3.5" />
               {t('patchList.actions.unapprove')}
@@ -519,7 +619,8 @@ export default function PatchList({
           className="inline-flex h-8 items-center gap-1 rounded-md border px-3 text-xs font-medium hover:bg-muted"
         >
           <Eye className="h-3.5 w-3.5" />
-          {t('patchList.actions.review')}
+          {/* A ring's own approval waits for nobody; a person can still overrule it. */}
+          {isApprovedByRing(patch) ? t('patchList.actions.change') : t('patchList.actions.review')}
         </button>
       )}
       <button
@@ -538,9 +639,11 @@ export default function PatchList({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-lg font-semibold">{t('patchList.title')}</h2>
-          <p className="text-sm text-muted-foreground">
-            {t('patchList.summary', { shown: filteredPatches.length, total: patches.length })}
-          </p>
+          {!(patches.length === 0 && (loading || error)) && (
+            <p className="text-sm text-muted-foreground">
+              {t('patchList.summary', { shown: filteredPatches.length, total: patches.length })}
+            </p>
+          )}
         </div>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center flex-wrap">
           <div className="relative">
@@ -667,10 +770,12 @@ export default function PatchList({
           {onBulkApprove && selectedApprovableIds.length > 0 && (
             <button
               type="button"
-              onClick={handleBulkApprove}
-              disabled={bulkLoading}
+              onClick={() => setApproveOpen(true)}
+              // While another ring is read, the ticked rows are still the ring's before.
+              disabled={loading || bulkLoading || approvalDisabledReason !== undefined}
+              title={approvalDisabledReason}
               data-testid="patch-bulk-approve"
-              className="inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50"
+              className="inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {bulkLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <CheckCircle className="h-3.5 w-3.5" />}
               {t('patchList.actions.approveCount', { count: selectedApprovableIds.length })}
@@ -679,10 +784,11 @@ export default function PatchList({
           {onBulkDecline && selectedDeclinableIds.length > 0 && (
             <button
               type="button"
-              onClick={handleBulkDecline}
-              disabled={bulkLoading}
+              onClick={() => setDeclineOpen(true)}
+              disabled={loading || bulkLoading || approvalDisabledReason !== undefined}
+              title={approvalDisabledReason}
               data-testid="patch-bulk-decline"
-              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-destructive/40 bg-destructive/10 px-3 text-xs font-medium text-destructive hover:bg-destructive/20 disabled:opacity-50"
+              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-destructive/40 bg-destructive/10 px-3 text-xs font-medium text-destructive-ink hover:bg-destructive/20 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {bulkLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <XCircle className="h-3.5 w-3.5" />}
               {t('patchList.actions.declineCount', { count: selectedDeclinableIds.length })}
@@ -691,12 +797,9 @@ export default function PatchList({
           {onDeploy && selectedApprovedIds.length > 0 && (
             <button
               type="button"
-              onClick={() => {
-                for (const p of selectedPatches.filter(p => p.approvalStatus === 'approved')) {
-                  onDeploy(p);
-                }
-              }}
+              onClick={() => onDeploy(selectedPatches.filter(p => p.approvalStatus === 'approved'))}
               disabled={bulkLoading}
+              data-testid="patch-bulk-deploy"
               className="inline-flex h-8 items-center gap-1.5 rounded-md border px-3 text-xs font-medium hover:bg-muted disabled:opacity-50"
             >
               <Download className="h-3.5 w-3.5" />
@@ -713,55 +816,74 @@ export default function PatchList({
         </div>
       )}
 
+      {approveOpen && selectedApprovableIds.length > 0 && (
+        <PatchBulkApproveDialog
+          count={selectedApprovableIds.length}
+          deferredUntil={selectedDeferredUntil}
+          ring={ring}
+          isLoading={bulkLoading}
+          // Escape does not end a run either; its result is said here.
+          onClose={() => { if (!bulkLoading) setApproveOpen(false); }}
+          onConfirm={() => void handleBulkApprove()}
+        />
+      )}
+
+      {declineOpen && selectedDeclinableIds.length > 0 && (
+        <PatchBulkDeclineDialog
+          count={selectedDeclinableIds.length}
+          approvedCount={selectedApprovedIds.length}
+          ring={ring}
+          isLoading={bulkLoading}
+          onClose={() => { if (!bulkLoading) setDeclineOpen(false); }}
+          onConfirm={(scope) => void handleBulkDecline(scope)}
+        />
+      )}
+
       {bulkError && (
-        <div className="mt-4 rounded-md border border-destructive/40 bg-destructive/10 px-4 py-2 text-sm text-destructive">
+        <div role="alert" className="mt-4 rounded-md border border-destructive/40 bg-destructive/10 px-4 py-2 text-sm text-destructive-ink">
           {bulkError}
         </div>
       )}
 
-      {/* A failed refresh leaves the PREVIOUS list on screen (PatchesPage only
-          commits `patches` on a fully successful walk). The full-page error
-          state below only renders when there's nothing to show, so without this
-          banner a failed reload — switching rings, hitting Refresh, a mid-walk
-          page failing — would silently display stale rows, potentially from a
-          different ring, with no indication anything went wrong (#3157). */}
+      <StateRegion label={t('patchList.title')}>
+      {/* A failed refresh leaves the previous rows of the same ring on screen, so it says so. */}
       {!loading && error && patches.length > 0 && (
-        <div
-          data-testid="patch-list-stale-error"
-          className="mt-4 flex flex-wrap items-center gap-3 rounded-md border border-destructive/40 bg-destructive/10 px-4 py-2 text-sm text-destructive"
-        >
-          <span>{t('patchList.errors.staleList', { message: error })}</span>
-          {onRetry && (
-            <button
-              type="button"
-              onClick={onRetry}
-              className="ml-auto rounded-md border border-destructive/40 px-2 py-1 text-xs font-medium hover:bg-destructive/20"
-            >
-              {t('patchList.actions.tryAgain')}
-            </button>
-          )}
+        <div className="mt-4">
+          <ReadFailed
+            variant="warning"
+            message={t('patchList.errors.staleList', { message: t('patchList.errors.loadFailed') })}
+            onRetry={() => onRetry?.()}
+            testId="patch-list-stale-error"
+          />
         </div>
       )}
 
       {loading ? (
-        <div className="flex items-center justify-center py-12">
-          <div className="text-center">
-            <Loader2 className="mx-auto h-8 w-8 animate-spin text-muted-foreground" />
-            <p className="mt-4 text-sm text-muted-foreground">{t('patchList.loading')}</p>
-          </div>
-        </div>
+        <div className="mt-6"><LoadingState layout="rows" columns={6} label={t('patchList.loading')} testId="patch-list-loading" /></div>
       ) : error && patches.length === 0 ? (
-        <div className="mt-6 rounded-lg border border-destructive/40 bg-destructive/10 p-6 text-center">
-          <p className="text-sm text-destructive">{error}</p>
-          {onRetry && (
-            <button
-              type="button"
-              onClick={onRetry}
-              className="mt-4 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
-            >
-              {t('patchList.actions.tryAgain')}
-            </button>
-          )}
+        <div className="mt-6">
+          <LoadErrorState error={error} onRetry={() => onRetry?.()} title={t('patchList.errors.loadFailed')} testId="patch-list-failed" />
+        </div>
+      ) : sortedPatches.length === 0 && filtered ? (
+        <div className="mt-6"><NoMatchState object={t('patchList.object')} onClearFilters={clearFilters} testId="patch-list-no-match" /></div>
+      ) : sortedPatches.length === 0 ? (
+        <div className="mt-6">
+          <EmptyState
+            title={t('patchList.emptyTitle')}
+            description={t('patchList.emptyDescription')}
+            testId="patch-list-empty"
+            action={onScan && (
+              <button
+                type="button"
+                onClick={onScan}
+                disabled={scanning}
+                data-testid="patch-list-empty-scan"
+                className="inline-flex items-center rounded-md border bg-background px-3 text-sm font-medium hover:bg-muted disabled:opacity-50"
+              >
+                {scanning ? t('patchesPage.actions.scanning') : t('patchesPage.actions.runScan')}
+              </button>
+            )}
+          />
         </div>
       ) : (
         <ResponsiveTable
@@ -802,7 +924,7 @@ export default function PatchList({
                       : ChevronDown
                     : ChevronsUpDown;
                   return (
-                    <th key={key} className="px-4 py-3" aria-sort={active ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}>
+                    <th key={key} className={cn('px-4 py-3', COLUMN_CLASS[key])} aria-sort={active ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}>
                       <button
                         type="button"
                         onClick={() => handleSort(key)}
@@ -819,19 +941,12 @@ export default function PatchList({
                     </th>
                   );
                 })}
-                {loadPatchDevices && <th className="px-4 py-3">{t('patchList.table.devices')}</th>}
+                {loadPatchDevices && <th className={cn('px-4 py-3', WIDE_COLUMN)}>{t('patchList.table.devices')}</th>}
                 <th className="px-4 py-3 text-right">{t('patchList.table.actions')}</th>
               </tr>
             </thead>
             <tbody className="divide-y">
-              {paginatedPatches.length === 0 ? (
-                <tr>
-                  <td colSpan={loadPatchDevices ? 9 : 8} className="px-4 py-6 text-center text-sm text-muted-foreground">
-                    {t('patchList.empty')}
-                  </td>
-                </tr>
-              ) : (
-                paginatedPatches.map(patch => {
+              {paginatedPatches.map(patch => {
                   const isSelected = selectedIds.has(patch.id);
 
                   return (
@@ -854,30 +969,46 @@ export default function PatchList({
                           )}
                         </button>
                       </td>
-                      <td className="px-4 py-3">{renderTitleCell(patch)}</td>
-                      <td className="px-4 py-3">{renderSeverityBadge(patch)}</td>
-                      <td className="px-4 py-3 text-muted-foreground">{patch.source}</td>
-                      <td className="px-4 py-3 text-muted-foreground">{patch.os}</td>
-                      <td className="px-4 py-3 text-muted-foreground">{renderReleaseDate(patch)}</td>
+                      <td className={cn('px-4 py-3', COLUMN_CLASS.title)}>
+                        {renderTitleCell(patch)}
+                        {/* Fields whose columns are hidden at this width repeat here. */}
+                        <div
+                          data-testid={`patch-row-${patch.id}-meta`}
+                          className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground"
+                        >
+                          <span
+                            title={patch.severitySource === 'derived' ? t('patchList.severity.derivedTooltip') : undefined}
+                            data-testid={`patch-row-${patch.id}-severity-chip`}
+                            className={cn(
+                              'inline-flex w-fit items-center rounded-full border px-2 py-0.5 text-[10px] font-medium min-[1400px]:hidden',
+                              severityConfig[patch.severity].color
+                            )}
+                          >
+                            {t(/* i18n-dynamic */ severityConfig[patch.severity].labelKey)}
+                          </span>
+                          <span className="2xl:hidden">{patch.source} · {patch.os}</span>
+                          {loadPatchDevices && (patch.outstandingDeviceCount ?? 0) > 0 && (
+                            <span className="min-[1400px]:hidden">
+                              {renderDevicesCell(patch, `patch-row-${patch.id}-devices-compact`)}
+                            </span>
+                          )}
+                        </div>
+                      </td>
+                      <td className={cn('px-4 py-3', COLUMN_CLASS.severity)}>{renderSeverityBadge(patch)}</td>
+                      <td className={cn('px-4 py-3 text-muted-foreground', COLUMN_CLASS.source)}>{patch.source}</td>
+                      <td className={cn('px-4 py-3 text-muted-foreground', COLUMN_CLASS.os)}>{patch.os}</td>
+                      <td className={cn('px-4 py-3 text-muted-foreground', COLUMN_CLASS.releaseDate)}>{renderReleaseDate(patch)}</td>
                       <td className="px-4 py-3">{renderApprovalBadge(patch)}</td>
-                      {loadPatchDevices && <td className="px-4 py-3">{renderDevicesCell(patch)}</td>}
+                      {loadPatchDevices && <td className={cn('px-4 py-3', WIDE_COLUMN)}>{renderDevicesCell(patch)}</td>}
                       <td className="px-4 py-3">{renderRowActions(patch)}</td>
                     </tr>
                   );
-                })
-              )}
+                })}
             </tbody>
           </table>
           }
           cards={
-            paginatedPatches.length === 0 ? (
-              <DataCard>
-                <p className="py-2 text-center text-sm text-muted-foreground">
-                  {t('patchList.empty')}
-                </p>
-              </DataCard>
-            ) : (
-              paginatedPatches.map(patch => {
+            paginatedPatches.map(patch => {
                 const isSelected = selectedIds.has(patch.id);
                 return (
                   <DataCard key={patch.id} className={isSelected ? 'bg-primary/5' : undefined}>
@@ -920,10 +1051,10 @@ export default function PatchList({
                   </DataCard>
                 );
               })
-            )
           }
         />
       )}
+      </StateRegion>
 
       {!loading && !(error && patches.length === 0) && (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">

@@ -8,8 +8,7 @@
   },
   "peripheralActivityLog": {
     "errors": {
-      "fetch": "Không thể tải hoạt động",
-      "generic": "Đã xảy ra lỗi"
+      "fetch": "Không thể tải hoạt động"
     },
     "allEvents": "Tất cả sự kiện",
     "events": {
@@ -36,8 +35,7 @@
   },
   "peripheralPoliciesList": {
     "errors": {
-      "fetch": "Không thể tải chính sách",
-      "generic": "Đã xảy ra lỗi"
+      "fetch": "Không thể tải chính sách"
     },
     "allClasses": "Tất cả lớp",
     "classes": {

@@ -30,12 +30,14 @@
         "unableToLoad": "Không thể tải: {{sources}}"
       },
       "lastUpdated": "Đã cập nhật {{time}}",
+      "nothingToMeasure": "Không có thiết bị đã đăng ký để đo",
       "subtitle": "Thông tin chi tiết về hệ thống và dịch vụ của bạn",
       "title": "Phân tích",
       "trend": {
         "operationalHealth": "Trạng thái vận hành",
         "weekOf": "Tuần {{date}}"
       },
+      "valueNotLoaded": "Không thể tải số liệu này",
       "widgets": {
         "alertTable": {
           "count": "Số lượng",
@@ -67,7 +69,8 @@
       }
     },
     "chartWidget": {
-      "noData": "Không có dữ liệu"
+      "noData": "Không có dữ liệu",
+      "readFailed": "Không thể tải dữ liệu này"
     },
     "dashboardGrid": {
       "drag": "Kéo",
@@ -88,12 +91,14 @@
       "operationalHealth": "Trạng thái vận hành",
       "totalDevices": "Tổng số thiết bị",
       "uptime": "Thời gian hoạt động",
-      "warnings": "Cảnh báo",
       "weeklyTrend": "Xu hướng hàng tuần"
     },
     "gaugeWidget": {
+      "criticalBelow": "Nghiêm trọng dưới {{value}}",
       "criticalValue": "Nghiêm trọng {{value}}",
+      "loadFailed": "Không thể tải số liệu tuân thủ",
       "noData": "Không có kiểm tra tuân thủ để đánh giá",
+      "warnBelow": "Cảnh báo dưới {{value}}",
       "warnValue": "Cảnh báo {{value}}"
     },
     "queryBuilder": {
@@ -105,6 +110,7 @@
         "sum": "Tổng"
       },
       "coverageNote": "Truy vấn chỉ bao gồm {{count}} thiết bị trực tuyến đầu tiên. Các thiết bị ngoại tuyến và phần còn lại của hệ thống lớn hơn không được bao gồm.",
+      "customRangeIncomplete": "Chọn ngày bắt đầu và ngày kết thúc, ngày bắt đầu trước, để chạy truy vấn.",
       "description": "Chọn một chỉ số và phép tổng hợp để truy vấn trên các thiết bị trực tuyến của bạn",
       "errors": {
         "failedToExecuteQuery": "Không thể thực thi truy vấn",
@@ -137,6 +143,12 @@
         "last7Days": "7 ngày qua"
       },
       "title": "Trình tạo truy vấn"
+    },
+    "slaAgreements": {
+      "label": "Thỏa thuận",
+      "loadFailed": "Không thể tải số liệu của thỏa thuận này",
+      "shown": "Đang hiển thị 1 trong {{total}} thỏa thuận",
+      "shownCut": "Đang hiển thị 1 trong {{total}} thỏa thuận. Danh sách cung cấp {{shown}} thỏa thuận thay đổi gần nhất."
     },
     "slaComplianceCard": {
       "defaultPeriodLabel": "30 ngày qua",
@@ -485,7 +497,11 @@
         "adminsWithoutMfa": "Quản trị viên không có MFA",
         "mfaUnknown": "Trạng thái MFA không xác định",
         "dormant": "Tài khoản không hoạt động"
-      }
+      },
+      "deviceGroup": "Nhóm thiết bị: {{name}}",
+      "deviceGroupEvaluated": "Thành viên được đánh giá lúc {{date}}",
+      "deviceGroupPending": "Đang chờ đánh giá",
+      "deviceGroupStatic": "Nhóm tĩnh"
     },
     "reportsList": {
       "actions": {
@@ -511,9 +527,13 @@
         "deleteReport": "Không thể xóa báo cáo",
         "downloadFailed": "Tải xuống thất bại",
         "fetchReports": "Không thể tải báo cáo",
+        "fetchRuns": "Không thể tải các lần chạy gần đây",
         "generateReport": "Không thể tạo báo cáo",
         "generic": "Đã xảy ra lỗi",
         "noCompletedRun": "Chưa có lần chạy hoàn thành để mở"
+      },
+      "notes": {
+        "pdfTooLarge": "Báo cáo đã được lưu dạng CSV: quá lớn để tạo PDF."
       },
       "formats": {
         "csv": "CSV",
@@ -524,11 +544,12 @@
       "never": "Không bao giờ",
       "notGeneratedYet": "Chưa được tạo",
       "success": {
-        "generated": "Đã tạo báo cáo \"{{name}}\"."
+        "generated": "Đã tạo báo cáo \"{{name}}\".",
+        "deleted": "Đã xóa báo cáo \"{{name}}\"."
       },
       "visibleInPortal": "Hiển thị trong cổng thông tin khách hàng",
       "newReport": "Báo cáo mới",
-      "nextOccurrence": "Tiếp theo: {{next}}",
+      "nextOccurrence": "Tiếp theo: {{next}} ({{zone}})",
       "reportTypes": {
         "ai_fleet_design": "Thiết kế đội thiết bị",
         "ai_org_narrative": "Tường thuật vận hành AI hàng tuần",
@@ -603,7 +624,9 @@
         "noRecipients": "Không có người nhận",
         "noRecipientsHint": "Lần chạy theo lịch trình trước không có ai để gửi email. Thêm người nhận để gửi báo cáo này.",
         "partial": "Đã gửi một phần",
-        "failed": "Email chưa được gửi"
+        "failed": "Email chưa được gửi",
+        "partialHint": "Email của lần chạy theo lịch gần nhất chỉ đến được một số người nhận.",
+        "failedHint": "Email của lần chạy theo lịch gần nhất chưa được gửi."
       },
       "runDelete": {
         "confirmOne": "Xóa lần chạy này? Kết quả đã lưu của bạn cũng sẽ bị xóa và không thể tải lại.",
@@ -615,7 +638,12 @@
         "selectAll": "Chọn tất cả lần chạy",
         "selectRun": "Chọn lần chạy của {{name}}",
         "deleteOne": "Xóa lần chạy"
-      }
+      },
+      "nextZoneUnknown": "Không hiển thị lần chạy tiếp theo: bạn không xem được múi giờ của nó.",
+      "shownOfTotal": "Đang hiển thị {{shown}} trong {{total}}.",
+      "loadMore": "Tải thêm",
+      "filterOnShown": "Bộ lọc chỉ xét các báo cáo đang hiển thị.",
+      "runsAllOrganizations": "Các lần chạy của mọi tổ chức, không chỉ tổ chức được chọn ở trên cùng."
     },
     "reportBuilder": {
       "actions": {
@@ -728,14 +756,6 @@
               "iso27001": "ISO 27001"
             }
           },
-          "scope": {
-            "label": "Phạm vi bao phủ",
-            "options": {
-              "all_devices": "Tất cả thiết bị",
-              "by_group": "Theo nhóm thiết bị",
-              "by_site": "Theo chi nhánh"
-            }
-          },
           "scoring": {
             "label": "Phương pháp tính điểm",
             "options": {
@@ -832,7 +852,6 @@
       "dataSourceSummary": "{{label}}: {{value}}",
       "dayOfMonth": "Ngày trong tháng",
       "dayOfWeek": "Ngày trong tuần",
-      "deviceFilterDescription": "Áp dụng báo cáo này cho các thiết bị khớp với bộ lọc bên dưới.",
       "emailDistributionList": "Danh sách phân phối email",
       "errors": {
         "generatePreview": "Không thể tạo bản xem trước",
@@ -924,10 +943,6 @@
         "reportName": "Tên báo cáo",
         "saveAsTemplate": "Lưu thành mẫu",
         "templateName": "Tên mẫu"
-      },
-      "filterModes": {
-        "deviceFilter": "Bộ lọc thiết bị",
-        "recordFilters": "Bộ lọc bản ghi"
       },
       "filterOperators": {
         "contains": "Chứa",
@@ -1093,6 +1108,11 @@
         "search": "Tìm kiếm tên máy chủ hoặc chi nhánh…",
         "loading": "Đang tải thiết bị…",
         "empty": "Không tìm thấy thiết bị nào"
+      },
+      "deviceScope": {
+        "description": "Giới hạn báo cáo này cho thành viên của một hoặc nhiều nhóm thiết bị. Điều kiện này kết hợp với mọi bộ lọc khác của báo cáo.",
+        "seriesDescription": "Chỉ nhóm thiết bị toàn đối tác. Báo cáo của mỗi tổ chức bao gồm các thành viên của nhóm thuộc tổ chức đó.",
+        "title": "Nhóm thiết bị"
       }
     },
     "reportTemplates": {
@@ -1665,6 +1685,9 @@
       "ownerIneligible": "Bạn không thể làm chủ sở hữu báo cáo cho các tổ chức này: {{list}}",
       "ccTooMany": "Quá nhiều địa chỉ CC nội bộ (tối đa {{max}}).",
       "otherOrgs": "tổ chức khác"
+    },
+    "reportExport": {
+      "deviceGroups": "Nhóm thiết bị: {{names}}"
     }
   }
 }

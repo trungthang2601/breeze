@@ -113,7 +113,7 @@
       "noReasonGiven": "Không có lý do",
       "review": "Xem xét",
       "pagination": {
-        "showing": "Hiển thị {{from}}–{{to}}",
+        "showing": "Đang hiển thị {{from}}–{{to}} trên {{total}}",
         "previous": "Trước",
         "next": "Tiếp theo"
       }
@@ -198,6 +198,12 @@
       "loading": "Đang tải thiết bị cách ly...",
       "refresh": "Làm mới",
       "retry": "Thử lại",
+      "success": {
+        "approve": "Đã phê duyệt {{hostname}}.",
+        "approveNoName": "Đã phê duyệt thiết bị.",
+        "deny": "Đã từ chối {{hostname}}.",
+        "denyNoName": "Đã từ chối thiết bị."
+      },
       "errors": {
         "fetch": "Không thể tải thiết bị cách ly",
         "generic": "Đã xảy ra lỗi",
@@ -210,6 +216,7 @@
       },
       "table": {
         "hostname": "Tên máy",
+        "agentId": "ID tác nhân",
         "os": "HĐH",
         "quarantinedAt": "Đã cách ly lúc",
         "reason": "Lý do",
@@ -227,7 +234,6 @@
         "descriptionPrefix": "Bạn có chắc chắn muốn từ chối",
         "descriptionSuffix": "Thao tác này sẽ ngừng hoạt động thiết bị vĩnh viễn và thu hồi chứng chỉ của thiết bị đó. Tác nhân sẽ ngừng báo cáo và thiết bị sẽ không còn được quản lý.",
         "cancel": "Hủy",
-        "denying": "Đang từ chối...",
         "confirm": "Từ chối & Ngừng hoạt động"
       }
     },
@@ -247,7 +253,6 @@
       "confirmDelete": "Xóa \"{{name}}\" khỏi danh mục?",
       "errors": {
         "load": "Không thể tải danh mục",
-        "generic": "Đã xảy ra lỗi",
         "queueTestStatus": "Không thể xếp hàng kiểm tra ({{status}})",
         "queueTest": "Không thể xếp hàng kiểm tra",
         "deleteEntry": "Không thể xóa mục",
@@ -411,12 +416,12 @@
       },
       "errors": {
         "load": "Không thể tải danh mục",
-        "generic": "Đã xảy ra lỗi",
         "createEntry": "Không thể tạo nhà cung cấp",
         "createRevision": "Không thể tạo bản sửa đổi",
         "activate": "Không thể kích hoạt bản sửa đổi",
         "setStatus": "Không thể cập nhật trạng thái",
-        "verify": "Yêu cầu xác minh thất bại"
+        "verify": "Yêu cầu xác minh thất bại",
+        "loadModels": "Không thể tải các mô hình có thể ánh xạ"
       },
       "notice": {
         "entryCreated": "Đã tạo nhà cung cấp \"{{name}}\".",
@@ -500,7 +505,8 @@
         "submit": "Tạo bản sửa đổi",
         "cancel": "Hủy",
         "errors": {
-          "noModelsMapped": "Ánh xạ ít nhất một mô hình trước khi tạo bản sửa đổi."
+          "noModelsMapped": "Ánh xạ ít nhất một mô hình trước khi tạo bản sửa đổi.",
+          "priceMissing": "Nhập mọi mức giá dưới dạng số cent nguyên. Chỉ nhập 0 nếu mô hình miễn phí."
         }
       },
       "verifyForm": {
@@ -888,10 +894,110 @@
         "empty": "Không có biến thể lời nhắc nào được đăng ký.",
         "error": "Không thể tải báo cáo biến thể lời nhắc."
       }
+    },
+    "trustQueue": {
+      "loadMoreFailed": "Không thể tải thêm đối tác"
+    },
+    "sendingDomainsAdmin": {
+      "suspended": "Đã tạm ngưng {{domain}}",
+      "unsuspended": "Đã bỏ tạm ngưng {{domain}}",
+      "forceReleased": "Đã buộc giải phóng {{domain}}",
+      "suspendConfirm": {
+        "title": "Tạm ngưng {{domain}}?",
+        "message": "Thư mà {{partner}} gửi từ {{domain}} sẽ bị giữ lại kể từ bây giờ và không được gửi đi. Thư có thể được gửi lại sau khi bạn bỏ tạm ngưng tên miền.",
+        "confirm": "Tạm ngưng"
+      },
+      "releaseConfirm": {
+        "title": "Buộc giải phóng {{domain}}?",
+        "message": "Thao tác này hủy quyền nhận {{domain}} của Breeze và xóa dòng của {{partner}}. Không thể hoàn tác.",
+        "confirm": "Buộc giải phóng"
+      }
     }
   },
   "audit": {
     "actions": {
+      "script.execute_group_target": "Đã yêu cầu chạy tập lệnh trên nhóm thiết bị",
+      "automation.run.cancel": "Đã hủy một lần chạy tự động hóa",
+      "alert.suppress": "Đã tắt tiếng một cảnh báo",
+      "deployment.create": "Đã tạo một đợt triển khai",
+      "deployment.start": "Đã bắt đầu một đợt triển khai",
+      "deployment.cancel": "Đã hủy một đợt triển khai",
+      "software.deployment.create": "Đã tạo một đợt triển khai phần mềm",
+      "software.deployment.cancel": "Đã hủy một đợt triển khai phần mềm",
+      "software.uninstall.queue": "Đã đưa lệnh gỡ cài đặt phần mềm vào hàng đợi",
+      "patch.approve": "Đã phê duyệt một bản vá",
+      "patch.decline": "Đã từ chối một bản vá",
+      "patch.defer": "Đã hoãn một bản vá",
+      "patch.bulk_approve": "Đã phê duyệt nhiều bản vá",
+      "discovery.scan.queue": "Đã đưa lượt quét khám phá vào hàng đợi",
+      "admin.device.approve": "Đã phê duyệt một thiết bị",
+      "admin.device.deny": "Đã từ chối một thiết bị",
+      "monitor.check.queue": "Đã đưa lượt kiểm tra trình theo dõi vào hàng đợi",
+      "agent.heartbeat.state_change": "Trạng thái thiết bị đã thay đổi",
+      "agent.mtls.renewed": "Đã gia hạn chứng chỉ tác nhân",
+      "agent.mtls.quarantined": "Đã cách ly thiết bị: chứng chỉ",
+      "agent.recovery_keys.submit": "Đã ký gửi khóa khôi phục",
+      "agent.command.install_patches": "Đã đưa lệnh vào hàng đợi: Cài đặt bản vá",
+      "agent.command.rollback_patches": "Đã đưa lệnh vào hàng đợi: Khôi phục bản vá",
+      "agent.command.script": "Đã đưa lệnh vào hàng đợi: Chạy tập lệnh",
+      "agent.command.script_cancel": "Đã đưa lệnh vào hàng đợi: Hủy tập lệnh",
+      "agent.command.software_uninstall": "Đã đưa lệnh vào hàng đợi: Gỡ cài đặt phần mềm",
+      "agent.command.software_update": "Đã đưa lệnh vào hàng đợi: Cập nhật phần mềm",
+      "device.command.queue": "Đã đưa một lệnh vào hàng đợi",
+      "device.command.cancel": "Đã hủy một lệnh",
+      "device.agent_recovery.request": "Đã yêu cầu khởi động lại tác nhân qua watchdog",
+      "device.agent_token.rotate": "Đã xoay vòng token tác nhân",
+      "device.move_org.source": "Đã chuyển thiết bị sang tổ chức khác",
+      "device.move_org.target": "Đã nhận thiết bị từ tổ chức khác",
+      "device.move_org.failed": "Chuyển sang tổ chức khác thất bại",
+      "device.site_move": "Đã chuyển thiết bị sang chi nhánh khác",
+      "device.site_assignment_confirmed": "Đã xác nhận việc gán chi nhánh",
+      "device.site_assignment_unconfirmed": "Đã bỏ xác nhận việc gán chi nhánh",
+      "device.decommission": "Đã gỡ bỏ thiết bị",
+      "device.permanent_delete": "Đã xóa vĩnh viễn thiết bị",
+      "device.restore": "Đã khôi phục thiết bị",
+      "device.reinstall_suspected": "Phát hiện có thể đã cài đặt lại",
+      "device.reinstall.requested": "Đã yêu cầu gắn lại máy đã cài đặt lại",
+      "device.reinstall.staged": "Bản cài đặt mới đã chuẩn bị gắn lại",
+      "device.reinstall.cancelled": "Đã hủy gắn lại",
+      "device.reinstall.expired": "Yêu cầu gắn lại đã hết hạn",
+      "device.reinstall.reattached": "Đã gắn lại máy đã cài đặt lại",
+      "device.tpm_baseline.mismatch_accepted": "Đã chấp nhận khóa TPM mới làm mốc chuẩn",
+      "device.tpm_baseline.mismatch_dismissed": "Đã bỏ qua thay đổi khóa TPM đang bị giữ",
+      "device.patch.install.queue": "Đã đưa lượt cài đặt bản vá vào hàng đợi",
+      "device.patch.rollback.queue": "Đã đưa lượt khôi phục bản vá vào hàng đợi",
+      "device.software.uninstall.queue": "Đã đưa lệnh gỡ cài đặt phần mềm vào hàng đợi",
+      "device.software.update.queue": "Đã đưa lệnh cập nhật phần mềm vào hàng đợi",
+      "device.filesystem.scan": "Đã bắt đầu quét hệ thống tệp",
+      "device.filesystem.cleanup.preview": "Đã xem trước dọn dẹp ổ đĩa",
+      "device.filesystem.cleanup.execute": "Đã chạy dọn dẹp ổ đĩa",
+      "device.maintenance.enable": "Đã bật chế độ bảo trì",
+      "device.maintenance.extend": "Đã kéo dài chế độ bảo trì",
+      "device.maintenance.disable": "Đã tắt chế độ bảo trì",
+      "device.reliability.baseline_set": "Đã đặt mốc chuẩn độ tin cậy",
+      "device.reliability.baseline_cleared": "Đã xóa mốc chuẩn độ tin cậy",
+      "device.reboot.user_postponed": "Đã hoãn khởi động lại tại thiết bị",
+      "device.reboot.user_restart_now": "Đã chọn khởi động lại ngay tại thiết bị",
+      "device.reboot.expired": "Lịch khởi động lại đã hết hạn, chưa thực hiện",
+      "device.reboot.expired_audit_log_disabled": "Lịch khởi động lại đã hết hạn, chưa thực hiện: nhật ký kiểm tra đã tắt",
+      "device.reboot.bitlocker_suspended": "Đã tạm ngưng BitLocker để khởi động lại",
+      "device.reboot.bitlocker_not_needed": "Không cần tạm ngưng BitLocker để khởi động lại",
+      "device.reboot.bitlocker_suspend_failed": "Đã dừng khởi động lại: không thể tạm ngưng BitLocker",
+      "device.reboot.bitlocker_resumed": "Bảo vệ BitLocker đã bật lại",
+      "device.reboot.bitlocker_released": "Đã để BitLocker như ban đầu",
+      "device.reboot.bitlocker_resume_failed": "Không thể bật lại BitLocker",
+      "device.reboot.bitlocker_other": "Báo cáo khởi động lại BitLocker",
+      "device.reboot.bitlocker_agent_too_old": "Chưa gửi lệnh khởi động lại: tác nhân quá cũ để tạm ngưng BitLocker",
+      "device.reboot.bitlocker_policy_unavailable": "Không thể đọc chính sách BitLocker; đã khởi động lại như bình thường",
+      "script.execution.cancel": "Đã hủy một lần chạy tập lệnh",
+      "script.execution.cancel.unconfirmed": "Không thể xác nhận đã dừng tập lệnh",
+      "config_policy.assign": "Đã gán chính sách cấu hình",
+      "config_policy.unassign": "Đã bỏ gán chính sách cấu hình",
+      "config_policy.assignment_update": "Đã thay đổi việc gán chính sách cấu hình",
+      "backup.job.run": "Đã bắt đầu sao lưu",
+      "backup.job.cancel": "Đã hủy sao lưu",
+      "maintenance_occurrence.start": "Khung giờ bảo trì đã bắt đầu",
+      "maintenance_occurrence.end": "Khung giờ bảo trì đã kết thúc",
       "agent.sessions.submit": "Phiên đã báo cáo",
       "agent.security_status.submit": "Trạng thái bảo mật đã báo cáo",
       "agent.management_posture.submit": "Tư thế quản lý đã báo cáo",
@@ -973,7 +1079,10 @@
       "unifi.controller.register": "Đã đăng ký UniFi controller",
       "unifi.controller.remove": "Đã gỡ UniFi controller",
       "unifi.site.map": "Đã ánh xạ site UniFi",
-      "unifi.site.unmap": "Đã bỏ ánh xạ site UniFi"
+      "unifi.site.unmap": "Đã bỏ ánh xạ site UniFi",
+      "unifi.key.add": "Đã thêm khóa API UniFi",
+      "unifi.key.update": "Đã cập nhật khóa API UniFi",
+      "unifi.key.remove": "Đã xóa khóa API UniFi"
     },
     "resourceTypes": {
       "abuse_signal": "Tín hiệu lạm dụng",
@@ -1013,6 +1122,7 @@
       "analytics_query": "Truy vấn phân tích",
       "analytics_widget": "Tiện ích phân tích",
       "api_key": "Khóa API",
+      "api_process": "Tiến trình API",
       "approval_request": "Yêu cầu phê duyệt",
       "asset_checkout": "Xuất tài sản",
       "audit_baseline": "Đường cơ sở kiểm toán",
@@ -1028,6 +1138,7 @@
       "backup_provider_connection": "Kết nối nhà cung cấp sao lưu",
       "backup_provider_customer": "Khách hàng nhà cung cấp sao lưu",
       "backup_provider_device": "Thiết bị nhà cung cấp sao lưu",
+      "backup_seed_series": "Chuỗi sao lưu khởi tạo",
       "backup_sla_config": "SLA sao lưu",
       "backup_snapshot": "Bản chụp sao lưu",
       "backup_storage_credential": "Thông tin xác thực lưu trữ sao lưu",
@@ -1150,7 +1261,10 @@
       "partner_service_principal": "Service principal của đối tác",
       "partner_service_principal_key": "Mật khẩu service principal của đối tác",
       "patch": "Bản vá",
+      "patch_job": "Tác vụ bản vá",
       "patch_compliance_report": "Báo cáo tuân thủ bản vá",
+      "patch_version_hold": "Giữ phiên bản bản vá",
+      "patch_advisory": "Khuyến cáo bản vá",
       "pax8_company_mapping": "Ánh xạ công ty Pax8",
       "pax8_integration": "Tích hợp Pax8",
       "pax8_order": "Đơn hàng Pax8",
@@ -1204,8 +1318,10 @@
       "software_catalog": "Danh mục phần mềm",
       "software_catalog_item": "Mục danh mục phần mềm",
       "software_deployment": "Triển khai phần mềm",
+      "software_deployment_request": "Yêu cầu triển khai phần mềm",
       "software_install_method": "Phương pháp cài đặt phần mềm",
       "software_policy": "Chính sách phần mềm",
+      "software_removal_run": "Gỡ bỏ phần mềm",
       "software_version": "Phiên bản phần mềm",
       "sso_provider": "Nhà cung cấp SSO",
       "sso_verified_domain": "Miền đã xác minh SSO",
@@ -1249,6 +1365,7 @@
       "tunnel_allowlist": "Danh sách cho phép đường hầm",
       "tunnel_session": "Phiên đường hầm",
       "unifi_collector": "UniFi controller",
+      "unifi_integration_key": "Khóa API UniFi",
       "unifi_site_mapping": "Ánh xạ site UniFi",
       "update_ring": "Vòng cập nhật",
       "user": "Người dùng",
@@ -1318,7 +1435,8 @@
         "today": "Hôm nay",
         "last7Days": "7 ngày qua",
         "last30Days": "30 ngày qua",
-        "custom": "Tùy chỉnh"
+        "custom": "Tùy chỉnh",
+        "any": "Mọi thời điểm"
       },
       "actions": {
         "login": "đăng nhập",
@@ -1339,7 +1457,9 @@
       "site": "Chi nhánh",
       "allSites": "Tất cả chi nhánh",
       "loadingSites": "Đang tải chi nhánh…",
-      "siteHint": "Hoạt động trên thiết bị được chỉ định cho chi nhánh này: báo cáo agent và các hành động thực hiện trên thiết bị đó."
+      "siteHint": "Hoạt động trên thiết bị được chỉ định cho chi nhánh này: báo cáo agent và các hành động thực hiện trên thiết bị đó.",
+      "userNotPicked": "Chọn người dùng từ danh sách. Bộ lọc chưa được áp dụng.",
+      "result": "Kết quả"
     },
     "auditLogDetail": {
       "title": "Chi tiết nhật ký kiểm toán",
@@ -1359,13 +1479,13 @@
         "details": "Chi tiết:",
         "ip": "IP:",
         "userAgent": "User Agent:",
-        "session": "Phiên:"
+        "session": "Phiên:",
+        "result": "Kết quả:"
       }
     },
     "auditLogViewer": {
       "title": "Luồng kiểm toán",
       "description": "Theo dõi thao tác người dùng, các thao tác nhạy cảm và thay đổi hệ thống.",
-      "retry": "Thử lại",
       "filters": "Bộ lọc",
       "clear": "Xóa",
       "exportLogs": "Xuất nhật ký",
@@ -1381,8 +1501,7 @@
       "siteFilter": "Chi nhánh:",
       "errors": {
         "export": "Xuất nhật ký kiểm toán thất bại",
-        "fetch": "Tải nhật ký kiểm toán thất bại",
-        "load": "Không thể tải nhật ký kiểm toán"
+        "fetch": "Tải nhật ký kiểm toán thất bại"
       },
       "columns": {
         "timestamp": "Thời gian",
@@ -1390,7 +1509,8 @@
         "action": "Hành động",
         "resource": "Tài nguyên",
         "details": "Chi tiết",
-        "ipAddress": "IP"
+        "ipAddress": "IP",
+        "result": "Kết quả"
       },
       "expanded": {
         "fullDetails": "Chi tiết đầy đủ",
@@ -1407,6 +1527,20 @@
         "previous": "Trước",
         "page": "Trang {{page}}",
         "next": "Tiếp"
+      },
+      "results": {
+        "success": "Thành công",
+        "failure": "Thất bại",
+        "denied": "Bị từ chối",
+        "dispatched": "Đã gửi"
+      },
+      "object": "nhật ký kiểm tra",
+      "exportCut": "Có {{total}} dòng khớp. Bản xuất chỉ ghi {{limit}} dòng mới nhất và có ghi chú điều này trong tệp. Lọc theo khoảng ngày ngắn hơn để lấy phần còn lại.",
+      "exportLimit": "Một bản xuất ghi tối đa {{limit}} dòng mới nhất. Nếu có nhiều dòng khớp hơn, tệp sẽ ghi chú điều đó.",
+      "timeout": {
+        "addDates": "Khoảng ngày giúp tìm kiếm nhanh hơn.",
+        "lastSevenDays": "Hiển thị 7 ngày gần nhất",
+        "shortenDates": "Chọn khoảng ngày ngắn hơn để tìm kiếm nhanh hơn."
       }
     },
     "userActivityReport": {
@@ -1538,11 +1672,75 @@
       "hp_warranty_collection": {
         "name": "Thu thập bảo hành HP",
         "description": "Thu thập thông tin bảo hành HP từ thiết bị."
-      },
-      "remote_multi_monitor": {
-        "name": "Chọn màn hình (trình xem)",
-        "description": "Chọn màn hình cần xem trong trình xem điều khiển từ xa."
       }
+    }
+  },
+  "patchAdvisories": {
+    "title": "Khuyến cáo bản vá",
+    "description": "Các phiên bản bị lỗi trên thiết bị của nhiều đối tác. Các ứng viên xuất hiện ở đây để xem xét.",
+    "note": "Các ứng viên được tính toán để xem xét và chưa được áp dụng cho đến khi kích hoạt. Một khuyến cáo đang hoạt động sẽ hiển thị cho mọi đối tác có gói đó trong hệ thống cho đến khi hết hạn hoặc bị rút lại.",
+    "loading": "Đang tải khuyến cáo bản vá",
+    "loadFailed": "Không thể tải khuyến cáo bản vá.",
+    "refreshFailed": "Không thể làm mới danh sách. Đang hiển thị kết quả gần nhất.",
+    "unauthorized": "Khuyến cáo bản vá chỉ dành cho quản trị viên nền tảng.",
+    "empty": "Chưa có khuyến cáo nào.",
+    "columns": {
+      "package": "Gói",
+      "version": "Phiên bản",
+      "severity": "Mức độ",
+      "state": "Trạng thái",
+      "partners": "Đối tác",
+      "devices": "Thiết bị",
+      "expires": "Hết hạn",
+      "actions": "Thao tác"
+    },
+    "severity": {
+      "removes_app": "Gỡ bỏ ứng dụng",
+      "fails_to_install": "Không cài đặt được"
+    },
+    "state": {
+      "candidate": "Ứng viên",
+      "active": "Đang hoạt động",
+      "withdrawn": "Đã rút lại",
+      "expired": "Đã hết hạn"
+    },
+    "activate": "Kích hoạt",
+    "withdraw": "Rút lại",
+    "activateRow": "Kích hoạt {{packageId}} {{version}}",
+    "withdrawRow": "Rút lại {{packageId}} {{version}}",
+    "activateConfirm": {
+      "title": "Kích hoạt khuyến cáo này?",
+      "message": "{{packageId}} {{version}} sẽ hiển thị dưới dạng khuyến cáo của Breeze cho mọi đối tác có gói này trong hệ thống."
+    },
+    "withdrawDialog": {
+      "title": "Rút lại khuyến cáo này",
+      "explain": "{{packageId}} {{version}} sẽ ngừng hiển thị cho đối tác. Nêu lý do để ghi vào nhật ký kiểm tra.",
+      "reasonLabel": "Lý do",
+      "reasonPlaceholder": "Lý do rút lại khuyến cáo này",
+      "reasonHint": "Tối thiểu {{min}} ký tự.",
+      "submit": "Rút lại khuyến cáo"
+    },
+    "toasts": {
+      "activated": "Đã kích hoạt khuyến cáo cho {{packageId}} {{version}}",
+      "withdrawn": "Đã rút lại khuyến cáo cho {{packageId}} {{version}}",
+      "published": "Đã phê duyệt khuyến cáo để phát hành: {{packageId}} {{version}}",
+      "unpublished": "Đã thu hồi phê duyệt phát hành cho {{packageId}} {{version}}"
+    },
+    "errors": {
+      "mfaRequired": "Kích hoạt hoặc rút lại khuyến cáo yêu cầu phiên đăng nhập bằng xác thực hai yếu tố. Hãy đăng nhập lại bằng yếu tố thứ hai của bạn.",
+      "activateFailed": "Không thể kích hoạt khuyến cáo",
+      "withdrawFailed": "Không thể rút lại khuyến cáo",
+      "publishFailed": "Không thể phê duyệt khuyến cáo để phát hành",
+      "unpublishFailed": "Không thể thu hồi phê duyệt phát hành"
+    },
+    "publish": "Phê duyệt để phát hành",
+    "unpublish": "Thu hồi phê duyệt",
+    "publishRow": "Phê duyệt {{packageId}} {{version}} để phát hành",
+    "unpublishRow": "Thu hồi phê duyệt phát hành cho {{packageId}} {{version}}",
+    "publishedLabel": "Đã phê duyệt để phát hành",
+    "publishConfirm": {
+      "title": "Phê duyệt khuyến cáo này để phát hành?",
+      "message": "{{packageId}} {{version}} sẽ được đưa vào lần phát hành nguồn khuyến cáo đã ký tiếp theo. Mọi bản cài Breeze lấy nguồn này sẽ giữ lại phiên bản này. Việc phát hành vẫn cần chạy quy trình phát hành nguồn."
     }
   }
 }

@@ -17,6 +17,7 @@
     "description": "Theo dõi điều kiện, phản hồi trên thiết bị, thông báo và leo thang khi sự việc tiếp diễn.",
     "new": "Bộ giám sát mới",
     "empty": "Chưa có bộ giám sát nào.",
+    "emptyDescription": "Tạo trình theo dõi để giám sát một điều kiện trên thiết bị của bạn và tạo cảnh báo khi điều kiện đó xảy ra.",
     "columns": {
       "name": "Tên",
       "kind": "Loại",
@@ -36,12 +37,32 @@
       "toggle": "Không thể cập nhật bộ giám sát"
     },
     "deleteConfirm": "Xóa bộ giám sát {{name}}? Quy tắc cảnh báo và tự động hóa phản hồi của bộ này cũng sẽ bị xóa.",
+    "bulk": {
+      "codeNotFound": "Không còn tồn tại hoặc nằm ngoài phạm vi truy cập",
+      "codeOwnershipForbidden": "Quyền truy cập của bạn không cho phép thay đổi mục này",
+      "codeHasDependents": "Vẫn đang được sử dụng",
+      "codeValidationFailed": "Cài đặt đã lưu không còn hợp lệ",
+      "deleteConfirm": "Xóa {{formatted}} trình theo dõi? Các quy tắc cảnh báo và tự động hóa phản hồi của chúng cũng bị xóa.",
+      "deleteConfirm_one": "Xóa {{formatted}} trình theo dõi? Quy tắc cảnh báo và tự động hóa phản hồi của nó cũng bị xóa.",
+      "deleteConfirm_other": "Xóa {{formatted}} trình theo dõi? Các quy tắc cảnh báo và tự động hóa phản hồi của chúng cũng bị xóa.",
+      "disableTitle_one": "Tắt trình theo dõi này?",
+      "disableTitle_other": "Tắt {{formatted}} trình theo dõi?",
+      "disableMessage": "Trình theo dõi đã tắt sẽ không tạo cảnh báo cho đến khi được bật lại.",
+      "attached_one": "{{formatted}} trong số đó được gắn vào chính sách: cảnh báo của nó sẽ dừng trên các thiết bị của những chính sách đó.",
+      "attached_other": "{{formatted}} trong số đó được gắn vào chính sách: cảnh báo của chúng sẽ dừng trên các thiết bị của những chính sách đó.",
+      "disableTitle": "Tắt {{formatted}} trình theo dõi?",
+      "attached": "{{formatted}} trong số đó được gắn vào chính sách: cảnh báo của chúng sẽ dừng trên các thiết bị của những chính sách đó."
+    },
     "builtIn": "Có sẵn",
     "builtInHint": "Được cung cấp bởi Breeze. Chỉnh sửa ngưỡng, vô hiệu hóa hoặc xóa — bộ này sẽ không quay lại.",
     "recommended": {
       "title": "Được đề xuất",
       "description": "Gắn các bộ giám sát có sẵn vào chính sách."
-    }
+    },
+    "attachedOne_one": "Trình theo dõi này được gắn vào {{formatted}} chính sách: cảnh báo của nó sẽ dừng trên các thiết bị của chính sách đó.",
+    "attachedOne_other": "Trình theo dõi này được gắn vào {{formatted}} chính sách: cảnh báo của nó sẽ dừng trên các thiết bị của những chính sách đó.",
+    "readOnly": "Bạn không có quyền thay đổi trình theo dõi.",
+    "attachedOne": "Trình theo dõi này được gắn vào {{formatted}} chính sách: cảnh báo của nó sẽ dừng trên các thiết bị của những chính sách đó."
   },
   "lifecycle": {
     "autoResolveOn": "Bật",
@@ -78,7 +99,8 @@
     "errors": {
       "load": "Không thể tải mặc định vòng đời.",
       "save": "Không thể lưu mặc định vòng đời."
-    }
+    },
+    "readOnlyOrg": "Bạn không có quyền thay đổi các giá trị mặc định này."
   },
   "editor": {
     "attachedToPolicy": "Đã tạo và gắn bộ giám sát vào chính sách",
@@ -157,7 +179,8 @@
       "generic": "Đã xảy ra lỗi",
       "invalidCondition": "Thiếu giá trị điều kiện hoặc nằm ngoài phạm vi. Chưa có gì được lưu.",
       "invalidResponses": "Thiếu cài đặt phản hồi hoặc nằm ngoài phạm vi. Chưa có gì được lưu.",
-      "restartServiceRequiresName": "Khởi động lại dịch vụ yêu cầu tên dịch vụ."
+      "restartServiceRequiresName": "Khởi động lại dịch vụ yêu cầu tên dịch vụ.",
+      "attachments": "Không thể làm mới danh sách chính sách."
     },
     "saved": "Đã lưu bộ giám sát",
     "deleted": "Đã xóa bộ giám sát",
@@ -237,6 +260,19 @@
       "replaceCustom": "Thay thế",
       "invalid": "Một trong các giá trị của điều kiện phục hồi không hợp lệ.",
       "customUnusable": "Không thể đánh giá điều kiện này, nên cảnh báo của monitor này sẽ không tự động xử lý. Hãy thay thế để khắc phục."
+    },
+    "load": {
+      "notFound": "Không tìm thấy trình theo dõi này. Có thể nó đã bị xóa.",
+      "noAccess": "Bạn không có quyền truy cập trình theo dõi này.",
+      "reloadFailed": "Không thể tải lại trình theo dõi. Các thay đổi của bạn vẫn còn trong biểu mẫu."
+    },
+    "pickers": {
+      "scriptsFailed": "Không thể tải các tập lệnh.",
+      "softwareFailed": "Không thể tải các phần mềm.",
+      "aiAgentsFailed": "Không thể tải các AI agent.",
+      "testDevicesFailed": "Không thể tải các thiết bị.",
+      "truncated": "Chỉ liệt kê {{shown}} mục đầu tiên.",
+      "unknownPolicy": "Chính sách leo thang không xác định ({{id}})"
     }
   },
   "kinds": {
@@ -272,6 +308,9 @@
     "level": "Mức độ",
     "sourcePattern": "Nguồn khớp",
     "messagePattern": "Thông báo khớp",
+    "eventIds": "ID sự kiện Windows",
+    "eventIdsHint": "Tùy chọn. Phân tách bằng dấu phẩy, ví dụ 4625, 4740. Chỉ đếm các sự kiện Windows có các ID này; để trống để đếm mọi sự kiện.",
+    "eventIdsInvalid": "Nhập các số nguyên từ 0 đến 65535, phân tách bằng dấu phẩy.",
     "countThreshold": "Số lần xuất hiện",
     "windowMinutes": "Trong vòng (phút)",
     "serviceName": "Tên dịch vụ",
@@ -298,6 +337,7 @@
     "intervalMinutes": "Chạy sau mỗi (phút)",
     "timeoutSeconds": "Thời gian chờ (giây)",
     "breachOnNonZeroExit": "Cảnh báo khi mã thoát khác không",
+    "scriptDurationHint": "Tùy chọn. Chỉ cảnh báo khi tập lệnh liên tục thất bại trong khoảng thời gian này, tính từ lần chạy thất bại đầu tiên đến lần gần nhất. Khoảng thời gian ngắn hơn chu kỳ chạy nghĩa là hai lần thất bại liên tiếp.",
     "checkType": "Loại kiểm tra",
     "target": "Mục tiêu",
     "port": "Cổng",
@@ -388,6 +428,7 @@
     "selectMonitor": "Chọn trình theo dõi",
     "noMonitorsForPartnerGroup": "Không có trình theo dõi nào có thể theo dõi nhóm này. Nhóm toàn đối tác chỉ nhận trình theo dõi toàn đối tác, và hiện chưa có trình nào.",
     "noMonitorsForOrganizationGroup": "Không có trình theo dõi nào có thể theo dõi nhóm này. Nhóm của tổ chức chỉ nhận trình theo dõi của tổ chức đó và trình theo dõi toàn đối tác, và hiện chưa có trình nào.",
+    "partnerWideMonitorsHidden": "Trình theo dõi toàn đối tác không được liệt kê: triển khai chúng cần toàn quyền truy cập đối tác.",
     "existingPolicy": "Gắn vào chính sách cấu hình hiện có",
     "newPolicy": "Tạo chính sách cho",
     "levels": {
@@ -406,10 +447,12 @@
     "detachConfirm": "Gỡ khỏi {{policy}}?",
     "errors": {
       "loadGroups": "Không thể tải nhóm thiết bị.",
+      "loadSites": "Không thể tải chi nhánh.",
       "attach": "Gắn màn hình theo dõi thất bại",
       "detach": "Gỡ màn hình theo dõi thất bại",
       "linkedFeature": "Màn hình theo dõi của chính sách này đến từ một chính sách tính năng chia sẻ. Hãy sửa chính sách đó hoặc chọn chính sách khác.",
-      "loadMonitors": "Không thể tải trình theo dõi."
+      "loadMonitors": "Không thể tải trình theo dõi.",
+      "loadPolicies": "Không thể tải chính sách cấu hình."
     },
     "partnerWideGroups": "Tất cả tổ chức (toàn đối tác)",
     "organizationGroups": "Nhóm tổ chức"
@@ -455,7 +498,8 @@
     "errors": {
       "fetch": "Tải quy tắc cảnh báo thất bại",
       "convert": "Chuyển đổi quy tắc thất bại"
-    }
+    },
+    "truncated": "Không phải mọi quy tắc đều được liệt kê. Hãy chuyển đổi các quy tắc hiển thị ở đây, rồi mở lại danh sách này để xem phần còn lại."
   },
   "builtInRules": {
     "title": "Cảnh báo có sẵn",
@@ -519,8 +563,11 @@
       "title": "Chưa có hoạt động",
       "body": "Màn hình theo dõi này chưa đánh giá thiết bị nào."
     },
+    "loadFailed": "Không thể tải hoạt động của trình theo dõi này.",
     "episodes": {
       "title": "Sự cố",
+      "empty": "Chưa có đợt sự cố nào trên thiết bị này.",
+      "loadFailed": "Không thể tải các đợt sự cố của thiết bị này.",
       "endReason": {
         "recovered": "Đã phục hồi",
         "monitorDetached": "Đã gỡ màn hình theo dõi"
@@ -555,7 +602,7 @@
       "title": "Chính sách có quy tắc cũ",
       "loading": "Đang tải chính sách…",
       "empty": "Không có chính sách nào chứa quy tắc cảnh báo nội tuyến, bộ theo dõi hoặc tự động hóa kích hoạt bằng cảnh báo.",
-      "error": "Không thể tải các chính sách có quy tắc cũ. Làm mới để thử lại."
+      "error": "Không thể tải các chính sách có quy tắc cũ."
     },
     "title": "Cần chuyển đổi",
     "description": "Các quy tắc cảnh báo nội tuyến, theo dõi dịch vụ/tiến trình và tự động hóa kích hoạt bằng cảnh báo trên chính sách này chưa được chuyển đổi thành các bộ giám sát. Việc chuyển đổi sẽ thay thế dòng nguồn tại chỗ; không có gì bị xóa.",
@@ -615,6 +662,7 @@
       "undo": "Hoàn tác",
       "more": "Tải thêm",
       "empty": "Không có lịch sử chuyển đổi.",
+      "loadFailed": "Không thể tải lịch sử chuyển đổi.",
       "system": "Hệ thống",
       "unknownUser": "Người dùng không xác định",
       "reverted": "Đã hoàn tác",
@@ -815,7 +863,8 @@
       "days_many": "~{{count}} ngày",
       "capped": "Trên 180 ngày",
       "basis": "Từ {{from}} % xuống {{to}} % trong {{days}} ngày",
-      "learning": "Cần ít nhất 7 ngày dữ liệu đo"
+      "learning": "Cần ít nhất 7 ngày dữ liệu đo",
+      "historyTooLong": "Lịch sử vật tư quá dài để đọc"
     },
     "actions": {
       "setUp": "Thiết lập theo dõi",
@@ -825,7 +874,8 @@
     "empty": {
       "noPrinters": "Chưa tìm thấy máy in nào",
       "noPrintersHint": "Chạy dò tìm mạng để tìm máy in",
-      "noMatch": "Không có máy in nào khớp với bộ lọc"
+      "noMatch": "Không có máy in nào khớp với bộ lọc",
+      "runsOutUnknown": "Không xác định được máy in nào sẽ hết vật tư trong 14 ngày"
     },
     "truncated": "Đang hiển thị {{count}} máy in đầu tiên. Chọn một tổ chức để xem phần còn lại.",
     "error": "Không thể tải máy in",
@@ -833,7 +883,8 @@
       "forbidden": "Bạn không có quyền truy cập máy in trong phạm vi này."
     },
     "export": {
-      "truncated": "Bản xuất này chỉ gồm {{count}} máy in đầu tiên. Thu hẹp tổ chức hoặc chi nhánh để xuất phần còn lại."
+      "truncated": "Bản xuất này chỉ gồm {{count}} máy in đầu tiên. Thu hẹp tổ chức hoặc chi nhánh để xuất phần còn lại.",
+      "noEstimates": "Bản xuất này không có ước tính thời điểm hết vật tư: lịch sử vật tư quá dài để đọc."
     },
     "usage": {
       "period": {
@@ -899,6 +950,7 @@
       "partial": "Khoảng thời gian không đầy đủ",
       "replaced": "Vật tư đã thay",
       "notes": "Ghi chú bộ đếm"
-    }
+    },
+    "estimatesMissing": "Lịch sử vật tư quá dài để đọc, nên không hiển thị ước tính thời điểm hết. Vật tư sắp hết chỉ được tính theo mức còn lại. Hãy chọn một tổ chức hoặc chi nhánh để xem ước tính."
   }
 }

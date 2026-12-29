@@ -2,6 +2,8 @@ import { z } from 'zod';
 import { semverCompare } from '../utils/semverCompare';
 import { endpointMessageBodyIssues } from './endpointMessage';
 
+export const ENDPOINT_CHAT_RETIRED_CODE = 'chat_retired';
+
 /**
  * Endpoint live chat (#8292, W03 of #8740). A technician opens an ad-hoc chat
  * with the person at a Windows device (Assist helper, console session only);
@@ -33,39 +35,16 @@ export const ENDPOINT_CHAT_LIMITS = {
  */
 export const ENDPOINT_CHAT_MIN_AGENT_VERSION = '0.128.0';
 
+/** The agent release that dropped chat commands. Re-check at the release cut. */
+export const ENDPOINT_CHAT_RETIRED_AGENT_VERSION = '0.133.0';
+
 /** False for null, unparseable and older versions — never guesses in favour. */
 export function agentSupportsEndpointChat(agentVersion: string | null | undefined): boolean {
   if (typeof agentVersion !== 'string' || agentVersion.trim() === '') return false;
-  const cmp = semverCompare(agentVersion.trim(), ENDPOINT_CHAT_MIN_AGENT_VERSION);
-  return cmp !== null && cmp >= 0;
-}
-
-/**
- * Fork: oldest agent that lets the Breeze Assist helper of the user in front
- * of a Linux seat show chats and message cards (sessionbroker
- * SessionMayDrawMessageCards). Older Linux agents would only answer
- * `chat_requires_assist`, so the gate refuses them up front.
- */
-export const ENDPOINT_CHAT_LINUX_MIN_AGENT_VERSION = '0.131.1';
-
-/**
- * Why a device cannot host a chat, or null when it can. Windows needs
- * ENDPOINT_CHAT_MIN_AGENT_VERSION; Linux (fork) also needs
- * ENDPOINT_CHAT_LINUX_MIN_AGENT_VERSION; every other OS is unsupported.
- * Fails closed on unknown OS and unparseable versions.
- */
-export function endpointChatUnsupportedReason(
-  osType: string | null | undefined,
-  agentVersion: string | null | undefined,
-): 'platform' | 'agent_version' | null {
-  if (osType !== 'windows' && osType !== 'linux') return 'platform';
-  if (!agentSupportsEndpointChat(agentVersion)) return 'agent_version';
-  if (osType === 'linux') {
-    if (typeof agentVersion !== 'string') return 'agent_version';
-    const cmp = semverCompare(agentVersion.trim(), ENDPOINT_CHAT_LINUX_MIN_AGENT_VERSION);
-    if (cmp === null || cmp < 0) return 'agent_version';
-  }
-  return null;
+  const version = agentVersion.trim();
+  const floor = semverCompare(version, ENDPOINT_CHAT_MIN_AGENT_VERSION);
+  const retired = semverCompare(version, ENDPOINT_CHAT_RETIRED_AGENT_VERSION);
+  return floor !== null && floor >= 0 && retired !== null && retired < 0;
 }
 
 /** Technician chat bodies use the endpoint-message body rules (same helper renderer). */

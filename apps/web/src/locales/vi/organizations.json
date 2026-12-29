@@ -1,6 +1,5 @@
 {
   "orgRecord": {
-    "documentTitle": "Tổ chức",
     "header": {
       "type": {
         "customer": "Khách hàng",
@@ -27,7 +26,6 @@
       "workHere": "Làm việc trong tổ chức này",
       "workHereToast": "Đã chuyển sang {{orgName}}",
       "settings": "Cài đặt",
-      "more": "Thêm hành động",
       "archive": "Lưu trữ",
       "merge": "Hợp nhất",
       "restore": "Khôi phục",
@@ -44,35 +42,53 @@
       "service": "Dịch vụ",
       "documents": "Tài liệu",
       "trust": "Trung tâm Tin cậy",
+      "users": "Người dùng",
       "activity": "Hoạt động"
     },
-    "comingSoon": {
-      "title": "Sắp ra mắt",
-      "description": "Tab này sẽ có trong bản cập nhật tiếp theo của bản ghi tổ chức."
+    "users": {
+      "loadError": "Không thể tải người dùng của tổ chức",
+      "rolesError": "Không thể tải vai trò của tổ chức. Hãy đóng hộp thoại này và mở lại.",
+      "empty": {
+        "title": "Chưa có người dùng nào",
+        "description": "Chưa có ai đăng nhập cho {{orgName}}. Hãy mời người đầu tiên."
+      },
+      "invite": {
+        "title": "Mời người dùng vào {{orgName}}",
+        "description": "Họ sẽ chỉ đăng nhập vào Breeze cho tổ chức này."
+      },
+      "changeRole": {
+        "title": "Đổi vai trò",
+        "description": "Chọn vai trò mới cho {{name}}. Khi lưu, người này sẽ bị đăng xuất ở mọi nơi."
+      },
+      "remove": {
+        "message": "{{person}} sẽ mất quyền truy cập {{orgName}} và bị đăng xuất ở mọi nơi. Bạn có thể mời lại họ sau."
+      },
+      "resetMfa": {
+        "message": "Thao tác này xóa mọi yếu tố xác thực thứ hai của {{person}}. Họ sẽ bị đăng xuất ở mọi nơi, đăng nhập chỉ bằng mật khẩu, và được yêu cầu thiết lập lại MFA."
+      },
+      "refusals": {
+        "partnerMember": "Người này thuộc nhóm của bạn, và thành viên nhóm không thể đồng thời là thành viên của một tổ chức. Để đưa họ vào đây, dùng “Chuyển sang tổ chức…”, có ở bên dưới hoặc trên dòng của họ trong Cài đặt > Người dùng. Thao tác này cần quyền truy cập tất cả tổ chức và quyền mời và gỡ người dùng.",
+        "otherOrgMember": "Người này đã là thành viên của một tổ chức khác của bạn. Một tài khoản chỉ có thể thuộc một tổ chức: hãy gỡ họ ở đó trước, hoặc mời một địa chỉ email khác.",
+        "alreadyMember": "Người này đã là thành viên của tổ chức này.",
+        "outsideAccess": "Người này còn có quyền truy cập bên ngoài tổ chức này, ví dụ trong nhóm của bạn hoặc ở tổ chức khác. Thay đổi này ảnh hưởng đến toàn bộ tài khoản của họ, nên không thể thực hiện ở đây. Hãy liên hệ bộ phận hỗ trợ.",
+        "mfaRequired": "Thao tác này yêu cầu xác thực đa yếu tố. Vui lòng đăng nhập lại.",
+        "fullAccessRequired": "Chỉ thành viên đối tác có quyền truy cập tất cả tổ chức mới quản lý được những người dùng này. Quyền truy cập của bạn có thể đã thay đổi.",
+        "accessChanged": "Quyền truy cập của bạn đã thay đổi trong khi thao tác đang chạy, nên không có gì được lưu. Hãy thử lại.",
+        "memberChanged": "Người dùng này đã thay đổi trong khi thao tác đang chạy, nên không có gì được lưu. Hãy kiểm tra danh sách và thử lại.",
+        "inviteChanged": "Tài khoản này đã thay đổi trong khi lời mời đang được xử lý. Hãy thử lại.",
+        "roleUnavailable": "Không thể dùng vai trò này trong tổ chức này. Hãy chọn vai trò khác.",
+        "roleAboveYours": "Vai trò này có những quyền mà vai trò của bạn không có, nên bạn không thể gán nó hoặc quản lý người đang có nó.",
+        "siteUnavailable": "Một trong các chi nhánh bạn chọn không còn thuộc tổ chức này. Hãy chọn lại chi nhánh.",
+        "permissionDenied": "Vai trò của bạn không cho phép thao tác này. Hãy hỏi quản trị viên trong nhóm của bạn.",
+        "memberGone": "Người dùng này không còn là thành viên của tổ chức này.",
+        "orgUnavailable": "Hiện không thể quản lý tổ chức này. Có thể tổ chức đã bị tạm ngưng hoặc lưu trữ.",
+        "mfaNotEnrolled": "Người dùng này không có MFA để đặt lại.",
+        "notInvited": "Người dùng này đã chấp nhận lời mời."
+      }
     },
     "devices": {
-      "loadError": "Không thể tải thiết bị cho tổ chức này.",
-      "searchPlaceholder": "Tìm kiếm thiết bị",
-      "searchLabel": "Tìm kiếm thiết bị theo tên máy",
-      "statusFilterLabel": "Lọc theo trạng thái",
-      "siteFilterLabel": "Lọc theo chi nhánh",
       "noneEnrolled": "Chưa có thiết bị nào được đăng ký vào {{orgName}}",
-      "addDevice": "Thêm thiết bị",
-      "noMatches": "Không có thiết bị phù hợp",
-      "clearFilters": "Xóa bộ lọc",
-      "capNotice": "Hiển thị {{limit}} thiết bị đầu tiên",
-      "openInDevices": "Mở trong phần Thiết bị",
-      "allStatuses": "Tất cả trạng thái",
-      "allSites": "Tất cả chi nhánh",
-      "status": {
-        "online": "Trực tuyến",
-        "offline": "Ngoại tuyến",
-        "maintenance": "Bảo trì",
-        "decommissioned": "Đã xóa",
-        "quarantined": "Đã cách ly",
-        "updating": "Đang cập nhật",
-        "pending": "Đang chờ"
-      }
+      "addDevice": "Thêm thiết bị"
     },
     "overview": {
       "tiles": {
@@ -87,9 +103,7 @@
         "invoicesOverdue_other": "{{count}} quá hạn",
         "invoicesNothingDue": "Không có hạn",
         "contacts": "Người liên hệ",
-        "portalUsers": "Người dùng cổng thông tin",
-        "sites": "Chi nhánh",
-        "lastActivity": "Hoạt động lần cuối"
+        "portalUsers": "Người dùng cổng thông tin"
       },
       "activity": {
         "title": "Hoạt động gần đây",
@@ -100,8 +114,12 @@
       "criticalAlerts": {
         "title": "Mở cảnh báo nghiêm trọng",
         "empty": "Không có cảnh báo nghiêm trọng nào đang mở.",
+        "mismatch_one": "Bản tóm tắt ghi nhận {{count}} cảnh báo nghiêm trọng đang mở, nhưng danh sách trả về trống. Các cảnh báo đã thay đổi trong lúc đó.",
+        "mismatch_other": "Bản tóm tắt ghi nhận {{count}} cảnh báo nghiêm trọng đang mở, nhưng danh sách trả về trống. Các cảnh báo đã thay đổi trong lúc đó.",
+        "more_one": "Đang hiển thị {{shown}} trên {{count}} cảnh báo.",
+        "more_other": "Đang hiển thị {{shown}} trên {{count}} cảnh báo.",
         "failed": "Không thể kiểm tra cảnh báo nghiêm trọng đang mở.",
-        "viewAll": "Xem tất cả cảnh báo"
+        "viewAll": "Xem tất cả cảnh báo nghiêm trọng"
       },
       "lastActivity": "Hoạt động lần cuối {{date}}",
       "noSummary": "Số liệu tổng hợp hiện không khả dụng.",
@@ -125,6 +143,8 @@
     },
     "archived": {
       "banner": "Tổ chức này đã được lưu trữ và chỉ có thể đọc. Hãy khôi phục để thực hiện thay đổi.",
+      "restored": "Đã khôi phục {{orgName}}.",
+      "restoreNotKnown": "Không nhận được phản hồi, nên không rõ {{orgName}} đã được khôi phục hay chưa. Bản ghi đang được đọc lại.",
       "restoreError": "Không thể khôi phục tổ chức này."
     },
     "lifecycle": {
@@ -143,8 +163,12 @@
       "empty": "Không tìm thấy báo cáo hoặc lần chạy báo cáo nào.",
       "definitionsTitle": "Định nghĩa báo cáo",
       "definitionsEmpty": "Không có định nghĩa báo cáo nào.",
+      "definitionsMore_one": "Đang hiển thị {{shown}} trên {{count}} định nghĩa báo cáo.",
+      "definitionsMore_other": "Đang hiển thị {{shown}} trên {{count}} định nghĩa báo cáo.",
       "runsTitle": "Lần chạy gần đây",
       "runsEmpty": "Không có lần chạy báo cáo nào.",
+      "runsMore_one": "Đang hiển thị {{shown}} lần chạy mới nhất trên {{count}} lần.",
+      "runsMore_other": "Đang hiển thị {{shown}} lần chạy mới nhất trên {{count}} lần.",
       "lastGenerated": "Đã tạo lần cuối {{date}}",
       "neverGenerated": "Chưa từng tạo",
       "rowCount_one": "{{count}} hàng",
@@ -155,16 +179,9 @@
       "description": "Bản ghi tổ chức là góc nhìn cấp đối tác. Tài khoản của bạn được giới hạn trong một tổ chức duy nhất, vì vậy không có gì để chuyển đổi ở đây.",
       "action": "Đi tới tổng quan"
     },
-    "notFound": {
-      "title": "Không tìm thấy tổ chức",
-      "description": "Tổ chức này không tồn tại hoặc bạn không còn quyền truy cập.",
-      "action": "Quay lại danh sách tổ chức"
-    },
     "error": {
-      "title": "Không thể tải tổ chức này",
-      "description": "Đã xảy ra lỗi khi lấy dữ liệu. Kiểm tra kết nối và thử lại."
+      "title": "Không thể tải tổ chức này"
     },
-    "loading": "Đang tải tổ chức…",
     "tickets": {
       "tabs": {
         "open": "Mở",
@@ -602,7 +619,35 @@
       "replace": "Thay thế",
       "download": "Tải xuống",
       "delete": "Xóa",
+      "deleteTitle": "Xóa tài liệu?",
       "deleteConfirm": "Xóa \"{{title}}\"? Thao tác này sẽ xóa tệp và mọi phiên bản trước đó. Không thể hoàn tác hành động này.",
+      "portal": {
+        "showTitle": "Hiển thị tài liệu này trong cổng?",
+        "showMessage": "“{{title}}” sẽ hiển thị với {{orgName}}: người có quyền truy cập cổng có thể mở tài liệu này khi tính năng tài liệu đang bật trong cổng.",
+        "showConfirm": "Hiển thị trong cổng",
+        "shown": "“{{title}}” hiện đã hiển thị với {{orgName}} trong cổng.",
+        "hideTitle": "Ẩn tài liệu này khỏi cổng?",
+        "hideMessage": "“{{title}}” sẽ không còn hiển thị với {{orgName}} trong cổng. Tài liệu vẫn nằm trong thư viện này.",
+        "hideNewestMessage": "Phiên bản này của “{{title}}” sẽ bị ẩn khỏi cổng. Khi đó {{orgName}} sẽ thấy một phiên bản trước đó ở đó: {{files}}.",
+        "hideConfirm": "Ẩn khỏi cổng",
+        "hidden": "“{{title}}” không còn hiển thị với {{orgName}} trong cổng.",
+        "hiddenOne": "Phiên bản này của “{{title}}” hiện đã bị ẩn khỏi cổng.",
+        "hideStopped": "Không phải mọi phiên bản đều đã bị ẩn: {{reason}}. Vẫn được đánh dấu hiển thị trong cổng: {{files}}.",
+        "hideNotKnown": "Không nhận được phản hồi, nên không rõ {{file}} đã bị ẩn hay chưa, và không gửi thêm gì nữa. Vẫn được đánh dấu hiển thị trong cổng: {{files}}. Danh sách đang được đọc lại."
+      },
+      "earlier": {
+        "loading": "Đang đọc các phiên bản trước…",
+        "visible": "Các phiên bản trước được đánh dấu hiển thị trong cổng:",
+        "hideToo": "Đồng thời ẩn các phiên bản trước",
+        "visibleDelete": "Các phiên bản trước được đánh dấu hiển thị trong cổng và sẽ bị xóa cùng:",
+        "failedHide": "Không thể đọc các phiên bản trước. Nếu một trong số đó được đánh dấu hiển thị, {{orgName}} sẽ thấy nó trong cổng khi phiên bản này bị ẩn.",
+        "failedDelete": "Không thể đọc các phiên bản trước. Chúng sẽ bị xóa cùng phiên bản này."
+      },
+      "notKnown": {
+        "show": "Không nhận được phản hồi, nên không rõ “{{title}}” đã hiển thị trong cổng hay chưa. Danh sách đang được đọc lại.",
+        "hide": "Không nhận được phản hồi, nên không rõ “{{title}}” đã bị ẩn khỏi cổng hay chưa. Danh sách đang được đọc lại.",
+        "delete": "Không nhận được phản hồi, nên không rõ “{{title}}” đã bị xóa hay chưa. Danh sách đang được đọc lại."
+      },
       "edit": "Sửa",
       "save": "Lưu",
       "cancel": "Hủy",
@@ -613,6 +658,9 @@
         "description": "Mô tả",
         "category": "Danh mục",
         "portalVisible": "Hiển thị trong cổng thông tin khách hàng",
+        "portalNowVisible": "Tài liệu này đã được hiển thị trong cổng khi biểu mẫu đang mở. Chưa có gì được tải lên. Hãy chọn ô ở trên, rồi nhấn Thay thế lần nữa.",
+        "portalNowHidden": "Tài liệu này đã bị ẩn khỏi cổng khi biểu mẫu đang mở. Chưa có gì được tải lên. Hãy chọn ô ở trên, rồi nhấn Thay thế lần nữa.",
+        "portalNotRead": "Không thể kiểm tra tài liệu này hiện có hiển thị trong cổng hay không. Chưa có gì được tải lên. Hãy thử lại.",
         "file": "Tệp",
         "fileHint": "PDF, JPEG, PNG hoặc WebP, tối đa 10 MB.",
         "replaceHint": "Phiên bản hiện tại được lưu vào lịch sử và tệp mới sẽ trở thành tệp hiện tại."
@@ -655,10 +703,14 @@
       "toast": {
         "uploaded": "Đã tải lên tài liệu",
         "replaced": "Đã tải lên phiên bản mới",
-        "updated": "Đã cập nhật tài liệu",
         "deleted": "Đã xóa tài liệu"
       }
     }
+  },
+  "orgRecordPage": {
+    "object": "tổ chức",
+    "breadcrumb": "Tổ chức",
+    "forbidden": "Bạn không có quyền truy cập tổ chức này."
   },
   "orgBoard": {
     "partnerOption": "{{id}}… ({{count}} tổ chức)",
@@ -723,11 +775,13 @@
       "allSub": "{{trial}} dùng thử · {{suspended}} tạm ngưng",
       "setupIncomplete": "Chưa thiết lập xong",
       "accountMissing": "Thiếu dữ liệu tài khoản",
-      "openTickets": "Phiếu hỗ trợ đang mở",
-      "openTicketsSub": "{{count}} vi phạm SLA",
+      "openTickets": "Có phiếu hỗ trợ đang mở",
+      "openTicketsSub": "Phiếu hỗ trợ: {{open}} đang mở, {{breached}} vi phạm SLA",
+      "denied": "Bạn không có quyền xem mức sẵn sàng của các tổ chức này.",
       "pending": "Đang kiểm tra tổ chức…",
       "partial": "Không thể kiểm tra một số tổ chức.",
-      "unlinked": "Chưa liên kết"
+      "unlinked": "Chưa liên kết",
+      "partialMark": "Các số có dấu + không bao gồm chúng."
     },
     "chips": {
       "noSite": "Không có chi nhánh",
@@ -756,7 +810,7 @@
     "repair": {
       "sites": "Mở tab Chi nhánh cho {{orgName}}",
       "devices": "Mở tab Thiết bị cho {{orgName}}",
-      "policies": "Mở chính sách cấu hình",
+      "policies": "Mở chính sách cấu hình cho {{orgName}}",
       "contacts": "Mở tab Liên hệ cho {{orgName}}",
       "settings": "Mở cài đặt cho {{orgName}}",
       "billing": "Mở tab Thanh toán cho {{orgName}}",
@@ -834,7 +888,8 @@
     "empty": {
       "title": "Chưa có tổ chức nào",
       "description": "Thêm khách hàng đầu tiên để bắt đầu theo dõi thiết lập và dữ liệu tài khoản.",
-      "noMatches": "Không có tổ chức nào khớp với tìm kiếm hoặc bộ lọc của bạn."
+      "noMatches": "Không có tổ chức nào khớp với tìm kiếm hoặc bộ lọc của bạn.",
+      "noCheckedMatches": "Không có tổ chức đã kiểm tra nào khớp."
     },
     "archived": {
       "loading": "Đang tải các tổ chức đã lưu trữ…",
@@ -865,6 +920,20 @@
       "saveOrder": "Không thể lưu thứ tự tổ chức",
       "saveOrganization": "Không thể lưu tổ chức",
       "readiness": "Không thể kiểm tra trạng thái sẵn sàng của tài khoản đối với một số tổ chức."
+    },
+    "unchecked": {
+      "title_one": "Không thể kiểm tra {{count}} tổ chức",
+      "title_other": "Không thể kiểm tra {{count}} tổ chức",
+      "hint": "Chúng không có trong danh sách này, dù có thể thuộc về nó."
+    },
+    "mergeNotice": {
+      "dismiss": "Bỏ qua",
+      "unknown": "Không thể đọc tiến độ hợp nhất {{loser}} vào {{survivor}}. Việc hợp nhất vẫn tiếp tục; hãy kiểm tra lại để biết khi nào xong.",
+      "running": "{{loser}} vẫn đang được hợp nhất vào {{survivor}}.",
+      "done": "Đã hợp nhất {{loser}} vào {{survivor}}.",
+      "failed": "{{loser}} chưa được hợp nhất vào {{survivor}}.",
+      "check": "Kiểm tra lại",
+      "notFound": "Không rõ kết quả hợp nhất {{loser}} vào {{survivor}}: máy chủ không còn bản ghi về việc này. Hãy kiểm tra danh sách tổ chức bên dưới."
     }
   },
   "shared": {

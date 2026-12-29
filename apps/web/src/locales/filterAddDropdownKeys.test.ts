@@ -13,8 +13,8 @@ function resolve(obj: unknown, path: string): unknown {
   return path.split('.').reduce<unknown>((o, k) => (o && typeof o === 'object' ? (o as Record<string, unknown>)[k] : undefined), obj);
 }
 
-// filterSentenceBuilder.fields: the Advanced filter builder's field list (#13686).
-describe.each(['filterAddDropdown', 'filterSentenceBuilder'])('devices:%s.fields covers every filter field', (block) => {
+// The filter bar's names of the catalog fields: Add filter, the chips and Advanced (#13686).
+describe.each(['filterAddDropdown'])('devices:%s.fields covers every filter field', (block) => {
   it('finds all 9 locales (8 upstream + fork vi)', () => {
     expect(locales).toHaveLength(9);
   });

@@ -7,7 +7,6 @@ import (
 	"image"
 	"log/slog"
 	"strings"
-	"syscall"
 	"time"
 	"unsafe"
 )
@@ -20,8 +19,6 @@ import (
 // gdiThreadState is the GDI capturer's per-thread state. Every method runs on
 // the capturer's lockedThread and nowhere else.
 type gdiThreadState struct {
-	// Fork multi-monitor: the monitor this capturer targets (config.DisplayIndex).
-	displayIndex int
 	// Persistent GDI handles
 	screenDC      uintptr
 	screenDCOwned bool // true if screenDC was created via CreateDC (must use DeleteDC)
@@ -33,6 +30,10 @@ type gdiThreadState struct {
 	height        int
 	inited        bool
 	ownerThreadID uint32
+
+	// region is the virtual-screen rectangle to capture, or empty for the
+	// primary screen (gdiCapturer.region). Set before the thread starts.
+	region image.Rectangle
 
 	// desktop is the HDESK this thread was moved onto, owned by us and closed
 	// once the thread has moved off it; 0 while the thread is still on the
@@ -79,6 +80,8 @@ func (s *gdiThreadState) capture() (*image.RGBA, error) {
 			memDC:    s.memDC,
 			width:    s.width,
 			height:   s.height,
+			srcX:     s.region.Min.X,
+			srcY:     s.region.Min.Y,
 		}, s.bits, img.Pix)
 		if err == nil {
 			return img, nil
@@ -191,10 +194,15 @@ func (s *gdiThreadState) logAttachFailure(err error, from, to string, tid uint32
 // ensureHandles creates or recreates the display DC, memory DC and DIB section
 // if needed.
 func (s *gdiThreadState) ensureHandles() error {
-	deviceName, dw, dh := resolveGDITargetDisplay(s.displayIndex)
-	w, h := uintptr(dw), uintptr(dh)
-	if w == 0 || h == 0 {
-		return fmt.Errorf("could not determine capture dimensions for display %d", s.displayIndex)
+	var w, h uintptr
+	if !s.region.Empty() {
+		w, h = uintptr(s.region.Dx()), uintptr(s.region.Dy())
+	} else {
+		w, _, _ = procGetSystemMetrics.Call(smCxScreen)
+		h, _, _ = procGetSystemMetrics.Call(smCyScreen)
+		if w == 0 || h == 0 {
+			return fmt.Errorf("GetSystemMetrics returned zero dimensions")
+		}
 	}
 	// Round to even dimensions so the section, BitBlt, and frame all agree
 	// with the downstream H264 encoder's required even alignment. On displays
@@ -221,23 +229,10 @@ func (s *gdiThreadState) ensureHandles() error {
 	// Use CreateDC("DISPLAY") instead of GetDC(0). GetDC(0) returns a DC
 	// for the desktop window which fails on the Winlogon (secure) desktop.
 	// CreateDC("DISPLAY") creates a DC for the physical display directly.
-	// Fork multi-monitor: passing the resolved device name (e.g.
-	// `\\.\DISPLAY2`) as lpszDevice targets that monitor; nil = primary. The
-	// unsafe.Pointer->uintptr conversions stay inside the .Call argument list.
-	var hdc uintptr
-	var createDCErrno error
-	if deviceName != nil {
-		hdc, _, createDCErrno = procCreateDCW.Call(
-			uintptr(unsafe.Pointer(displayDeviceName)),
-			uintptr(unsafe.Pointer(deviceName)),
-			0, 0,
-		)
-	} else {
-		hdc, _, createDCErrno = procCreateDCW.Call(
-			uintptr(unsafe.Pointer(displayDeviceName)),
-			0, 0, 0,
-		)
-	}
+	hdc, _, createDCErrno := procCreateDCW.Call(
+		uintptr(unsafe.Pointer(displayDeviceName)),
+		0, 0, 0,
+	)
 	screenDCOwned := true
 	if hdc == 0 {
 		// Fall back to GetDC(0) if CreateDC fails
@@ -407,30 +402,4 @@ func (s *gdiThreadState) shutdown() {
 		attrs = append(attrs, "win32Error", code)
 	}
 	slog.Warn("GDI capture thread could not leave its input desktop; one desktop handle is leaked", attrs...)
-}
-
-// resolveGDITargetDisplay returns the GDI device name to pass to CreateDC and
-// the pixel dimensions of monitor displayIndex (fork multi-monitor support).
-//
-// It matches displayIndex against ListMonitors so the index space is the SAME
-// one the viewer selects from, including monitors DXGI cannot enumerate but
-// GDI can. Without this, GDI capture always grabbed the primary, so a viewer
-// that picked the second monitor of a machine whose DXGI can't serve that
-// output silently saw the primary instead.
-//
-// Returns (nil, primaryW, primaryH), the primary via a NULL device, on any
-// lookup failure.
-func resolveGDITargetDisplay(displayIndex int) (*uint16, int, int) {
-	if mons, err := ListMonitors(); err == nil {
-		for _, m := range mons {
-			if m.Index == displayIndex && m.Name != "" && m.Width > 0 && m.Height > 0 {
-				if p, perr := syscall.UTF16PtrFromString(m.Name); perr == nil {
-					return p, m.Width, m.Height
-				}
-			}
-		}
-	}
-	w, _, _ := procGetSystemMetrics.Call(smCxScreen)
-	h, _, _ := procGetSystemMetrics.Call(smCyScreen)
-	return nil, int(w), int(h)
 }

@@ -1,3 +1,4 @@
+import { clearBackupWriterPhase } from '../services/backupWriterPhase';
 import { RESTORE_POINT_PAYLOAD_KEY, SOFTWARE_INSTALL_SERVER_TIMEOUT_MS } from '@breeze/shared';
 import { REMOTE_SESSION_ACTIVE_MAX_AGE_MS } from '../services/remoteSessionStaleness';
 import { Job, Queue, Worker } from 'bullmq';
@@ -36,11 +37,14 @@ import { DEFAULT_OFFLINE_THRESHOLD_MINUTES } from '../services/deviceLiveness';
 import { UNINSTALL_REASON_DEVICE_REMOVE } from '../services/deviceUninstallDrain';
 import { captureException } from '../services/sentry';
 import { releaseFilesystemScanGenerationForCommand } from '../services/filesystemScanGenerationRelease';
+import { failSensitiveDataScanWithoutResult } from '../services/sensitiveDataScanClose';
 import { failVaultSyncWithoutResult } from '../services/vaultSyncPersistence';
 import { finalizeContainmentAction } from '../services/incidentContainmentResults';
 import { recordBackupCommandTimeout, recordRestoreTimeout } from '../services/backupMetrics';
 import { revokeViewerSession } from '../services/viewerTokenRevocation';
 import { runTerminalWrite, terminalIntentSet } from '../services/remoteDesktopTerminalIntent';
+import { backupJobIdFromCommandPayload } from '../services/backupCommandLink';
+import { SEED_INVENTORY_TIMEOUT_MS } from '../services/backupProgress';
 import { backupHelperSupportsQueue } from '../services/backupHelperCapabilities';
 import { catchUpExpiryReason } from './backupCatchUp';
 import {
@@ -51,7 +55,9 @@ import {
 } from './backupSignalRecording';
 import { queueBackupStopCommand, CommandTypes } from '../services/commandQueue';
 import { envInt } from '../utils/envInt';
+import { lockExpiredMessage } from '../services/deviceLock';
 
+import { resolveBackupBaseLeaseMs } from '../services/backupGcKnobs';
 import { terminalPayloadErasureSet } from '../services/sensitiveCommandPayload';
 import {
   batchIdFromPayload,
@@ -356,6 +362,20 @@ export async function propagateTimedOutDeviceCommand(params: {
     }
   }
 
+  // #5137 — a sensitive_data_scan that expired undelivered or never answered
+  // leaves its scan row `running` otherwise, holding a scan slot. Contained
+  // like the blocks above, in a savepoint for the manual mark-timed-out route's
+  // request transaction.
+  if (params.commandType === CommandTypes.SENSITIVE_DATA_SCAN) {
+    try {
+      await withDbTransactionIfHeld(() =>
+        failSensitiveDataScanWithoutResult(db, { payload, error: errorMsg, completedAt }));
+    } catch (err) {
+      console.error(`[StaleCommandReaper] Failed to close the sensitive-data scan for timed-out command ${commandId}:`, err);
+      captureException(err instanceof Error ? err : new Error(String(err)));
+    }
+  }
+
   // #11905 — a vault_sync that never answers leaves its vault `pending`
   // forever otherwise: the Sync route marks it pending before queueing, and
   // only an agent result moved it on. This covers both clocks and a delivery
@@ -368,6 +388,55 @@ export async function propagateTimedOutDeviceCommand(params: {
         failVaultSyncWithoutResult({ commandId, payload, reason: errorMsg, completedAt }));
     } catch (err) {
       console.error(`[StaleCommandReaper] Failed to record the vault sync outcome for timed-out command ${commandId}:`, err);
+      captureException(err instanceof Error ? err : new Error(String(err)));
+    }
+  }
+
+  // #14640 W1: a policy uninstall that expired undelivered or timed out
+  // leaves its compliance row `pending` forever otherwise (the compliance pass
+  // reads `pending` as in progress and never queues the title again). Only a
+  // command carrying a policyId is the policy's. Contained like the blocks
+  // above, inside withDbTransactionIfHeld for the manual mark-timed-out
+  // route's request transaction. A late real result still overwrites the
+  // settled row.
+  if (
+    params.commandType === CommandTypes.SOFTWARE_UNINSTALL
+    && typeof payload?.policyId === 'string' && payload.policyId.length > 0
+  ) {
+    try {
+      const { settleSoftwareUninstallWithoutResult } = await import('../routes/agents/helpers');
+      const expired = params.kind === 'expired';
+      await withDbTransactionIfHeld(() => settleSoftwareUninstallWithoutResult(db, {
+        commandId,
+        payload,
+        status: expired ? 'expired' : 'timeout',
+        message: expired
+          ? 'Expired before the device checked in'
+          : 'Timed out waiting for the device to report the uninstall result',
+      }));
+    } catch (err) {
+      console.error(`[StaleCommandReaper] Failed to settle the compliance row for timed-out uninstall ${commandId}:`, err);
+      captureException(err instanceof Error ? err : new Error(String(err)));
+    }
+  }
+
+  // #8959 W3b: a removal-run uninstall that expired undelivered or timed out
+  // settles its run target from the run's commands (this row now reads as
+  // expired or failed) and recounts the run. Contained like the blocks above,
+  // in a savepoint for the manual mark-timed-out route's request transaction.
+  // A late real result re-derives the target again.
+  if (
+    params.commandType === CommandTypes.SOFTWARE_UNINSTALL
+    && typeof payload?.removalRunId === 'string' && payload.removalRunId.length > 0
+    && params.deviceId
+  ) {
+    const deviceId = params.deviceId;
+    try {
+      const { removalRunIdFromPayload, settleRemovalTarget } = await import('../services/softwareRemoval/outcomes');
+      const runId = removalRunIdFromPayload(payload);
+      if (runId) await withDbTransactionIfHeld(() => settleRemovalTarget(db, { runId, deviceId }));
+    } catch (err) {
+      console.error(`[StaleCommandReaper] Failed to settle the removal target for timed-out uninstall ${commandId}:`, err);
       captureException(err instanceof Error ? err : new Error(String(err)));
     }
   }
@@ -625,7 +694,10 @@ export async function reapStaleDeviceCommands(): Promise<number> {
         ? `Command was not delivered: ${deliveryRefusal}`
         : deliveryDeferred
           ? `Command was not delivered: ${deliveryDeferred}`
-          : `Device did not reconnect before ${cmd.deliverBy.toISOString()}; command was never delivered`;
+          : cmd.type === 'lock'
+            // #14375: the command history says a lock expired, unsent.
+            ? lockExpiredMessage(cmd.deliverBy)
+            : `Device did not reconnect before ${cmd.deliverBy.toISOString()}; command was never delivered`;
     } else if (cmd.status === 'sent' && cmd.executedAt) {
       due = now - cmd.executedAt.getTime() >= timeoutMs;
       kind = 'timeout';
@@ -694,6 +766,10 @@ export async function reapStaleDeviceCommands(): Promise<number> {
         ? and(
             eq(deviceCommands.id, cmd.id),
             eq(deviceCommands.status, 'sent'),
+            cmd.type === CommandTypes.BACKUP_RESTORE
+              ? sql`${deviceCommands.payload}->'restoreProgress' IS NOT DISTINCT FROM
+                  ${JSON.stringify((cmd.payload as Record<string, unknown> | null)?.restoreProgress) ?? null}::jsonb`
+              : undefined,
             cmd.executedAt
               ? eq(deviceCommands.executedAt, cmd.executedAt)
               : isNull(deviceCommands.executedAt),
@@ -1530,7 +1606,7 @@ async function reapBackupJobRow(
   jobId: string,
   existingErrorLog: string | null | undefined,
   errorMsg: string,
-  opts: { deviceId?: string } = {},
+  opts: { deviceId?: string; inventoryCutoff?: Date } = {},
 ): Promise<boolean> {
   const now = new Date();
   // Stamp the reaper marker so the result-persistence path can later recognize a
@@ -1547,12 +1623,15 @@ async function reapBackupJobRow(
       completedAt: now,
       updatedAt: now,
       errorLog,
+      seedResult: clearBackupWriterPhase(),
     })
     .where(
       and(
         eq(backupJobs.id, jobId),
         inArray(backupJobs.status, ['pending', 'running']),
         ...(opts.deviceId ? [eq(backupJobs.deviceId, opts.deviceId)] : []),
+        // Transfer or verification may have begun since the candidate read.
+        ...(opts.inventoryCutoff ? [inventoryOnlyTimeout(opts.inventoryCutoff)] : []),
       ),
     )
     .returning({ id: backupJobs.id });
@@ -1574,17 +1653,6 @@ const BACKUP_JOB_OWNING_COMMAND_TYPES = new Set<string>([
   CommandTypes.HYPERV_BACKUP,
 ]);
 
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-function backupJobIdFromCommandPayload(payload: Record<string, unknown> | null): string | null {
-  for (const key of ['jobId', 'backupJobId'] as const) {
-    const value = payload?.[key];
-    // A non-uuid would abort the lookup with 22P02, not merely miss.
-    if (typeof value === 'string' && UUID_RE.test(value)) return value;
-  }
-  return null;
-}
-
 /**
  * Fail the backup job a timed-out backup command owns. Stamped with the stale
  * reaper marker, like every other reaper-driven failure, so a late genuine
@@ -1592,6 +1660,10 @@ function backupJobIdFromCommandPayload(payload: Record<string, unknown> | null):
  * device_commands row stays open to a late result for the same reason
  * (`result.status = 'timeout'`). Fenced on the command's own device, so a
  * payload naming another device's job touches nothing.
+ *
+ * A job with a recent sign of life is left alone: its helper took the backup
+ * and is reporting on it, only the reply to the command was lost. It ends by
+ * the backup reaper's own rules, like any other running backup.
  *
  * No backup_stop is queued: a command timeout is not evidence the helper is
  * dead (a legacy helper with no queue ack simply never answers), and a late
@@ -1604,7 +1676,7 @@ async function failBackupJobForTimedOutCommand(
   errorMsg: string,
 ): Promise<void> {
   const [job] = await db
-    .select({ errorLog: backupJobs.errorLog })
+    .select({ errorLog: backupJobs.errorLog, lastKeepaliveAt: backupJobs.lastKeepaliveAt })
     .from(backupJobs)
     .where(
       and(
@@ -1615,6 +1687,7 @@ async function failBackupJobForTimedOutCommand(
     )
     .limit(1);
   if (!job) return;
+  if (job.lastKeepaliveAt && Date.now() - job.lastKeepaliveAt.getTime() <= BACKUP_STALL_TIMEOUT_MS) return;
 
   const reaped = await reapBackupJobRow(backupJobId, job.errorLog, `Backup command timed out: ${errorMsg}`, { deviceId });
   if (reaped) {
@@ -1642,14 +1715,20 @@ async function failBackupJobForTimedOutCommand(
  *                BACKUP_OFFLINE_GRACE_MS
  *  D (no transfer): liveness is fresh but coalesce(lastProgressAt,
  *                startedAt, createdAt) is stale past backupNoTransferWindowMs
- *                — a live agent whose upload has wedged
+ *                — a live agent whose upload has wedged. A SQL Server or
+ *                Hyper-V backup is held to C's cap instead while no
+ *                counter has ever advanced: its helper reports only that
+ *                it is still running (see reportsNoCounters)
  *  C (absolute): no signal was ever reported (legacy agent) and
  *                startedAt is stale past BACKUP_ABSOLUTE_TIMEOUT_MS
  *
  * A `pending` job is reaped when coalesce(startedAt, createdAt) is stale past
  * BACKUP_PENDING_TIMEOUT_MS (dispatch never completed), unless a catch-up is
  * still waiting (catchUpUntil in the future) or its liveness is within
- * BACKUP_STALL_TIMEOUT_MS.
+ * BACKUP_STALL_TIMEOUT_MS. That liveness spares a job that waits in its
+ * device's queue until its publish lease has passed (a row without one: the
+ * same length from createdAt): once such a job is given up, a late result is
+ * recorded only within that lease.
  *
  * Silence is counted only inside the signal-recording window (#11766, see
  * backupSignalRecording.ts): the A, B, D and pending-liveness clocks start at
@@ -1713,6 +1792,36 @@ async function databaseRefusesWrites(): Promise<boolean> {
   return first.read_only;
 }
 
+function hasOnlySeedInventory(result: unknown) {
+  const frame = result as { seedEntriesInventoried?: number; seedFilesInventoried?: number; phaseFiles?: number } | null;
+  if (frame?.phaseFiles) return false;
+  return Number(frame?.seedEntriesInventoried ?? frame?.seedFilesInventoried) > 0;
+}
+
+// A fresh inventory report can pass the ordinary progress cutoff. Include
+// these jobs explicitly and repeat this predicate on the terminal write.
+function inventoryOnlyTimeout(cutoff: Date) {
+  return sql`${backupJobs.seedOrdinal} IS NOT NULL
+    AND COALESCE(${backupJobs.startedAt}, ${backupJobs.createdAt}) <= ${cutoff.toISOString()}
+    AND COALESCE(${backupJobs.seedResult}->>'seedEntriesInventoried',
+      ${backupJobs.seedResult}->>'seedFilesInventoried')::bigint > 0
+    AND COALESCE((${backupJobs.seedResult}->>'phaseFiles')::bigint, 0) = 0
+    AND COALESCE(${backupJobs.transferredSize}, 0) = 0 AND COALESCE(${backupJobs.fileCount}, 0) = 0
+    AND COALESCE(${backupJobs.verifiedSize}, 0) = 0 AND COALESCE(${backupJobs.verifiedFiles}, 0) = 0`;
+}
+
+/**
+ * A SQL Server or Hyper-V backup whose helper has reported no bytes or files.
+ * That is the normal course for these: the helper says "executing" every 15
+ * seconds and never a counter, so "nothing transferred" is no evidence of a
+ * wedge and only the total duration bounds the run. Once a counter has
+ * advanced, the no-transfer rule applies as for any other backup.
+ */
+function reportsNoCounters(job: { backupType: string | null; lastProgressAt: Date | null }): boolean {
+  return (job.backupType === 'database' || job.backupType === 'application')
+    && job.lastProgressAt === null;
+}
+
 async function reapStaleBackupJobsInWindow(now: number, windowStart: number): Promise<number> {
   let reaped = 0;
   // A silence clock starts at the later of its recorded signal and the
@@ -1727,9 +1836,16 @@ async function reapStaleBackupJobsInWindow(now: number, windowStart: number): Pr
   // the candidate set size.
   const conservativeCutoff = new Date(now - BACKUP_OFFLINE_GRACE_MS);
 
+  const inventoryCutoff = new Date(now - SEED_INVENTORY_TIMEOUT_MS);
   const runningCandidates = await db
     .select({
       id: backupJobs.id,
+      backupType: backupJobs.backupType,
+      seedOrdinal: backupJobs.seedOrdinal,
+      seedResult: backupJobs.seedResult,
+      fileCount: backupJobs.fileCount,
+      verifiedFiles: backupJobs.verifiedFiles,
+      verifiedSize: backupJobs.verifiedSize,
       deviceId: backupJobs.deviceId,
       lastProgressAt: backupJobs.lastProgressAt,
       lastKeepaliveAt: backupJobs.lastKeepaliveAt,
@@ -1753,7 +1869,10 @@ async function reapStaleBackupJobsInWindow(now: number, windowStart: number): Pr
         // liveness: last_progress_at <= last_keepalive_at always, so a
         // silent job is selected too, and a live-but-wedged one (fresh
         // keepalive, stale progress) is no longer filtered out here (#2798).
-        sql`COALESCE(${backupJobs.lastProgressAt}, ${backupJobs.startedAt}, ${backupJobs.createdAt}) < ${conservativeCutoff.toISOString()}`,
+        or(
+          sql`COALESCE(${backupJobs.lastProgressAt}, ${backupJobs.startedAt}, ${backupJobs.createdAt}) < ${conservativeCutoff.toISOString()}`,
+          inventoryOnlyTimeout(inventoryCutoff),
+        ),
       ),
     )
     .limit(MAX_REAP_PER_RUN);
@@ -1771,7 +1890,9 @@ async function reapStaleBackupJobsInWindow(now: number, windowStart: number): Pr
     if (!livenessRef || !transferRef) continue;
 
     const deviceOffline = isDeviceOfflineForReap(job.deviceStatus, job.deviceLastSeenAt);
-    const noTransferWindowMs = backupNoTransferWindowMs(job.totalSize, job.transferredSize);
+    // Size the stall window from remaining work, including progress through reused files.
+    const processed = (job.seedResult as { bytesProcessed?: number } | null)?.bytesProcessed;
+    const noTransferWindowMs = backupNoTransferWindowMs(job.totalSize, processed ?? job.transferredSize);
 
     let errorMsg: string | null = null;
     if (liveness && now - countedFrom(liveness) > BACKUP_STALL_TIMEOUT_MS) {
@@ -1783,6 +1904,16 @@ async function reapStaleBackupJobsInWindow(now: number, windowStart: number): Pr
       errorMsg = `Backup stalled: no agent signal since ${liveness.toISOString()}${discounted} (limit ${formatWindow(BACKUP_STALL_TIMEOUT_MS)})`;
     } else if (deviceOffline && now - countedFrom(livenessRef) > BACKUP_OFFLINE_GRACE_MS) {
       errorMsg = 'Device went offline during backup';
+    } else if (
+      job.seedOrdinal != null && (job.startedAt ?? job.createdAt) <= inventoryCutoff &&
+      hasOnlySeedInventory(job.seedResult) &&
+      !job.transferredSize && !job.fileCount && !job.verifiedSize && !job.verifiedFiles
+    ) {
+      errorMsg = 'seed_inventory_timeout';
+    } else if (liveness && reportsNoCounters(job)) {
+      if (now - (job.startedAt ?? job.createdAt).getTime() > BACKUP_ABSOLUTE_TIMEOUT_MS) {
+        errorMsg = 'Backup timed out (no completion after 24h)';
+      }
     } else if (liveness && now - countedFrom(transferRef) > noTransferWindowMs) {
       const discounted = windowStart > transferRef.getTime()
         ? `${formatWindow(now - windowStart)} since the server could record signals again; `
@@ -1796,7 +1927,8 @@ async function reapStaleBackupJobsInWindow(now: number, windowStart: number): Pr
 
     if (!errorMsg) continue;
 
-    const wasReaped = await reapBackupJobRow(job.id, job.errorLog, errorMsg);
+    const wasReaped = await reapBackupJobRow(job.id, job.errorLog, errorMsg,
+      errorMsg === 'seed_inventory_timeout' ? { inventoryCutoff } : {});
     if (!wasReaped) continue; // concurrent terminal transition won the race
     reaped++;
 
@@ -1816,6 +1948,11 @@ async function reapStaleBackupJobsInWindow(now: number, windowStart: number): Pr
   // alone. Spare any pending job whose liveness is recent (within the stall
   // window). COALESCE covers rows written before last_keepalive_at existed.
   const pendingProgressCutoff = new Date(now - BACKUP_STALL_TIMEOUT_MS);
+  // A long queue is no fault by itself: such a job waits until its
+  // publish lease has passed. Without a lease, the same length counts from the
+  // creation of the row.
+  const leaseMs = resolveBackupBaseLeaseMs();
+  const pendingLeaselessCutoff = new Date(now - leaseMs);
   const pendingCandidates = await db
     .select({
       id: backupJobs.id,
@@ -1826,6 +1963,7 @@ async function reapStaleBackupJobsInWindow(now: number, windowStart: number): Pr
       lastKeepaliveAt: backupJobs.lastKeepaliveAt,
       startedAt: backupJobs.startedAt,
       catchUpUntil: backupJobs.catchUpUntil,
+      publishLeaseExpiresAt: backupJobs.publishLeaseExpiresAt,
       deviceStatus: devices.status,
       deviceLastSeenAt: devices.lastSeenAt,
       deviceBackupVersion: devices.backupVersion,
@@ -1841,7 +1979,9 @@ async function reapStaleBackupJobsInWindow(now: number, windowStart: number): Pr
         // waiting rows cannot use up this run's MAX_REAP_PER_RUN.
         sql`COALESCE(${backupJobs.startedAt}, ${backupJobs.createdAt}) < ${pendingCutoff.toISOString()}`,
         sql`(${backupJobs.catchUpUntil} IS NULL OR ${backupJobs.catchUpUntil} <= ${new Date(now).toISOString()})`,
-        sql`(COALESCE(${backupJobs.lastKeepaliveAt}, ${backupJobs.lastProgressAt}) IS NULL OR COALESCE(${backupJobs.lastKeepaliveAt}, ${backupJobs.lastProgressAt}) < ${pendingProgressCutoff.toISOString()})`,
+        sql`(COALESCE(${backupJobs.lastKeepaliveAt}, ${backupJobs.lastProgressAt}) IS NULL OR COALESCE(${backupJobs.lastKeepaliveAt}, ${backupJobs.lastProgressAt}) < ${pendingProgressCutoff.toISOString()}
+          OR ${backupJobs.publishLeaseExpiresAt} <= ${new Date(now).toISOString()}
+          OR (${backupJobs.publishLeaseExpiresAt} IS NULL AND ${backupJobs.createdAt} <= ${pendingLeaselessCutoff.toISOString()}))`,
       ),
     )
     .limit(MAX_REAP_PER_RUN);
@@ -1881,9 +2021,14 @@ async function reapStaleBackupJobsInWindow(now: number, windowStart: number): Pr
     // not be recorded.
     const pendingLiveness = job.lastKeepaliveAt ?? job.lastProgressAt ?? null;
     const pendingSilenceFrom = Math.max(pendingLiveness?.getTime() ?? 0, windowStart);
-    if (now - pendingSilenceFrom < BACKUP_STALL_TIMEOUT_MS) continue;
+    let pendingError = 'Backup dispatch never completed';
+    if (now - pendingSilenceFrom < BACKUP_STALL_TIMEOUT_MS) {
+      const acceptedUntil = job.publishLeaseExpiresAt?.getTime() ?? job.createdAt.getTime() + leaseMs;
+      if (!pendingLiveness || acceptedUntil > now) continue;
+      pendingError = `Backup timed out: it was still waiting to start when the time for its result ran out (limit ${formatWindow(leaseMs)})`;
+    }
 
-    const wasReaped = await reapBackupJobRow(job.id, job.errorLog, 'Backup dispatch never completed');
+    const wasReaped = await reapBackupJobRow(job.id, job.errorLog, pendingError);
     if (!wasReaped) continue;
     reaped++;
 
@@ -1972,6 +2117,11 @@ export async function reapCommandlessPendingRestores(): Promise<number> {
  * reverts lands back in the `pending|queued|running` predicate, and the next
  * cycle (not this one) is where the script reaper should judge its deadline.
  */
+async function reapRemovalTargets(): Promise<number> {
+  const { repairRemovalTargets } = await import('../services/softwareRemoval/outcomes');
+  return repairRemovalTargets();
+}
+
 export const REAPER_DOMAINS = [
   ['deviceCommands', reapStaleDeviceCommands],
   ['scriptExecutions', reapStaleScriptExecutions],
@@ -1979,6 +2129,8 @@ export const REAPER_DOMAINS = [
   ['patchJobResults', reapStalePatchJobResults],
   ['deploymentDevices', reapStaleDeploymentDevices],
   ['softwareDeploymentResults', reapStaleSoftwareDeploymentResults],
+  // #8959 W3b: open removal-run targets whose settle was lost.
+  ['removalTargets', reapRemovalTargets],
   ['remoteSessions', reapStaleRemoteSessions],
   ['backupJobs', reapStaleBackupJobs],
   ['commandlessRestores', reapCommandlessPendingRestores],

@@ -61,7 +61,8 @@
         "actPrerequisitesNotMet": "Tác nhân thiết kế cần có người nhận trước khi có thể chạy. Thêm một người tại Cài đặt → Tác nhân AI.",
         "invalidRecipients": "Tài khoản của bạn không thể được đặt làm người nhận của tác nhân thiết kế. Thêm một người tại Cài đặt → Tác nhân AI."
       }
-    }
+    },
+    "evidenceTruncated": "Bằng chứng bị cắt ngắn — thiết kế này không thấy toàn bộ hệ thống."
   },
   "sections": {
     "found": "Những gì đã tìm thấy",
@@ -78,7 +79,10 @@
     "applied": "Đã áp dụng",
     "findingCount": "{{title}} — {{count}} thiết bị",
     "functionMeta": "{{count}} thiết bị · độ tin cậy {{pct}}%",
-    "roleCorrectionLabel": "{{from}} → {{to}}"
+    "roleCorrectionLabel": "{{from}} → {{to}}",
+    "lowConfidence": "Chưa chắc chắn về vai trò này: {{role}}",
+    "unreachableCount_one": "{{count}} thiết bị không thể kết nối",
+    "unreachableCount_other": "{{count}} thiết bị không thể kết nối"
   },
   "automation": {
     "showContent": "Hiển thị nội dung kịch bản"

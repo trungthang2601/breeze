@@ -30,12 +30,14 @@
         "unableToLoad": "Unable to load: {{sources}}"
       },
       "lastUpdated": "Updated {{time}}",
+      "nothingToMeasure": "No enrolled device to measure",
       "subtitle": "Insights across your fleet and services",
       "title": "Analytics",
       "trend": {
         "operationalHealth": "Operational health",
         "weekOf": "Week of {{date}}"
       },
+      "valueNotLoaded": "This figure could not be loaded",
       "widgets": {
         "alertTable": {
           "count": "Count",
@@ -67,7 +69,8 @@
       }
     },
     "chartWidget": {
-      "noData": "No data available"
+      "noData": "No data available",
+      "readFailed": "This data could not be loaded"
     },
     "dashboardGrid": {
       "drag": "Drag",
@@ -88,12 +91,14 @@
       "operationalHealth": "Operational health",
       "totalDevices": "Total devices",
       "uptime": "Uptime",
-      "warnings": "Warnings",
       "weeklyTrend": "Weekly trend"
     },
     "gaugeWidget": {
+      "criticalBelow": "Critical below {{value}}",
       "criticalValue": "Critical {{value}}",
+      "loadFailed": "The compliance figure could not be loaded",
       "noData": "No compliance checks to evaluate",
+      "warnBelow": "Warning below {{value}}",
       "warnValue": "Warn {{value}}"
     },
     "queryBuilder": {
@@ -105,6 +110,7 @@
         "sum": "Sum"
       },
       "coverageNote": "Queries cover the first {{count}} online devices only. Offline devices and the rest of a larger fleet are not included.",
+      "customRangeIncomplete": "Choose a start and an end date, start first, to run the query.",
       "description": "Choose a metric and aggregation to query across your online devices",
       "errors": {
         "failedToExecuteQuery": "Failed to execute query",
@@ -137,6 +143,12 @@
         "last7Days": "Last 7 days"
       },
       "title": "Query Builder"
+    },
+    "slaAgreements": {
+      "label": "Agreement",
+      "loadFailed": "The figure of this agreement could not be loaded",
+      "shown": "Showing 1 of {{total}} agreements",
+      "shownCut": "Showing 1 of {{total}} agreements. The list offers the {{shown}} changed last."
     },
     "slaComplianceCard": {
       "defaultPeriodLabel": "Last 30 days",
@@ -485,7 +497,11 @@
         "adminsWithoutMfa": "Administrators without MFA",
         "mfaUnknown": "MFA state unknown",
         "dormant": "Dormant accounts"
-      }
+      },
+      "deviceGroup": "Device group: {{name}}",
+      "deviceGroupEvaluated": "Members evaluated {{date}}",
+      "deviceGroupPending": "Evaluation pending",
+      "deviceGroupStatic": "Static group"
     },
     "reportsList": {
       "actions": {
@@ -511,9 +527,13 @@
         "deleteReport": "Failed to delete report",
         "downloadFailed": "Download failed",
         "fetchReports": "Failed to fetch reports",
+        "fetchRuns": "The recent runs could not be loaded",
         "generateReport": "Failed to generate report",
         "generic": "An error occurred",
         "noCompletedRun": "No completed run to open yet"
+      },
+      "notes": {
+        "pdfTooLarge": "The report was saved as CSV: it is too large for a PDF."
       },
       "formats": {
         "csv": "CSV",
@@ -524,11 +544,12 @@
       "never": "Never",
       "notGeneratedYet": "Not generated yet",
       "success": {
-        "generated": "Report \"{{name}}\" generated."
+        "generated": "Report \"{{name}}\" generated.",
+        "deleted": "Report \"{{name}}\" deleted."
       },
       "visibleInPortal": "Visible in customer portal",
       "newReport": "New Report",
-      "nextOccurrence": "Next: {{next}}",
+      "nextOccurrence": "Next: {{next}} ({{zone}})",
       "reportTypes": {
         "ai_fleet_design": "Fleet Design",
         "ai_org_narrative": "Weekly AI Operations Narrative",
@@ -603,7 +624,9 @@
         "noRecipients": "No recipients",
         "noRecipientsHint": "The last scheduled run had nobody to email. Add recipients to deliver this report.",
         "partial": "Partly delivered",
-        "failed": "Email not sent"
+        "failed": "Email not sent",
+        "partialHint": "The email of the last scheduled run reached only some of its recipients.",
+        "failedHint": "The email of the last scheduled run was not sent."
       },
       "runDelete": {
         "confirmOne": "Delete this run? Its stored result is deleted too and cannot be downloaded again.",
@@ -615,7 +638,12 @@
         "selectAll": "Select all runs",
         "selectRun": "Select run of {{name}}",
         "deleteOne": "Delete run"
-      }
+      },
+      "nextZoneUnknown": "The next run is not shown: its time zone is not available to you.",
+      "shownOfTotal": "Showing {{shown}} of {{total}}.",
+      "loadMore": "Load more",
+      "filterOnShown": "The filter looks only in the reports shown.",
+      "runsAllOrganizations": "Runs of all organizations, not only of the one selected at the top."
     },
     "reportBuilder": {
       "actions": {
@@ -728,14 +756,6 @@
               "iso27001": "ISO 27001"
             }
           },
-          "scope": {
-            "label": "Coverage scope",
-            "options": {
-              "all_devices": "All devices",
-              "by_group": "By device group",
-              "by_site": "By site"
-            }
-          },
           "scoring": {
             "label": "Scoring method",
             "options": {
@@ -832,7 +852,6 @@
       "dataSourceSummary": "{{label}}: {{value}}",
       "dayOfMonth": "Day of month",
       "dayOfWeek": "Day of week",
-      "deviceFilterDescription": "Scope this report to devices matching the filter below.",
       "emailDistributionList": "Email distribution list",
       "errors": {
         "generatePreview": "Failed to generate preview",
@@ -924,10 +943,6 @@
         "reportName": "Report name",
         "saveAsTemplate": "Save as template",
         "templateName": "Template name"
-      },
-      "filterModes": {
-        "deviceFilter": "Device Filter",
-        "recordFilters": "Record Filters"
       },
       "filterOperators": {
         "contains": "Contains",
@@ -1093,6 +1108,11 @@
         "search": "Search hostname or site…",
         "loading": "Loading devices…",
         "empty": "No devices found"
+      },
+      "deviceScope": {
+        "description": "Limit this report to the members of one or more device groups. It combines with any other filter on this report.",
+        "seriesDescription": "Partner-wide device groups only. Each organization's report covers that organization's members of the group.",
+        "title": "Device group"
       }
     },
     "reportTemplates": {
@@ -1665,6 +1685,9 @@
       "ownerIneligible": "You can't own a report for these organizations: {{list}}",
       "ccTooMany": "Too many internal CC addresses (max {{max}}).",
       "otherOrgs": "other organizations"
+    },
+    "reportExport": {
+      "deviceGroups": "Device groups: {{names}}"
     }
   }
 }

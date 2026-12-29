@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
-import { MonitorSmartphone } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import '@/lib/i18n';
+import { MonitorSmartphone } from 'lucide-react';
 import { PERMISSION_GRANTS } from '@breeze/shared';
 import type { UserPreferences } from '../../stores/auth';
 import { fetchWithAuth } from '../../stores/auth';
@@ -65,17 +66,18 @@ export default function RemoteToolSettings({ preferences, onSaved }: RemoteToolS
     setSuccess(undefined);
     try {
       setIsSaving(true);
-      // Empty string clears the preference back to the tenant default.
+      // The empty string is sent as such: `undefined` is dropped from the body,
+      // and the stored tool would stay in use. The server reads '' as "none".
       const saved = await saveUserPreferences(
-        { remoteAccessProviderId: value === USE_DEFAULT ? undefined : value },
-        t('remoteToolPreference.errors.save'),
+        { remoteAccessProviderId: value },
+        t('remoteToolSettings.saveFailed'),
       );
       onSaved?.(saved);
-      setSuccess(t('remoteToolPreference.saved'));
+      setSuccess(t('remoteToolSettings.saved'));
       setTimeout(() => setSuccess(undefined), 4000);
     } catch (err) {
       setSelected(previous);
-      setError(err instanceof Error ? err.message : t('remoteToolPreference.errors.save'));
+      setError(err instanceof Error ? err.message : t('remoteToolSettings.saveFailed'));
     } finally {
       setIsSaving(false);
     }
@@ -92,25 +94,25 @@ export default function RemoteToolSettings({ preferences, onSaved }: RemoteToolS
     <div className="rounded-lg border bg-card p-6 shadow-xs" data-testid="remote-tool-settings">
       <div className="flex items-center gap-2">
         <MonitorSmartphone className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
-        <h2 className="text-lg font-semibold">{t('remoteToolPreference.title')}</h2>
+        <h2 className="text-lg font-semibold">{t('remoteToolSettings.title')}</h2>
       </div>
       <p className="text-sm text-muted-foreground mt-1 mb-4">
-        {t('remoteToolPreference.description')}
+        {t('remoteToolSettings.description')}
       </p>
 
       {loadFailed ? (
         <p className="text-sm text-destructive">
-          {t('remoteToolPreference.errors.load')}
+          {t('remoteToolSettings.loadFailed')}
         </p>
       ) : !directory ? (
-        <p className="text-sm text-muted-foreground">{t('remoteToolPreference.loading')}</p>
+        <p className="text-sm text-muted-foreground">{t('common:states.loading')}</p>
       ) : enabled.length === 0 ? (
         <p className="text-sm text-muted-foreground">
-          {t('remoteToolPreference.noneConfigured')}
+          {t('remoteToolSettings.noneConfigured')}
         </p>
       ) : (
         <>
-          <label htmlFor="remote-tool-preference" className="sr-only">{t('remoteToolPreference.title')}</label>
+          <label htmlFor="remote-tool-preference" className="sr-only">{t('remoteToolSettings.title')}</label>
           <select
             id="remote-tool-preference"
             className="rounded-md border bg-background px-3 py-1.5 text-sm"
@@ -119,7 +121,9 @@ export default function RemoteToolSettings({ preferences, onSaved }: RemoteToolS
             onChange={(e) => void handleChange(e.target.value)}
           >
             <option value={USE_DEFAULT}>
-              {defaultName ? t('remoteToolPreference.useOrgDefaultNamed', { name: defaultName }) : t('remoteToolPreference.useOrgDefault')}
+              {defaultName
+                ? t('remoteToolSettings.useDefaultNamed', { name: defaultName })
+                : t('remoteToolSettings.useDefault')}
             </option>
             {enabled.map((p) => (
               <option key={p.id} value={p.id}>{p.name}</option>
@@ -129,7 +133,7 @@ export default function RemoteToolSettings({ preferences, onSaved }: RemoteToolS
               otherwise vanish from the select with no explanation. */}
           {selected !== USE_DEFAULT && !enabled.some((p) => p.id === selected) && (
             <p className="text-sm text-muted-foreground mt-2">
-              {t('remoteToolPreference.savedUnavailable')}
+              {t('remoteToolSettings.savedToolGone')}
             </p>
           )}
         </>

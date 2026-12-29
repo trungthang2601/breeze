@@ -12,6 +12,22 @@
   "proposedByAgent": "Đề xuất bởi {{agent}} (AI agent)",
   "proposedByAgentExecuteNotice": "Phê duyệt việc này sẽ chạy ngay — không phải chạy thử, ngay cả ở chế độ ẩn.",
   "targetDevice": "Thiết bị đích: {{hostname}}",
+  "removalDevices": {
+    "heading_one": "{{count}} thiết bị trong {{org}}:",
+    "heading_other": "{{count}} thiết bị trong {{org}}:",
+    "headingNoOrg_one": "{{count}} thiết bị:",
+    "headingNoOrg_other": "{{count}} thiết bị:",
+    "more_one": "và {{count}} thiết bị khác",
+    "more_other": "và {{count}} thiết bị khác",
+    "showAll": "Hiển thị tất cả",
+    "showFewer": "Thu gọn",
+    "notViewable_one": "và {{count}} thiết bị bạn không thể xem",
+    "notViewable_other": "và {{count}} thiết bị bạn không thể xem",
+    "notViewableNone_one": "{{count}} thiết bị bạn không thể xem",
+    "notViewableNone_other": "{{count}} thiết bị bạn không thể xem",
+    "notFound_one": "{{count}} thiết bị không còn thuộc tổ chức này",
+    "notFound_other": "{{count}} thiết bị không còn thuộc tổ chức này"
+  },
   "batch": {
     "approveAll": "Phê duyệt tất cả ({{count}})",
     "declineAll": "Từ chối tất cả ({{count}})",
@@ -97,9 +113,10 @@
     "passwordThrottled": "Quá nhiều lần nhập mật khẩu. Hãy đợi vài phút rồi thử lại.",
     "passwordUnavailable": "Hiện không thể kiểm tra mật khẩu của bạn. Hãy thử lại sau giây lát.",
     "batchMfaRequired": "Phê duyệt đồng thời các yêu cầu này cần phiên đăng nhập bằng xác thực đa yếu tố. Hãy phê duyệt từng yêu cầu bằng mã từ ứng dụng xác thực, hoặc đăng xuất và đăng nhập lại bằng yếu tố thứ hai.",
+    "partnerApproverRequired": "Thao tác này thuộc về chính đối tác, nên cần một người ở đối tác phê duyệt, không phải tổ chức liên quan.",
     "approverScopeRequired": "Phê duyệt này ảnh hưởng đến mọi tổ chức thuộc đối tác, nên cần người phê duyệt cấp đối tác có quyền truy cập tất cả tổ chức.",
     "verificationFailed": "Quá trình xác minh đã bị hủy hoặc thất bại. Thử lại.",
-    "alreadyDecided": "Yêu cầu này đã được quyết định.",
+    "alreadyDecided": "Yêu cầu này đã được quyết định hoặc đã hết hạn.",
     "expired": "Yêu cầu này đã hết hạn trước khi có thể được quyết định.",
     "targetRemoved": "Thiết bị, phiên hoặc yêu cầu của phê duyệt này đã bị gỡ bỏ.",
     "decisionFailed": "Không thể gửi quyết định. Thử lại.",
@@ -107,7 +124,8 @@
     "batchNotHomogeneous": "Các yêu cầu này không thể được quyết định cùng nhau nữa.",
     "batchTooLarge": "Lô này có quá nhiều yêu cầu để quyết định cùng lúc. Hãy phê duyệt theo nhóm nhỏ hơn.",
     "batchScopeNotPermitted": "Chỉ người phê duyệt cấp đối tác mới có thể quyết định đồng thời các yêu cầu từ nhiều tổ chức. Hãy quyết định yêu cầu của từng tổ chức riêng.",
-    "driftedFromBatch": "Yêu cầu này đã thay đổi và phải được quyết định riêng."
+    "driftedFromBatch": "Yêu cầu này đã thay đổi và phải được quyết định riêng.",
+    "notWaiting": "Yêu cầu này không còn chờ quyết định của bạn."
   },
   "mfaCode": {
     "label": "Mã từ ứng dụng xác thực",
@@ -222,5 +240,6 @@
       "cancelled": "Đã hủy"
     }
   },
-  "ticketLink": "Phiếu hỗ trợ {{number}}"
+  "ticketLink": "Phiếu hỗ trợ {{number}}",
+  "linkedLoadError": "Không thể tải yêu cầu trong liên kết này"
 }

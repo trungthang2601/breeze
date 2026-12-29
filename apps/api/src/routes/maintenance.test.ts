@@ -249,6 +249,65 @@ describe('maintenance routes', () => {
     expect(body.name).toBe('New Name');
   });
 
+  describe('the time zone of a window is checked when it is saved', () => {
+    const UNKNOWN_ZONE = 'Not/A_Zone';
+    const TIMES = { startTime: '2027-01-01T10:00:00.000Z', endTime: '2027-01-01T12:00:00.000Z' };
+    const request = (method: string, path: string, body: unknown) => app.request(path, {
+      method,
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer valid-token' },
+      body: JSON.stringify(body),
+    });
+    const expectZoneRefusal = async (res: Response) => {
+      expect(res.status).toBe(400);
+      expect(((await res.json()) as { issues: unknown }).issues).toEqual([
+        expect.objectContaining({ path: ['timezone'], message: 'Invalid IANA timezone' }),
+      ]);
+    };
+    const create = (timezone: string) => request('POST', '/maintenance/windows', {
+      name: 'Weekly', ...TIMES, timezone, recurrence: 'weekly', targetType: 'all',
+    });
+    const patch = (body: Record<string, unknown>) => {
+      const row = {
+        id: 'win-1', orgId: 'org-123', name: 'Weekly', recurrence: 'weekly', recurrenceRule: null, timezone: UNKNOWN_ZONE,
+        startTime: new Date(TIMES.startTime), endTime: new Date(TIMES.endTime), targetType: 'all',
+      };
+      vi.mocked(db.select).mockReturnValue({
+        from: vi.fn().mockReturnValue({ where: vi.fn().mockReturnValue({ limit: vi.fn().mockResolvedValue([row]) }) }),
+      } as any);
+      vi.mocked(db.update).mockReturnValue({
+        set: vi.fn().mockReturnValue({ where: vi.fn().mockReturnValue({ returning: vi.fn().mockResolvedValue([row]) }) }),
+      } as any);
+      return request('PATCH', '/maintenance/windows/win-1', body);
+    };
+
+    it('a new window with an unknown time zone is refused on the field, an alias is saved', async () => {
+      await expectZoneRefusal(await create(UNKNOWN_ZONE));
+      expect(db.insert).not.toHaveBeenCalled();
+      vi.mocked(db.insert).mockReset().mockReturnValue({
+        values: vi.fn().mockReturnValue(Object.assign(Promise.resolve(), { returning: vi.fn().mockResolvedValue([{ id: 'win-1', orgId: 'org-123' }]) })),
+      } as any);
+      expect((await create('US/Mountain')).status).toBe(201);
+    });
+
+    it('an update may send the stored schedule back; a change to it must name a known time zone', async () => {
+      expect((await patch({ name: 'Renamed' })).status).toBe(200);
+      expect((await patch({ name: 'Renamed', ...TIMES, recurrence: 'weekly', timezone: UNKNOWN_ZONE })).status).toBe(200);
+      await expectZoneRefusal(await patch({ recurrence: 'daily', timezone: UNKNOWN_ZONE }));
+      await expectZoneRefusal(await patch({ startTime: '2027-01-01T09:00:00.000Z', timezone: UNKNOWN_ZONE }));
+      await expectZoneRefusal(await patch({ timezone: 'Other/Zone' }));
+      expect((await patch({ recurrence: 'daily', timezone: 'Europe/Paris' })).status).toBe(200);
+    });
+
+    it('spaces around the time zone are removed before the check and the save', async () => {
+      const values = vi.fn().mockReturnValue(Object.assign(Promise.resolve(), { returning: vi.fn().mockResolvedValue([{ id: 'win-1', orgId: 'org-123' }]) }));
+      vi.mocked(db.insert).mockReset().mockReturnValue({ values } as any);
+      expect((await create(' Europe/Paris ')).status).toBe(201);
+      expect(values.mock.calls[0]![0]).toMatchObject({ timezone: 'Europe/Paris' });
+      await expectZoneRefusal(await create(' Other/Zone '));
+      expect((await patch({ recurrence: 'daily', timezone: 'Europe/Paris ' })).status).toBe(200);
+    });
+  });
+
   // Regression guard for #3256: `notifyBefore` / `notifyOnStart` / `notifyOnEnd`
   // were accepted and persisted but never read by anything, so a window promised
   // notifications it never sent. They are off the write surface now. These tests
@@ -572,43 +631,40 @@ describe('maintenance routes', () => {
     expect(endBody.status).toBe('completed');
   });
 
-  it.skip('should return active windows for a device', async () => {
-    // Skipped: Complex date/time mock required
+  it('should return active windows for a device', async () => {
+    const DEVICE_ID = 'dddddddd-dddd-4ddd-8ddd-dddddddddddd';
+    const OTHER_DEVICE_ID = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
+    const deviceWindow = (id: string, deviceIds: string[]) => ({
+      id,
+      orgId: 'org-123',
+      name: `Window ${id}`,
+      targetType: 'device',
+      deviceIds,
+      suppressAlerts: true,
+      suppressPatching: true,
+      suppressAutomations: false
+    });
     vi.mocked(db.select)
       .mockReturnValueOnce({
         from: vi.fn().mockReturnValue({
-          where: vi.fn().mockResolvedValue([{
-            id: 'win-1',
-            orgId: 'org-123',
-            name: 'Device Window',
-            targetType: 'device',
-            deviceIds: ['device-1'],
-            suppressAlerts: true,
-            suppressPatching: true,
-            suppressAutomations: false
-          }])
+          where: vi.fn().mockResolvedValue([
+            deviceWindow('win-1', [DEVICE_ID]),
+            deviceWindow('win-2', [OTHER_DEVICE_ID])
+          ])
         })
       } as any)
       .mockReturnValueOnce({
         from: vi.fn().mockReturnValue({
           innerJoin: vi.fn().mockReturnValue({
-            where: vi.fn().mockResolvedValue([{
-              occurrence: { id: 'occ-1', status: 'active' },
-              window: {
-                id: 'win-1',
-                name: 'Device Window',
-                targetType: 'device',
-                deviceIds: ['device-1'],
-                suppressAlerts: true,
-                suppressPatching: true,
-                suppressAutomations: false
-              }
-            }])
+            where: vi.fn().mockResolvedValue([
+              { occurrence: { id: 'occ-1', status: 'active' }, window: deviceWindow('win-1', [DEVICE_ID]) },
+              { occurrence: { id: 'occ-2', status: 'active' }, window: deviceWindow('win-2', [OTHER_DEVICE_ID]) }
+            ])
           })
         })
       } as any);
 
-    const res = await app.request('/maintenance/active?deviceId=device-1', {
+    const res = await app.request(`/maintenance/active?deviceId=${DEVICE_ID}`, {
       method: 'GET',
       headers: { Authorization: 'Bearer valid-token' }
     });
@@ -616,7 +672,7 @@ describe('maintenance routes', () => {
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.data).toHaveLength(1);
-    expect(body.data[0].window.id).toBe('win-1');
+    expect(body.data[0]).toMatchObject({ id: 'occ-1', window: { id: 'win-1', suppressAlerts: true } });
   });
 
   // ----------------------------------------------------------------

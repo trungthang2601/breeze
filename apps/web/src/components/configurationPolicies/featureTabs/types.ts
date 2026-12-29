@@ -1,6 +1,6 @@
 import type { ConfigFeatureType } from '@breeze/shared';
 import { i18n } from '@/lib/i18n';
-import { configFeatureDescription, configFeatureLabel } from '../configPolicyLabels';
+import { configFeatureLabel } from '../configPolicyLabels';
 
 // Derived from the canonical CONFIG_FEATURE_TYPES (single source of truth in
 // @breeze/shared) so the config-policy editor's feature tabs can't silently
@@ -76,30 +76,33 @@ export type FeatureTabProps = {
   partnerId?: string | null;
 };
 
+const featureDescription = (featureType: FeatureType): string =>
+  i18n.t(/* i18n-dynamic */ `policies:configurationPolicies.featureNames.${featureType}.description`);
+
 export const FEATURE_META: Record<FeatureType, {
   label: string;
   fetchUrl: string | null;
   description: string;
 }> = {
-  patch: { get label() { return configFeatureLabel('patch'); }, fetchUrl: '/update-rings',        get description() { return configFeatureDescription('patch'); } },
-  monitors: { get label() { return configFeatureLabel('monitors'); }, fetchUrl: '/monitor-definitions', get description() { return configFeatureDescription('monitors'); } },
-  backup: { get label() { return configFeatureLabel('backup'); }, fetchUrl: '/backup/configs',      get description() { return configFeatureDescription('backup'); } },
-  security: { get label() { return configFeatureLabel('security'); }, fetchUrl: '/security/policies',   get description() { return configFeatureDescription('security'); } },
-  maintenance: { get label() { return configFeatureLabel('maintenance'); }, fetchUrl: '/maintenance/windows', get description() { return configFeatureDescription('maintenance'); } },
-  compliance: { get label() { return configFeatureLabel('compliance'); }, fetchUrl: '/policies',            get description() { return configFeatureDescription('compliance'); } },
-  automation: { get label() { return configFeatureLabel('automation'); }, fetchUrl: '/automations',         get description() { return configFeatureDescription('automation'); } },
-  event_log: { get label() { return configFeatureLabel('event_log'); }, fetchUrl: null,                   get description() { return configFeatureDescription('event_log'); } },
-  software_policy: { get label() { return configFeatureLabel('software_policy'); }, fetchUrl: '/software-policies', get description() { return configFeatureDescription('software_policy'); } },
-  sensitive_data: { get label() { return configFeatureLabel('sensitive_data'); }, fetchUrl: '/sensitive-data/policies', get description() { return configFeatureDescription('sensitive_data'); } },
-  peripheral_control: { get label() { return configFeatureLabel('peripheral_control'); }, fetchUrl: '/peripherals/policies', get description() { return configFeatureDescription('peripheral_control'); } },
-  warranty: { get label() { return configFeatureLabel('warranty'); }, fetchUrl: null,                   get description() { return configFeatureDescription('warranty'); } },
-  helper: { get label() { return configFeatureLabel('helper'); }, fetchUrl: null,                   get description() { return configFeatureDescription('helper'); } },
-  remote_access: { get label() { return configFeatureLabel('remote_access'); }, fetchUrl: null,                   get description() { return configFeatureDescription('remote_access'); } },
-  pam: { get label() { return configFeatureLabel('pam'); }, fetchUrl: null,              get description() { return configFeatureDescription('pam'); } },
-  vulnerability: { get label() { return configFeatureLabel('vulnerability'); }, fetchUrl: null,       get description() { return configFeatureDescription('vulnerability'); } },
-  onedrive_helper: { get label() { return configFeatureLabel('onedrive_helper'); }, fetchUrl: null, get description() { return configFeatureDescription('onedrive_helper'); } },
-  device_lifecycle: { get label() { return configFeatureLabel('device_lifecycle'); }, fetchUrl: null, get description() { return configFeatureDescription('device_lifecycle'); } },
-  hardware_monitoring: { get label() { return configFeatureLabel('hardware_monitoring'); }, fetchUrl: null, get description() { return configFeatureDescription('hardware_monitoring'); } },
+  patch: { get label() { return configFeatureLabel('patch'); }, fetchUrl: '/update-rings', get description() { return featureDescription('patch'); } },
+  monitors: { get label() { return configFeatureLabel('monitors'); }, fetchUrl: '/monitor-definitions', get description() { return featureDescription('monitors'); } },
+  backup: { get label() { return configFeatureLabel('backup'); }, fetchUrl: '/backup/configs', get description() { return featureDescription('backup'); } },
+  security: { get label() { return configFeatureLabel('security'); }, fetchUrl: '/security/policies', get description() { return featureDescription('security'); } },
+  maintenance: { get label() { return configFeatureLabel('maintenance'); }, fetchUrl: '/maintenance/windows', get description() { return featureDescription('maintenance'); } },
+  compliance: { get label() { return configFeatureLabel('compliance'); }, fetchUrl: '/policies', get description() { return featureDescription('compliance'); } },
+  automation: { get label() { return configFeatureLabel('automation'); }, fetchUrl: '/automations', get description() { return featureDescription('automation'); } },
+  event_log: { get label() { return configFeatureLabel('event_log'); }, fetchUrl: null, get description() { return featureDescription('event_log'); } },
+  software_policy: { get label() { return configFeatureLabel('software_policy'); }, fetchUrl: '/software-policies', get description() { return featureDescription('software_policy'); } },
+  sensitive_data: { get label() { return configFeatureLabel('sensitive_data'); }, fetchUrl: '/sensitive-data/policies', get description() { return featureDescription('sensitive_data'); } },
+  peripheral_control: { get label() { return configFeatureLabel('peripheral_control'); }, fetchUrl: '/peripherals/policies', get description() { return featureDescription('peripheral_control'); } },
+  warranty: { get label() { return configFeatureLabel('warranty'); }, fetchUrl: null, get description() { return featureDescription('warranty'); } },
+  helper: { get label() { return configFeatureLabel('helper'); }, fetchUrl: null, get description() { return featureDescription('helper'); } },
+  remote_access: { get label() { return configFeatureLabel('remote_access'); }, fetchUrl: null, get description() { return featureDescription('remote_access'); } },
+  pam: { get label() { return configFeatureLabel('pam'); }, fetchUrl: null, get description() { return featureDescription('pam'); } },
+  vulnerability: { get label() { return configFeatureLabel('vulnerability'); }, fetchUrl: null, get description() { return featureDescription('vulnerability'); } },
+  onedrive_helper: { get label() { return configFeatureLabel('onedrive_helper'); }, fetchUrl: null, get description() { return featureDescription('onedrive_helper'); } },
+  device_lifecycle: { get label() { return configFeatureLabel('device_lifecycle'); }, fetchUrl: null, get description() { return featureDescription('device_lifecycle'); } },
+  hardware_monitoring: { get label() { return configFeatureLabel('hardware_monitoring'); }, fetchUrl: null, get description() { return featureDescription('hardware_monitoring'); } },
   time_sync: {
     get label() {
       return configFeatureLabel('time_sync');

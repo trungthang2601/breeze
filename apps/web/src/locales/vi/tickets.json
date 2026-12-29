@@ -1,4 +1,32 @@
 {
+  "requesterPicker": {
+    "contacts": "Liên hệ của tổ chức",
+    "contactsFailed": "Không thể tải liên hệ của tổ chức.",
+    "portalUsersFailed": "Không thể tải người dùng cổng.",
+    "saveContact": "Lưu người yêu cầu làm liên hệ của tổ chức",
+    "saveContactHint": "Cần có địa chỉ email. Không tạo tài khoản cổng hay lời mời nào. Nếu được liên kết với một tài khoản đăng nhập cổng hiện có, tài khoản đó có thể xem phiếu hỗ trợ này.",
+    "limitHint": "Liệt kê tối đa 100 liên hệ của tổ chức. Với liên hệ khác, hãy nhập tên và email của họ thủ công.",
+    "notLinked": "Đã lưu phiếu hỗ trợ, nhưng không thể liên kết người yêu cầu với một liên hệ duy nhất có thể truy cập. Hãy chọn liên hệ cụ thể nếu cần."
+  },
+  "ticketReply": {
+    "osAccount": "Tài khoản hệ điều hành",
+    "closeLive": "Rời trực tuyến và đóng Trả lời phiếu hỗ trợ?",
+    "live": "Trực tuyến",
+    "notifyHolder": "Họ sẽ được thông báo.",
+    "stillLive": "Bạn vẫn đang trực tuyến trên <ticket/>.",
+    "otherTicket": "phiếu hỗ trợ khác",
+    "leaveThere": "Rời trực tuyến ở đó",
+    "newTicket": "phiếu hỗ trợ mới",
+    "closed": "Phiếu hỗ trợ này đã đóng.",
+    "merged": "Phiếu hỗ trợ này đã được hợp nhất.",
+    "continued": "Cuộc trò chuyện này đã tiếp tục trên một phiếu hỗ trợ khác.",
+    "noPermission": "Bạn không còn quyền truy cập phiếu hỗ trợ này.",
+    "putAway": "Cất đi",
+    "loadFailed": "Không thể tải phiếu hỗ trợ này.",
+    "viaAssist": "qua Breeze Assist",
+    "open": "Mở phiếu hỗ trợ",
+    "attachAgain": "Một số tệp chưa tải lên xong. Hãy đính kèm lại trước khi gửi."
+  },
   "source": {
     "portal": "Cổng thông tin",
     "email": "Email",
@@ -44,6 +72,12 @@
     "button": "Phản hồi mẫu"
   },
   "deviceTicketsTab": {
+    "earlierChats": {
+      "title": "Cuộc trò chuyện trước",
+      "empty": "Không có cuộc trò chuyện trước nào.",
+      "readOnly": "Các cuộc trò chuyện trước chỉ có thể xem. Dùng Bắt đầu trò chuyện cho cuộc trò chuyện mới.",
+      "ended": "Đã kết thúc"
+    },
     "loading": "Đang tải phiếu hỗ trợ...",
     "loadFailed": "Không tải được phiếu hỗ trợ.",
     "empty": "Không có phiếu hỗ trợ cho thiết bị này.",
@@ -63,6 +97,10 @@
     }
   },
   "ticketQueueList": {
+    "unreadReplies_one": "{{count}} phản hồi chưa đọc",
+    "unreadReplies_other": "{{count}} phản hồi chưa đọc",
+    "emptyUnreadReplies": "Không có phiếu hỗ trợ nào có phản hồi chưa đọc.",
+    "clearUnreadReplies": "Hiển thị tất cả phiếu hỗ trợ",
     "empty": "Không có phiếu hỗ trợ phù hợp.",
     "clearFilters": "Xóa bộ lọc",
     "ariaLabel": "Hàng đợi phiếu",
@@ -133,6 +171,13 @@
     }
   },
   "ticketComposer": {
+    "replyVia": {
+      "assist": "Trả lời {{name}} · qua Breeze Assist",
+      "email": "Trả lời {{name}} · qua email"
+    },
+    "pendingSend": "Đang gửi…",
+    "failedSend": "Chưa gửi: {{error}}",
+    "dismissSend": "Bỏ qua",
     "reply": "Trả lời",
     "internalNote": "Ghi chú nội bộ",
     "internalBanner": "Nội bộ: người yêu cầu không nhìn thấy",
@@ -166,11 +211,18 @@
     },
     "modeLabel": "Phạm vi hiển thị bình luận",
     "recipient": {
-      "emails": "Gửi email tới {{recipient}}",
       "none": "Không có email người yêu cầu. Phản hồi được lưu vào phiếu và không ai nhận email."
     }
   },
   "ticketFeed": {
+    "channel": {
+      "assist": "Breeze Assist",
+      "email": "Email",
+      "portal": "Cổng"
+    },
+    "startedRequest": "{{name}} đã bắt đầu yêu cầu này",
+    "startedRequestUnnamed": "Một kỹ thuật viên đã bắt đầu yêu cầu này",
+    "showEarlier": "Hiển thị cũ hơn",
     "aiReplyBadge": "Trợ lý AI",
     "aiReplyApprovedBy": "được {{name}} phê duyệt",
     "empty": "Chưa có hoạt động nào.",
@@ -214,10 +266,13 @@
   },
   "ticketPartsCard": {
     "title": "Linh kiện",
+    "loadFailed": "Không thể tải linh kiện.",
+    "refreshFailed": "Không thể làm mới linh kiện. Danh sách có thể đã lỗi thời.",
     "empty": "Không có linh kiện.",
     "nonBillableSuffix": " · không tính phí",
     "marginTitle": "Biên độ",
-    "deletePrompt": "Xóa?",
+    "deleteConfirmTitle": "Xóa linh kiện?",
+    "deleteConfirmMessage": "Thao tác này xóa vĩnh viễn {{description}} ({{quantity}} × {{price}}) khỏi phiếu hỗ trợ. Không thể hoàn tác.",
     "addPart": "Thêm linh kiện",
     "fromCatalogPrefix": "Từ danh mục:",
     "unlink": "Hủy liên kết",
@@ -226,6 +281,12 @@
     "unitPrice": "Đơn giá",
     "costPlaceholder": "Chi phí (tùy chọn)",
     "cost": "Chi phí",
+    "missing": {
+      "description": "Nhập mô tả.",
+      "quantity": "Nhập số lượng lớn hơn 0.",
+      "unitPrice": "Nhập đơn giá từ 0 trở lên.",
+      "cost": "Nhập chi phí từ 0 trở lên, hoặc để trống."
+    },
     "billable": "Có tính phí",
     "update": "Cập nhật",
     "toast": {
@@ -238,10 +299,14 @@
       "deleteFailed": "Không thể xóa linh kiện",
       "deleted": "Đã xóa linh kiện",
       "deleteFailedSentence": "Không thể xóa linh kiện."
-    }
+    },
+    "linkedUnnamed": "mục được liên kết",
+    "catalogUnread": "Không thể đọc danh mục. Bạn vẫn có thể nhập linh kiện thủ công."
   },
   "ticketTimeBilling": {
     "title": "Thời gian & Thanh toán",
+    "loadFailed": "Không thể tải thời gian và thanh toán.",
+    "refreshFailed": "Không thể tải một phần thời gian và thanh toán. Thông tin hiển thị có thể chưa đầy đủ hoặc đã lỗi thời.",
     "totalTime": "Tổng thời gian",
     "billable": "Có tính phí",
     "timeAmount": "Số tiền theo thời gian",
@@ -253,6 +318,21 @@
     "startTimer": "Bắt đầu bộ đếm giờ",
     "logTime": "Ghi nhận thời gian",
     "minutes": "Phút",
+    "minutesMissing": "Nhập số phút đã làm, từ 1 trở lên.",
+    "minutesTooMany": "Một mục tối đa là 24 giờ.",
+    "minutesTooLong": "Ngày này chỉ chứa được tối đa {{max}}. Hãy nhập ít hơn, hoặc đổi thời điểm bắt đầu.",
+    "day": "Ngày làm việc",
+    "dayMissing": "Chọn ngày thực hiện công việc.",
+    "dayInFuture": "Ngày không được ở tương lai.",
+    "dayTooEarly": "Chọn một ngày từ {{from}} đến hôm nay.",
+    "start": "Bắt đầu",
+    "startInFuture": "Mục này sẽ kết thúc ở tương lai.",
+    "savedSpan": "Sẽ được lưu là từ {{start}} đến {{end}}",
+    "endDay": "Mục này kết thúc vào {{day}}.",
+    "timesheetDay": "Bảng chấm công ghi mục này vào {{day}}.",
+    "invoiceDay": "Hóa đơn tính mục này vào {{day}}, ngày mục kết thúc.",
+    "chooseTicket": "Phiếu hỗ trợ chứa thời gian này",
+    "ticketMissing": "Chọn phiếu hỗ trợ chứa thời gian này.",
     "rate": "Đơn giá theo giờ",
     "rateWithCurrency": "Đơn giá theo giờ ({{currency}})",
     "rateInvalid": "Nhập mức giá từ 0 trở lên.",
@@ -260,11 +340,16 @@
     "descriptionPlaceholder": "Mô tả (tùy chọn)",
     "techFallback": "Kỹ thuật viên",
     "running": "đang chạy",
+    "entryCount_one": "{{count}} mục",
+    "entryCount_other": "{{count}} mục",
+    "entriesShown": "{{shown}} mục mới nhất trong {{total}} mục",
+    "showMoreEntries": "Hiển thị thêm mục",
     "toast": {
       "startTimerFailed": "Không thể bắt đầu bộ đếm giờ.",
       "logFailed": "Không thể ghi nhận thời gian",
       "logged": "Đã ghi nhận thời gian",
       "logFailedSentence": "Không thể ghi nhận thời gian.",
+      "notKnown": "Không nhận được phản hồi, nên không rõ mục này đã được lưu hay chưa. Hãy kiểm tra các mục trước khi thử lại.",
       "deleted": "Đã xóa mục thời gian",
       "deleteFailed": "Không thể xóa mục thời gian."
     },
@@ -298,9 +383,16 @@
     "unknownSender": "(người gửi không xác định)",
     "noSubject": "(không có chủ đề)",
     "selectOrganization": "Chọn tổ chức…",
+    "orgsFailed": "Không thể tải các tổ chức.",
     "createTicket": "Tạo phiếu hỗ trợ",
     "convertToTicket": "Chuyển thành phiếu hỗ trợ",
     "dismiss": "Bỏ qua",
+    "dismissDialog": {
+      "title": "Bỏ qua email này?",
+      "message": "“{{subject}}” từ {{sender}} sẽ rời hàng đợi rà soát và không trở thành phiếu hỗ trợ.",
+      "confirm": "Bỏ qua email",
+      "notKnown": "Không nhận được phản hồi, nên không rõ email đã được bỏ qua hay chưa. Hàng đợi đang được đọc lại."
+    },
     "prev": "Trang trước",
     "pageOf": "Trang {{page}} / {{totalPages}}",
     "pickOrgFirst": "Hãy chọn một tổ chức trước.",
@@ -332,12 +424,14 @@
     "requesterEmail": "Email người yêu cầu",
     "deviceOptional": "Thiết bị (tùy chọn)",
     "category": "Danh mục",
+    "categoriesFailed": "Không thể tải danh mục.",
     "priority": "Độ ưu tiên",
     "creating": "Đang tạo",
     "createTicket": "Tạo phiếu hỗ trợ",
     "creationFailed": "Tạo phiếu hỗ trợ thất bại. Thử lại.",
     "createdToast": "Đã tạo phiếu hỗ trợ {{number}}",
     "startFromForm": "Bắt đầu từ biểu mẫu (tùy chọn)",
+    "formsFailed": "Không thể tải biểu mẫu tiếp nhận.",
     "blankTicketOption": "Phiếu hỗ trợ trống",
     "priorityOptions": {
       "low": "Thấp",
@@ -354,35 +448,53 @@
   "ticketFormFields": {
     "selectPlaceholder": "Chọn…"
   },
+  "ticketFilters": {
+    "assignee": "Người được giao",
+    "assigneeHeld": {
+      "title": "Thẻ này đã chọn người được giao",
+      "description": "Bộ lọc của bạn cũng chỉ định người được giao, nên không có gì được tải. Hãy gỡ điều kiện đó để tải danh sách. Các bộ lọc khác và tìm kiếm của bạn vẫn được giữ.",
+      "remove": "Gỡ bộ lọc người được giao"
+    },
+    "nameNotKnown": "{{field}}: không rõ tên",
+    "refused": {
+      "nested": "Các điều kiện trên phiếu hỗ trợ chỉ có thể nối bằng AND, ngoài nhóm",
+      "twice": "Danh sách chỉ nhận một điều kiện cho trường này",
+      "notHere": "Không thể lọc danh sách phiếu hỗ trợ theo tiêu chí này"
+    }
+  },
   "ticketsPage": {
+    "unreadReplies": "Phản hồi chưa đọc",
+    "waitingForTechnician": "Đang chờ kỹ thuật viên",
     "title": "Phiếu hỗ trợ",
+    "siteDevicesTitle": "Phiếu hỗ trợ trên thiết bị của chi nhánh này",
     "createTicket": "Tạo phiếu",
     "reviewQueue": "Hàng đợi duyệt",
     "archived": "Đã lưu trữ",
     "searchPlaceholder": "Tìm kiếm phiếu",
-    "filterByPriority": "Lọc theo độ ưu tiên",
-    "allPriorities": "Tất cả độ ưu tiên",
-    "filterByCategory": "Lọc theo danh mục",
-    "allCategories": "Tất cả danh mục",
     "assigneeLockedTitle": "Tab đã lọc theo người phụ trách",
-    "filterByAssignee": "Lọc theo người phụ trách",
-    "allAssignees": "Tất cả người phụ trách",
     "sortTickets": "Sắp xếp phiếu",
     "loadFailed": "Không tải được phiếu.",
-    "selectAll": "Chọn tất cả",
+    "selectAll": "Chọn tất cả {{count}} mục đang hiển thị",
+    "notOnThisPage_one": "{{count}} không có trên trang này",
+    "notOnThisPage_other": "{{count}} không có trên trang này",
+    "someNotOnPage_one": "{{count}} trong số đó không có trên trang này.",
+    "someNotOnPage_other": "{{count}} trong số đó không có trên trang này.",
+    "itNotOnPage": "Nó không có trên trang này.",
     "selectedCount": "Đã chọn {{count}}",
     "selectedCount_one": "Đã chọn {{count}}",
     "selectedCount_other": "Đã chọn {{count}}",
     "clearSelection": "Xóa chọn",
     "noSelection": "Chọn một phiếu. Dùng j/k để di chuyển, Enter để mở rộng.",
     "ticketNotInView": "Phiếu {{number}} không có trong chế độ xem này.",
+    "ticketNotLoaded": "Không thể tải phiếu hỗ trợ {{number}}.",
+    "ticketNotOnPage": "Phiếu hỗ trợ {{number}} không có trên trang này.",
     "movedToClosed": {
       "message": "{{status}} — hiện ở mục {{tab}}",
       "view": "Xem trong {{tab}}"
     },
     "ticketingSettings": "Cài đặt phiếu hỗ trợ",
     "assignFailed": "Phân công thất bại. Thử lại.",
-    "assignedToYou": "Được giao cho bạn",
+    "assignedToYou": "Phiếu hỗ trợ {{number}} đã được giao cho bạn",
     "restoreFailed": "Khôi phục thất bại. Thử lại.",
     "ticketRestored": "Đã khôi phục phiếu",
     "tabs": {
@@ -414,8 +526,9 @@
       "closed": "Đã đóng"
     },
     "empty": {
-      "title": "Chưa có phiếu nào",
-      "description": "Phiếu được gửi từ cổng thông tin khách hàng, quy tắc cảnh báo và kỹ thuật viên. Hãy tạo phiếu đầu tiên hoặc thiết lập quy tắc cảnh báo để tự động mở phiếu."
+      "title": "Không có phiếu hỗ trợ đang mở",
+      "description": "Phiếu hỗ trợ đã giải quyết và đã đóng nằm trong mục Đã đóng. Phiếu mới đến từ cổng khách hàng, từ quy tắc cảnh báo và từ kỹ thuật viên.",
+      "viewClosed": "Xem phiếu hỗ trợ đã đóng"
     },
     "bulk": {
       "assignToAria": "Giao hàng loạt cho",
@@ -423,6 +536,11 @@
       "unassign": "Bỏ giao",
       "setStatusAria": "Đặt trạng thái hàng loạt",
       "setStatus": "Đặt trạng thái…",
+      "chooseFirst": "Hãy chọn một người hoặc một trạng thái trước.",
+      "tooMany": "Có thể thay đổi tối đa {{max}} phiếu hỗ trợ cùng lúc.",
+      "running": "Thay đổi trước vẫn đang chạy.",
+      "loading": "Danh sách vẫn đang tải.",
+      "notKnown": "Không nhận được phản hồi, nên không rõ các phiếu hỗ trợ đã được thay đổi hay chưa. Hãy kiểm tra trước khi thử lại.",
       "updateFailed": "Cập nhật hàng loạt thất bại. Thử lại.",
       "deleteFailed": "Xóa hàng loạt thất bại. Thử lại.",
       "updatedPast": "đã cập nhật",
@@ -444,6 +562,13 @@
         "other": "lỗi khác"
       }
     },
+    "bulkCloseDialog": {
+      "title_one": "Đóng {{count}} phiếu hỗ trợ?",
+      "title_other": "Đóng {{count}} phiếu hỗ trợ?",
+      "message_one": "{{count}} trong số đó có bước danh sách kiểm tra chưa hoàn thành.",
+      "message_other": "{{count}} trong số đó có bước danh sách kiểm tra chưa hoàn thành.",
+      "confirm": "Vẫn đóng"
+    },
     "bulkDeleteDialog": {
       "title": "Xóa {{count}} phiếu?",
       "title_one": "Xóa {{count}} phiếu?",
@@ -451,8 +576,6 @@
       "message": "Thao tác này ẩn phiếu khỏi mọi hàng đợi; quản trị viên có thể khôi phục từ mục Đã lưu trữ.",
       "confirm": "Xóa phiếu"
     },
-    "filterByType": "Lọc theo loại",
-    "allTypes": "Tất cả loại",
     "showMerged": "Hiển thị đã gộp",
     "shortcutsButton": "Phím tắt",
     "announce": {
@@ -482,7 +605,8 @@
     "assignee": "Người phụ trách",
     "unassigned": "Chưa giao",
     "mspStaff": "Nhân viên MSP",
-    "assigneeValue": "Người phụ trách: {{assignee}} ✕",
+    "assigneeValue": "Người được giao: {{assignee}}",
+    "unassignPerson": "Bỏ giao {{assignee}}",
     "source": "Nguồn",
     "dueDate": "Hạn chót",
     "waitingOn": "Đang đợi",
@@ -510,6 +634,8 @@
     },
     "invoice": {
       "create": "Tạo hóa đơn",
+      "totalsLoading": "Tổng thời gian và thanh toán của phiếu hỗ trợ vẫn đang tải.",
+      "totalsNotLoaded": "Không thể tải tổng thời gian và thanh toán của phiếu hỗ trợ. Hãy thử lại ở phía trên trước.",
       "creating": "Đang tạo…",
       "createFailed": "Không thể tạo hóa đơn từ phiếu này.",
       "created": "Đã tạo bản nháp hóa đơn",
@@ -521,6 +647,7 @@
       "missingRateHeading": "Các mục thời gian không có đơn giá theo giờ (chưa lập hóa đơn — hãy đặt đơn giá và tạo lại hóa đơn):",
       "missingRateEntry": "{{description}} — {{hours}} giờ",
       "setRate": "Đặt đơn giá trên bảng chấm công",
+      "setRateFor": "Đặt mức giá trên bảng chấm công cho {{description}}",
       "heldForHourBlock_one": "{{count}} mục thời gian ({{hours}} giờ) được giữ lại cho giờ gói của tổ chức này và sẽ được lập hóa đơn khi kỳ gói kết thúc.",
       "heldForHourBlock_other": "{{count}} mục thời gian ({{hours}} giờ) được giữ lại cho giờ gói của tổ chức này và sẽ được lập hóa đơn khi kỳ gói kết thúc."
     },
@@ -530,6 +657,8 @@
       "selectOrganization": "Chọn tổ chức…",
       "confirm": "Chuyển",
       "failed": "Chuyển thất bại. Thử lại.",
+      "moved": "Đã chuyển phiếu hỗ trợ sang {{organization}}",
+      "notKnown": "Không nhận được phản hồi, nên không rõ phiếu hỗ trợ đã được chuyển hay chưa. Phiếu đang được đọc lại.",
       "blockedCurrency": "Phiếu hỗ trợ này có {{timeCount}} mục thời gian chưa lập hóa đơn và {{partCount}} linh kiện chưa lập hóa đơn tính bằng {{sourceCurrency}}, nhưng {{targetOrg}} lập hóa đơn bằng {{targetCurrency}}. Hãy lập hóa đơn trước, hoặc vẫn chuyển — số tiền sẽ giữ nguyên bằng {{sourceCurrency}} và chỉ có thể lập hóa đơn trên bản nháp bằng {{sourceCurrency}}.",
       "acceptCurrency": "Tôi hiểu rằng các số tiền này giữ nguyên bằng {{sourceCurrency}} và không được quy đổi.",
       "moveAnyway": "Vẫn chuyển"
@@ -549,11 +678,11 @@
       "reopened": "Đã mở lại {{number}}.",
       "reopenFailed": "Không thể mở lại phiếu.",
       "loading": "Đang tải phiếu hỗ trợ…",
-      "candidatesFailed": "Không thể tải phiếu hỗ trợ. Đóng hộp thoại và thử lại.",
+      "candidatesFailed": "Không thể tải các phiếu hỗ trợ.",
       "noCandidates": "Không có phiếu hỗ trợ mở nào khác trong tổ chức này.",
       "noCandidatesAll": "Không có phiếu nào khác trong tổ chức này.",
       "previewLoading": "Đang kiểm tra việc gộp…",
-      "previewFailed": "Không thể kiểm tra việc gộp này. Chọn lại phiếu hỗ trợ để thử lại.",
+      "previewFailed": "Không thể kiểm tra việc hợp nhất này.",
       "side": {
         "source": "Phiếu hỗ trợ này",
         "survivor": "Mục tiêu",
@@ -722,6 +851,7 @@
     "toast": {
       "statusUpdated": "Đã cập nhật trạng thái",
       "statusUpdateFailed": "Cập nhật trạng thái thất bại. Thử lại.",
+      "statusChangeNotSaved": "Chưa lưu thay đổi trạng thái. Hãy thêm ghi chú và giải quyết để lưu.",
       "ticketResolved": "Đã giải quyết phiếu",
       "resolveFailed": "Giải quyết thất bại. Thử lại.",
       "replyFailed": "Trả lời thất bại. Thử lại.",
@@ -751,9 +881,18 @@
       "open": "Mở {{number}}"
     },
     "assistLive": {
+      "keepOpen": "Giữ phần trả lời mở",
+      "held": "{{name}} đang trực tuyến",
+      "takeOver": "Tiếp quản trực tuyến",
+      "confirmTakeOver": "Tiếp quản trực tuyến từ {{name}}?",
+      "elsewhere": "Bạn đang trực tuyến trên {{number}}.",
+      "elsewhereLink": "Bạn đang trực tuyến trên",
+      "elsewhereUnknown": "Bạn đang trực tuyến trên một phiếu hỗ trợ khác.",
+      "switchHere": "Rời đó và tham gia ở đây",
+      "continueHere": "Tiếp tục trực tuyến ở đây",
       "join": "Tham gia trực tiếp",
       "joining": "Đang tham gia…",
-      "leave": "Rời đi",
+      "leave": "Rời trực tuyến",
       "status": "Bạn đang trực tiếp với {{name}}. Phản hồi công khai của bạn xuất hiện ngay trong Assist.",
       "statusUnnamed": "Bạn đang trực tiếp. Phản hồi công khai của bạn xuất hiện ngay trong Assist.",
       "internalNote": "Ghi chú nội bộ vẫn chỉ hiển thị nội bộ.",
@@ -774,6 +913,10 @@
         "unavailable": "Bạn không còn trực tiếp: hiện diện trực tiếp tạm thời không khả dụng. Hãy tham gia lại sau giây lát.",
         "connection": "Bạn không còn trực tiếp: mất kết nối tới Breeze. Hãy tham gia lại khi kết nối được khôi phục.",
         "away": "Bạn không còn trực tiếp vì tab này đã ở chế độ nền một lúc.",
+        "presence_moved": "Bạn đã tiếp tục trực tuyến trên một thiết bị khác.",
+        "scope_changed": "Bạn không còn trực tuyến vì đã đổi tổ chức.",
+        "ticket_merged": "Bạn không còn trực tuyến vì phiếu hỗ trợ này đã được hợp nhất.",
+        "ticket_continued": "Bạn không còn trực tuyến vì cuộc trò chuyện đã chuyển sang phiếu hỗ trợ khác.",
         "presence_taken": "{{name}} đã tham gia trực tiếp. Bạn không còn trực tiếp."
       }
     }
@@ -931,6 +1074,7 @@
     "searching": "Đang tìm kiếm…",
     "searchFailed": "Tìm kiếm thất bại. Thử lại.",
     "noResults": "Không có phiếu hỗ trợ phù hợp.",
+    "firstMatches": "Chỉ hiển thị {{shown}} kết quả khớp đầu tiên.",
     "changePick": "Chọn phiếu hỗ trợ khác",
     "addSubmit": "Thêm liên kết",
     "adding": "Đang thêm…",
@@ -973,6 +1117,8 @@
     "position": "{{index}}/{{total}}",
     "previous": "Phiếu trước",
     "next": "Phiếu tiếp theo",
+    "firstOnPage": "Đây là phiếu hỗ trợ đầu tiên trên trang này",
+    "lastOnPage": "Đây là phiếu hỗ trợ cuối cùng trên trang này",
     "more": "Thao tác khác",
     "sections": "Các phần của phiếu",
     "tabs": {
@@ -1038,11 +1184,13 @@
       "os": "Hệ điều hành",
       "signedIn": "Đã đăng nhập",
       "nobodySignedIn": "Không ai đăng nhập",
+      "sessionFailed": "Không thể tải thông tin người đang đăng nhập.",
       "lastUser": "Người dùng cuối {{user}}",
       "activeAlerts": "Cảnh báo đang hoạt động",
       "noAlerts": "Không có cảnh báo đang hoạt động",
       "alertsFailed": "Không thể tải cảnh báo.",
       "untitledAlert": "Cảnh báo không tiêu đề",
+      "alertMenu": "Thao tác khác: {{title}}",
       "userSignedIn": "{{user}} đã đăng nhập",
       "alertCount": "{{count}} cảnh báo",
       "alertCount_one": "{{count}} cảnh báo",

@@ -1,34 +1,35 @@
 {
   "automationEditPage": {
     "errors": {
-      "fetch": "Không thể tải tự động hóa",
+      "fetch": "Không thể tải tác vụ",
       "generic": "Đã xảy ra lỗi",
-      "save": "Không thể lưu tự động hóa",
+      "save": "Không thể lưu tác vụ",
       "invalidTarget": "Mục tiêu thiết bị không hợp lệ: {{detail}}"
     },
-    "loading": "Đang tải tự động hóa...",
+    "loading": "Đang tải tác vụ...",
     "breadcrumb": {
       "automations": "Tác vụ",
-      "new": "Tự động hóa Mới",
-      "edit": "Sửa Tự động hóa"
+      "new": "Tác vụ mới",
+      "edit": "Sửa tác vụ"
     },
     "title": {
-      "create": "Tạo Tự động hóa",
-      "edit": "Sửa Tự động hóa"
+      "create": "Tạo tác vụ",
+      "edit": "Sửa tác vụ"
     },
     "description": {
-      "create": "Xây dựng quy trình tự động với bộ kích hoạt, điều kiện và hành động.",
-      "edit": "Sửa đổi cấu hình tự động hóa."
+      "create": "Xây dựng tác vụ với trình kích hoạt, điều kiện và hành động.",
+      "edit": "Thay đổi những gì tác vụ thực hiện và thời điểm chạy."
     },
     "managed": {
       "title": "Quản lý bởi AI agent",
-      "description": "Tự động hóa này được duy trì bởi AI agent của nó. Vui lòng cấu hình agent thay thế."
+      "description": "Tác vụ này do tác nhân AI của nó duy trì. Hãy cấu hình tác nhân thay vào đó."
     },
     "actions": {
-      "create": "Tạo Tự động hóa",
+      "create": "Tạo tác vụ",
       "saveChanges": "Lưu Thay đổi",
       "backToAutomations": "Quay lại Tác vụ"
-    }
+    },
+    "saved": "Đã lưu công việc “{{name}}”"
   },
   "automationForm": {
     "cron": {
@@ -45,6 +46,7 @@
       "everyMinute": "Mỗi phút",
       "everyNMinutes": "Mỗi {{count}} phút",
       "everyHourAtMinute": "Mỗi giờ vào phút {{minute}}",
+      "timezone": "Múi giờ: {{timezone}}",
       "quickPresets": "Cài đặt sẵn nhanh:",
       "presets": {
         "everyFifteenMin": "Mỗi 15 phút",
@@ -61,8 +63,9 @@
     },
     "validation": {
       "valueRequired": "Giá trị là bắt buộc",
-      "nameRequired": "Tên tự động hóa là bắt buộc",
-      "actionRequired": "Cần có ít nhất một hành động"
+      "nameRequired": "Tên tác vụ là bắt buộc",
+      "actionRequired": "Cần có ít nhất một hành động",
+      "failureChannelRequired": "“Dừng & Thông báo” cần một kênh. Hãy chọn một kênh, hoặc chọn tùy chọn khác ở trên."
     },
     "triggerTypes": {
       "schedule": {
@@ -127,19 +130,22 @@
     "failure": {
       "stop": {
         "label": "Dừng Thực thi",
-        "description": "Dừng tất cả các hành động còn lại"
+        "description": "Nếu một hành động không thể bắt đầu trên thiết bị, các hành động còn lại sẽ không chạy trên thiết bị đó."
       },
       "continue": {
         "label": "Tiếp tục",
-        "description": "Tiếp tục với các hành động còn lại"
+        "description": "Nếu một hành động không thể bắt đầu trên thiết bị, các hành động còn lại vẫn chạy trên thiết bị đó."
       },
       "notify": {
-        "label": "Thông báo & Tiếp tục",
-        "description": "Gửi thông báo và tiếp tục"
-      }
+        "label": "Dừng & Thông báo",
+        "description": "Nếu một hành động không thể bắt đầu trên thiết bị, các hành động còn lại sẽ không chạy trên thiết bị đó và kênh bên dưới sẽ được thông báo.",
+        "alsoNotified": "Cũng thông báo:",
+        "removeChannel": "Ngừng thông báo {{name}}"
+      },
+      "meaning": "Chỉ hành động không thể bắt đầu hoặc gửi đi mới được tính là thất bại; hành động bị bỏ qua do khung bảo trì, hệ thống không được hỗ trợ hoặc phiên bản đã mới nhất thì không, và những gì hành động thực hiện trên thiết bị sau đó không dừng gì và không thông báo cho ai."
     },
     "actions": {
-      "saveAutomation": "Lưu tự động hóa",
+      "saveAutomation": "Lưu tác vụ",
       "copyUrl": "Sao chép URL",
       "addCondition": "Thêm Điều kiện",
       "addAction": "Thêm Hành động",
@@ -148,11 +154,12 @@
     "scope": {
       "title": "Phạm vi",
       "allOrganizations": "Tất cả tổ chức",
-      "partnerWide": "(tự động hóa toàn đối tác)",
-      "organizationOnly": "Chỉ tổ chức này"
+      "partnerWide": "(tác vụ toàn đối tác)",
+      "organizationOnly": "Chỉ tổ chức này",
+      "orgUnset": "Chọn tổ chức sở hữu công việc này trước khi lưu."
     },
     "fields": {
-      "name": "Tên tự động hóa",
+      "name": "Tên tác vụ",
       "actionType": "Loại hành động",
       "cronExpression": "Biểu thức Cron",
       "eventType": "Loại Sự kiện",
@@ -167,6 +174,7 @@
       "command": "Lệnh",
       "whenOffline": "Nếu thiết bị ngoại tuyến",
       "software": "Phần mềm",
+      "scheduleTimezone": "Múi giờ",
       "failureNotificationChannel": "Kênh Thông báo Thất bại"
     },
     "options": {
@@ -214,7 +222,19 @@
       "noActions": "Chưa có hành động nào. Nhấp vào \"Thêm hành động\" để tạo."
     },
     "partnerTargetBlocked": "Tự động hóa toàn đối tác này đang nhắm tới các thiết bị cụ thể hoặc nhóm thiết bị của một tổ chức, điều này không được hỗ trợ. Hãy xóa chúng, hoặc đổi mục tiêu thành Tất cả thiết bị, nhóm thiết bị của đối tác hoặc Bộ lọc nâng cao, trước khi lưu.",
-    "groupsTargetEmpty": "Chọn ít nhất một nhóm thiết bị, hoặc đổi mục tiêu thành Tất cả thiết bị hoặc Bộ lọc nâng cao, trước khi lưu."
+    "groupsTargetEmpty": "Chọn ít nhất một nhóm thiết bị, hoặc đổi mục tiêu thành Tất cả thiết bị hoặc Bộ lọc nâng cao, trước khi lưu.",
+    "channels": {
+      "loadFailed": "Không thể tải các kênh thông báo.",
+      "removedAction": "Kênh thông báo này không còn tồn tại. Hãy chọn kênh khác hoặc xóa hành động trước khi lưu.",
+      "removedFailure": "Kênh thông báo này không còn tồn tại. Hãy chọn kênh khác trước khi lưu.",
+      "removedOther": "Không còn tồn tại: hãy xóa trước khi lưu."
+    },
+    "lists": {
+      "reading": "Đang đọc thêm mục: đã đọc {{shown}} trong {{total}}.",
+      "failedPart": "Chỉ đọc được {{shown}} trong {{total}} mục. Các mục còn lại không được hiển thị ở đây.",
+      "changed": "Danh sách đã thay đổi trong lúc đọc. Có thể thiếu mục."
+    },
+    "notInList": "{{name}} (không có trong danh sách)"
   },
   "automationList": {
     "elevated": "Nâng quyền",
@@ -224,9 +244,9 @@
       "hoursAgo": "{{count}} giờ trước",
       "daysAgo": "{{count}} ngày trước"
     },
-    "title": "Tự động hóa",
-    "summary": "Hiển thị {{shown}} / {{total}} tự động hóa",
-    "searchPlaceholder": "Tìm kiếm tự động hóa...",
+    "title": "Tác vụ",
+    "summary": "{{shown}} trên {{total}} tác vụ",
+    "searchPlaceholder": "Tìm tác vụ...",
     "filters": {
       "allTriggers": "Tất cả bộ kích hoạt",
       "allStatus": "Tất cả trạng thái",
@@ -243,28 +263,41 @@
       "trigger": "Kích hoạt",
       "lastRun": "Lần chạy cuối"
     },
-    "empty": "Không tìm thấy tự động hóa nào. Thử điều chỉnh tìm kiếm hoặc bộ lọc.",
-    "partnerWideTitle": "Tự động hóa toàn đối tác — áp dụng cho mọi tổ chức",
+    "empty": "Không tìm thấy tác vụ nào. Hãy thử điều chỉnh tìm kiếm hoặc bộ lọc.",
+    "read": {
+      "reading": "Đang đọc công việc: đã đọc {{read}} trong {{total}}.",
+      "limit": "{{read}} trong {{total}} công việc được thay đổi gần nhất. Tìm kiếm, tab và bộ lọc chỉ xét các công việc này.",
+      "monitors": "{{count}} trong số đó thuộc một trình theo dõi và không được liệt kê ở đây.",
+      "monitors_one": "{{count}} trong số đó thuộc một trình theo dõi và không được liệt kê ở đây.",
+      "monitors_other": "{{count}} trong số đó thuộc một trình theo dõi và không được liệt kê ở đây.",
+      "failed": "Chỉ đọc được {{read}} trong {{total}} công việc. Tìm kiếm, tab và bộ lọc chỉ xét các công việc này.",
+      "changed": "Danh sách đã thay đổi trong lúc đọc. Có thể thiếu công việc.",
+      "emptySoFar": "Không có kết quả khớp trong {{read}} công việc đã đọc. Phần còn lại vẫn đang được đọc.",
+      "emptyPart": "Không có kết quả khớp trong {{read}} công việc đã đọc. Có thể có trong các công việc còn lại."
+    },
+    "partnerWideTitle": "Tác vụ toàn đối tác: áp dụng cho mọi tổ chức",
     "allOrgs": "Toàn đối tác",
     "managedByAgent": "Được quản lý bởi AI agent",
-    "managedByAgentHint": "Tự động hóa này được duy trì bởi AI agent của nó. Hãy cấu hình agent thay thế.",
+    "managedByAgentHint": "Tác vụ này do tác nhân AI của nó duy trì. Hãy cấu hình tác nhân thay vào đó.",
     "never": "Không bao giờ",
     "actions": {
-      "viewHistory": "Xem lịch sử",
       "runNow": "Chạy ngay",
-      "runHistory": "Lịch sử chạy"
+      "runHistory": "Lịch sử chạy",
+      "runNowNamed": "Chạy “{{name}}” ngay",
+      "editNamed": "Sửa “{{name}}”",
+      "moreNamed": "Thêm thao tác cho “{{name}}”",
+      "enabledNamed": "“{{name}}” đã bật"
     },
     "pagination": {
       "showing": "Hiển thị {{start}} đến {{end}} của {{total}}",
       "page": "Trang {{page}} / {{total}}"
     },
-    "status": {
-      "idle": "Đang rảnh",
-      "running": "Đang chạy",
-      "success": "Thành công",
-      "failed": "Thất bại",
-      "partial": "Một phần"
-    }
+    "movedToFlows": "{{formatted}} công việc khác đã chuyển sang Flows",
+    "movedToFlows_one": "{{formatted}} công việc khác đã chuyển sang Flows",
+    "movedToFlows_other": "{{formatted}} công việc khác đã chuyển sang Flows",
+    "managedByAgents": "{{formatted}} công việc khác do tác nhân AI quản lý",
+    "managedByAgents_one": "{{formatted}} công việc khác do một tác nhân AI quản lý",
+    "managedByAgents_other": "{{formatted}} công việc khác do tác nhân AI quản lý"
   },
   "automationRunHistory": {
     "relativeTime": {
@@ -291,7 +324,9 @@
       "empty": "Không có kết quả theo từng thiết bị được ghi lại cho lần chạy này."
     },
     "errors": {
-      "cancelRun": "Không thể hủy lần chạy."
+      "cancelRun": "Không thể hủy lần chạy.",
+      "load": "Không thể tải lịch sử chạy.",
+      "forbidden": "Bạn không có quyền xem lịch sử chạy."
     },
     "actions": {
       "hideLogs": "Ẩn nhật ký",
@@ -303,7 +338,8 @@
       "cancelRunSuccess_one": "Đã hủy — Đã dừng {{count}} tiến trình thực thi.",
       "cancelRunSuccess_other": "Đã hủy — Đã dừng {{count}} tiến trình thực thi.",
       "uncancellableActions_one": "{{count}} hành động không thể dừng và có thể vẫn đang chạy.",
-      "uncancellableActions_other": "{{count}} hành động không thể dừng và có thể vẫn đang chạy."
+      "uncancellableActions_other": "{{count}} hành động không thể dừng và có thể vẫn đang chạy.",
+      "loadMore": "Tải thêm"
     },
     "timestamps": {
       "started": "Bắt đầu: {{date}}",
@@ -312,7 +348,10 @@
     "title": "Lịch sử chạy",
     "summary": "Hiển thị {{shown}} / {{total}} lần chạy",
     "filters": {
-      "allStatus": "Tất cả trạng thái"
+      "allStatus": "Tất cả trạng thái",
+      "allTriggers": "Mọi trình kích hoạt",
+      "trigger": "Trình kích hoạt",
+      "triggerLoadedOnly": "Bộ lọc trình kích hoạt chỉ áp dụng cho các lần chạy đã tải. Tải thêm để tìm các lần chạy cũ hơn."
     },
     "status": {
       "success": "Thành công",
@@ -350,23 +389,61 @@
       "hide_other": "Ẩn đầu ra lệnh ({{count}})",
       "label": "Lệnh (hành động {{index}})",
       "truncated": "Đầu ra bị cắt bớt — toàn bộ văn bản không được lưu trong chế độ xem này."
-    }
+    },
+    "skipReason": {
+      "no_target_devices": "Không có thiết bị nào được nhắm tới.",
+      "no_admitted_members": "Nhóm đã xem xét không có thiết bị nào được chấp nhận.",
+      "policy_inactive": "Chính sách cấu hình không hoạt động.",
+      "all_devices_in_maintenance": "Tất cả thiết bị mục tiêu đều đang trong khung giờ bảo trì.",
+      "all_devices_covered": "Mọi thiết bị mục tiêu đã chạy tự động hóa này trong khoảng thời gian chờ của nó."
+    },
+    "notAdmitted_one": "{{count}} đề xuất không được chấp nhận",
+    "notAdmitted_other": "{{count}} đề xuất không được chấp nhận",
+    "summaryMore": "Số lần chạy hiển thị: {{shown}}. Còn các lần chạy cũ hơn.",
+    "loading": "Đang tải…",
+    "noMatch": "Không có lần chạy đã tải nào có trạng thái này.",
+    "trigger": {
+      "label": "Trình kích hoạt",
+      "daily": "hằng ngày {{time}}",
+      "schedule": "Lịch, {{when}}",
+      "scheduleBare": "Lịch",
+      "event": "Sự kiện",
+      "webhook": "Webhook",
+      "manual": "Thủ công",
+      "unknown": "Trình kích hoạt không xác định",
+      "eventType": {
+        "cameOnline": "Đã trực tuyến",
+        "wentOffline": "Đã ngoại tuyến",
+        "enrolled": "Đã đăng ký",
+        "alertTriggered": "Cảnh báo được kích hoạt",
+        "alertResolved": "Cảnh báo đã xử lý"
+      }
+    },
+    "counters": "Đã bao quát {{covered}}, đã bỏ {{dropped}} sự kiện trong 7 ngày qua",
+    "countersUnavailable": "Hiện không có số liệu sự kiện bị bỏ.",
+    "rateLimitWarning": "Một số sự kiện đã bị bỏ do giới hạn tần suất trong ngày qua",
+    "rateLimitNote": "Trình kích hoạt sự kiện bị giới hạn tần suất. Các sự kiện vượt giới hạn sẽ bị bỏ và được đếm trong lịch sử chạy."
   },
   "automationsPage": {
     "fallback": {
-      "untitled": "Tự động hóa không có tiêu đề"
+      "untitled": "Tác vụ chưa đặt tên"
     },
     "errors": {
-      "fetch": "Không thể tải danh sách tự động hóa",
+      "fetch": "Không thể tải các tác vụ",
       "generic": "Đã xảy ra lỗi",
-      "run": "Không thể chạy tự động hóa",
-      "enable": "Không thể bật tự động hóa",
-      "disable": "Không thể tắt tự động hóa",
-      "delete": "Không thể xóa tự động hóa"
+      "run": "Không thể chạy tác vụ",
+      "enable": "Không thể bật tác vụ",
+      "disable": "Không thể tắt tác vụ",
+      "delete": "Không thể xóa tác vụ"
     },
-    "loading": "Đang tải tự động hóa...",
+    "loading": "Đang tải tác vụ...",
+    "refreshFailed": "Không thể đọc lại danh sách. Danh sách đang hiển thị các tác vụ như trước đó.",
+    "link": {
+      "missing": "Tác vụ trong liên kết này không có ở đây. Tác vụ đã bị xóa, thuộc về một trình theo dõi, hoặc bạn không có quyền truy cập.",
+      "failed": "Không thể đọc tác vụ trong liên kết này."
+    },
     "title": "Tác vụ",
-    "description": "Tự động hóa theo lịch, theo yêu cầu, webhook và theo sự kiện.",
+    "description": "Tác vụ theo lịch, theo yêu cầu, qua webhook và theo sự kiện.",
     "actions": {
       "new": "Tác vụ mới",
       "deleting": "Đang xóa..."
@@ -383,12 +460,29 @@
       "on-demand": "Theo yêu cầu",
       "webhooks": "Webhook",
       "event-rules": "Luồng cảnh báo"
+    },
+    "run": {
+      "started": "Đã bắt đầu chạy “{{name}}”.",
+      "starting": "Đang bắt đầu…",
+      "view": "Xem lần chạy",
+      "noAnswer": "Không nhận được phản hồi cho lần chạy “{{name}}”. Có thể nó đã bắt đầu: hãy kiểm tra lịch sử chạy trước khi chạy lại.",
+      "viewHistory": "Xem lịch sử chạy"
+    },
+    "toast": {
+      "enabled": "Đã bật “{{name}}”",
+      "disabled": "Đã tắt “{{name}}”",
+      "deleted": "Đã xóa “{{name}}”",
+      "deletedWithFlow_one": "Đã xóa “{{name}}”. Luồng mà nó được chuyển về từ đó đã bị tắt.",
+      "deletedWithFlow_other": "Đã xóa “{{name}}”. {{count}} luồng mà nó được chuyển về từ đó đã bị tắt."
     }
   },
   "executionDetails": {
     "output": {
       "emptyMarker": "(trống)",
       "noOutput": "Không có đầu ra",
+      "loading": "Đang tải kết quả đầu ra…",
+      "loadFailed": "Không thể tải kết quả đầu ra.",
+      "waiting": "Lần chạy này chưa kết thúc. Kết quả đầu ra sẽ hiện ở đây khi hoàn tất.",
       "purged": "Đầu ra đã bị xóa sau thời hạn lưu giữ ({{date}})",
       "title": "Đầu ra",
       "stdout": "Đầu ra chuẩn (stdout)",
@@ -415,7 +509,10 @@
         "marker_too_large": "Điểm đánh dấu vượt quá giới hạn kích thước",
         "forbidden_key": "Khóa không được phép",
         "envelope_unparseable": "Không thể phân tích kết quả có cấu trúc",
-        "envelope_unsupported_version": "Kết quả có cấu trúc sử dụng phiên bản không được hỗ trợ"
+        "envelope_unsupported_version": "Kết quả có cấu trúc sử dụng phiên bản không được hỗ trợ",
+        "too_short": "Giá trị ngắn hơn mức trường cho phép",
+        "pattern_mismatch": "Giá trị không khớp với mẫu của trường",
+        "required": "Trường này là bắt buộc và không thể để trống"
       }
     },
     "actions": {
@@ -465,7 +562,7 @@
     "relativeTime": {
       "yesterday": "Hôm qua {{time}}"
     },
-    "searchPlaceholder": "Tìm kiếm...",
+    "searchPlaceholder": "Tìm trong trang này…",
     "filters": {
       "allStatus": "Tất cả Trạng thái",
       "allTime": "Tất cả thời gian",
@@ -492,7 +589,6 @@
       "timeoutCancelTooLate": "Hết thời gian — yêu cầu dừng đến quá trễ",
       "cancelFailed": "Dừng thất bại — thiết bị không thể dừng tiến trình"
     },
-    "summary": "{{shown}} / {{total}}",
     "headers": {
       "script": "Script",
       "started": "Đã bắt đầu",
@@ -500,6 +596,10 @@
       "exitCode": "Mã thoát"
     },
     "empty": "Không tìm thấy lượt chạy nào. Hãy thử điều chỉnh bộ lọc.",
+    "pageOnly": {
+      "note": "Tìm kiếm, khoảng thời gian, sắp xếp và “Đang dừng” chỉ xét {{count}} lần chạy trên trang này: hiển thị {{shown}}. Các trạng thái khác được tìm trong tất cả lần chạy.",
+      "empty": "Không có lần chạy nào trên trang này khớp. Có thể có ở các trang khác."
+    },
     "errors": {
       "noLongerCancellable": "Lượt chạy này đã kết thúc và không thể dừng nữa.",
       "cancelFailed": "Không thể dừng lượt chạy."
@@ -510,10 +610,6 @@
       "forceStop": "Buộc dừng",
       "confirmStopTitle": "Dừng lượt chạy này?",
       "confirmStopMessage": "Breeze sẽ yêu cầu thiết bị dừng {{script}}. Việc này có thể mất vài giây — Buộc dừng sẽ bỏ qua thời gian chờ và tắt tiến trình ngay lập tức."
-    },
-    "pagination": {
-      "showing": "Hiển thị {{start}} đến {{end}} của {{total}}",
-      "page": "Trang {{page}} / {{total}}"
     }
   },
   "scriptAiInput": {
@@ -608,7 +704,7 @@
       "created": "Đã tạo script",
       "saved": "Đã lưu script"
     },
-    "loading": "Đang tải script...",
+    "object": "tập lệnh",
     "actions": {
       "backToScripts": "Quay lại Script",
       "executionHistory": "Lịch sử Chạy",
@@ -632,7 +728,10 @@
       "executionFailed": "Thực thi thất bại"
     },
     "toasts": {
-      "runsWhenOnline": "Chạy khi thiết bị trực tuyến"
+      "runsWhenOnline": "Chạy khi thiết bị trực tuyến",
+      "someRunWhenOnline": "{{formatted}} trên {{total}} thiết bị không trực tuyến: tập lệnh sẽ chạy trên đó khi chúng trực tuyến",
+      "someRunWhenOnline_one": "{{formatted}} trên {{total}} thiết bị không trực tuyến: tập lệnh sẽ chạy trên đó khi thiết bị trực tuyến",
+      "someRunWhenOnline_other": "{{formatted}} trên {{total}} thiết bị không trực tuyến: tập lệnh sẽ chạy trên đó khi chúng trực tuyến"
     },
     "title": "Thực thi tập lệnh",
     "fields": {
@@ -668,6 +767,18 @@
     },
     "status": {
       "maintenance": "Bảo trì"
+    },
+    "advancedFilter": {
+      "incomplete": "Hoàn thành mọi điều kiện để áp dụng bộ lọc, hoặc đóng Bộ lọc nâng cao để chọn mà không dùng nó. Trước đó, không thể chọn thiết bị nào và tập lệnh không thể chạy.",
+      "outside": "Nằm ngoài bộ lọc",
+      "notLoaded": "Không nằm trong các thiết bị đã tải",
+      "selectedOutside_one": "{{count}} thiết bị đã chọn nằm ngoài bộ lọc. Thiết bị vẫn được chọn và tập lệnh sẽ chạy trên đó.",
+      "selectedOutside_other": "{{count}} thiết bị đã chọn nằm ngoài bộ lọc. Chúng vẫn được chọn và tập lệnh sẽ chạy trên chúng.",
+      "listChanged": "Các thiết bị khớp đã thay đổi trong lúc tải. Hãy thử lại.",
+      "tooLarge": "Bộ lọc này có quá nhiều điều kiện hoặc nhóm lồng nhau để áp dụng ở đây. Hãy xóa bớt.",
+      "removedOutside_one": "{{count}} thiết bị đã chọn nằm ngoài bộ lọc đã bị bỏ khỏi lựa chọn.",
+      "removedOutside_other": "{{count}} thiết bị đã chọn nằm ngoài bộ lọc đã bị bỏ khỏi lựa chọn.",
+      "tooManyConditions": "Bộ lọc nâng cao ở đây chỉ chứa tối đa {{left}} điều kiện. Một bộ lọc có tối đa {{max}}, và phần tìm kiếm, trạng thái, hệ điều hành dùng các điều kiện còn lại. Hãy xóa bớt điều kiện."
     },
     "matchCount": "{{count}} kết quả khớp",
     "empty": {
@@ -740,7 +851,6 @@
       "selectedCount": "Đã chọn {{count}} nhóm",
       "dynamic": "Động",
       "deviceCount": "{{count}} thiết bị",
-      "refusedReason": "Không khả dụng làm mục tiêu chạy: các quy tắc của nhóm này khớp với các trường mà thiết bị tự báo cáo ({{fields}}).",
       "loading": "Đang tải nhóm thiết bị...",
       "loadFailed": "Không thể tải nhóm thiết bị.",
       "retry": "Thử lại",
@@ -768,7 +878,8 @@
         "partnerGroupNeedsAllOrgs": "Chạy tập lệnh trên nhóm thiết bị toàn đối tác yêu cầu quyền truy cập vào tất cả tổ chức của đối tác.",
         "partnerGroupNotForThisRun": "Không thể dùng nhóm thiết bị toàn đối tác cho lần chạy này."
       }
-    }
+    },
+    "overDeviceCap": "Đã chọn {{count}} thiết bị, vượt giới hạn {{max}} thiết bị mỗi lần chạy. Bỏ chọn bớt thiết bị hoặc chia nhỏ lần chạy."
   },
   "secretParameters": {
     "requiresSystemContext": "Tập lệnh này sử dụng biến bí mật, chỉ được gửi tới các lần chạy ở ngữ cảnh hệ thống không có mục tiêu phiên. Các thiết bị sẽ báo lỗi \"not executed\" (chưa thực thi) khi chạy với quyền người dùng, hoặc khi nhắm mục tiêu vào một phiên cụ thể."
@@ -776,7 +887,6 @@
   "scriptExecutionsPage": {
     "errors": {
       "fetchScript": "Không thể tải tập lệnh",
-      "generic": "Đã xảy ra lỗi",
       "fetchExecutions": "Không thể tải các lần thực thi",
       "execute": "Không thể thực thi tập lệnh"
     },
@@ -1001,7 +1111,6 @@
       "macos": "macOS",
       "linux": "Linux"
     },
-    "summary": "{{shown}} / {{total}}",
     "headers": {
       "language": "Ngôn ngữ",
       "category": "Danh mục",
@@ -1010,14 +1119,22 @@
     },
     "empty": "Không tìm thấy tập lệnh nào. Hãy thử điều chỉnh tìm kiếm hoặc bộ lọc.",
     "actions": {
-      "runTitle": "Chạy tập lệnh",
-      "editTitle": "Sửa tập lệnh",
-      "duplicateTitle": "Nhân bản tập lệnh",
-      "deleteTitle": "Xóa tập lệnh"
+      "duplicateTitle": "Nhân bản tập lệnh"
     },
-    "pagination": {
-      "showing": "Hiển thị từ {{start}} đến {{end}} trong tổng số {{total}}",
-      "page": "Trang {{page}} / {{total}}"
+    "bulk": {
+      "changeCategory": "Đổi danh mục",
+      "deleteTitle": "Xóa tập lệnh",
+      "deleteMessage": "Xóa các tập lệnh đã chọn ({{formatted}})? Các tập lệnh không thể xóa sẽ được bỏ qua và liệt kê sau đó.",
+      "categoryTitle": "Đổi danh mục",
+      "categoryMessage": "Đặt danh mục cho các tập lệnh đã chọn ({{formatted}}).",
+      "categoryPlaceholder": "Chọn hoặc nhập danh mục",
+      "failed": "Không thể thay đổi các tập lệnh",
+      "codes": {
+        "NOT_FOUND": "Không tìm thấy",
+        "SYSTEM_SCRIPT_READ_ONLY": "Tập lệnh hệ thống chỉ đọc",
+        "PARTNER_WIDE_FORBIDDEN": "Cần quyền đối với tập lệnh toàn đối tác",
+        "ACTIVE_EXECUTIONS": "Đang có lần thực thi hoạt động"
+      }
     },
     "status": {
       "active": "Đang hoạt động",
@@ -1128,7 +1245,6 @@
   "scriptsPage": {
     "errors": {
       "fetch": "Không thể tải tập lệnh",
-      "generic": "Đã xảy ra lỗi",
       "execute": "Không thể thực thi tập lệnh",
       "delete": "Không thể xóa tập lệnh",
       "deleteTryAgain": "Không thể xóa tập lệnh. Vui lòng thử lại.",
@@ -1169,6 +1285,7 @@
       "description": "Nhập tập lệnh vào tổ chức của bạn",
       "searchPlaceholder": "Tìm kiếm tập lệnh hệ thống...",
       "empty": "Không có tập lệnh hệ thống nào",
+      "loadFailed": "Không thể tải thư viện tập lệnh",
       "noMatches": "Không có tập lệnh nào khớp với tìm kiếm của bạn",
       "imported": "Đã nhập",
       "import": "Nhập",
@@ -1184,6 +1301,8 @@
     "clearSelection": "Bỏ chọn tất cả",
     "exportSelected": "Xuất {{count}} đã chọn",
     "exportEmpty": "Không có tập lệnh nào để xuất.",
+    "incomplete": "Danh sách này chưa đầy đủ: đang hiển thị {{shown}} tập lệnh và còn nhiều hơn. “Chọn tất cả” chỉ chọn các tập lệnh đang hiển thị.",
+    "loadFailed": "Không thể tải các tập lệnh",
     "exportFailed": "Không thể xuất tập lệnh",
     "importTitle": "Nhập gói tập lệnh",
     "importDescription": "Tải lên một gói (.json) hoặc tệp tập lệnh rời (.ps1, .sh, .py, .bat).",
@@ -1276,10 +1395,19 @@
   "scriptProposalDetail": {
     "loading": "Đang tải…",
     "loadError": "Không thể tải đề xuất này.",
+    "object": "đề xuất tập lệnh",
     "evidenceErased": "Bằng chứng đánh giá của đề xuất này đã bị xóa (tổ chức nguồn đã được hợp nhất hoặc thời gian lưu trữ dữ liệu đã kết thúc). Quá trình thực thi tập lệnh do nó tạo ra vẫn hiển thị trong lịch sử thiết bị.",
     "statusLabel": "Trạng thái",
     "riskTierLabel": "Cấp độ rủi ro",
     "reviewSummaryLabel": "Tóm tắt của người đánh giá",
+    "noReview": "Không có bản đánh giá AI nào cho tập lệnh này.",
+    "dangerousPatterns": "Các mẫu nguy hiểm tìm thấy trong tập lệnh",
+    "scanHits": "Lý do quá trình quét bảo mật từ chối tập lệnh",
+    "runs": "Lần chạy",
+    "noRuns": "Tập lệnh này chưa chạy trên thiết bị nào bạn có thể thấy.",
+    "noDevices": "Không có thiết bị mục tiêu nào bạn có thể thấy.",
+    "visibleDevicesOnly": "Chỉ các thiết bị mục tiêu bạn có thể thấy mới được liệt kê, ở đây và trong mục Lần chạy. Có thể còn thiết bị khác.",
+    "deviceUnnamed": "Thiết bị không có tên",
     "riskLow": "Thấp",
     "riskMedium": "Trung bình",
     "riskHigh": "Cao",

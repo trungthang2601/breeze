@@ -2,6 +2,7 @@ import { useRef, useState, type ReactNode } from 'react';
 import '@/lib/i18n';
 import { useTranslation } from 'react-i18next';
 import { Pencil } from 'lucide-react';
+import { TICKET_STATUS_TRANSITIONS } from '@breeze/shared';
 import { cn } from '@/lib/utils';
 import { ActionMenu, type ActionMenuItem } from '../shared/ActionMenu';
 import { EntityLink } from '@/components/shared/EntityLink';
@@ -9,12 +10,12 @@ import { activeStatusesByCore, type TicketConfig } from '../../lib/ticketConfigA
 import SlaChip from './SlaChip';
 import WantsPersonChip from './WantsPersonChip';
 import { nameInitials, NEUTRAL_CHIP_TEXT, statusConfig, priorityConfig, ticketDisplayNumber, type TicketDetail, type TicketPriority, type TicketStatus } from './ticketConfig';
-import { PRIORITY_OPTIONS, STATUS_OPTIONS, translatedPriorityLabel, type UserOption } from './ticketWorkbenchTypes';
+import { PRIORITY_OPTIONS, STATUS_OPTIONS, assignableUsers, translatedPriorityLabel, type UserOption } from './ticketWorkbenchTypes';
 
 interface Props {
   ticket: TicketDetail;
   config: TicketConfig | null;
-  /** null = picker hidden (no USERS_READ); degrade to a label + unassign-only button. */
+  /** null = picker hidden (no USERS_READ); the assignee is a label, and More offers Unassign. */
   assignees: UserOption[] | null;
   merged: boolean;
   canEdit: boolean;
@@ -54,6 +55,11 @@ export default function TicketFocusHeader({
   // that follows (unmount or explicit) must not PATCH the same value twice.
   const [editingSubject, setEditingSubject] = useState(false);
   const committedRef = useRef(false);
+  // Offer only moves the server accepts (TICKET_STATUS_TRANSITIONS, else 409):
+  // the current core status (same-core custom statuses short-circuit the
+  // check), the open form's target (statusValue) so the select never blanks,
+  // and each allowed target.
+  const reachable = (core: TicketStatus) => core === ticket.status || (TICKET_STATUS_TRANSITIONS[ticket.status]?.includes(core) ?? false);
   const closed = ticket.status === 'resolved' || ticket.status === 'closed';
   const requester = ticket.submitterName ?? ticket.submitterEmail;
   const assigneeLabel = ticket.assignedTo
@@ -74,6 +80,10 @@ export default function TicketFocusHeader({
   };
 
   const moreItems: ActionMenuItem[] = [
+    // Without the picker (which has "Unassigned"), this is the way to unassign.
+    ...(assignees === null && ticket.assignedTo && !merged
+      ? [{ id: 'unassign', label: t('ticketWorkbench.unassignPerson', { assignee: assigneeLabel }), onSelect: () => onAssign(null), testId: 'ticket-workbench-unassign' }]
+      : []),
     ...(!merged ? [{ id: 'move', label: t('ticketWorkbench.move.open'), onSelect: onOpenMove, testId: 'ticket-workbench-move-org' }] : []),
     ...(canEdit ? [{ id: 'merge', label: t('ticketWorkbench.merge.open'), onSelect: onOpenMerge, testId: 'ticket-merge-open' }] : []),
     ...(canManage && !merged
@@ -82,7 +92,7 @@ export default function TicketFocusHeader({
   ];
 
   return (
-    <header className="border-b px-4 py-3" data-testid="ticket-focus-header">
+    <header className="border-b px-4 py-3 max-sm:py-2" data-testid="ticket-focus-header">
       <div className="flex flex-wrap items-start gap-x-4 gap-y-2">
         <div className="min-w-0 flex-1 basis-80">
           <div className="flex min-w-0 items-start gap-2">
@@ -115,7 +125,7 @@ export default function TicketFocusHeader({
                 <h2
                   id={TICKET_FOCUS_SUBJECT_ID}
                   tabIndex={-1}
-                  className={cn('min-w-0 line-clamp-2 break-words text-lg font-semibold leading-snug focus:outline-none', closed && 'text-muted-foreground')}
+                  className={cn('min-w-0 line-clamp-2 break-words text-lg font-semibold leading-snug focus:outline-none max-sm:text-base', closed && 'text-muted-foreground')}
                   title={ticket.subject}
                   data-testid="ticket-workbench-subject"
                 >
@@ -157,10 +167,11 @@ export default function TicketFocusHeader({
           </p>
         </div>
 
-        {/* Status and its live SLA lead. On a phone the native selects get
-            fixed widths (they size to their widest option otherwise) and the
-            assignee is an avatar, so the row holds Status, SLA, Priority,
-            assignee and More. */}
+        {/* Status and its live SLA lead. On a phone the native selects size
+            to the chosen value (field-sizing; a browser without it sizes them
+            to their widest option, and the row wraps), never cutting a label
+            mid-word (#14081), and the assignee is an avatar, so the row holds
+            Status, SLA, Priority, assignee and More. */}
         <div className="flex w-full flex-wrap items-center gap-1.5 sm:w-auto sm:gap-2">
           <span className="inline-flex min-w-0 items-center gap-1.5">
             {statusColor && (
@@ -173,28 +184,29 @@ export default function TicketFocusHeader({
                 value={statusValue}
                 onChange={(e) => onCustomStatusChange(e.target.value)}
                 disabled={merged}
-                className={cn(SELECT, 'max-sm:w-[5.5rem]', statusConfig[ticket.status].color)}
+                className={cn(SELECT, 'max-sm:[field-sizing:content]', statusConfig[ticket.status].color)}
                 data-testid="ticket-workbench-status"
                 aria-label={t('common:labels.status')}
               >
-                {activeStatusesByCore(config).map(({ coreStatus, statuses }) =>
-                  statuses.length > 0 ? (
+                {activeStatusesByCore(config).map(({ coreStatus, statuses: all }) => {
+                  const statuses = reachable(coreStatus) ? all : all.filter((s) => s.id === statusValue);
+                  return statuses.length > 0 ? (
                     <optgroup key={coreStatus} label={t(/* i18n-dynamic */ `ticketWorkbench.status.${coreStatus}`)}>
                       {statuses.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
                     </optgroup>
-                  ) : null
-                )}
+                  ) : null;
+                })}
               </select>
             ) : (
               <select
                 value={statusValue}
                 onChange={(e) => onStatusChange(e.target.value as TicketStatus)}
                 disabled={merged}
-                className={cn(SELECT, 'max-sm:w-[5.5rem]', statusConfig[ticket.status].color)}
+                className={cn(SELECT, 'max-sm:[field-sizing:content]', statusConfig[ticket.status].color)}
                 data-testid="ticket-workbench-status"
                 aria-label={t('common:labels.status')}
               >
-                {STATUS_OPTIONS.map((s) => <option key={s} value={s}>{t(/* i18n-dynamic */ `ticketWorkbench.status.${s}`)}</option>)}
+                {STATUS_OPTIONS.filter((s) => reachable(s) || s === statusValue).map((s) => <option key={s} value={s}>{t(/* i18n-dynamic */ `ticketWorkbench.status.${s}`)}</option>)}
               </select>
             )}
             {/* The worst live SLA, at every width (no SLA: nothing). */}
@@ -203,7 +215,7 @@ export default function TicketFocusHeader({
           <select
             value={ticket.priority}
             onChange={(e) => onPriorityChange(e.target.value as TicketPriority)}
-            className={cn(SELECT, 'max-sm:w-[4.75rem]', priorityConfig[ticket.priority].color)}
+            className={cn(SELECT, 'max-sm:[field-sizing:content]', priorityConfig[ticket.priority].color)}
             disabled={merged}
             data-testid="ticket-workbench-priority"
             aria-label={t('ticketWorkbench.priorityLabel')}
@@ -234,24 +246,19 @@ export default function TicketFocusHeader({
               aria-label={t('ticketWorkbench.assignee')}
             >
               <option value="">{t('ticketWorkbench.unassigned')}</option>
-              {ticket.assignedTo && !assignees.some((u) => u.id === ticket.assignedTo) && (
-                // Assignee exists but is RLS-invisible to this caller (partner staff seen
-                // from org scope) — show a redacted label instead of pretending unassigned.
-                <option value={ticket.assignedTo}>{ticket.assigneeName ?? t('ticketWorkbench.mspStaff')}</option>
+              {ticket.assignedTo && !assignableUsers(assignees).some((u) => u.id === ticket.assignedTo) && (
+                // The assignee is not offered: they can no longer sign in, or they are
+                // RLS-invisible to this caller (partner staff seen from org scope). Show
+                // the name or a redacted label instead of pretending unassigned.
+                <option value={ticket.assignedTo}>{assigneeLabel}</option>
               )}
-              {assignees.map((u) => <option key={u.id} value={u.id}>{u.name || u.email}</option>)}
+              {assignableUsers(assignees).map((u) => <option key={u.id} value={u.id}>{u.name || u.email}</option>)}
             </select>
             </span>
           ) : ticket.assignedTo ? (
-            <button
-              type="button"
-              onClick={() => onAssign(null)}
-              className="h-8 rounded-md border px-2 py-1 text-xs hover:bg-muted disabled:opacity-50"
-              disabled={merged}
-              data-testid="ticket-workbench-unassign"
-            >
-              {t('ticketWorkbench.assigneeValue', { assignee: ticket.assigneeName ?? t('ticketWorkbench.mspStaff') })}
-            </button>
+            <span className="inline-flex h-8 items-center rounded-md border px-2 text-xs" data-testid="ticket-workbench-assignee-name">
+              {t('ticketWorkbench.assigneeValue', { assignee: assigneeLabel })}
+            </span>
           ) : (
             <span className="inline-flex h-8 items-center rounded-md border px-2 text-xs text-muted-foreground" data-testid="ticket-workbench-unassigned">{t('ticketWorkbench.unassigned')}</span>
           )}

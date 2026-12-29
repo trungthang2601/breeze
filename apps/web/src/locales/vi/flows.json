@@ -16,6 +16,36 @@
     "trigger": "Bộ kích hoạt",
     "updated": "Đã cập nhật"
   },
+  "bulk": {
+    "tableLabel": "Luồng",
+    "open": "Mở",
+    "deleteDraft": "Xóa bản nháp",
+    "deleteDraftMessage_one": "Xóa {{count}} bản nháp? Thao tác này không thể hoàn tác.",
+    "deleteDraftMessage_other": "Xóa {{count}} bản nháp? Thao tác này không thể hoàn tác.",
+    "enableTitle": "Bật luồng",
+    "enableReadFailed": "Không thể tải luồng, nên luồng chưa được bật.",
+    "enableWaiting_one": "{{waiting}} trong số {{total}} luồng đã chọn có một bước cần phê duyệt. Luồng đó sẽ chờ một người tại bước này ở mỗi lần chạy. Để phê duyệt trước các bước, hãy bật riêng luồng đó.",
+    "enableWaiting_other": "{{waiting}} trong số {{total}} luồng đã chọn có một bước cần phê duyệt. Các luồng đó sẽ chờ một người tại bước này ở mỗi lần chạy. Để phê duyệt trước các bước, hãy bật riêng từng luồng.",
+    "enableNoneWaiting": "Không luồng nào trong số {{total}} luồng đã chọn có bước cần phê duyệt.",
+    "webhookSecretCleared": "Việc bật đã xóa khóa bí mật webhook của các luồng bên dưới. Mọi yêu cầu đến các luồng này sẽ bị từ chối cho đến khi bạn tạo khóa bí mật mới và gửi cho bên gửi.",
+    "webhookSecretUnread": "Các luồng bên dưới đã được bật, nhưng không thể xác định việc đó có xóa khóa bí mật webhook của chúng hay không. Nếu có, các yêu cầu đến chúng sẽ bị từ chối cho đến khi bạn tạo khóa bí mật mới.",
+    "alreadyEnabled": "Đã bật sẵn",
+    "notEnabled": "Chưa bật",
+    "notDraft": "Chỉ có thể xóa bản nháp chưa từng được xuất bản",
+    "failed": "Không thể hoàn tất thao tác hàng loạt.",
+    "codes": {
+      "NOT_FOUND": "Không tìm thấy",
+      "PARTNER_WIDE_FORBIDDEN": "Luồng toàn đối tác mà bạn không thể thay đổi",
+      "VERSION_CONFLICT": "Đã thay đổi kể từ khi tải danh sách",
+      "ALREADY_ENABLED": "Đã bật sẵn",
+      "NOT_ENABLED": "Chưa bật",
+      "FLOW_HAS_HISTORY": "Đã được xuất bản hoặc chuyển từ một Job",
+      "VALIDATION_FAILED": "Cần chỉnh sửa trước khi có thể bật",
+      "DELEGATION_SCOPE_RESTRICTED": "Quyền truy cập của bạn bị giới hạn ở một số chi nhánh",
+      "SLUG_UNAVAILABLE": "Tên luồng này đã được sử dụng",
+      "CONVERSION_NOT_SWITCHED": "Job nguồn chưa được chuyển đổi"
+    }
+  },
   "status": {
     "draft": "Bản nháp",
     "enabled": "Đã bật",
@@ -26,7 +56,7 @@
       "binding_drift": "Đã tạm dừng do tập lệnh hoặc mục tiêu được phê duyệt trước đã thay đổi.",
       "delegator_inactive": "Đã tạm dừng do người đại diện thực hiện quy trình không còn hoạt động.",
       "org_merged": "Đã tạm dừng do tổ chức đã được hợp nhất.",
-      "event_dispatch_not_durable": "Đã tạm dừng do việc gửi sự kiện không được lưu bền vững trên máy chủ này."
+      "event_dispatch_not_durable": "Đã tạm dừng vì máy chủ này chưa được thiết lập để chuyển mọi sự kiện một cách tin cậy."
     }
   },
   "trigger": {
@@ -40,7 +70,8 @@
     "trigger": "Bộ kích hoạt",
     "inputs": "Đầu vào",
     "steps": "Các bước",
-    "version": "Phiên bản {{version}}",
+    "version": "Bản sửa đổi {{version}}",
+    "quietPeriod": "Khoảng thời gian yên lặng: {{duration}}",
     "createdInChat": "Được tạo trong Breeze AI",
     "movedFromJob": "Đã chuyển từ Tác vụ",
     "movedFromJobReverted": "(đã chuyển lại)",
@@ -51,7 +82,12 @@
     "deleteConfirmTitle": "Xóa bản nháp này?",
     "deleteConfirmMessage": "Bản nháp sẽ bị xóa vĩnh viễn. Không thể hoàn tác.",
     "deleteHasHistory": "Quy trình này đã được bật hoặc chuyển từ một tác vụ nên không thể xóa nữa. Hãy tắt nó.",
-    "deleteHasHistoryLink": "Mở tác vụ"
+    "deleteHasHistoryLink": "Mở tác vụ",
+    "deleteVersionConflict": "Có người đã thay đổi luồng này trong lúc đó, nên luồng chưa bị xóa. Luồng đã được đọc lại: hãy xem lại và xóa lần nữa nếu bạn vẫn muốn."
+  },
+  "flowRecord": {
+    "object": "luồng",
+    "slug": "Slug"
   },
   "step": {
     "tool": "Công cụ",
@@ -80,7 +116,8 @@
       "create_alert": "Tạo cảnh báo"
     },
     "notify": {
-      "channel": "Kênh: {{channel}}"
+      "channel": "Kênh: {{channel}}",
+      "openDelivery": "Mở cài đặt gửi"
     },
     "http": {
       "request": "{{method}} {{origin}}",
@@ -111,7 +148,8 @@
       },
       "offlineQueue": "Thiết bị ngoại tuyến: đã xếp hàng",
       "offlineSkip": "Thiết bị ngoại tuyến: đã bỏ qua",
-      "alert": "Mức độ nghiêm trọng {{severity}}"
+      "alert": "Mức độ nghiêm trọng {{severity}}",
+      "scriptUnknown": "Tập lệnh đã bị xóa hoặc bạn không thể xem"
     }
   },
   "issues": {
@@ -170,8 +208,7 @@
     },
     "eventScope": "Quy trình sự kiện phản hồi các sự kiện trên nền tảng bất kể nguyên nhân nào, bao gồm hành động của con người, quy trình khác hoặc tự động hóa. Hãy kiểm tra bộ lọc kích hoạt trước khi bật.",
     "missingPermissions": "Bạn thiếu quyền mà các bước trong quy trình này yêu cầu:",
-    "eventNotDurable": "Việc gửi sự kiện không được lưu bền vững trên máy chủ này, vì vậy không thể bật quy trình sự kiện lúc này.",
-    "forEachConcurrency": "Các bước lặp lại cho mỗi mục sẽ chạy từng mục một.",
+    "eventNotDurable": "Máy chủ này chưa được thiết lập để chuyển mọi sự kiện một cách tin cậy, nên hiện chưa thể bật luồng khởi chạy từ sự kiện.",
     "confirm": "Bật quy trình",
     "tier3Heading": "Các bước cần phê duyệt",
     "noTier3": "Không có bước nào trong quy trình này cần phê duyệt.",
@@ -213,6 +250,9 @@
   "runs": {
     "empty": "Chưa có lượt chạy nào.",
     "emptyFiltered": "Không có lượt chạy nào khớp với bộ lọc này.",
+    "newer_one": "{{count}} lần chạy mới hơn không được hiển thị.",
+    "newer_other": "{{count}} lần chạy mới hơn không được hiển thị.",
+    "showNewest": "Hiển thị các lần chạy mới nhất",
     "status": {
       "queued": "Đang xếp hàng",
       "running": "Đang chạy",
@@ -249,12 +289,23 @@
     },
     "filter": {
       "label": "Trạng thái",
-      "all": "Tất cả trạng thái"
+      "all": "Tất cả trạng thái",
+      "unknown": "Trạng thái không xác định"
     },
-    "loadFailed": "Không thể tải các lượt chạy."
+    "scope": {
+      "limited": "Chỉ hiển thị các lần chạy của {{org}}.",
+      "limitedUnnamed": "Chỉ hiển thị các lần chạy của tổ chức đã chọn.",
+      "all": "Đang hiển thị các lần chạy của tất cả tổ chức của bạn.",
+      "showAll": "Hiển thị tất cả tổ chức",
+      "showOne": "Chỉ hiển thị {{org}}",
+      "showOneUnnamed": "Chỉ hiển thị tổ chức đã chọn"
+    },
+    "loadFailed": "Không thể tải các lượt chạy.",
+    "refreshFailed": "Không thể cập nhật danh sách. Danh sách hiển thị các lần chạy như lần đọc gần nhất."
   },
   "runDetail": {
     "title": "Lượt chạy luồng",
+    "object": "lần chạy luồng",
     "back": "Quay lại danh sách chạy",
     "awaitingApproval": "Lượt chạy này bị tạm dừng cho đến khi có người phê duyệt một bước.",
     "openApprovals": "Mở phần phê duyệt",
@@ -326,7 +377,7 @@
     "alreadyTerminal": "Lượt chạy này đã hoàn thành.",
     "loadFailed": "Không thể tải lượt chạy này.",
     "retry": "Thử lại",
-    "version": "Phiên bản {{version}} (bản công bố {{seq}})",
+    "version": "Bản sửa đổi {{version}} (bản xuất bản {{seq}})",
     "org": "Tổ chức: {{org}}",
     "waitingUntil": "Đang đợi đến {{time}}",
     "queuedNote": "Đang xếp hàng. Đang đợi khe chạy trống.",
@@ -344,11 +395,17 @@
     "runStarted": "Đã bắt đầu chạy",
     "runCancelled": "Đã hủy chạy",
     "draftSaved": "Đã lưu bản nháp",
-    "draftDeleted": "Đã xóa bản nháp"
+    "draftDeleted": "Đã xóa bản nháp",
+    "saved": "Đã lưu luồng"
   },
   "disable": {
-    "title": "Tắt luồng",
-    "message": "Tắt luồng sẽ dừng các lượt chạy mới và hủy các lượt chạy đang diễn ra. Bạn có thể bật lại luồng sau."
+    "title_one": "Tắt luồng",
+    "title_other": "Tắt {{count}} luồng",
+    "message_one": "Việc tắt sẽ dừng các lần chạy mới và hủy các lần chạy đang diễn ra. Bạn có thể bật lại luồng sau.",
+    "message_other": "Việc tắt sẽ dừng các lần chạy mới của các luồng này và hủy các lần chạy đang diễn ra. Bạn có thể bật lại các luồng sau.",
+    "leftOut_one": "{{count}} luồng đã chọn bị bỏ qua vì chưa được bật.",
+    "leftOut_other": "{{count}} luồng đã chọn bị bỏ qua vì chưa được bật.",
+    "none": "Không luồng nào đã chọn đang bật, nên không có gì để tắt."
   },
   "webhook": {
     "title": "Webhook",
@@ -408,7 +465,6 @@
     "title": "Lần gửi gần đây",
     "empty": "Chưa có lần gửi nào.",
     "loadFailed": "Không thể tải các lần gửi.",
-    "loadMore": "Tải thêm",
     "hidden": "ID lần gửi và giá trị tổ chức bị ẩn theo quyền truy cập của bạn.",
     "columns": {
       "received": "Đã nhận",
@@ -547,13 +603,17 @@
         "title": "Điều kiện mục tiêu không xác định",
         "line": "Loại điều kiện mà trình chạy tác vụ bỏ qua; flow không thể sao chép an toàn."
       },
+      "target_filter_refused": {
+        "title": "Bộ lọc dựa trên thông tin do thiết bị báo cáo",
+        "line": "Bộ lọc dùng tên máy, thẻ, phần mềm hoặc thông tin khác mà thiết bị tự báo cáo. Không lần chạy nào dùng nó. Hãy thay đổi bộ lọc hoặc chọn một nhóm thiết bị trước."
+      },
+      "event_target_not_carried": {
+        "title": "Job sự kiện bị giới hạn ở một số thiết bị",
+        "line": "Luồng được khởi chạy bởi sự kiện sẽ chạy trên thiết bị của sự kiện đó. Việc chuyển đổi không thể giới hạn luồng ở các thiết bị của job này, nên job được giữ nguyên cho đến khi mục tiêu của nó là tất cả thiết bị."
+      },
       "targets_over_cap": {
         "title": "Quá nhiều thiết bị",
         "line": "Tác vụ này nhắm mục tiêu hơn 400 thiết bị; một bước flow chạy tối đa 500."
-      },
-      "partner_wide_group_target": {
-        "title": "Tác vụ toàn tổ chức nhắm mục tiêu các nhóm",
-        "line": "Quy trình cho mọi tổ chức chưa thể nhắm tới nhóm thiết bị, nên tác vụ này không thể chuyển thành quy trình."
       },
       "run_as_elevated": {
         "title": "Chạy với quyền nâng cao",
@@ -791,6 +851,10 @@
       "convertAll": "Bắt đầu chạy ngầm cho tất cả các mục có thể chuyển đổi",
       "converting": "Đang bắt đầu…",
       "bulkSummary": "Đã tạo {{created}}, bỏ qua {{skipped}}.",
+      "bulkFailedJobs_one": "{{count}} job thất bại. Vui lòng thử lại.",
+      "bulkFailedJobs_other": "{{count}} job thất bại. Vui lòng thử lại.",
+      "bulkNotAttempted_one": "{{count}} job chưa được thử vì dữ liệu đang bận. Vui lòng thử lại sau.",
+      "bulkNotAttempted_other": "{{count}} job chưa được thử vì dữ liệu đang bận. Vui lòng thử lại sau.",
       "newJobOpensFlows": "Luồng mới"
     }
   },
@@ -806,7 +870,9 @@
     "owner": {
       "title": "Chủ sở hữu",
       "organization": "Chỉ tổ chức này",
-      "partner": "Tất cả tổ chức"
+      "oneOrganization": "Một tổ chức",
+      "partner": "Tất cả tổ chức",
+      "unset": "Chọn luồng này dành cho một tổ chức hay cho tất cả tổ chức trước khi lưu."
     },
     "enabledReadOnly": "Quy trình này đang bật nên không thể sửa. Hãy tắt để thay đổi, rồi bật lại.",
     "disableAndEdit": "Tắt và sửa",
@@ -839,7 +905,6 @@
       "listsFailed": "Không thể tải script và kênh thông báo của bạn. Làm mới trang để thử lại.",
       "trigger": {
         "title": "Khi nào chạy",
-        "timezone": "Múi giờ",
         "eventDeviceHelp": "Các thao tác chạy trên thiết bị đã phát sinh sự kiện.",
         "eventNoDeviceNoRun": "Nếu cảnh báo đến mà không có thiết bị, sẽ không có lần chạy nào bắt đầu.",
         "eventNoDeviceFails": "Nếu sự kiện đến mà không có thiết bị, lần chạy sẽ thất bại.",
@@ -851,8 +916,6 @@
         "resolverHelp": "Quy trình cho tất cả tổ chức xác định tổ chức từ nội dung yêu cầu: chỉ định trường trong nội dung chứa định danh của tổ chức và hệ thống cung cấp định danh đó.",
         "resolverPath": "Trường nội dung",
         "resolverSystem": "Hệ thống",
-        "webhookHelp": "Lưu quy trình, sau đó tạo khóa bí mật webhook và bật quy trình trên tab Webhook của nó.",
-        "manualHelp": "Quy trình chỉ chạy khi có người khởi chạy.",
         "resolverKind": "Định danh lấy từ",
         "resolverKindSystem": "Một hệ thống bên ngoài",
         "resolverKindBreezeOrg": "ID tổ chức Breeze"
@@ -860,9 +923,12 @@
       "target": {
         "title": "Thiết bị",
         "triggerDevice": "Thiết bị đã phát sinh sự kiện.",
+        "modeChoose": "Thiết bị do bạn chọn",
+        "unset": "Chưa chọn thiết bị nào. Hãy chọn nơi các thao tác sẽ chạy trước khi lưu.",
         "choose": "Chọn các thiết bị mà thao tác sẽ chạy. Tất cả thiết bị chỉ là điểm khởi đầu.",
         "keep": "Dùng tất cả thiết bị",
-        "partnerWide": "Quy trình cho tất cả tổ chức có thể nhắm tới tất cả thiết bị hoặc một bộ lọc, không phải thiết bị hay nhóm cụ thể."
+        "partnerWide": "Luồng cho tất cả tổ chức có thể nhắm tới tất cả thiết bị, một nhóm thiết bị cho tất cả tổ chức, hoặc một bộ lọc. Luồng này không thể nhắm tới thiết bị cụ thể hoặc nhóm của một tổ chức.",
+        "groupUnavailable": "Một nhóm thiết bị đã chọn không khả dụng cho luồng này. Bỏ chọn để gỡ nhóm đó."
       },
       "actions": {
         "title": "Thao tác",
@@ -899,11 +965,61 @@
         "notify": "Thông báo",
         "notifyHelp": "Gửi thông báo tới các kênh bên dưới cho mỗi thiết bị không gửi được script. Mỗi lần chạy gửi tối đa 20 thông báo.",
         "notifySummaryHelp": "Gửi một thông báo tới các kênh bên dưới cho mỗi script không gửi được tới mọi thiết bị, kèm số thiết bị thành công và thất bại.",
-        "noChannels": "Thêm một kênh thông báo để dùng Thông báo."
+        "noChannels": "Thêm một kênh thông báo để dùng Thông báo.",
+        "channelsFailed": "Không thể tải các kênh thông báo."
+      },
+      "triggers": {
+        "triggers": "Trình kích hoạt",
+        "triggersHelp": "Luồng chạy khi bất kỳ trình kích hoạt nào của nó được kích hoạt. Nếu không có trình kích hoạt, luồng chỉ chạy khi có người khởi chạy.",
+        "addSchedule": "Thêm lịch",
+        "addEvent": "Thêm sự kiện",
+        "addWebhook": "Thêm webhook",
+        "noTriggers": "Không có trình kích hoạt. Luồng này chỉ chạy khi có người khởi chạy.",
+        "schedule": "Lịch",
+        "event": "Sự kiện",
+        "webhook": "Webhook",
+        "removeTrigger": "Xóa trình kích hoạt {{number}}",
+        "cronExpression": "Biểu thức cron",
+        "timezone": "Múi giờ",
+        "eventType": "Sự kiện",
+        "selectEvent": "Chọn một sự kiện",
+        "webhookHelp": "Lưu luồng, sau đó tạo khóa bí mật webhook và bật luồng trên tab Webhook của nó.",
+        "devicePath": "Thiết bị trong thân yêu cầu (tùy chọn)",
+        "devicePathHelp": "Trường trong thân yêu cầu chỉ định thiết bị, ví dụ body.deviceIds. Yêu cầu có chỉ định thiết bị sẽ chỉ chạy từng hành động trên những thiết bị đó thuộc đối tượng của nó; không bao giờ thêm thiết bị. Để trống để chạy trên toàn bộ đối tượng.",
+        "rateLimitNote": "Bộ kích hoạt sự kiện bị giới hạn tần suất. Các sự kiện vượt giới hạn sẽ bị bỏ qua; bộ kích hoạt theo lịch có thể bao quát các thiết bị bị bỏ sót.",
+        "quietPeriod": "Thời gian chờ (phút)",
+        "quietPeriodHelp": "Sau khi luồng này chạy trên một thiết bị, không bộ kích hoạt nào khởi chạy lại nó trên thiết bị đó trong số phút này. 0 nghĩa là chạy mọi lần.",
+        "errQuietPeriod": "Nhập số phút nguyên từ {{min}} đến {{max}}.",
+        "removeLastTitle": "Gỡ bộ kích hoạt cuối cùng?",
+        "removeLastMessage": "Luồng này sẽ không còn bộ kích hoạt nào và chỉ chạy khi có người khởi chạy.",
+        "removeLastConfirm": "Gỡ bộ kích hoạt",
+        "errTriggerLimit": "Một luồng có tối đa {{max}} bộ kích hoạt.",
+        "errScheduleLimit": "Một luồng có tối đa {{max}} bộ kích hoạt theo lịch.",
+        "errWebhookLimit": "Một luồng chỉ có một bộ kích hoạt webhook.",
+        "errCron": "Nhập biểu thức cron gồm năm trường, ví dụ 0 2 * * *.",
+        "errTimezone": "Chọn múi giờ.",
+        "errEventRequired": "Chọn một sự kiện.",
+        "errEventDuplicate": "Mỗi sự kiện chỉ được dùng cho một bộ kích hoạt.",
+        "errEventUnsupported": "Sự kiện này không thể khởi chạy luồng. Hãy chọn sự kiện khác.",
+        "errFilter": "Tên trường bộ lọc sự kiện không hợp lệ. Dùng chữ cái, chữ số, dấu chấm và dấu gạch dưới, bắt đầu bằng chữ cái.",
+        "errResolver": "Cách tra cứu tổ chức không hợp lệ. Nhập trường trong thân yêu cầu dạng body.name và, với hệ thống bên ngoài, tên của hệ thống đó.",
+        "errDevicePath": "Trường thiết bị không hợp lệ. Nhập dạng body.name, ví dụ body.deviceIds.",
+        "errTriggerInvalid": "Bộ kích hoạt này không hợp lệ.",
+        "every5Min": "Mỗi 5 phút",
+        "everyHour": "Mỗi giờ",
+        "every6Hours": "Mỗi 6 giờ",
+        "dailyAtMidnight": "Hằng ngày lúc nửa đêm",
+        "weekdaysAt9am": "Ngày làm việc lúc 9 giờ sáng",
+        "weeklySunday": "Hằng tuần (Chủ nhật)",
+        "quietPeriodSkipsRuns": "Hai lần chạy theo lịch có thể chỉ cách nhau {{distance}}. Thiết bị sẽ bỏ qua mọi lần chạy diễn ra trước khi hết thời gian chờ.",
+        "quietPeriodSetZero": "Đặt thời gian chờ về 0"
       }
     },
     "disableWebhookNote": "Quy trình này có trình kích hoạt webhook. Bật lại sau khi sửa sẽ xóa khóa bí mật webhook, và bên gửi sẽ cần khóa bí mật mới.",
     "shadowLine": "Quy trình này đang chạy song song với một tác vụ. Quy trình sẽ chính thức hoạt động qua nút Chuyển đổi của tác vụ, không phải từ đây.",
+    "triggersInvalid": "Hãy sửa các bộ kích hoạt được đánh dấu ở trên trước khi lưu.",
+    "targetUnset": "Chọn thiết bị trong mục Thiết bị trước khi lưu.",
+    "orgUnset": "Chọn tổ chức sở hữu luồng này trước khi lưu.",
     "validation": {
       "name": "Đặt tên cho quy trình (tối đa 120 ký tự).",
       "steps": "Quy trình cần ít nhất một thao tác và không vượt quá giới hạn.",
@@ -931,7 +1047,10 @@
       "message": "Viết tin nhắn cho thao tác này (tối đa 4000 ký tự).",
       "parameters": "Một tham số script không hợp lệ. Hãy đặt tên cho mỗi tham số.",
       "target": "Chọn các thiết bị mà quy trình này chạy.",
-      "inputInvalid": "Giá trị này không hợp lệ. Hãy kiểm tra trường tại đường dẫn được hiển thị."
+      "inputInvalid": "Giá trị này không hợp lệ. Hãy kiểm tra trường tại đường dẫn được hiển thị.",
+      "devicePath": "Trường thiết bị không hợp lệ. Nhập dạng body.name, ví dụ body.deviceIds.",
+      "quietPeriod": "Nhập thời gian chờ từ 0 đến 1440 phút.",
+      "triggers": "Một luồng có tối đa 5 bộ kích hoạt: nhiều nhất 3 lịch, một webhook và một bộ kích hoạt cho mỗi sự kiện."
     },
     "enableOpenFailed": "Bản nháp đã được lưu, nhưng không mở được hộp thoại bật. Hãy mở quy trình để bật."
   }
