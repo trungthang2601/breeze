@@ -53,6 +53,7 @@
       "providerUnavailable": "Công cụ truy cập từ xa đó không còn khả dụng cho thiết bị này. Hãy làm mới và thử lại."
     },
     "fallback": {
+      "openInBrowser": "Mở trong trình duyệt",
       "linuxLimitation": "Trình xem trên Linux chưa thể mở điều khiển từ xa tới thiết bị có tác nhân chạy dưới dạng dịch vụ, bao gồm mọi thiết bị Windows.",
       "linuxFirstRun": "Trên Linux, hãy đặt tệp tải xuống thành tệp thực thi (chmod +x) và chạy một lần. Thao tác đó sẽ đăng ký trình xem để các phiên tự động mở từ lần sau trở đi.",
       "linuxFuse": "Nếu thoát mà không mở cửa sổ, chương trình cần FUSE 2: cài đặt libfuse2t64 (Debian 13 / Ubuntu 24.04+) hoặc libfuse2 trên các phiên bản cũ hơn, hoặc chạy bằng --appimage-extract-and-run.",
@@ -115,6 +116,9 @@
     },
     "opensNewWindow": "(mở trong cửa sổ mới)",
     "split": {
+      "connectInBrowser": "Kết nối trong trình duyệt",
+      "openInBrowser": "Mở trong trình duyệt",
+      "openInBrowserUnsupported": "Trình duyệt này không thể hiển thị điều khiển từ xa.",
       "builtInViewer": "Trình xem tích hợp",
       "connectWith": "Kết nối bằng {{name}}",
       "connectWithBuiltIn": "Kết nối bằng trình xem tích hợp",
@@ -161,7 +165,7 @@
     "clearAll": "Xóa Tất cả",
     "copyMessage": "Sao chép Tin nhắn",
     "dateRange": "Khoảng Thời gian",
-    "detailsTitle": "Tiêu đề Chi tiết",
+    "detailsTitle": "Chi tiết sự kiện",
     "eventCount": "Số lượng Sự kiện",
     "eventIdPlaceholder": "vd: 7036",
     "eventLogs": "Nhật ký Sự kiện",
@@ -187,6 +191,8 @@
       "critical": "Nghiêm trọng",
       "error": "Lỗi",
       "information": "Thông tin",
+      "unknown": "Không xác định",
+      "verbose": "Chi tiết",
       "warning": "Cảnh báo"
     },
     "logTitle": "Log {{name}}",
@@ -212,7 +218,22 @@
       "minutesAgo": "{{count}} phút trước"
     },
     "eventCount_one": "{{count}} sự kiện",
-    "eventCount_other": "{{count}} sự kiện"
+    "eventCount_other": "{{count}} sự kiện",
+    "detailsFailed": "Không thể đọc chi tiết sự kiện này",
+    "detailsFromList": "Dưới đây là thông tin danh sách đã có.",
+    "coverage": {
+      "all": "Thiết bị không có sự kiện cũ hơn nào khớp.",
+      "filterIgnored": "Tác nhân trên thiết bị này không dùng bộ lọc. Có thể còn sự kiện khớp khác. Hãy cập nhật tác nhân để xem.",
+      "loaded_one": "Đã tải {{count}} sự kiện.",
+      "loaded_other": "Đã tải {{count}} sự kiện.",
+      "loadedSince_one": "Đã tải {{count}} sự kiện, từ {{date}}.",
+      "loadedSince_other": "Đã tải {{count}} sự kiện, từ {{date}}.",
+      "loadOlder": "Tải sự kiện cũ hơn",
+      "more": "Thiết bị còn sự kiện cũ hơn.",
+      "olderFailed": "Không thể tải sự kiện cũ hơn",
+      "search_one": "Tìm kiếm chỉ xét các sự kiện đã tải. {{count}} kết quả khớp.",
+      "search_other": "Tìm kiếm chỉ xét các sự kiện đã tải. {{count}} kết quả khớp."
+    }
   },
   "fileActivityPanel": {
     "actions": {
@@ -270,12 +291,20 @@
       "checksumMismatch": "Tệp đã truyền không khớp mã kiểm tra nên đã bị loại bỏ. Vui lòng thử lại.",
       "fileChanged": "Tệp đã thay đổi trên thiết bị trong lúc tải xuống. Vui lòng thử lại.",
       "secureContextRequired": "Truyền tệp lớn cần kết nối bảo mật (HTTPS).",
+      "folderExists": "Không di chuyển: thư mục đích đã có thư mục cùng tên.",
+      "intoItself": "Không thể sao chép hoặc di chuyển thư mục vào chính nó.",
       "loadDirectory": "Không thể tải thư mục",
       "move": "Không thể di chuyển",
       "readFile": "Không thể đọc tệp",
+      "readTarget": "Không thể đọc thư mục đích. Không có gì được sao chép, di chuyển hay tải lên.",
+      "replacesParent": "Thao tác này sẽ thay thế thư mục chứa một mục đã chọn.",
+      "sameFolder": "Các mục đã chọn đã nằm trong thư mục này.",
+      "targetTooLarge": "Thư mục đích chứa nhiều mục hơn số thiết bị có thể liệt kê, nên không rõ những tên nào đã tồn tại. Không có gì được sao chép, di chuyển hay tải lên.",
       "upload": "Không thể tải lên",
+      "uploadNotNow": "Thư mục này chưa sẵn sàng. Không có gì được tải lên. Hãy thử lại khi nội dung thư mục được hiển thị.",
       "uploadTimeout": "Quá thời gian tải lên sau 2 phút. Tệp có thể đã được ghi vào thiết bị — hãy làm mới để xác minh.",
-      "uploadTooLarge": "Tệp quá lớn để tải lên ({{size}}). Trình duyệt tệp hỗ trợ truyền tệp tối đa {{max}}."
+      "uploadTooLarge": "Tệp quá lớn để tải lên ({{size}}). Trình duyệt tệp hỗ trợ truyền tệp tối đa {{max}}.",
+      "uploadUnknown": "Không rõ tệp đã được ghi hay chưa, và có thể vẫn đang được ghi. Hãy kiểm tra thư mục trước khi thử lại."
     },
     "folderPath": "Đường dẫn thư mục",
     "freeOf": "{{free}} trống trong tổng số {{total}}",
@@ -299,7 +328,18 @@
     "transfers": "Truyền tệp",
     "trash": "Thùng rác",
     "selectedCount_one": "Đã chọn {{count}}",
-    "selectedCount_other": "Đã chọn {{count}}"
+    "selectedCount_other": "Đã chọn {{count}}",
+    "outcome": {
+      "copyFailed": "Không thể sao chép {{failed}} trong {{total}} mục.",
+      "moveFailed": "Không thể di chuyển {{failed}} trong {{total}} mục.",
+      "deleteFailed": "Không thể xóa {{failed}} trong {{total}} mục.",
+      "unverified": "Không rõ {{unverified}} trong {{total}} mục đã được xử lý hay chưa, và có thể vẫn đang diễn ra. Hãy kiểm tra thư mục trước khi thử lại.",
+      "linksLeftOut": "Liên kết không được sao chép. Đã bỏ qua: {{links}}."
+    },
+    "truncated_one": "Thư mục này chứa nhiều hơn số thiết bị đã liệt kê. Chỉ hiển thị {{count}} mục. Tệp không thấy ở đây có thể vẫn tồn tại.",
+    "truncated_other": "Thư mục này chứa nhiều hơn số thiết bị đã liệt kê. Chỉ hiển thị {{count}} mục, không theo thứ tự cụ thể. Tệp không thấy ở đây có thể vẫn tồn tại.",
+    "selectAll": "Chọn tất cả",
+    "selectItem": "Chọn {{name}}"
   },
   "folderPickerDialog": {
     "errors": {
@@ -307,8 +347,9 @@
     },
     "goUp": "Lên cấp trên",
     "noSubdirectories": "Không có Thư mục con",
+    "selectedFolder": "Thư mục Đã chọn",
     "selectFolder": "Chọn Thư mục",
-    "selectedFolder": "Thư mục Đã chọn"
+    "truncated": "Thư mục này chứa nhiều hơn số thiết bị đã liệt kê, nên có thể thiếu một số thư mục con ở đây."
   },
   "processManager": {
     "autoRefresh": "Tự động Làm mới",
@@ -337,18 +378,15 @@
     "processes": "Tiến trình",
     "searchPlaceholder": "Tìm theo tên hoặc PID...",
     "showing": "Hiển thị {{shown}} / {{total}} tiến trình",
-    "status": {
-      "idle": "Nhàn rỗi",
-      "running": "Đang chạy",
-      "sleeping": "Đang ngủ",
-      "stopped": "Đã dừng",
-      "zombie": "Zombie"
-    },
     "title": "Trình quản lý Tiến trình",
     "totalCpu": "Tổng CPU",
     "pid": "PID",
     "cpu": "CPU",
-    "monitorThis": "Giám sát mục này"
+    "monitorThis": "Giám sát mục này",
+    "listedOf": "{{listed}} / {{total}}",
+    "listedCpu": "CPU của các tiến trình được liệt kê",
+    "listedMemory": "Bộ nhớ của các tiến trình được liệt kê",
+    "listCut": "Đang hiển thị {{shown}}. Thiết bị đã liệt kê {{listed}} trong {{total}} tiến trình; tìm kiếm, sắp xếp và tổng chỉ tính các tiến trình đó."
   },
   "proxyTunnelPage": {
     "errors": {
@@ -379,12 +417,21 @@
       "connected": "Đã kết nối",
       "connecting": "Đang kết nối...",
       "disconnected": "Đã ngắt kết nối",
-      "failed": "Thất bại"
+      "failed": "Thất bại",
+      "unread": "Không thể đọc trạng thái"
     },
     "target": "Mục tiêu",
     "title": "Proxy Mạng",
     "tunnelDetails": "Chi tiết Đường hầm",
-    "tunnelId": "ID Đường hầm"
+    "tunnelId": "ID Đường hầm",
+    "agentMoved": {
+      "title": "Kết nối bị gián đoạn",
+      "body": "Đang mở lại trang..."
+    },
+    "closedByUser": {
+      "title": "Bạn đã đóng phiên này",
+      "body": "Kết nối đến trang thiết bị đã kết thúc. Kết nối lại sẽ mở một phiên mới."
+    }
   },
   "registryEditor": {
     "copyPath": "Sao chép đường dẫn",
@@ -411,17 +458,19 @@
       "deleteValue": "Không thể xóa giá trị registry",
       "deleteValueDetail": "Không thể xóa giá trị registry: {{message}}",
       "invalidFormat": "Định dạng giá trị không hợp lệ",
-      "invalidNumber": "Giá trị số không hợp lệ",
       "keyNameBackslash": "Tên khóa không được chứa dấu gạch chéo ngược",
       "keyNameRequired": "Tên khóa là bắt buộc",
       "keyProvider": "Nhà cung cấp khóa registry chưa được cấu hình",
+      "listEntries": "Viết mỗi mục trên một dòng, không có dòng trống và không có khoảng trắng ở đầu hoặc cuối mục.",
       "loadKeys": "Không thể tải các khóa registry",
       "loadKeysDetail": "Không thể tải các khóa registry: {{message}}",
       "loadValues": "Không thể tải các giá trị registry",
       "loadValuesDetail": "Không thể tải các giá trị registry: {{message}}",
+      "numberRange": "Nhập một số nguyên không dấu vừa với {{bits}} bit.",
       "saveValue": "Không thể lưu giá trị registry",
       "saveValueDetail": "Không thể lưu giá trị registry: {{message}}",
       "valueNameRequired": "Tên giá trị là bắt buộc",
+      "valueNameTaken": "Khóa này đã có giá trị tên \"{{name}}\".",
       "valueProvider": "Nhà cung cấp giá trị registry chưa được cấu hình"
     },
     "hexadecimal": "Thập lục phân",
@@ -449,7 +498,16 @@
       "qword": "QWORD (64-bit)",
       "binary": "Nhị phân",
       "multiString": "Đa chuỗi"
-    }
+    },
+    "notExact": "Không đọc chính xác",
+    "notExactReason": "Không thể đọc chính xác giá trị này, nên không thể sửa ở đây. Lưu lại sẽ làm thay đổi giá trị.",
+    "lineBreaksReason": "Giá trị này chứa ngắt dòng hoặc dòng trống mà hộp thoại này không giữ được, nên không thể sửa ở đây. Lưu lại sẽ làm thay đổi giá trị.",
+    "readOnlyReason": "Bạn có thể xem registry nhưng không thể thay đổi: thay đổi chạy với quyền của tác nhân Breeze, nên cần quyền chạy tập lệnh (scripts.execute). Hãy xin quản trị viên cấp quyền này.",
+    "keysTruncated_one": "Thiết bị chỉ liệt kê {{count}} khóa. Còn nhiều hơn.",
+    "keysTruncated_other": "Thiết bị chỉ liệt kê {{count}} khóa đầu tiên. Còn nhiều hơn.",
+    "valuesTruncated_one": "Thiết bị chỉ liệt kê {{count}} giá trị. Khóa này còn nhiều hơn.",
+    "valuesTruncated_other": "Thiết bị chỉ liệt kê {{count}} giá trị. Khóa này còn nhiều hơn.",
+    "listNotExactReason": "Tác nhân trên thiết bị này chưa xác nhận có thể đọc mọi mục của danh sách này, nên không thể sửa ở đây. Lưu lại có thể làm mất mục. Có thể cần cập nhật tác nhân."
   },
   "remoteDeviceLauncherPage": {
     "action": "Hành động",
@@ -485,7 +543,7 @@
     "deviceNotFoundTitle": "Không tìm thấy thiết bị",
     "deviceOfflineDescription": "Thiết bị hiện đang {{status}}. Truy cập tệp từ xa chỉ khả dụng khi thiết bị trực tuyến.",
     "deviceOfflineTitle": "Thiết bị đang ngoại tuyến",
-    "errorTitle": "Tiêu đề Lỗi",
+    "errorTitle": "Không thể mở trình quản lý tệp",
     "errors": {
       "deviceNotFound": "Không tìm thấy thiết bị",
       "fetchDevice": "Không thể lấy thông tin thiết bị",
@@ -495,6 +553,7 @@
     "title": "Trình Quản Lý Tệp"
   },
   "remoteTerminal": {
+    "agentMoved": "Kết nối đến thiết bị bị gián đoạn. Đang bắt đầu phiên mới.",
     "connectedBang": "Đã kết nối!",
     "connectingTo": "Đang kết nối tới {{hostname}}...",
     "copySelection": "Sao chép vùng chọn",
@@ -520,14 +579,20 @@
       "connecting": "Đang kết nối...",
       "disconnected": "Đã ngắt kết nối",
       "failed": "Thất bại",
-      "reconnecting": "Đang kết nối lại"
+      "reconnecting": "Đang kết nối lại",
+      "waiting": "Đang chờ thiết bị..."
     },
-    "welcome": "Xin chào"
+    "welcome": "Xin chào",
+    "copy": {
+      "copied": "Đã sao chép",
+      "nothingSelected": "Chưa chọn gì trong terminal",
+      "failed": "Không thể sao chép vùng chọn. Hãy kiểm tra trình duyệt này được phép dùng clipboard, rồi thử lại."
+    }
   },
   "remoteTerminalPage": {
     "deviceNotFoundDescription": "Thiết bị bạn tìm không tồn tại hoặc bạn không có quyền truy cập.",
     "deviceNotFoundTitle": "Không tìm thấy thiết bị",
-    "errorTitle": "Tiêu đề Lỗi",
+    "errorTitle": "Không thể mở terminal",
     "errors": {
       "deviceNotFound": "Không tìm thấy thiết bị",
       "fetchDevice": "Không thể lấy thông tin thiết bị",
@@ -539,10 +604,13 @@
   "remoteToolsPage": {
     "agentRestartingDescription": "Agent của Breeze đang khởi động lại. Thiết bị sẽ tự động kết nối lại...",
     "agentRestartingTitle": "Agent đang khởi động lại",
+    "deviceRegion": "Thiết bị",
     "errors": {
+      "actionUnverified": "Không rõ thao tác này đã được thực hiện hay chưa, và có thể vẫn đang diễn ra. Hãy kiểm tra danh sách trước khi thử lại.",
       "createRegistryKey": "Không thể tạo khóa registry",
       "deleteRegistryKey": "Không thể xóa khóa registry",
       "deleteRegistryValue": "Không thể xóa giá trị registry",
+      "device": "Không thể đọc thiết bị này",
       "disableTask": "Không thể tắt tác vụ",
       "enableTask": "Không thể bật tác vụ",
       "eventDetails": "Không thể tải chi tiết sự kiện",
@@ -551,9 +619,16 @@
       "fetchServices": "Không thể tải dịch vụ",
       "fetchTasks": "Không thể tải tác vụ",
       "killProcess": "Không thể tắt tiến trình",
+      "otherTask": "Thiết bị đã trả lời cho một tác vụ khác. Hãy làm mới danh sách và thử lại.",
       "processDetails": "Không thể lấy chi tiết tiến trình",
       "queryEvents": "Không thể truy vấn sự kiện",
+      "registryKeyExists": "Ở đây đã có khóa cùng tên. Không có gì bị thay đổi.",
       "registryKeys": "Không thể tải khóa registry",
+      "registryListNotExact": "Tác nhân trên thiết bị này chưa xác nhận có thể đọc mọi mục của danh sách này. Không có gì được lưu, để không mất mục nào.",
+      "registryUnverified": "Không rõ thay đổi đã được thực hiện hay chưa, và có thể vẫn đang diễn ra. Hãy kiểm tra danh sách trước khi thử lại.",
+      "registryValueChanged": "Giá trị trên thiết bị đã thay đổi kể từ khi bạn mở. Không có gì được lưu, và khóa đã được đọc lại.",
+      "registryValueChangedDelete": "Giá trị trên thiết bị không còn là giá trị bạn đã thấy. Không có gì bị xóa, và khóa đã được đọc lại.",
+      "registryValueExists": "Khóa này trên thiết bị đã có giá trị cùng tên. Không có gì được lưu, và khóa đã được đọc lại.",
       "registryValues": "Không thể tải giá trị registry",
       "restartService": "Không thể khởi động lại dịch vụ",
       "runTask": "Không thể chạy tác vụ",
@@ -575,7 +650,12 @@
       "tasks": "Tác vụ định lịch",
       "terminal": "Terminal"
     },
-    "title": "Công cụ từ xa"
+    "title": "Công cụ từ xa",
+    "restartGaveUp": {
+      "title": "Trang đã ngừng chờ tác nhân",
+      "body": "Tác nhân Breeze không phản hồi trong vòng một phút sau khi khởi động lại. Hãy kiểm tra thiết bị đang bật, đã kết nối mạng và dịch vụ tác nhân Breeze đang chạy, rồi làm mới danh sách.",
+      "statusUnread": "Không thể đọc trạng thái thiết bị trong một phút sau khi khởi động lại, nên không rõ tác nhân Breeze đã hoạt động lại chưa. Hãy làm mới danh sách để xem thiết bị có phản hồi không."
+    }
   },
   "scheduledTasks": {
     "action": {
@@ -593,7 +673,6 @@
     "matching": " khớp với \"{{query}}\"",
     "nextRun": "Lần chạy tiếp",
     "noActions": "Không có hành động nào được cấu hình",
-    "noConditions": "Không có điều kiện nào được cấu hình",
     "noDescription": "Không có mô tả",
     "noHistory": "Không có lịch sử",
     "noTasksAvailable": "Không có tác vụ định lịch nào",
@@ -601,10 +680,8 @@
     "noneInFolder": "Không có tác vụ định lịch trong thư mục này",
     "notLoaded": "Chưa có tác vụ định lịch nào được tải cho thiết bị này",
     "programScript": "Chương trình/script",
-    "runAs": "Chạy với tư cách",
     "runNow": "Chạy ngay",
     "searchPlaceholder": "Tìm kiếm tác vụ...",
-    "startIn": "Bắt đầu trong",
     "startProgram": "Khởi chạy chương trình",
     "status": {
       "disabled": "Đã vô hiệu hóa",
@@ -615,32 +692,12 @@
     },
     "tabs": {
       "actions": "Hành động",
-      "conditions": "Điều kiện",
       "general": "Chung",
       "history": "Lịch sử",
-      "settings": "Cài đặt",
       "triggers": "Trình kích hoạt"
     },
     "taskCount": "Số lượng tác vụ",
     "title": "Tác vụ định lịch",
-    "idleConditions": "Điều kiện khi rảnh",
-    "powerConditions": "Điều kiện nguồn điện",
-    "networkConditions": "Điều kiện mạng",
-    "generalSettings": "Cài đặt chung",
-    "restartOnFailure": "Khởi động lại khi lỗi",
-    "waitForIdle": "Đợi rảnh: {{value}}",
-    "waitTimeout": "Thời gian chờ: {{value}}",
-    "stopOnIdleEnd": "Dừng khi hết rảnh: {{value}}",
-    "restartOnIdle": "Khởi động lại khi rảnh: {{value}}",
-    "startOnAcOnly": "Chỉ chạy khi dùng nguồn điện AC: {{value}}",
-    "stopOnBattery": "Dừng nếu dùng pin: {{value}}",
-    "requiredNetwork": "Bắt buộc: {{name}}",
-    "allowOnDemand": "Cho phép chạy tác vụ theo yêu cầu",
-    "runOnlyIfNetwork": "Chỉ chạy khi có mạng",
-    "executionTimeLimit": "Giới hạn thời gian thực thi: {{value}}",
-    "multipleInstances": "Nếu có nhiều phiên bản: {{value}}",
-    "restartCount": "Số lần khởi động lại: {{count}}",
-    "restartInterval": "Khoảng thời gian khởi động lại: {{value}}",
     "taskCount_one": "{{count}} tác vụ",
     "taskCount_other": "{{count}} tác vụ",
     "resultCodes": {
@@ -651,6 +708,35 @@
       "taskNotStarted": "Tác vụ chưa bắt đầu",
       "taskDisabled": "Tác vụ đã tắt",
       "error": "Lỗi ({{code}})"
+    },
+    "result": {
+      "success": "Thành công",
+      "incorrectFunction": "Hàm không đúng (0x1)",
+      "running": "Đang chạy",
+      "disabled": "Tác vụ đã tắt",
+      "notRunYet": "Chưa chạy",
+      "neverRun": "Chưa từng chạy",
+      "endedByUser": "Bị người dùng kết thúc",
+      "error": "Lỗi ({{code}})"
+    },
+    "notScheduled": "Chưa lên lịch",
+    "detailsFailed": "Không thể đọc tác vụ này",
+    "historyFailed": "Không thể đọc lịch sử",
+    "listCut": "Thiết bị chỉ liệt kê {{limit}} tác vụ đầu tiên. Thư mục và tìm kiếm chỉ tính {{count}} tác vụ được liệt kê.",
+    "rootFolder": "Task Scheduler Library",
+    "triggerFrom": "{{trigger}}, từ {{when}}",
+    "trigger": {
+      "registration": "Khi tác vụ được tạo",
+      "boot": "Khi khởi động",
+      "logon": "Khi đăng nhập",
+      "idle": "Khi rảnh",
+      "time": "Một lần",
+      "daily": "Hằng ngày",
+      "weekly": "Hằng tuần",
+      "monthly": "Hằng tháng",
+      "event": "Khi có sự kiện",
+      "sessionChange": "Khi phiên người dùng thay đổi",
+      "schedule": "Theo lịch"
     }
   },
   "servicesManager": {
@@ -667,11 +753,10 @@
     "allStatus": "Tất cả trạng thái",
     "cannotStartMasked": "Không thể khởi động unit đã bị mask. Hãy unmask unit trên thiết bị trước.",
     "cannotStopAgent": "Không thể dừng Agent",
-    "cannotStopWatchdog": "Không thể dừng watchdog của Breeze. Hãy dùng Khởi động lại.",
+    "cannotStopWatchdog": "Không thể dừng watchdog của Breeze. Hãy dùng Khởi động lại dịch vụ.",
     "changeStartupType": "Thay đổi kiểu khởi động",
     "confirmAction": "Xác nhận thao tác",
     "dependencies": "Phụ thuộc",
-    "dependentServices": "Dịch vụ phụ thuộc",
     "displayName": "Tên hiển thị",
     "executablePath": "Đường dẫn tệp thực thi",
     "loading": "Đang tải",
@@ -689,12 +774,27 @@
     "startup": "Khởi động",
     "status": {
       "running": "Đang chạy",
-      "stopped": "Đã dừng"
+      "stopped": "Đã dừng",
+      "paused": "Tạm dừng",
+      "starting": "Đang khởi động",
+      "stopping": "Đang dừng",
+      "failed": "Thất bại",
+      "unknown": "Không xác định"
     },
     "stopService": "Dừng dịch vụ",
     "summary": "{{shown}} / {{total}} dịch vụ trên {{device}}",
     "title": "Tiêu đề",
-    "monitorThis": "Giám sát mục này"
+    "monitorThis": "Giám sát mục này",
+    "startupTypes": {
+      "automatic": "Tự động",
+      "automaticDelayed": "Tự động (Trì hoãn)",
+      "disabled": "Đã tắt",
+      "manual": "Thủ công",
+      "masked": "Bị che (masked)",
+      "unknown": "Không xác định"
+    },
+    "summaryCut": "Đang hiển thị {{shown}} trên {{device}}",
+    "listCut": "Thiết bị có nhiều dịch vụ hơn {{listed}} dịch vụ được liệt kê ở đây. Tìm kiếm và bộ lọc chỉ tính các dịch vụ đó."
   },
   "sessionHistory": {
     "columns": {
@@ -715,9 +815,7 @@
       "dateFilterLabel": "Khoảng thời gian"
     },
     "noSessions": "Không có phiên nào",
-    "page": "Trang {{current}} / {{total}}",
-    "searchPlaceholder": "Tìm theo thiết bị hoặc người dùng...",
-    "showing": "Hiển thị {{start}} - {{end}} trong tổng số {{total}}",
+    "searchPlaceholder": "Tìm theo tên thiết bị...",
     "stats": {
       "averageDuration": "Thời lượng trung bình",
       "dataTransferred": "Dữ liệu đã truyền",
@@ -732,7 +830,7 @@
       "pending": "Đang chờ",
       "teardownPending": "Đang kết thúc (đang chờ thiết bị)"
     },
-    "subtitle": "Nhật ký kiểm toán truy cập từ xa",
+    "subtitle": "Các phiên từ xa của bạn đã kết thúc",
     "title": "Lịch sử phiên",
     "todayAt": "Hôm nay lúc {{time}}",
     "types": {
@@ -756,10 +854,28 @@
       "accessRevoked": "Đã thu hồi quyền truy cập",
       "maxDuration": "Đã đạt thời lượng phiên tối đa",
       "deviceRemoved": "Thiết bị đã bị gỡ hoặc cài lại"
+    },
+    "subtitleAllUsers": "Các phiên từ xa đã kết thúc của mọi người dùng",
+    "errors": {
+      "load": "Không thể tải các phiên"
+    },
+    "openDevice": "Mở thiết bị",
+    "connectAgain": {
+      "title": "Kết nối lại",
+      "readFailed": "Không thể đọc trạng thái hiện tại của {{device}}",
+      "openTerminal": "Mở terminal",
+      "openFiles": "Mở trình quản lý tệp",
+      "preparing": "Kết nối đang được chuẩn bị và hiện không thể rút lại. Bạn có thể đóng mục này sau giây lát."
     }
   },
+  "connectDevice": {
+    "title": "Kết nối",
+    "chooseTitle": "Kết nối bằng…",
+    "tabHint": "Công cụ mở trong tab mới. Nếu không có tab nào mở, trình duyệt của bạn đã chặn: hãy nhấn lại nút kết nối."
+  },
   "sessionHistoryPage": {
-    "detailsTitle": "Tiêu đề chi tiết",
+    "unknownUser": "Người dùng không xác định",
+    "detailsTitle": "Chi tiết phiên",
     "errors": {
       "exportFetch": "Không thể tải phiên để xuất"
     },
@@ -781,11 +897,12 @@
       "sessionInformation": "Thông tin phiên",
       "timeline": "Dòng thời gian"
     },
-    "subtitle": "Xem và kiểm toán phiên truy cập từ xa",
+    "subtitle": "Xem lại các phiên từ xa đã kết thúc",
     "teardownPending": "Đang chờ xác nhận từ thiết bị",
     "title": "Lịch sử phiên",
     "viewDevice": "Xem thiết bị",
-    "viewRecording": "Xem bản ghi"
+    "viewRecording": "Xem bản ghi",
+    "exportPartial": "Tệp chỉ chứa {{shown}} trong {{total}} phiên. Hãy xuất lại để lấy tất cả."
   },
   "trashView": {
     "columns": {
@@ -805,14 +922,27 @@
       "load": "Không thể tải",
       "purge": "Không thể dọn dẹp",
       "restore": "Không thể khôi phục",
-      "unverified": "Không thể đặt lại trạng thái chưa xác minh"
+      "unverified": "Không rõ thay đổi đã được thực hiện hay chưa, và có thể vẫn đang diễn ra. Hãy kiểm tra danh sách trước khi thử lại."
     },
     "itemCount": "Số lượng mục",
     "loading": "Đang tải",
     "permanentlyDelete": "Xóa vĩnh viễn",
     "restoreSelected": "Khôi phục mục đã chọn ({{count}})",
     "itemCount_one": "{{count}} mục trong thùng rác",
-    "itemCount_other": "{{count}} mục trong thùng rác"
+    "itemCount_other": "{{count}} mục trong thùng rác",
+    "truncated_one": "Thùng rác chứa nhiều hơn số thiết bị đã liệt kê. Chỉ hiển thị {{count}} mục. Dọn sạch thùng rác sẽ xóa tất cả.",
+    "truncated_other": "Thùng rác chứa nhiều hơn số thiết bị đã liệt kê. Chỉ hiển thị {{count}} mục. Dọn sạch thùng rác sẽ xóa tất cả.",
+    "purgeLeft_one": "Không thể xóa vĩnh viễn {{count}} mục.",
+    "purgeLeft_other": "Không thể xóa vĩnh viễn {{count}} mục.",
+    "purgeLeftAtLeast_one": "Không thể xóa vĩnh viễn ít nhất {{count}} mục.",
+    "purgeLeftAtLeast_other": "Không thể xóa vĩnh viễn ít nhất {{count}} mục.",
+    "purgeLeftHint": "Những gì không xóa được có thể vẫn còn trên thiết bị, kể cả khi thùng rác không còn liệt kê.",
+    "purgeNamesAtMost": "Thiết bị nêu tên tối đa {{count}} mục.",
+    "purgeUnnamed": "Thiết bị không nêu tên {{count}} mục trong số đó.",
+    "restoreFailed_one": "Không thể khôi phục {{count}} mục.",
+    "restoreFailed_other": "Không thể khôi phục {{count}} mục.",
+    "restoreUnconfirmed_one": "{{count}} mục chưa được thiết bị xác nhận.",
+    "restoreUnconfirmed_other": "{{count}} mục chưa được thiết bị xác nhận."
   },
   "vncViewer": {
     "connect": "Kết nối",
@@ -846,9 +976,16 @@
       "passwordRequired": "Yêu cầu mật khẩu"
     },
     "syncClipboard": "Đồng bộ clipboard sang máy từ xa",
-    "tunnel": "Đường hầm {{id}}"
+    "tunnel": "Đường hầm {{id}}",
+    "clipboard": {
+      "sent": "Đã gửi văn bản trong clipboard đến thiết bị từ xa",
+      "empty": "Clipboard không có văn bản để gửi",
+      "failed": "Không thể gửi văn bản trong clipboard. Hãy kiểm tra trình duyệt này được phép đọc clipboard, rồi thử lại.",
+      "partlySent": "Đã gửi văn bản trong clipboard, nhưng kết nối này không truyền được một số ký tự. Mỗi ký tự đó sẽ hiện thành “?”."
+    }
   },
   "vncViewerPage": {
+    "agentMoved": "Kết nối đến thiết bị bị gián đoạn. Đang mở phiên mới...",
     "connecting": "Đang kết nối...",
     "disconnect": "Ngắt kết nối",
     "errors": {
@@ -856,7 +993,14 @@
       "invalidTicket": "Phản hồi vé đường hầm không hợp lệ",
       "obtainTicket": "Không thể lấy vé đường hầm VNC"
     },
-    "sessionTitle": "Tiêu đề phiên"
+    "sessionTitle": "Phiên VNC",
+    "ended": {
+      "password": "Thiết bị từ chối mật khẩu",
+      "refused": "Thiết bị từ chối kết nối",
+      "lost": "Mất kết nối đến thiết bị",
+      "passwordHint": "Thử lại sẽ mở phiên mới, nơi bạn có thể nhập lại mật khẩu.",
+      "hint": "Thử lại sẽ mở phiên mới."
+    }
   },
   "quickSupport": {
     "title": "Hỗ trợ nhanh",
@@ -864,8 +1008,8 @@
     "newSession": "Phiên hỗ trợ mới",
     "form": {
       "title": "Bắt đầu phiên hỗ trợ",
-      "attributionOrg": "Gán cho khách hàng (tùy chọn)",
-      "attributionOrgHint": "Chỉ để báo cáo — thao tác này không cấp hoặc thay đổi quyền truy cập vào dữ liệu của khách hàng đó.",
+      "attributionOrg": "Tổ chức (tùy chọn)",
+      "attributionOrgHint": "Chỉ dùng cho báo cáo — không cấp hay thay đổi quyền truy cập dữ liệu của tổ chức đó.",
       "attributionOrgNone": "Chưa gán",
       "attributionLabel": "Nhãn tham chiếu (tùy chọn)",
       "attributionLabelPlaceholder": "Phiên này dành cho ai hoặc việc gì?",
@@ -893,7 +1037,11 @@
       "heading": "Chi tiết phiên",
       "noCode": "Không có mã nào hiển thị cho phiên này. Hãy tạo mã mới nếu người dùng vẫn cần.",
       "attribution": "Tham chiếu",
-      "close": "Đóng chi tiết phiên"
+      "close": "Đóng chi tiết phiên",
+      "startedBy": "Bắt đầu bởi",
+      "you": "Bạn",
+      "anotherUser": "Người dùng khác",
+      "endReason": "Lý do kết thúc"
     },
     "status": {
       "heading": "Tiến trình phiên",
@@ -902,7 +1050,8 @@
       "ready": "Sẵn sàng kết nối",
       "active": "Phiên đang diễn ra",
       "ended": "Phiên đã kết thúc",
-      "expired": "Phiên đã hết hạn"
+      "expired": "Phiên đã hết hạn",
+      "stale": "Không thể làm mới trạng thái. Đây là trạng thái cuối cùng đã biết; Breeze vẫn đang thử lại."
     },
     "connect": {
       "waitingForDevice": "Thiết bị đang đăng ký. Nút kết nối sẽ xuất hiện ngay khi thiết bị trực tuyến."
@@ -911,10 +1060,15 @@
       "button": "Kết thúc phiên",
       "success": "Phiên hỗ trợ đã kết thúc",
       "error": "Không thể kết thúc phiên hỗ trợ",
-      "alreadyEnded": "Phiên hỗ trợ đó đã kết thúc từ trước"
+      "alreadyEnded": "Phiên hỗ trợ đó đã kết thúc từ trước",
+      "confirmTitle": "Kết thúc phiên trực tiếp này?",
+      "confirmMessage": "Người bạn đang hỗ trợ sẽ bị ngắt kết nối ngay. Để tiếp tục, bạn cần một phiên mới và mã mới.",
+      "confirmUnknownTitle": "Kết thúc phiên này?",
+      "confirmUnknownMessage": "Không thể đọc trạng thái phiên, nên không rõ người bạn đang hỗ trợ đã tham gia chưa. Nếu đã tham gia, kết thúc phiên sẽ ngắt kết nối họ. Để tiếp tục, bạn cần một phiên mới và mã mới."
     },
     "errors": {
       "create": "Không thể tạo phiên hỗ trợ",
+      "detail": "Không thể tải phiên hỗ trợ này",
       "list": "Không thể tải các phiên hỗ trợ gần đây",
       "notFound": "Phiên hỗ trợ đó không còn khả dụng."
     },
@@ -924,7 +1078,14 @@
       "columnCreated": "Đã bắt đầu",
       "columnEnded": "Đã hoàn tất",
       "unlabeled": "Phiên chưa gán nhãn",
-      "openSession": "Mở chi tiết phiên"
+      "openSession": "Mở chi tiết phiên",
+      "cut": "Chỉ liệt kê {{shown}} phiên mới nhất.",
+      "more": "Hiện thêm"
+    },
+    "endReasons": {
+      "expired": "Đã hết thời gian",
+      "error": "Ứng dụng khách chưa từng kết nối xong",
+      "endUser": "Người dùng đã đóng ứng dụng khách, hoặc thiết bị đã ngoại tuyến"
     }
   },
   "activeSessionsBanner": {
@@ -944,5 +1105,87 @@
     "announcement_one": "{{names}} đang có phiên trên thiết bị này",
     "announcement_other": "{{names}} đang có phiên trên thiết bị này",
     "announcementNone": "Không có ai khác đang có phiên trên thiết bị này"
+  },
+  "browserDesktop": {
+    "checking": {
+      "title": "Đang kiểm tra trình duyệt này",
+      "body": "Breeze đang kiểm tra trình duyệt này có hiển thị được điều khiển từ xa không."
+    },
+    "disabled": {
+      "title": "Điều khiển từ xa trong trình duyệt đang tắt",
+      "body": "Tính năng chưa được bật cho máy chủ Breeze này, hoặc Breeze không đọc được cài đặt. Tải lại trang để kiểm tra lại, hoặc dùng Breeze Viewer."
+    },
+    "unsupported": {
+      "title": "Trình duyệt này không thể hiển thị điều khiển từ xa",
+      "noH264": "Điều khiển từ xa trong trình duyệt cần video H.264, mà trình duyệt này không hỗ trợ. Hãy dùng Chrome, Edge hoặc trình duyệt khác dựa trên Chromium, hoặc Breeze Viewer.",
+      "noWebrtc": "Điều khiển từ xa trong trình duyệt cần WebRTC, mà trình duyệt này thiếu hoặc đang chặn. Hãy cho phép trong cài đặt và tiện ích mở rộng của trình duyệt, hoặc dùng trình duyệt khác hay Breeze Viewer.",
+      "decodeTitle": "Đã kết nối, nhưng trình duyệt này không giải mã được video",
+      "presentTitle": "Đã kết nối, nhưng không thể hiển thị video",
+      "afterSession": "Phiên đã kết thúc. Hãy dùng Chrome, Edge hoặc trình duyệt khác dựa trên Chromium, hoặc Breeze Viewer.",
+      "pluginLoading": "Trình duyệt có thể vẫn đang tải plugin video. Hãy chờ một phút rồi thử lại, hoặc dùng Chrome hay Edge."
+    },
+    "ready": {
+      "title": "Điều khiển từ xa",
+      "body": "Xem và điều khiển thiết bị này ngay trong tab này. Phiên bắt đầu khi bạn chọn Kết nối.",
+      "unofficial": "Trình duyệt này chưa được hỗ trợ chính thức cho điều khiển từ xa. Nếu hình ảnh hoặc thao tác nhập gặp vấn đề, hãy dùng Chrome hoặc Edge."
+    },
+    "connecting": {
+      "title": "Đang kết nối đến thiết bị",
+      "body": "Breeze đang bắt đầu phiên điều khiển từ xa."
+    },
+    "connected": {
+      "title": "Điều khiển từ xa: {{name}}",
+      "titleUnnamed": "Phiên điều khiển từ xa",
+      "problem": "Điều khiển từ xa đã báo một sự cố. Chi tiết hiển thị trên màn hình."
+    },
+    "ended": {
+      "operatorTitle": "Phiên đã kết thúc",
+      "operator": "Phiên điều khiển từ xa trên thiết bị này đã đóng.",
+      "replacedTitle": "Đã mở ở tab khác",
+      "replaced": "Điều khiển từ xa của thiết bị này đã được mở ở tab khác, nên phiên ở đây đã kết thúc. Hãy tiếp tục ở tab đó, hoặc kết nối lại để dùng tab này.",
+      "signedOutTitle": "Bạn đã bị đăng xuất",
+      "signedOut": "Phiên đã kết thúc vì phiên đăng nhập Breeze của bạn đã hết. Hãy đăng nhập để kết nối lại.",
+      "stallTitle": "Video từ xa đã dừng",
+      "stall": "Không nhận thêm được video, nên phiên đã kết thúc. Hãy kiểm tra kết nối của bạn và của thiết bị, rồi kết nối lại.",
+      "lostTitle": "Kết nối đã kết thúc",
+      "lost": "Phiên đã kết thúc hoặc mất kết nối. Nếu bạn không mong đợi điều này, hãy kiểm tra thiết bị có trực tuyến không.",
+      "crashedTitle": "Điều khiển từ xa đã ngừng hoạt động",
+      "crashed": "Phiên đã kết thúc do lỗi trên trang này. Hãy kết nối lại. Nếu lỗi lặp lại, hãy dùng Breeze Viewer."
+    },
+    "failed": {
+      "title": "Không thể kết nối",
+      "deviceStatus": "Thiết bị này hiện không thể bắt đầu phiên. Thiết bị có thể đang ngoại tuyến, đang cập nhật hoặc đang bảo trì. Hãy kiểm tra trạng thái trên trang thiết bị.",
+      "permission": "Điều khiển từ xa cần quyền Truy cập từ xa (remote:access), mà vai trò của bạn không có. Hãy nhờ quản trị viên thêm quyền này vào vai trò của bạn.",
+      "policy": "Hiện không được phép truy cập từ xa thiết bị này. Hãy thử lại sau giây lát. Nếu vẫn vậy, hãy nhờ quản trị viên kiểm tra chính sách truy cập từ xa.",
+      "noAccess": "Thiết bị này không tồn tại, hoặc bạn không có quyền truy cập. Hãy xin quản trị viên cấp quyền truy cập.",
+      "refused": "Breeze đã từ chối phiên này vì lý do bảo mật. Hãy nhờ quản trị viên kiểm tra tài khoản và quyền truy cập của bạn.",
+      "unassigned": "Thiết bị này chưa được gán cho tổ chức nào. Hãy gán thiết bị, rồi kết nối lại.",
+      "mfa": "Điều khiển từ xa cần xác thực đa yếu tố. Hãy thiết lập trong hồ sơ của bạn, đăng nhập lại, rồi kết nối.",
+      "agentUpdate": "Tác nhân trên thiết bị này cần cập nhật. Tác nhân sẽ tự cập nhật, thường trong vòng một phút. Sau đó hãy kết nối lại.",
+      "tooMany": "Quá nhiều phiên hoặc yêu cầu. Hãy chờ một lát, hoặc kết thúc một phiên vẫn đang mở.",
+      "server": "Breeze hiện không thể bắt đầu phiên. Hãy chờ một lát, rồi kết nối lại.",
+      "tooLate": "Breeze không phản hồi kịp thời. Hãy kiểm tra kết nối internet, rồi kết nối lại.",
+      "general": "Không thể bắt đầu phiên. Hãy kết nối lại. Nếu vẫn thất bại, hãy hỏi quản trị viên."
+    },
+    "actions": {
+      "connect": "Kết nối",
+      "connectAgain": "Kết nối lại",
+      "endSession": "Kết thúc phiên",
+      "signIn": "Đăng nhập",
+      "downloadViewer": "Tải Breeze Viewer",
+      "copyLink": "Sao chép liên kết",
+      "linkCopied": "Đã sao chép liên kết",
+      "copyFailed": "Không thể sao chép liên kết. Hãy sao chép từ thanh địa chỉ.",
+      "backToDevice": "Quay lại thiết bị"
+    }
+  },
+  "replaceNamesDialog": {
+    "heading_one": "{{count}} tên đã tồn tại trong thư mục đích",
+    "heading_other": "{{count}} tên đã tồn tại trong thư mục đích",
+    "explanationCopy": "Tệp bị thay thế không thể khôi phục. Thư mục có thể được gộp, và khi đó các tệp cùng tên bên trong cũng bị thay thế.",
+    "explanationMove": "Tệp bị thay thế không thể khôi phục. Thư mục sẽ không được di chuyển đè lên thư mục cùng tên đã có.",
+    "explanationUpload": "Tệp bị thay thế không thể khôi phục.",
+    "replace": "Thay thế",
+    "skip": "Bỏ qua các mục này"
   }
 }

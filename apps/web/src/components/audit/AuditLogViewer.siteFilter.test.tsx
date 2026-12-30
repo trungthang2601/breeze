@@ -18,7 +18,11 @@ vi.mock('../../stores/auth', () => ({
   fetchWithAuth: vi.fn(),
   useAuthStore: (selector: (s: { user: typeof authState.user }) => unknown) => selector({ user: authState.user }),
 }));
-vi.mock('@/lib/authScope', () => ({ useJwtClaims: () => authState.claims }));
+vi.mock('@/lib/authScope', () => ({
+  useJwtClaims: () => authState.claims,
+  getJwtClaims: () => ({ scope: 'partner', orgId: null, partnerId: null }),
+}));
+vi.mock('@/lib/permissions', () => ({ usePermissions: () => ({ permissions: [], can: () => true }) }));
 vi.mock('@/lib/navigation', () => ({ navigateTo: vi.fn() }));
 vi.mock('../shared/Toast', () => ({ showToast: vi.fn() }));
 
@@ -32,6 +36,8 @@ const jsonResponse = (payload: unknown, ok = true, status = ok ? 200 : 500): Res
 describe('AuditLogViewer — site filter', () => {
   beforeEach(() => {
     fetchMock.mockReset();
+    // Filters live in the URL hash now; start each case clean.
+    window.location.hash = '';
     vi.mocked(showToast).mockReset();
     fetchMock.mockResolvedValue(jsonResponse({ data: [], pagination: { total: 0, totalPages: 1 } }));
     authState.claims = { status: 'unresolved' };

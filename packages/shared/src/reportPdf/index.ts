@@ -1,4 +1,4 @@
-export { buildReportPdf, buildDeviceListPdf, parseHexColor, pdfSafeText } from './reportPdf';
+export { buildReportPdf, buildDeviceListPdf, parseHexColor, pdfSafeText, reportDeviceGroupLine } from './reportPdf';
 export type { DeviceListPdfInput, DeviceListPdfSection } from './reportPdf';
 export type { ReportBranding, BuildOpts, PdfFont } from './reportPdf';
 export { PDF_TRANSLATIONS, pdfTranslator, type PdfTranslator } from './pdfLabels';

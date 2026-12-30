@@ -9,16 +9,16 @@
 // Headers are the stable English COLUMN_LABELS (the Column chooser's labels),
 // not the translated table headers, so a file diffs and scripts the same in
 // every locale.
+import { deviceListExportHeader, deviceRoleLabel } from '@breeze/shared';
 import { toCsv } from '../../lib/csvExport';
 import { dropdownChoiceLabel } from '../../lib/customFieldChoice';
 import { isDateOnly } from '../../lib/dateOnly';
-import { getDeviceRoleLabel } from '../../lib/deviceRoles';
 import { getVpnProviderLabel, vpnList } from '../../lib/vpnProviders';
 import type { DeviceAttention } from './deviceAttentionCounts';
 import { ATTENTION_SEVERITIES } from './deviceAttentionCounts';
-import { COLUMN_LABELS, type ColumnId } from './columnVisibility';
+import type { ColumnId } from './columnVisibility';
 import { formatDeviceOsVersion } from './osDisplay';
-import type { Device } from './DeviceList';
+import type { Device } from './deviceTypes';
 import { displayedDiskPercent, displayedDisks, type DiskUsageScope } from './diskUsage';
 
 export type ExportCustomFieldDef = {
@@ -41,17 +41,6 @@ export type DevicesCsvInput = {
   diskUsageScope?: DiskUsageScope;
   /** Present only when the Attention column is exported. */
   attention?: ReadonlyMap<string, AttentionExportValue>;
-  /**
-   * Fork: grouping columns (Site, CPU family, ...) placed right after the
-   * hostname so a spreadsheet can filter / pivot by the same groups.
-   */
-  groupColumns?: ReadonlyArray<{ header: string; value: (device: Device) => string }>;
-  /**
-   * Fork: translates the English column headers and fixed words (Yes / No /
-   * Manual / …). Only the PDF export passes it — CSV and Excel keep the stable
-   * English headers so files diff and script the same in every locale.
-   */
-  translate?: (english: string) => string;
 };
 
 const OS_LABELS: Record<string, string> = { windows: 'Windows', macos: 'macOS', linux: 'Linux' };
@@ -100,14 +89,14 @@ function columnCell(id: ColumnId, d: Device, input: DevicesCsvInput): Cell {
   switch (id) {
     case 'hostname': return d.displayName || d.hostname;
     case 'class': return cls === 'manual' ? 'Manual' : cls === 'network' ? 'Network' : 'Agent';
-    case 'type': return cls === 'agent' ? '' : getDeviceRoleLabel(d.assetType ?? 'unknown');
+    case 'type': return cls === 'agent' ? '' : deviceRoleLabel(d.assetType ?? 'unknown');
     case 'organization': return d.orgName;
     case 'site': return d.siteName;
     case 'os': return OS_LABELS[d.os] ?? '';
     case 'osVersion': return formatDeviceOsVersion(d.os, d.osVersion);
     case 'osBuild': return d.osBuild;
     case 'architecture': return d.architecture;
-    case 'role': return cls === 'agent' ? getDeviceRoleLabel(d.deviceRole ?? 'unknown') : '';
+    case 'role': return cls === 'agent' ? deviceRoleLabel(d.deviceRole ?? 'unknown') : '';
     case 'isHeadless': return typeof d.isHeadless === 'boolean' ? (d.isHeadless ? 'Yes' : 'No') : '';
     case 'status': return input.statusLabel(d);
     case 'attention': return isAgent(d) ? formatAttentionForCsv(input.attention?.get(d.id)) : '';
@@ -168,58 +157,18 @@ export function exportColumns(columns: readonly ColumnId[]): ColumnId[] {
   return ['hostname', ...columns.filter((c) => c !== 'hostname')];
 }
 
-// Numeric cells export raw numbers (MB / GB / seconds / percent), so the unit
-// goes in the header — COLUMN_LABELS is shared with the Column chooser and
-// stays unit-less.
-const EXPORT_HEADER_OVERRIDES: Partial<Record<ColumnId, string>> = {
-  ramTotal: 'RAM (MB)',
-  diskTotal: 'Disk (GB)',
-  uptime: 'Uptime (s)',
-  power: 'Power (%)',
-};
-
-// Fixed English words columnCell emits; anything else is data and is never translated.
-const TRANSLATABLE_CELLS: ReadonlySet<string> = new Set(['Yes', 'No', 'Manual', 'Network', 'Agent', 'unavailable']);
-
-/** Header + body cells, shared by the CSV, Excel and PDF exports. */
-export function buildDevicesTable(input: DevicesCsvInput): { header: string[]; rows: Array<Array<string | number>> } {
+// Header text: `deviceListExportHeader` (`@breeze/shared`), shared with the
+// server export: the Column chooser label, with the unit for a numeric cell.
+export function buildDevicesCsv(input: DevicesCsvInput): string {
   const columns = exportColumns(input.columns);
-  const groups = input.groupColumns ?? [];
-  const [first, ...rest] = columns;
-  const tr = input.translate ?? ((s: string) => s);
-  const header = [
-    tr(EXPORT_HEADER_OVERRIDES[first] ?? COLUMN_LABELS[first]),
-    ...groups.map((g) => g.header),
-    ...rest.map((c) => tr(EXPORT_HEADER_OVERRIDES[c] ?? COLUMN_LABELS[c])),
-    ...input.customFieldDefs.map((d) => d.name),
-  ];
-  const cell = (v: string | number | null | undefined): string | number =>
-    v === null || v === undefined ? '' : typeof v === 'string' && TRANSLATABLE_CELLS.has(v) ? tr(v) : v;
+  const header = [...columns.map((c) => deviceListExportHeader(c)), ...input.customFieldDefs.map((d) => d.name)];
   const rows = input.devices.map((d) => [
-    cell(columnCell(first, d, input)),
-    ...groups.map((g) => g.value(d)),
-    ...rest.map((c) => cell(columnCell(c, d, input))),
+    ...columns.map((c) => columnCell(c, d, input)),
     ...input.customFieldDefs.map((def) => customFieldCell(def, d)),
   ]);
-  return { header, rows };
-}
-
-export function buildDevicesCsv(input: DevicesCsvInput): string {
-  const { header, rows } = buildDevicesTable(input);
   return toCsv(header, rows);
 }
 
-/** Rows keyed by header for `rowsToXlsx` (duplicate headers get a suffix). */
-export function devicesTableToRecords(table: { header: string[]; rows: Array<Array<string | number>> }): Record<string, string | number>[] {
-  const seen = new Map<string, number>();
-  const keys = table.header.map((h) => {
-    const n = (seen.get(h) ?? 0) + 1;
-    seen.set(h, n);
-    return n === 1 ? h : `${h} (${n})`;
-  });
-  return table.rows.map((r) => Object.fromEntries(keys.map((k, i) => [k, r[i] ?? ''])));
-}
-
-export function devicesCsvFilename(now: Date = new Date(), ext: 'csv' | 'xlsx' | 'pdf' = 'csv'): string {
-  return `devices-${now.toISOString().slice(0, 10)}.${ext}`;
+export function devicesCsvFilename(now: Date = new Date()): string {
+  return `devices-${now.toISOString().slice(0, 10)}.csv`;
 }

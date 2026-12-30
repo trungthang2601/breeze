@@ -64,10 +64,13 @@
           "title": "Çalışma Süresi"
         }
       },
-      "dateRangeSelectLabel": "Tarih aralığı"
+      "dateRangeSelectLabel": "Tarih aralığı",
+      "valueNotLoaded": "Bu değer yüklenemedi",
+      "nothingToMeasure": "Ölçülecek kayıtlı cihaz yok"
     },
     "chartWidget": {
-      "noData": "Veri yok"
+      "noData": "Veri yok",
+      "readFailed": "Bu veriler yüklenemedi"
     },
     "dashboardGrid": {
       "drag": "Sürükle",
@@ -88,12 +91,14 @@
       "operationalHealth": "Operasyonel sağlık",
       "totalDevices": "Toplam cihaz",
       "uptime": "Çalışma Süresi",
-      "warnings": "Uyarılar",
       "weeklyTrend": "Haftalık trend"
     },
     "gaugeWidget": {
+      "criticalBelow": "{{value}} altında kritik",
       "criticalValue": "Kritik {{value}}",
+      "loadFailed": "Uyumluluk değeri yüklenemedi",
       "noData": "Değerlendirilecek uyumluluk denetimi yok",
+      "warnBelow": "{{value}} altında uyarı",
       "warnValue": "Uyarı {{value}}"
     },
     "queryBuilder": {
@@ -105,6 +110,7 @@
         "sum": "Toplam"
       },
       "coverageNote": "Sorgular yalnızca ilk {{count}} çevrimiçi cihazı kapsar. Çevrimdışı cihazlar ve daha büyük bir filonun geri kalanı dahil değildir.",
+      "customRangeIncomplete": "Sorguyu çalıştırmak için önce başlangıç olmak üzere bir başlangıç ve bitiş tarihi seçin.",
       "description": "Çevrimiçi cihazlarınızı sorgulamak için bir ölçüm ve toplama seçin",
       "errors": {
         "failedToExecuteQuery": "Sorgu yürütülemedi",
@@ -128,7 +134,7 @@
         "performance": "Performans"
       },
       "runQuery": "Sorguyu Çalıştır",
-      "running": "Koşuyor...",
+      "running": "Çalışıyor...",
       "timeRanges": {
         "customRange": "Özel aralık",
         "last1Hour": "Son 1 saat",
@@ -137,6 +143,12 @@
         "last7Days": "Son 7 gün"
       },
       "title": "Sorgu Oluşturucu"
+    },
+    "slaAgreements": {
+      "label": "Anlaşma",
+      "loadFailed": "Bu anlaşmanın değeri yüklenemedi",
+      "shown": "{{total}} anlaşmadan 1 tanesi gösteriliyor",
+      "shownCut": "{{total}} anlaşmadan 1 tanesi gösteriliyor. Listede en son değiştirilen {{shown}} anlaşma yer alıyor."
     },
     "slaComplianceCard": {
       "defaultPeriodLabel": "Son 30 gün",
@@ -485,7 +497,11 @@
         "adminsWithoutMfa": "MFA’sı olmayan yöneticiler",
         "mfaUnknown": "MFA durumu bilinmiyor",
         "dormant": "Atıl hesaplar"
-      }
+      },
+      "deviceGroup": "Cihaz grubu: {{name}}",
+      "deviceGroupEvaluated": "Üyeler {{date}} tarihinde değerlendirildi",
+      "deviceGroupPending": "Değerlendirme bekleniyor",
+      "deviceGroupStatic": "Statik grup"
     },
     "reportsList": {
       "actions": {
@@ -511,9 +527,13 @@
         "deleteReport": "Rapor silinemedi",
         "downloadFailed": "İndirme başarısız oldu",
         "fetchReports": "Raporlar getirilemedi",
+        "fetchRuns": "Son çalıştırmalar yüklenemedi",
         "generateReport": "Rapor oluşturulamadı",
         "generic": "Bir hata oluştu",
         "noCompletedRun": "Açılacak tamamlanmış çalıştırma henüz yok"
+      },
+      "notes": {
+        "pdfTooLarge": "Rapor CSV olarak kaydedildi: PDF için çok büyük."
       },
       "formats": {
         "csv": "CSV",
@@ -524,11 +544,12 @@
       "never": "Hiçbir zaman",
       "notGeneratedYet": "Henüz oluşturulmadı",
       "success": {
-        "generated": "\"{{name}}\" raporu oluşturuldu."
+        "generated": "\"{{name}}\" raporu oluşturuldu.",
+        "deleted": "\"{{name}}\" raporu silindi."
       },
       "visibleInPortal": "Müşteri portalında görünür",
       "newReport": "Yeni Rapor",
-      "nextOccurrence": "Sonraki: {{next}}",
+      "nextOccurrence": "Sonraki: {{next}} ({{zone}})",
       "reportTypes": {
         "ai_fleet_design": "Filo Tasarımı",
         "ai_org_narrative": "Haftalık Yapay Zeka Operasyon Anlatısı",
@@ -603,7 +624,9 @@
         "noRecipients": "Alıcı yok",
         "noRecipientsHint": "Son zamanlanmış çalıştırmada e-posta gönderilecek kimse yoktu. Bu raporu teslim etmek için alıcı ekleyin.",
         "partial": "Kısmen teslim edildi",
-        "failed": "E-posta gönderilmedi"
+        "failed": "E-posta gönderilmedi",
+        "partialHint": "Son zamanlanmış çalıştırmanın e-postası alıcıların yalnızca bir kısmına ulaştı.",
+        "failedHint": "Son zamanlanmış çalıştırmanın e-postası gönderilmedi."
       },
       "runDelete": {
         "confirmOne": "Bu çalıştırma silinsin mi? Kayıtlı sonucu da silinir ve tekrar indirilemez.",
@@ -615,7 +638,12 @@
         "selectAll": "Tüm çalıştırmaları seç",
         "selectRun": "{{name}} çalıştırmasını seç",
         "deleteOne": "Çalıştırmayı sil"
-      }
+      },
+      "nextZoneUnknown": "Sonraki çalıştırma gösterilmiyor: saat dilimi bilgisine erişiminiz yok.",
+      "shownOfTotal": "{{total}} kayıttan {{shown}} tanesi gösteriliyor.",
+      "loadMore": "Daha fazla yükle",
+      "filterOnShown": "Filtre yalnızca gösterilen raporlarda arama yapar.",
+      "runsAllOrganizations": "Yalnızca üstte seçilen kuruluşun değil, tüm kuruluşların çalıştırmaları."
     },
     "reportBuilder": {
       "actions": {
@@ -728,14 +756,6 @@
               "iso27001": "ISO 27001"
             }
           },
-          "scope": {
-            "label": "Kapsam kapsamı",
-            "options": {
-              "all_devices": "Tüm cihazlar",
-              "by_group": "Cihaz grubuna göre",
-              "by_site": "Siteye göre"
-            }
-          },
           "scoring": {
             "label": "Puanlama yöntemi",
             "options": {
@@ -832,7 +852,6 @@
       "dataSourceSummary": "{{label}}: {{value}}",
       "dayOfMonth": "Ayın günü",
       "dayOfWeek": "Haftanın günü",
-      "deviceFilterDescription": "Bu raporun kapsamını aşağıdaki filtreyle eşleşen cihazları kapsayacak şekilde belirleyin.",
       "emailDistributionList": "E-posta dağıtım listesi",
       "errors": {
         "generatePreview": "Önizleme oluşturulamadı",
@@ -924,10 +943,6 @@
         "reportName": "Rapor adı",
         "saveAsTemplate": "Şablon olarak kaydet",
         "templateName": "Şablon adı"
-      },
-      "filterModes": {
-        "deviceFilter": "Cihaz Filtresi",
-        "recordFilters": "Kayıt Filtreleri"
       },
       "filterOperators": {
         "contains": "İçerir",
@@ -1093,6 +1108,11 @@
         "search": "Ana bilgisayar adı veya site ara…",
         "loading": "Cihazlar yükleniyor…",
         "empty": "Cihaz bulunamadı"
+      },
+      "deviceScope": {
+        "description": "Bu raporu bir veya daha fazla cihaz grubunun üyeleriyle sınırlayın. Raporun diğer filtreleriyle birleşir.",
+        "seriesDescription": "Yalnızca iş ortağı genelindeki cihaz grupları. Her kuruluşun raporu, grubun o kuruluştaki üyelerini kapsar.",
+        "title": "Cihaz grubu"
       }
     },
     "reportTemplates": {
@@ -1665,6 +1685,9 @@
       "ownerIneligible": "Bu kuruluşlar için bir raporun sahibi olamazsınız: {{list}}",
       "ccTooMany": "Çok fazla dahili bilgi kopyası adresi (en fazla {{max}}).",
       "otherOrgs": "diğer kuruluşlar"
+    },
+    "reportExport": {
+      "deviceGroups": "Cihaz grupları: {{names}}"
     }
   }
 }

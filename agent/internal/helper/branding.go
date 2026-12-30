@@ -10,7 +10,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"gopkg.in/yaml.v3"
+	"go.yaml.in/yaml/v3"
 )
 
 // Runtime Helper branding (Phase 2, OD3). The server sends a decision on the
@@ -196,8 +196,13 @@ func readBranding(path string) (*Branding, error) {
 // local and does not need the control plane (re-enrollment, OD3).
 func ClearBranding(baseDir string) error {
 	paths := []string{filepath.Join(baseDir, "helper_config.yaml")}
-	if matches, err := filepath.Glob(filepath.Join(baseDir, "sessions", "*", "helper_config.yaml")); err == nil {
-		paths = append(paths, matches...)
+	sessionsDir := filepath.Join(baseDir, "sessions")
+	if entries, err := os.ReadDir(sessionsDir); err == nil {
+		for _, e := range entries {
+			if e.IsDir() {
+				paths = append(paths, filepath.Join(sessionsDir, e.Name(), "helper_config.yaml"))
+			}
+		}
 	}
 	var errs []error
 	for _, p := range paths {

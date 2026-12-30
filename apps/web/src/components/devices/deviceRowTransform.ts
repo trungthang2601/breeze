@@ -1,7 +1,7 @@
 import type { DeviceRole } from '@/lib/deviceRoles';
 import { i18n } from '@/lib/i18n';
 import { asRecord, toPercent } from '@/lib/deviceUtils';
-import type { Device, DeviceStatus, OSType, WakeAvailability, WarrantyStatus } from './DeviceList';
+import type { Device, DeviceStatus, OSType, WakeAvailability, WarrantyStatus } from './deviceTypes';
 
 const WARRANTY_STATUSES: ReadonlySet<string> = new Set<WarrantyStatus>([
   'active', 'expiring', 'expired', 'unknown', 'subscription_active',
@@ -134,9 +134,6 @@ export function toDeviceListRow(raw: ApiDeviceRow): DeviceListRow {
       diskTotalGb: typeof hardware.diskTotalGb === 'number' ? hardware.diskTotalGb : undefined,
       serialNumber: typeof hardware.serialNumber === 'string' ? hardware.serialNumber : undefined,
       productSku: typeof hardware.productSku === 'string' ? hardware.productSku : undefined,
-      motherboardManufacturer: typeof hardware.motherboardManufacturer === 'string' ? hardware.motherboardManufacturer : undefined,
-      motherboardProduct: typeof hardware.motherboardProduct === 'string' ? hardware.motherboardProduct : undefined,
-      physicalDisks: Array.isArray(hardware.physicalDisks) ? hardware.physicalDisks : undefined,
       model: typeof hardware.model === 'string' ? hardware.model : undefined,
     } : undefined,
     // Reliability column (#1720): score is null until the reliability

@@ -335,6 +335,8 @@
         "detail_one": "{{count}} kết quả mở được đánh giá là nghiêm trọng",
         "detail_other": "{{count}} kết quả mở được đánh giá là nghiêm trọng"
       },
+      "label": "Tổng số lỗ hổng",
+      "loadFailed": "Không thể tải tổng số lỗ hổng.",
       "kev": {
         "label": "Phơi nhiễm KEV",
         "detail": "{{count}} CVE bị khai thác đã biết · {{deviceText}}",

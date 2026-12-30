@@ -1,10 +1,128 @@
 {
+  "parts": {
+    "verifying": "Breeze đang xác minh bản sao lưu",
+    "noDecrease": "Ba lần chạy liên tiếp không có tiến triển. Lượng dữ liệu còn lại không giảm, hoặc một số tệp không thể đọc.",
+    "noProgress": "Breeze chưa xác minh được phần mới nào trong 72 giờ thời gian sao lưu khả dụng.",
+    "title": "Sao lưu lớn theo từng phần",
+    "restoreAt": "Bản sao lưu này có nhiều thay đổi hơn mức một lần chạy có thể chứa, nên Breeze lưu chúng theo từng phần và dùng bản sao lưu hoàn chỉnh lúc {{time}} để khôi phục cho đến khi hoàn tất.",
+    "restore": "Bản sao lưu này có nhiều thay đổi hơn mức một lần chạy có thể chứa, nên Breeze lưu chúng theo từng phần và dùng bản sao lưu hoàn chỉnh trước đó để khôi phục cho đến khi hoàn tất.",
+    "waiting": "Đang chờ lần chạy tiếp theo",
+    "saved": "Đã lưu {{size}} đến nay, bao gồm cả tệp không thay đổi",
+    "last": "Phần cuối được lưu lúc {{time}}",
+    "paused": "Đã tạm dừng sao lưu theo từng phần. Sao lưu thông thường vẫn tiếp tục.",
+    "disabled": "Sao lưu theo từng phần đã tắt. Sao lưu thông thường vẫn tiếp tục.",
+    "stalled": "Bản sao lưu này đã ngừng tiến triển theo từng phần. Sao lưu thông thường vẫn tiếp tục. Hãy xem lại bản sao lưu và tiếp tục khi sẵn sàng.",
+    "unsupported": "Breeze không thể lưu bản sao lưu này theo từng phần tại đích này. Sao lưu thông thường vẫn tiếp tục.",
+    "window": "Đang chờ khung giờ sao lưu.",
+    "helper": "Trình hỗ trợ sao lưu đã cài không thể lưu bản sao lưu này theo từng phần. Sao lưu thông thường vẫn tiếp tục.",
+    "pause": "Tạm dừng sao lưu theo từng phần",
+    "resume": "Tiếp tục sao lưu theo từng phần",
+    "resumed": "Đã tiếp tục sao lưu theo từng phần.",
+    "warning": "Đã tạm dừng sao lưu theo từng phần, nhưng Breeze không thể dừng lần chạy hiện tại. Sao lưu thông thường vẫn tiếp tục.",
+    "mfa": "Hãy đăng nhập lại bằng xác thực hai yếu tố để thay đổi bản sao lưu này.",
+    "failed": "Breeze không thể thay đổi bản sao lưu này. Hãy làm mới và thử lại.",
+    "conflict": "Trạng thái sao lưu đã thay đổi. Hãy làm mới và thử lại.",
+    "partSaved": "Đã lưu phần, tiếp tục ở lần chạy sau",
+    "partUnused": "Phần không còn cần thiết",
+    "protected": "Được giữ quá ngày hết hạn từ {{date}}. Breeze sẽ xóa nó sau khi một bản sao lưu hoàn chỉnh mới hơn được xác minh.",
+    "private": "Đây chỉ là một phần của bản sao lưu và không thể khôi phục. Hãy chọn một bản sao lưu hoàn chỉnh."
+  },
+  "autoRefusal": {
+    "dispatch_unconfirmed": "Breeze không thể xác nhận lệnh nào đã bắt đầu bản sao lưu này. Hãy thử sao lưu lại để tạo điểm khôi phục.",
+    "stamp_mismatch": "Tác vụ sao lưu không còn khớp với yêu cầu ban đầu. Hãy thử sao lưu lại để tạo điểm khôi phục.",
+    "echo_mismatch": "Kết quả sao lưu chỉ ra một tác vụ hoặc phần khác. Hãy thử sao lưu lại để tạo điểm khôi phục.",
+    "parent_mismatch": "Bản sao lưu đã dùng một điểm khôi phục trước đó khác. Hãy thử sao lưu lại để tạo điểm khôi phục.",
+    "unexpected_coverage": "Bản sao lưu báo cáo mâu thuẫn về các tệp đã lưu. Hãy thử sao lưu lại để tạo điểm khôi phục.",
+    "incomplete_result": "Kết quả sao lưu thiếu thông tin bắt buộc. Hãy thử sao lưu lại để tạo điểm khôi phục.",
+    "reservation_mismatch": "Bản sao lưu không thể dùng điểm khôi phục đã dành sẵn. Hãy thử sao lưu lại để tạo điểm khôi phục.",
+    "device_changed": "Thiết bị không còn được chọn cho bản sao lưu này. Hãy thử sao lưu lại để tạo điểm khôi phục.",
+    "attestation_mismatch": "Thông tin xác minh không khớp với bản sao lưu này. Hãy thử sao lưu lại để tạo điểm khôi phục.",
+    "base_unavailable": "Breeze không thể xác nhận bản sao lưu trước đó vẫn còn dùng được. Hãy thử sao lưu lại để tạo điểm khôi phục.",
+    "series_changed": "Bản sao lưu đã thay đổi trước khi lần chạy này hoàn tất. Hãy thử sao lưu lại để tạo điểm khôi phục.",
+    "entry_mismatch": "Số lượng tệp không khớp với điểm khôi phục trước đó. Hãy thử sao lưu lại để tạo điểm khôi phục.",
+    "newer_backup": "Một bản sao lưu mới hơn đã hoàn tất trước. Breeze đã giữ kết quả mới hơn. Không cần thao tác gì."
+  },
+  "seedJobs": {
+    "checkpointed": "Đã tải lên điểm kiểm tra",
+    "uploading": "Đang tải lên",
+    "seed_snapshot_dropped": "Điểm kiểm tra đã bị loại bỏ.",
+    "seed_not_due": "Chưa đến lúc tiếp tục sao lưu khởi tạo.",
+    "seed_window_closed": "Khung giờ sao lưu đã đóng.",
+    "helper_downgraded": "Trình hỗ trợ sao lưu đã cài không còn hỗ trợ sao lưu khởi tạo.",
+    "seed_result_missing": "Trình hỗ trợ sao lưu không trả về báo cáo sao lưu khởi tạo đầy đủ.",
+    "seed_result_mismatch": "Báo cáo sao lưu khởi tạo không khớp với tác vụ này.",
+    "base_unavailable": "Bản sao lưu trước đó không khả dụng.",
+    "seed_empty_slice": "Lần chạy này không có tiến triển.",
+    "deferred_for_update": "Sao lưu khởi tạo đã được hoãn để cập nhật.",
+    "deferred_for_reboot": "Sao lưu khởi tạo đã được hoãn để khởi động lại.",
+    "otherStarted": "Các bản sao lưu khác đã bắt đầu.",
+    "seed_checkpoint_mismatch": "Điểm kiểm tra đã tải lên không khớp với bản sao lưu này.",
+    "seed_epoch_conflict": "Tiến độ sao lưu khởi tạo đã thay đổi trước khi điểm kiểm tra được xác nhận.",
+    "seeding_disabled": "Sao lưu khởi tạo đã tắt."
+  },
+  "seedRestore": {
+    "completeRequired": "Khôi phục bare-metal và máy ảo cần một bản sao lưu hoàn chỉnh.",
+    "partial": "Bản sao lưu chưa hoàn chỉnh",
+    "selective": "Chỉ có thể khôi phục các tệp được liệt kê. Hãy chọn các tệp bạn cần. Khôi phục bare-metal và máy ảo cần một bản sao lưu hoàn chỉnh.",
+    "folders": "Thư mục chưa được sao lưu",
+    "loading": "Đang tải thư mục…",
+    "error": "Không thể tải thư mục.",
+    "empty": "Không có thư mục nào được liệt kê.",
+    "notReady": "Điểm kiểm tra này chưa sẵn sàng để khôi phục. Breeze phải xác nhận nó và liệt kê xong các tệp trước."
+  },
+  "seedSeries": {
+    "title": "Sao lưu khởi tạo",
+    "waiting_for_previous_writer": "Đang chờ phiên của lần sao lưu trước kết thúc",
+    "preparing": "Đang tải danh sách tệp của bản sao lưu trước",
+    "checking": "Đang kiểm tra tệp",
+    "publishing": "Đang hoàn tất bản sao lưu",
+    "recalculating": "Đã sao lưu {{size}} (đang tính lại)",
+    "waitRemaining": "còn tối đa {{minutes}} phút",
+    "inventorying": "Đang đếm tệp",
+    "seeding": "Đang sao lưu tệp",
+    "reconciling": "Đang kiểm tra thay đổi",
+    "coverage": "Đã sao lưu {{percent}}% của {{total}}",
+    "bytes": "Đã sao lưu {{size}}",
+    "files": "Số tệp đã bao gồm: {{files}}",
+    "last": "Điểm kiểm tra gần nhất: {{time}}",
+    "next": "Lượt chạy tiếp theo có thể bắt đầu từ {{time}}",
+    "live": "Một hoặc nhiều thư mục được đọc trực tiếp. Tệp có thể đã thay đổi trong lúc sao lưu.",
+    "restarted": "Sao lưu ban đầu đã bắt đầu lại sau khi chính sách được sửa. Đã sao lưu trước đó: {{size}}.",
+    "paused": "Đã tạm dừng sao lưu ban đầu",
+    "disabled": "Sao lưu ban đầu đang tắt.",
+    "waiting": "Đang chờ khung giờ sao lưu",
+    "unsupported": "Đích này không hỗ trợ sao lưu ban đầu.",
+    "stalled": "Sao lưu ban đầu bị đình trệ.",
+    "no_promotion_72h": "Sao lưu ban đầu bị đình trệ. Không có điểm kiểm tra mới nào trong 72 giờ thời gian sao lưu khả dụng.",
+    "not_converging": "Sao lưu ban đầu bị đình trệ. Lượng dữ liệu còn lại không giảm sau ba lượt chạy.",
+    "pause": "Tạm dừng sao lưu ban đầu",
+    "resume": "Tiếp tục sao lưu ban đầu",
+    "resumed": "Đã tiếp tục sao lưu ban đầu",
+    "warning": "Đã tạm dừng sao lưu ban đầu, nhưng Breeze không thể dừng lượt chạy hiện tại.",
+    "mfa": "Đăng nhập lại bằng xác thực hai yếu tố để thay đổi sao lưu ban đầu.",
+    "failed": "Không thể thay đổi sao lưu ban đầu.",
+    "conflict": "Trạng thái sao lưu ban đầu đã thay đổi. Hãy làm mới và thử lại.",
+    "outstanding": "Các tệp không thể sao lưu",
+    "loading": "Đang tải các tệp chưa được sao lưu…",
+    "empty": "Không có tệp nào bị bỏ sót khỏi bản sao lưu.",
+    "error": "Không thể tải danh sách tệp chưa được sao lưu.",
+    "limited": "Quá nhiều yêu cầu. Hãy thử lại sau vài phút.",
+    "segmented": "Danh sách tệp được lưu thành nhiều phần nên chưa thể hiển thị.",
+    "truncated": "Đang hiển thị 100 tệp đầu tiên chưa được sao lưu.",
+    "too_large_for_session": "Quá lớn cho một phiên sao lưu",
+    "unreadable": "Không thể đọc tệp",
+    "set_aside_after_crashes": "Đã bỏ qua sau nhiều lần lỗi sập",
+    "incomplete": "Danh sách này có thể chưa đầy đủ.",
+    "loaded": "Đã tải danh sách tệp."
+  },
   "backupDashboard": {
     "loading": "Đang tải...",
     "loadingBackupOverview": "Đang tải tổng quan sao lưu...",
     "tryAgain": "Thử lại",
     "activeInstantBoots": "Phiên khởi động tức thời đang hoạt động",
-    "monitorInstantBootSessionsThatAreStillPending": "Theo dõi các phiên khởi động tức thời đang chờ hoặc đang chạy."
+    "monitorInstantBootSessionsThatAreStillPending": "Theo dõi các phiên khởi động tức thời đang chờ hoặc đang chạy.",
+    "tabsNeedOrganization": "Bảng trên bao gồm tất cả tổ chức. Ảnh chụp nhanh, khôi phục, SQL Server, Hyper-V, kho lưu trữ, SLA và các tab sao lưu khác hoạt động cho từng tổ chức một. Hãy chọn một tổ chức để mở chúng.",
+    "tabNeedsOrganization": "Tab {{tab}} hoạt động cho từng tổ chức một. Hãy chọn một tổ chức để mở tab."
   },
   "backupJobList": {
     "loadingBackupJobs": "Đang tải tác vụ sao lưu...",
@@ -36,6 +154,18 @@
     "noBackupJobsMatchYourFilters": "Không có tác vụ sao lưu nào khớp với bộ lọc của bạn.",
     "cancel": "Hủy",
     "stop": "Dừng",
+    "failedToCancelJob": "Không thể hủy tác vụ",
+    "notStoppable": "Chỉ có thể dừng các tác vụ đang chờ hoặc đang chạy",
+    "viewDetails": "Xem chi tiết",
+    "stopManyMessage": "{{count}} tác vụ sao lưu đang chờ hoặc đang chạy sẽ bị dừng. Các tác vụ đã hoàn tất được giữ nguyên.",
+    "jobDetailsTitle": "Tác vụ sao lưu trên {{device}}",
+    "bulkCode": {
+      "notFound": "Không tìm thấy tác vụ",
+      "siteDenied": "Không có quyền truy cập chi nhánh của thiết bị",
+      "notCancelable": "Đã hoàn tất",
+      "stopSignalNotSent": "Lệnh dừng chưa được gửi đến thiết bị",
+      "stopSignalNotSentCount": "{{count}} tác vụ đã dừng mà lệnh không đến được thiết bị, thiết bị có thể vẫn đang tải lên"
+    },
     "stalled": "Bị đình trệ",
     "stalledTooltip": "Không nhận được dữ liệu trong {{minutes}} phút",
     "filesProgress": "{{done}} / {{total}} tệp",
@@ -58,7 +188,27 @@
     "failedCount_other": "{{count}} thất bại",
     "failedFilesTooltip": "Các tệp gặp lỗi trong lần sao lưu này",
     "filesNotBackedUp_one": "{{count}} tệp chưa được sao lưu",
-    "filesNotBackedUp_other": "{{count}} tệp chưa được sao lưu"
+    "filesNotBackedUp_other": "{{count}} tệp chưa được sao lưu",
+    "kind": {
+      "file": "Tệp",
+      "system_image": "Ảnh hệ thống",
+      "mssql": "SQL Server",
+      "hyperv": "Hyper-V",
+      "system_state": "Trạng thái hệ thống"
+    },
+    "trigger": {
+      "scheduled": "Theo lịch",
+      "manual": "Chạy thủ công",
+      "incremental": "Gia tăng"
+    },
+    "stopTitle_one": "Dừng {{count}} tác vụ sao lưu?",
+    "stopTitle_other": "Dừng {{count}} tác vụ sao lưu?",
+    "stopOneMessage": "Bản sao lưu đang chờ hoặc đang chạy của {{device}} sẽ bị dừng.",
+    "stopped_one": "Đã dừng {{formatted}}",
+    "stopped_other": "Đã dừng {{formatted}}",
+    "stoppedOf": "Đã dừng {{stopped}} / {{total}}",
+    "alreadyStopped": "Đã dừng trước đó",
+    "linkedJobNotFound": "Không tìm thấy tác vụ sao lưu của liên kết này. Có thể tác vụ đã bị xóa hoặc thuộc về tổ chức khác."
   },
   "backupOverviewContent": {
     "noProviderTimelineAvailableYet": "Chưa có dòng thời gian của nhà cung cấp.",
@@ -83,6 +233,16 @@
     "allDevicesAreOnScheduleNothingOverdue": "Tất cả thiết bị đều đúng lịch. Không có thiết bị quá hạn.",
     "lastBackup": "Sao lưu lần cuối",
     "runOverdueBackups": "Chạy các bản sao lưu quá hạn",
+    "runOverdueTitle": "Bắt đầu sao lưu trên {{count}} thiết bị quá hạn đang trực tuyến?",
+    "runOverdueTitle_one": "Bắt đầu sao lưu trên {{count}} thiết bị quá hạn đang trực tuyến?",
+    "runOverdueTitle_other": "Bắt đầu sao lưu trên {{count}} thiết bị quá hạn đang trực tuyến?",
+    "runOverdueTitleFirst": "Bắt đầu sao lưu trên {{shown}} trong số {{total}} thiết bị quá hạn đang trực tuyến?",
+    "runOverdueMessage": "Breeze sẽ thử bắt đầu sao lưu ngay trên từng thiết bị này, ưu tiên thiết bị quá hạn lâu nhất. Thiết bị chuyển sang ngoại tuyến trước lượt của nó sẽ bị bỏ qua.",
+    "runOverdueApart": "Không nằm trong lượt chạy này: {{offline}} ngoại tuyến, {{running}} đang chạy sao lưu.",
+    "runOverdueBlocked": "{{count}} thiết bị quá hạn không có cấu hình sao lưu dùng được.",
+    "runOverdueBlocked_one": "{{count}} thiết bị quá hạn không có cấu hình sao lưu dùng được.",
+    "runOverdueBlocked_other": "{{count}} thiết bị quá hạn không có cấu hình sao lưu dùng được.",
+    "runOverdueChanged": "Số thiết bị có thể bắt đầu đã thay đổi sau khi hộp thoại được mở. Chưa có bản sao lưu nào được bắt đầu.",
     "attentionNeeded": "Cần chú ý",
     "alertsForBackupPerformanceAndCoverage": "Cảnh báo về hiệu suất và phạm vi sao lưu.",
     "noActiveAlertsBackupHealthLooksGood": "Không có cảnh báo hoạt động. Trạng thái sao lưu tốt.",
@@ -104,16 +264,85 @@
     "offlineSkipped_one": "{{count}} thiết bị ngoại tuyến sẽ bị bỏ qua.",
     "offlineSkipped_other": "{{count}} thiết bị ngoại tuyến sẽ bị bỏ qua.",
     "cancel": "Hủy",
-    "runBackups": "Chạy sao lưu"
+    "runBackups": "Chạy sao lưu",
+    "overdueShown": "Đang hiển thị {{shown}} / {{total}} thiết bị quá hạn.",
+    "overdueSeeAll": "Xem tất cả",
+    "overdueAllTitle": "Thiết bị quá hạn",
+    "attentionShown": "Đang hiển thị {{shown}} / {{total}} cảnh báo.",
+    "attentionShownAtLeast": "Đang hiển thị {{shown}} / ít nhất {{total}} cảnh báo.",
+    "runOverdueUnread": "Breeze không thể đọc được thiết bị nào quá hạn. Chưa có bản sao lưu nào được bắt đầu.",
+    "overdueUnknown": "Breeze không thể kiểm tra thiết bị nào quá hạn. Điều này không có nghĩa là không có thiết bị nào quá hạn.",
+    "attentionUnknown": "Breeze không thể kiểm tra sự cố sao lưu. Điều này không có nghĩa là không có sự cố nào.",
+    "attentionPartial": "Một số bước kiểm tra không thực hiện được. Có thể có nhiều sự cố hơn danh sách này cho thấy.",
+    "run": {
+      "startFailed": "Không thể bắt đầu sao lưu. Vui lòng thử lại.",
+      "started": "Đã bắt đầu {{count}} tác vụ sao lưu.",
+      "started_one": "Đã bắt đầu {{count}} tác vụ sao lưu.",
+      "started_other": "Đã bắt đầu {{count}} tác vụ sao lưu.",
+      "noneStarted": "Chưa có tác vụ sao lưu nào được bắt đầu.",
+      "noneOverdue": "Không còn thiết bị nào quá hạn.",
+      "noneReady": "Không thiết bị quá hạn nào có thể bắt đầu sao lưu lúc này: mỗi thiết bị đều đang ngoại tuyến, đang chạy sao lưu hoặc không có cấu hình sao lưu dùng được.",
+      "overdueDevices": "Thiết bị quá hạn: {{started}} đã bắt đầu, {{refused}} bị từ chối, {{unknown}} không rõ.",
+      "overdueDevicesEnded": "Thiết bị quá hạn: {{started}} đã bắt đầu, {{refused}} bị từ chối, {{unknown}} không rõ, {{notSent}} chưa gửi.",
+      "overdueLeft": "{{count}} thiết bị quá hạn khác không nằm trong lượt chạy này.",
+      "overdueLeft_one": "{{count}} thiết bị quá hạn khác không nằm trong lượt chạy này.",
+      "overdueLeft_other": "{{count}} thiết bị quá hạn khác không nằm trong lượt chạy này.",
+      "partly": "{{count}} thiết bị chỉ bắt đầu được một phần:",
+      "partly_one": "{{count}} thiết bị chỉ bắt đầu được một phần:",
+      "partly_other": "{{count}} thiết bị chỉ bắt đầu được một phần:",
+      "progress": "Đang bắt đầu sao lưu: {{done}} / {{total}} thiết bị.",
+      "keepOpen": "Hãy giữ tab trình duyệt này mở và hiển thị cho đến khi lượt chạy kết thúc.",
+      "stop": "Dừng",
+      "stopping": "Đang dừng…",
+      "ended": {
+        "stopped": "Lượt chạy đã bị dừng.",
+        "timeUp": "Lượt chạy đã kết thúc sau mười phút.",
+        "outage": "Lượt chạy đã kết thúc vì máy chủ không phản hồi nhiều lần liên tiếp.",
+        "signedOut": "Lượt chạy kết thúc sớm vì không thể xác nhận phiên của bạn. Hãy đăng nhập lại để bắt đầu phần còn lại.",
+        "sessionPending": "Lượt chạy kết thúc sớm vì phiên của bạn chưa thể gia hạn lúc này. Hãy thử lại sau ít phút để bắt đầu phần còn lại.",
+        "mfa": "Lượt chạy kết thúc sớm vì việc bắt đầu sao lưu yêu cầu xác thực đa yếu tố (MFA) trong phiên này."
+      },
+      "unknown": "{{count}} thiết bị không phản hồi, nên bản sao lưu của chúng có thể đã bắt đầu:",
+      "unknown_one": "{{count}} thiết bị không phản hồi, nên bản sao lưu của thiết bị có thể đã bắt đầu:",
+      "unknown_other": "{{count}} thiết bị không phản hồi, nên bản sao lưu của chúng có thể đã bắt đầu:",
+      "notStartedHeading": "Chưa bắt đầu:",
+      "group": "{{reason}} ({{count}})",
+      "more": "và {{count}} mục khác",
+      "reason": {
+        "offline": "Thiết bị ngoại tuyến",
+        "already_running": "Đang có bản sao lưu chạy",
+        "broken_profile": "Hồ sơ sao lưu không có nguồn dữ liệu dùng được",
+        "no_config": "Chưa đặt đích sao lưu",
+        "create_failed": "Breeze không thể tạo tác vụ",
+        "dispatch_failed": "Không thể gửi tác vụ đến thiết bị",
+        "request_failed": "Yêu cầu thất bại",
+        "seed_not_due": "Chưa đến lúc chạy phần tiếp theo của bản sao lưu đầu tiên"
+      },
+      "leftOutHeading": "Bị bỏ qua:"
+    },
+    "showRecent": "Hiện gần đây",
+    "viewAll": "Xem tất cả",
+    "nothingBackedUpYet": "Chưa có gì được sao lưu.",
+    "setUpBackup": "Thiết lập sao lưu",
+    "success": "Thành công",
+    "failing": {
+      "partial": "Bản sao lưu gần nhất chỉ hoàn tất một phần",
+      "fileErrors": "Bản sao lưu gần nhất hoàn tất nhưng có lỗi tệp",
+      "failures_one": "{{count}} lần sao lưu thất bại",
+      "failures_other": "{{count}} lần sao lưu thất bại liên tiếp",
+      "unsuccessful_one": "{{count}} lần sao lưu không thành công",
+      "unsuccessful_other": "{{count}} lần sao lưu không thành công liên tiếp",
+      "lastUnsuccessful": "Lần không thành công gần nhất: {{date}}",
+      "completedAt": "Hoàn tất: {{date}}"
+    }
   },
   "backupVerificationOverview": {
     "loadingVerificationOverview": "Đang tải tổng quan xác thực...",
-    "tryAgain": "Thử lại",
     "avgReadiness": "Độ sẵn sàng TB",
     "highReadiness": "Độ sẵn sàng cao",
     "lowReadiness": "Độ sẵn sàng thấp",
     "recentFailures": "Lỗi gần đây",
-    "failedVerificationChecksAcrossAllDevices": "Các kiểm tra xác thực thất bại trên tất cả thiết bị.",
+    "failedVerificationChecksAcrossAllDevices": "Các lần kiểm tra thất bại chưa được thay thế bởi lần kiểm tra đạt sau đó của cùng bản sao lưu, hoặc của bản sao lưu mới hơn cùng dữ liệu.",
     "noFailedVerificationsAllChecksPassing": "Không có xác thực thất bại. Tất cả kiểm tra đều đạt.",
     "device": "Thiết bị",
     "type": "Loại",
@@ -128,11 +357,13 @@
     "estRpo": "RPO ước tính",
     "riskFactors": "Yếu tố rủi ro",
     "reason": "Lý do",
-    "noDevicesScoredYet": "Chưa có thiết bị nào có điểm sẵn sàng."
+    "noDevicesScoredYet": "Chưa có thiết bị nào có điểm sẵn sàng.",
+    "neverVerified": "Chưa có bản sao lưu nào được xác minh, nên chưa biết các bản sao lưu này có khôi phục được hay không.",
+    "healthUnknown": "Breeze không thể xác định trạng thái xác minh. Các số liệu ở đây có thể thấp hơn thực tế.",
+    "failuresShown": "Đang hiển thị {{shown}} / {{total}} lần kiểm tra thất bại, mới nhất trước."
   },
   "backupVerificationTab": {
     "loadingVerificationData": "Đang tải dữ liệu xác thực...",
-    "tryAgain": "Thử lại",
     "recoveryReadiness": "Độ sẵn sàng khôi phục",
     "score0100": "Điểm (0-100)",
     "estRtoMin": "RTO ước tính (phút)",
@@ -142,6 +373,7 @@
     "verificationActions": "Thao tác xác thực",
     "runChecksToValidateBackupIntegrityAndRecoverability": "Chạy kiểm tra để xác thực tính toàn vẹn và khả năng khôi phục của bản sao lưu.",
     "deviceIsOfflineVerificationRequiresAConnectedAgent": "Thiết bị ngoại tuyến. Xác thực yêu cầu tác nhân đang kết nối.",
+    "verificationStartsOnlyWhenOnline": "Việc xác minh chỉ bắt đầu khi trạng thái thiết bị là Trực tuyến. Hãy thử lại khi thiết bị trực tuyến.",
     "integrityCheck": "Kiểm tra toàn vẹn",
     "testRestore": "Kiểm tra khôi phục",
     "refresh": "Làm mới",
@@ -153,13 +385,20 @@
     "filesOk": "Tệp OK",
     "filesFailed": "Tệp lỗi",
     "size": "Dung lượng",
-    "simulated": "đã mô phỏng"
+    "simulated": "đã mô phỏng",
+    "historyNotRead": "Không thể đọc lịch sử xác minh",
+    "readinessNotRead": "Không thể đọc mức sẵn sàng khôi phục"
   },
   "deviceBackupTab": {
     "loadingBackupData": "Đang tải dữ liệu sao lưu...",
     "noBackupConfigured": "Chưa cấu hình sao lưu",
+    "statusLoadFailed": "Không thể đọc trạng thái sao lưu của thiết bị này.",
+    "seedingLoadFailed": "Không thể đọc tiến độ sao lưu ban đầu của thiết bị này.",
+    "statusUnknownRunBackup": "Không rõ trạng thái sao lưu. Hãy đọc lại trước khi bắt đầu sao lưu.",
     "assignABackupPolicyToProtectThisDevice": "Gán một chính sách sao lưu để bảo vệ thiết bị này.",
     "lastBackup": "Bản sao lưu gần nhất",
+    "lastBackupEnded": "kết thúc {{time}}",
+    "lastBackupNoneFinished": "Chưa có bản sao lưu nào hoàn tất",
     "policyAssigned": "Đã gán chính sách",
     "awaitingFirstBackupRun": "Đang chờ lần chạy sao lưu đầu tiên",
     "lastSuccess": "Thành công gần nhất:",
@@ -168,9 +407,13 @@
     "starting": "Đang bắt đầu...",
     "backupStartedForThisDevice": "Đã bắt đầu sao lưu cho thiết bị này.",
     "aBackupIsAlreadyRunningForThisDevice": "Đã có một bản sao lưu đang chạy cho thiết bị này.",
+    "aBackupIsAlreadyQueuedOrRunningForThisDevice": "Đã có bản sao lưu đang chờ hoặc đang chạy cho thiết bị này.",
     "deviceIsOfflineBackupsRequireAConnectedAgent": "Thiết bị ngoại tuyến. Sao lưu yêu cầu tác nhân đang kết nối.",
+    "backupsStartOnlyWhenOnline": "Sao lưu chỉ bắt đầu khi trạng thái thiết bị là Trực tuyến. Hãy thử lại khi thiết bị trực tuyến.",
+    "fullLog": "Nhật ký đầy đủ",
     "refresh": "Làm mới",
     "jobHistory": "Lịch sử tác vụ",
+    "jobsLoadFailed": "Không thể đọc lịch sử tác vụ.",
     "type": "Loại",
     "status": "Trạng thái",
     "started": "Đã bắt đầu",
@@ -186,10 +429,10 @@
     "lastBackupCompletedWithWarnings": "Sao lưu gần nhất hoàn thành với cảnh báo",
     "warningLabel": "Cảnh báo",
     "lastBackupCompletedWithErrors": "Sao lưu gần nhất hoàn thành với lỗi",
-    "writer": "Trình ghi",
     "state": "Trạng thái",
     "noVssWriterDetailsWereReportedForThe": "Không có chi tiết trình ghi VSS nào được ghi nhận cho bản sao lưu mới nhất.",
     "restorePoints": "Điểm khôi phục",
+    "restorePointsLoadFailed": "Không thể đọc các điểm khôi phục.",
     "manageSnapshotProtectionForThisDeviceWithoutLeaving": "Quản lý bảo vệ ảnh chụp nhanh cho thiết bị này mà không cần rời khỏi bản ghi thiết bị.",
     "restorePoint": "điểm khôi phục",
     "legalHold": "Giữ pháp lý",
@@ -227,18 +470,26 @@
     "standard": "Tiêu chuẩn",
     "restorePointCount_one": "{{count}} điểm khôi phục",
     "restorePointCount_other": "{{count}} điểm khôi phục",
+    "filesScanned": "Số tệp đã quét: {{files}}",
+    "filesChecked": "Số tệp đã kiểm tra: {{files}}",
     "activePhase": {
-      "waiting_for_device": "Đã gửi đến thiết bị, đang chờ bắt đầu",
+      "waiting_for_device": "Đang chờ thiết bị kết nối",
       "queued_on_device": "Đang chờ bản sao lưu khác trên thiết bị này hoàn tất",
       "waiting_for_previous_run": "Đang chờ giải phóng lượt chạy bị gián đoạn",
+      "checking": "Đang kiểm tra dữ liệu đã tải lên",
       "resuming": "Đang tiếp tục bản sao lưu bị gián đoạn",
       "scanning": "Đang quét tệp",
-      "backing_up": "Đang sao lưu"
+      "backing_up": "Đang sao lưu",
+      "waiting_for_turn": "Đang chờ đến lượt",
+      "sent": "Đã gửi đến thiết bị, đang chờ bắt đầu"
     },
     "activeJobs": {
       "title": "Đang sao lưu",
       "processedOfTotal": "Đã xử lý {{done}} / {{total}}",
       "processed": "Đã xử lý {{done}}",
+      "checked": "Đã kiểm tra {{done}}",
+      "checkedWithFiles_one": "Đã kiểm tra {{done}} · {{files}} tệp",
+      "checkedWithFiles_other": "Đã kiểm tra {{done}} · {{files}} tệp",
       "lastHeard": "Lần cuối nhận tín hiệu từ thiết bị {{relative}}",
       "mode": {
         "file": "Sao lưu tệp",
@@ -246,7 +497,37 @@
         "mssql": "Sao lưu SQL Server",
         "hyperv": "Sao lưu Hyper-V"
       }
-    }
+    },
+    "protectionWords": {
+      "legalHoldProvider": "Lưu giữ pháp lý + tính bất biến của nhà cung cấp",
+      "legalHoldApp": "Lưu giữ pháp lý + tính bất biến của ứng dụng",
+      "provider": "Tính bất biến của nhà cung cấp",
+      "app": "Tính bất biến của ứng dụng",
+      "application": "Tính bất biến của ứng dụng",
+      "standard": "Thời gian lưu giữ tiêu chuẩn",
+      "fromPolicy": "Kế thừa từ chính sách sao lưu",
+      "manually": "Áp dụng thủ công",
+      "worm": "WORM do nhà cung cấp thực thi",
+      "appCleanup": "Bảo vệ khỏi dọn dẹp ở cấp ứng dụng",
+      "providerLock": "Khóa của nhà cung cấp",
+      "appLock": "Khóa của ứng dụng",
+      "working": "Đang xử lý...",
+      "applyHold": "Áp dụng lưu giữ pháp lý",
+      "extend": "Gia hạn tính bất biến",
+      "apply": "Áp dụng tính bất biến",
+      "holdApplied": "Đã áp dụng lưu giữ pháp lý cho điểm khôi phục đã chọn.",
+      "holdReleased": "Đã gỡ lưu giữ pháp lý khỏi điểm khôi phục đã chọn.",
+      "immutabilityApplied": "Đã áp dụng tính bất biến cho điểm khôi phục đã chọn: {{kind}}.",
+      "immutabilityExtended": "Đã gia hạn tính bất biến cho điểm khôi phục đã chọn: {{kind}}.",
+      "immutabilityReleased": "Đã gỡ tính bất biến của ứng dụng khỏi điểm khôi phục đã chọn.",
+      "updateFailed": "Không thể cập nhật bảo vệ ảnh chụp nhanh"
+    },
+    "cancelJobFailed": "Không thể hủy tác vụ",
+    "noJobsYet": "Chưa có tác vụ nào. Bản sao lưu đầu tiên sẽ chạy vào thời điểm theo lịch kế tiếp.",
+    "noJobs": "Chưa ghi nhận tác vụ nào.",
+    "writer": "Trình ghi",
+    "lastBackupCancelled": "Bản sao lưu gần nhất đã bị hủy",
+    "lastBackupSkipped": "Bản sao lưu theo lịch gần nhất đã bị bỏ qua"
   },
   "deviceVaultStatus": {
     "loadingVaultStatus": "Đang tải trạng thái vault...",
@@ -264,7 +545,12 @@
     "snapshot": "ảnh chụp nhanh",
     "stored": "đã lưu trữ",
     "snapshotCount_one": "Đã lưu trữ {{count}} ảnh chụp nhanh",
-    "snapshotCount_other": "Đã lưu trữ {{count}} ảnh chụp nhanh"
+    "snapshotCount_other": "Đã lưu trữ {{count}} ảnh chụp nhanh",
+    "types": {
+      "local": "Ổ đĩa cục bộ",
+      "usb": "USB",
+      "smb": "Thư mục chia sẻ mạng (SMB)"
+    }
   },
   "encryptionKeyList": {
     "loadingEncryptionKeys": "Đang tải khóa mã hóa...",
@@ -278,7 +564,8 @@
     "unavailableNotice": "Khóa mã hóa phía máy khách chưa khả dụng. Các khóa được liệt kê ở đây không được dùng để mã hóa bất kỳ bản sao lưu nào.",
     "providerEncryptionNote": "Hiện tại, bản sao lưu được nhà cung cấp lưu trữ mã hóa khi lưu, nếu đích lưu trữ hỗ trợ (mã hóa phía máy chủ Amazon S3).",
     "statusActive": "Đang hoạt động",
-    "statusInactive": "Không hoạt động"
+    "statusInactive": "Không hoạt động",
+    "loadFailed": "Không thể tải các khóa mã hóa"
   },
   "hypervDashboard": {
     "loadingHyperVVms": "Đang tải các máy ảo Hyper-V...",
@@ -319,7 +606,20 @@
     "passThrough": "Chuyển tiếp",
     "manage": "Quản lý",
     "checkpoints": "Điểm khôi phục",
-    "noCheckpointsForThisVm": "Không có điểm khôi phục nào cho máy ảo này."
+    "noCheckpointsForThisVm": "Không có điểm khôi phục nào cho máy ảo này.",
+    "stateIsFromDiscovery": "Trạng thái và điểm kiểm tra lấy từ lần dò tìm gần nhất của từng máy chủ. Chúng không phải dữ liệu trực tiếp, và máy ảo đã bị gỡ khỏi máy chủ vẫn được liệt kê với trạng thái cuối cùng.",
+    "stateFrom": "Tính đến {{time}}",
+    "stateTimeUnknown": "Không rõ thời gian",
+    "refreshingState": "Đang hỏi máy chủ trạng thái mới...",
+    "stateNotRefreshed": "Sau thao tác, không thể đọc trạng thái mới từ máy chủ. Bảng vẫn hiển thị trạng thái tại thời điểm ghi bên cạnh. Hãy chạy dò tìm để làm mới.",
+    "discoveryUnreadable": "Máy chủ đã phản hồi nhưng không thể đọc danh sách máy ảo của nó. Bảng chưa được cập nhật.",
+    "discoveryFailed": "Dò tìm thất bại. Vui lòng thử lại.",
+    "discoveryNoAnswer": "Máy chủ không phản hồi kịp thời. Bảng chưa được cập nhật.",
+    "earlyAccess": "Sao lưu và khôi phục máy ảo Hyper-V đang ở giai đoạn truy cập sớm. Xuất, nhập máy ảo và quản lý điểm kiểm tra đã hoạt động nhưng có thể chưa bao quát mọi cấu hình máy ảo.",
+    "vmState": {
+      "starting": "Đang khởi động",
+      "stopping": "Đang dừng"
+    }
   },
   "hypervVMActions": {
     "powerControls": "Điều khiển nguồn",
@@ -330,9 +630,40 @@
     "create": "Tạo",
     "apply": "Áp dụng",
     "delete": "Xóa",
-    "confirmAction": "Xác nhận thao tác",
-    "cancel": "Hủy",
-    "confirm": "Xác nhận"
+    "stopTitle": "Dừng {{vm}}?",
+    "stopMessage": "Thao tác này tắt máy ảo {{vm}}. Các dịch vụ trên đó sẽ không khả dụng cho đến khi máy được khởi động lại.",
+    "stopConfirm": "Dừng máy ảo",
+    "forceStopTitle": "Buộc dừng {{vm}}?",
+    "forceStopMessage": "Thao tác này ngắt nguồn {{vm}} mà không tắt máy đúng cách. Dữ liệu chưa lưu trên đó có thể bị mất.",
+    "forceStopConfirm": "Ngắt nguồn ngay",
+    "applyTitle": "Đưa {{vm}} về một điểm kiểm tra?",
+    "applyMessage": "Thao tác này đưa {{vm}} về điểm kiểm tra \"{{checkpoint}}\" lúc {{time}}. Mọi thay đổi trên máy kể từ đó sẽ bị mất.",
+    "applyMessageTimeUnknown": "Thao tác này đưa {{vm}} về điểm kiểm tra \"{{checkpoint}}\". Mọi thay đổi trên máy kể từ đó sẽ bị mất. Không rõ thời điểm của điểm kiểm tra này: lần dò tìm gần nhất không liệt kê điểm kiểm tra nào, hoặc liệt kê nhiều hơn một, có tên này.",
+    "applyConfirm": "Áp dụng điểm kiểm tra",
+    "deleteTitle": "Xóa một điểm kiểm tra của {{vm}}?",
+    "deleteMessage": "Thao tác này xóa điểm kiểm tra \"{{checkpoint}}\". Sau đó {{vm}} không thể quay về điểm này nữa.",
+    "deleteConfirm": "Xóa điểm kiểm tra",
+    "actionDone": "Đã thực hiện thao tác trên {{vm}}.",
+    "actionFailed": "Thao tác trên {{vm}} thất bại. Vui lòng thử lại.",
+    "actionNoAnswer": "Không nhận được phản hồi, nên không rõ thao tác trên {{vm}} đã chạy hay chưa. Thao tác có thể vẫn đang chạy hoặc đã xong.",
+    "outcomeUnknown": "Không nhận được phản hồi cho \"{{action}}\" trên {{vm}}, nên không rõ thao tác đã chạy hay chưa. Thao tác bị khóa cho đến khi lần dò tìm mới cho thấy kết quả hoặc bạn chạy lại.",
+    "askHostAgain": "Chạy dò tìm",
+    "waitingFor": "Đang chờ \"{{action}}\"...",
+    "runAgain": "Chạy lại \"{{action}}\"",
+    "runAgainTitle": "Chạy lại \"{{action}}\" trên {{vm}}?",
+    "runAgainMessage": "Lần trước không nhận được phản hồi. Thao tác có thể đã chạy, hoặc vẫn đang chạy.",
+    "createConfirm": "Tạo điểm kiểm tra",
+    "outcomeUnknownApply": "Không nhận được phản hồi cho \"{{action}}\" trên {{vm}}, nên không rõ thao tác đã chạy hay chưa. Dò tìm không thể cho biết điều này: hãy kiểm tra trực tiếp máy ảo. Thao tác bị khóa cho đến khi bạn chạy lại.",
+    "runAgainStart": "Máy ảo đã được tắt kể từ đó sẽ được khởi động lại một lần nữa.",
+    "runAgainStop": "Máy ảo đã được khởi động lại kể từ đó sẽ bị tắt thêm một lần nữa.",
+    "runAgainForceStop": "Máy ảo đã được khởi động lại kể từ đó sẽ bị ngắt nguồn thêm một lần nữa.",
+    "runAgainPause": "Máy ảo đã được tiếp tục kể từ đó sẽ bị tạm dừng thêm một lần nữa.",
+    "runAgainResume": "Máy ảo đã bị tạm dừng kể từ đó sẽ chạy lại một lần nữa.",
+    "runAgainSave": "Máy ảo đã được khởi động lại kể từ đó sẽ được lưu trạng thái và ngừng chạy thêm một lần nữa.",
+    "runAgainCreate": "Nếu thao tác đã chạy, máy ảo sẽ có hai điểm kiểm tra tên \"{{checkpoint}}\".",
+    "runAgainDelete": "Nếu thao tác đã chạy, một điểm kiểm tra cùng tên được tạo kể từ đó cũng sẽ bị xóa.",
+    "runAgainApply": "Nếu thao tác đã chạy, lần chạy thứ hai sẽ đưa máy ảo về lại một lần nữa, và mọi dữ liệu ghi vào máy kể từ đó sẽ bị mất.",
+    "forceStopStillStopping": "Không nhận được phản hồi cho \"{{action}}\", nên hệ điều hành khách có thể vẫn đang tắt. Buộc dừng sẽ cắt ngang quá trình đó."
   },
   "instantBootStatus": {
     "loadingInstantBootStatus": "Đang tải trạng thái khởi động tức thì...",
@@ -340,7 +671,8 @@
     "migrationCompletionControlsAreHiddenUntilTheBackend": "Các điều khiển hoàn tất di chuyển bị ẩn cho đến khi hệ thống phụ trợ hỗ trợ đầy đủ.",
     "host": "Máy chủ:",
     "backgroundSync": "Đồng bộ nền",
-    "migrationCompletionControlsRemainHiddenUntilTheBackend": "Các điều khiển hoàn tất di chuyển vẫn bị ẩn cho đến khi hệ thống phụ trợ hỗ trợ lệnh hoàn tất thực tế."
+    "migrationCompletionControlsRemainHiddenUntilTheBackend": "Các điều khiển hoàn tất di chuyển vẫn bị ẩn cho đến khi hệ thống phụ trợ hỗ trợ lệnh hoàn tất thực tế.",
+    "booting": "Đang khởi động"
   },
   "mssqlDashboard": {
     "loadingSqlServerInstances": "Đang tải các phiên bản SQL Server...",
@@ -348,6 +680,10 @@
     "protectedWindowsDevice": "Thiết bị Windows được bảo vệ",
     "selectAProtectedWindowsDevice": "Chọn một thiết bị Windows được bảo vệ",
     "runDiscovery": "Chạy phát hiện",
+    "discoverInstances": "Dò tìm phiên bản",
+    "deviceToDiscover": "Thiết bị cần dò tìm",
+    "offlineOption": "{{name}} — ngoại tuyến",
+    "noProtectedDevices": "Chưa có thiết bị nào có chính sách sao lưu SQL Server",
     "aProtectedTargetExistsButDiscoveryRequiresThe": "Có mục tiêu được bảo vệ, nhưng việc phát hiện yêu cầu thiết bị phải trực tuyến.",
     "sqlServerBackup": "Sao lưu SQL Server",
     "manageMssqlInstancesDatabasesAndBackupChains": "Quản lý các phiên bản MSSQL, cơ sở dữ liệu và chuỗi sao lưu.",
@@ -363,6 +699,29 @@
     "actions": "Thao tác",
     "noInstancesMatchYourSearch": "Không có phiên bản nào khớp với tìm kiếm của bạn.",
     "backupChains": "Chuỗi sao lưu",
+    "chains": {
+      "noneYet": "Chưa có chuỗi sao lưu nào. Bản sao lưu đầy đủ đầu tiên của một cơ sở dữ liệu sẽ bắt đầu chuỗi.",
+      "unknownDatabase": "Không rõ cơ sở dữ liệu",
+      "health": {
+        "active": "Chưa ghi nhận gián đoạn",
+        "broken": "Bị gián đoạn"
+      },
+      "continuity": {
+        "missing_full_backup": "Không có bản sao lưu đầy đủ nào để các bản sao lưu sau dựa vào. Hãy chạy sao lưu đầy đủ để bắt đầu lại.",
+        "database_backup_lsn_mismatch": "Một bản sao lưu vi sai không khớp với bản sao lưu đầy đủ của chuỗi, nên các bản vi sai sau không dựa được vào nó. Bản sao lưu nhật ký không bị ảnh hưởng. Hãy chạy sao lưu đầy đủ để bắt đầu chuỗi mới."
+      },
+      "fullBackupKept": "Bản sao lưu đầy đủ của chuỗi được giữ cho đến bản sao lưu đầy đủ tiếp theo.",
+      "activeMeaning": "“Chưa ghi nhận gián đoạn” chỉ có nghĩa là Breeze chưa ghi nhận gián đoạn nào. Hệ thống không kiểm tra rằng mọi bản sao lưu kể từ bản đầy đủ vẫn còn được lưu.",
+      "inUse": "Đang dùng",
+      "notInUse": "Không dùng",
+      "lastBackup": "Bản sao lưu gần nhất",
+      "lastFullBackup": "Bản sao lưu đầy đủ gần nhất",
+      "noFullBackup": "Không có bản sao lưu đầy đủ nào được lưu",
+      "notKnown": "Không rõ",
+      "latestBackups": "Các bản sao lưu mới nhất",
+      "latestBackupsLimit": "Các bản sao lưu mới nhất, tối đa {{limit}}",
+      "noBackups": "Không tìm thấy bản sao lưu nào được lưu cho chuỗi này."
+    },
     "discover": "Phát hiện",
     "database": "Cơ sở dữ liệu",
     "recoveryModel": "Mô hình phục hồi",
@@ -370,7 +729,27 @@
     "tde": "TDE",
     "enabled": "Đã bật",
     "off": "Tắt",
-    "backupNow": "Sao lưu ngay"
+    "backupNow": "Sao lưu ngay",
+    "backupName": "{{database}} ({{instance}}, {{device}})",
+    "backupStarted": "Đã bắt đầu sao lưu cho {{name}}.",
+    "backupFailed": "Không thể bắt đầu sao lưu.",
+    "backupRefused": "{{name}}: {{reason}}",
+    "backupUnknown": "Không nhận được phản hồi cho {{name}}, nên không rõ bản sao lưu đã bắt đầu hay chưa. Danh sách đã được đọc lại.",
+    "backupUnknownUnread": "Không nhận được phản hồi cho {{name}}, nên không rõ bản sao lưu đã bắt đầu hay chưa. Không thể đọc lại danh sách.",
+    "backupNotSent": "Bản sao lưu chưa từng được gửi đến thiết bị, nên đã không chạy.",
+    "backupJobNamed": "Tác vụ sao lưu là {{job}}.",
+    "viewBackupJobs": "Xem tác vụ sao lưu",
+    "discoveryFailed": "Dò tìm SQL Server thất bại. Vui lòng thử lại.",
+    "discoveryUnreadable": "Dò tìm đã chạy nhưng Breeze không thể đọc kết quả từ thiết bị. Danh sách chưa được cập nhật.",
+    "discoveryNotStored": "Dò tìm đã chạy nhưng Breeze không thể lưu kết quả. Danh sách chưa được cập nhật.",
+    "discoveryNothingFound": "Dò tìm đã xong và không tìm thấy phiên bản SQL Server nào trên thiết bị này.",
+    "discoveryFound": "Dò tìm đã xong: tìm thấy {{count}} phiên bản SQL Server.",
+    "discoveryFound_one": "Dò tìm đã xong: tìm thấy {{count}} phiên bản SQL Server.",
+    "discoveryFound_other": "Dò tìm đã xong: tìm thấy {{count}} phiên bản SQL Server.",
+    "discoveryNoAnswer": "Thiết bị không phản hồi kịp thời. Danh sách chưa được cập nhật.",
+    "discoveryUnknown": "Không nhận được phản hồi, nên không rõ kết quả. Danh sách đã được đọc lại.",
+    "discoveryUnknownUnread": "Không nhận được phản hồi, nên không rõ kết quả. Không thể đọc lại danh sách.",
+    "earlyAccess": "Sao lưu SQL Server đang ở giai đoạn truy cập sớm. Dò tìm và chuỗi sao lưu đã hoạt động, nhưng quy trình khôi phục vẫn cần thao tác trực tiếp qua API hoặc người vận hành."
   },
   "recoveryBootstrapTab": {
     "loadingRecoveryBootstrapTools": "Đang tải công cụ khởi động khôi phục...",
@@ -475,7 +854,6 @@
     "failedToLoadBootableRecoveryMedia": "Không thể tải phương tiện khôi phục có thể khởi động",
     "failedToLoadSnapshots": "Không thể tải bản chụp nhanh",
     "failedToLoadRecoveryTokens": "Không thể tải token khôi phục",
-    "failedToRefreshRecoveryArtifacts": "Không thể làm mới phần tử khôi phục",
     "failedToCreateRecoveryToken": "Không thể tạo token khôi phục",
     "failedToLoadToken": "Không thể tải token",
     "failedToRefreshToken": "Không thể làm mới token",
@@ -492,7 +870,11 @@
     "copyCommand": "Sao chép lệnh",
     "noRecoveryTokensFound": "Không tìm thấy token khôi phục nào",
     "tokensLoadedCount_one": "Đã tải {{count}} token",
-    "tokensLoadedCount_other": "Đã tải {{count}} token"
+    "tokensLoadedCount_other": "Đã tải {{count}} token",
+    "tokensShownOfTotal": "Đã tải {{shown}} / {{total}} token",
+    "listIsCut": "Danh sách này chưa đầy đủ. Tìm kiếm và bộ lọc chỉ áp dụng cho các token đã tải.",
+    "loadMoreTokens": "Tải thêm token",
+    "failedToLoadMoreTokens": "Không thể tải thêm token khôi phục"
   },
   "restoreWizard": {
     "loadingRestoreOptions": "Đang tải tùy chọn khôi phục...",
@@ -590,9 +972,33 @@
     "cancelRestore": "Hủy khôi phục",
     "cancellingRestore": "Đang hủy...",
     "restoreCancelled": "Đã hủy khôi phục.",
-    "cancelRestoreFailed": "Không thể hủy khôi phục."
+    "cancelRestoreFailed": "Không thể hủy khôi phục.",
+    "cancelRestoreTitle": "Hủy khôi phục trên {{device}}?",
+    "cancelRestoreMessage": "Quá trình khôi phục sẽ dừng. Các tệp đã được ghi vẫn ở lại trên thiết bị, nên dữ liệu đã khôi phục có thể không đầy đủ.",
+    "keepRestoreRunning": "Tiếp tục chạy",
+    "historyLoadFailed": "Không thể đọc lịch sử khôi phục, nên Breeze không thể cho biết những lần khôi phục nào đã chạy.",
+    "filesLoadFailed": "Không thể đọc các tệp trong thư mục này.",
+    "noSnapshotSelected": "Chưa chọn ảnh chụp nhanh",
+    "earlyAccess": "Khôi phục tệp với vùng trung gian và đường dẫn chọn lọc đang ở giai đoạn truy cập sớm. Đã hỗ trợ tiếp tục các lần khôi phục bị gián đoạn nhưng chưa được kiểm thử kỹ.",
+    "steps": {
+      "snapshot": "Chọn ảnh chụp nhanh",
+      "files": "Chọn tệp",
+      "review": "Xem lại"
+    },
+    "up": "Lên",
+    "loadMore": "Tải thêm",
+    "loadingContents": "Đang tải nội dung ảnh chụp nhanh...",
+    "noFiles": "Không có tệp nào cho ảnh chụp nhanh này.",
+    "alternatePathReview": "Đường dẫn thay thế: {{path}}",
+    "noPathEntered": "(chưa nhập)",
+    "startRestore": "Bắt đầu khôi phục",
+    "startFailed": "Không thể bắt đầu khôi phục"
   },
   "sLAConfigDialog": {
+    "seedGrace": "Thời gian ân hạn sao lưu ban đầu (ngày)",
+    "seedGraceError": "Nhập một số nguyên từ 1 đến 365.",
+    "seedGraceHelp": "Trong bản sao lưu đầu tiên, thông báo có thể bị hoãn. Các mục tiêu bị lỡ vẫn được tính.",
+    "saveFailed": "Không thể lưu cấu hình SLA.",
     "name": "Tên",
     "eGCriticalServersSla": "ví dụ: SLA Máy chủ quan trọng",
     "rpoTargetMinutes": "Mục tiêu RPO (phút)",
@@ -607,9 +1013,16 @@
     "active": "Hoạt động",
     "enableSlaMonitoring": "Bật giám sát SLA",
     "cancel": "Hủy",
-    "scopeRequired": "Chọn ít nhất một thiết bị hoặc nhóm thiết bị."
+    "scopeRequired": "Chọn ít nhất một thiết bị hoặc nhóm thiết bị.",
+    "deviceGroupsFailed": "Không thể tải các nhóm thiết bị.",
+    "deviceGroupsLoading": "Đang tải nhóm thiết bị..."
   },
   "sLADashboard": {
+    "rpoBreach": "Vi phạm RPO",
+    "rtoBreach": "Vi phạm RTO",
+    "missedBackup": "Bỏ lỡ sao lưu",
+    "seeding": "Đang sao lưu ban đầu (chưa đạt mục tiêu điểm khôi phục)",
+    "held": "Thông báo đang bị hoãn",
     "loadingSlaData": "Đang tải dữ liệu SLA...",
     "compliance": "Tuân thủ",
     "activeBreaches": "Vi phạm đang hoạt động",
@@ -636,7 +1049,12 @@
     "noSlaConfiguredPrompt": "Chưa cấu hình SLA. Thêm cấu hình SLA để bắt đầu đo mức tuân thủ sao lưu.",
     "noTargetedConfigsPrompt": "Không có cấu hình SLA đang hoạt động nào nhắm tới thiết bị hoặc nhóm, nên chưa có gì được đo.",
     "unscopedConfigsWarning": "{{count}} cấu hình SLA không nhắm tới thiết bị hoặc nhóm nào. Chúng không được đo và không tính vào mức tuân thủ. Hãy sửa chúng để chọn phạm vi.",
-    "noTargets": "Không có mục tiêu"
+    "noTargets": "Không có mục tiêu",
+    "figuresFailed": "Không thể tải số liệu SLA.",
+    "configsFailed": "Không thể tải các cấu hình SLA.",
+    "eventsFailed": "Không thể tải các sự kiện vi phạm.",
+    "updateFailed": "Không thể thay đổi cấu hình SLA. Vui lòng thử lại.",
+    "earlyAccess": "Giám sát SLA sao lưu đang ở giai đoạn truy cập sớm. Theo dõi tuân thủ RPO/RTO và cảnh báo vi phạm đã hoạt động nhưng ngưỡng và thời điểm phát hiện có thể cần tinh chỉnh."
   },
   "snapshotBrowser": {
     "loadingSnapshots": "Đang tải bản chụp...",
@@ -697,7 +1115,16 @@
     "name": "Tên",
     "size2": "Kích thước",
     "modified": "Đã sửa đổi",
-    "noSnapshotsYetFilesAppearHere": "Chưa có snapshot. Tệp sẽ xuất hiện ở đây sau khi bản sao lưu đầu tiên hoàn tất."
+    "noSnapshotsYetFilesAppearHere": "Chưa có snapshot. Tệp sẽ xuất hiện ở đây sau khi bản sao lưu đầu tiên hoàn tất.",
+    "applyImmutabilityTitle": "Đặt ảnh chụp nhanh này thành bất biến?",
+    "applyImmutabilityMessage": "{{snapshot}} không thể bị xóa trước {{date}}.",
+    "applyImmutabilityConfirm": "Đặt bất biến",
+    "releaseHoldTitle": "Gỡ lưu giữ pháp lý?",
+    "releaseImmutabilityTitle": "Gỡ tính bất biến?",
+    "releaseProtectionMessage": "{{snapshot}} sẽ mất lớp bảo vệ này ngay. Nếu không có gì khác bảo vệ nó, chính sách lưu giữ có thể xóa nó.",
+    "protectionChangeFailed": "Không thể thay đổi bảo vệ của ảnh chụp nhanh. Vui lòng thử lại.",
+    "applyImmutabilityReleasableMessage": "{{snapshot}} không thể bị xóa trước {{date}}, trừ khi tính bất biến được gỡ tại đây trước.",
+    "filesLoadFailed": "Không thể đọc các tệp trong thư mục này."
   },
   "vMRestoreConfirmStep": {
     "reviewConfirm": "Xem lại & xác nhận",
@@ -714,14 +1141,19 @@
     "rebuildEngine": "Công cụ xây dựng lại",
     "manualAttachNote": "Gắn VHDX vào máy ảo Hyper-V thủ công. Breeze chỉ tạo máy ảo cho bạn khi bản chụp Windows được xây dựng lại trên máy chủ Windows có đặt tên máy ảo.",
     "hypervVmNote": "Breeze tạo máy ảo Hyper-V \"{{vmName}}\" trên máy chủ xây dựng lại sau khi hình ảnh được xác thực.",
-    "newIdentityNote": "Hình ảnh được xây dựng lại luôn nhận được danh tính máy mới và không bao giờ khôi phục danh tính của thiết bị gốc."
+    "newIdentityNote": "Hình ảnh được xây dựng lại luôn nhận được danh tính máy mới và không bao giờ khôi phục danh tính của thiết bị gốc.",
+    "noneSelected": "Chưa chọn",
+    "noOutputPath": "Không có"
   },
   "vMRestoreSpecsStep": {
     "vmSpecifications": "Thông số kỹ thuật VM",
     "configureResourcesForTheVirtualMachinePreFilled": "Cấu hình tài nguyên cho máy ảo. Được điền sẵn từ cấu hình phần cứng sao lưu.",
     "memoryMb": "Bộ nhớ (MB)",
     "cpuCount": "Số lượng CPU",
-    "diskGb": "Đĩa (GB)"
+    "diskGb": "Đĩa (GB)",
+    "configureResourcesForTheVirtualMachine": "Cấu hình tài nguyên cho máy ảo.",
+    "readingHardware": "Đang đọc phần cứng của máy đã sao lưu…",
+    "suggestedNotMeasured": "Bộ nhớ, CPU và ổ đĩa chỉ là gợi ý, không phải giá trị đo được của máy đã sao lưu. Hãy kiểm tra trước khi bắt đầu."
   },
   "vMRestoreWizard": {
     "loadingVmRestoreOptions": "Đang tải tùy chọn khôi phục VM...",
@@ -778,7 +1210,23 @@
     "rebuildErrorHostNotFound": "Máy chủ xây dựng lại đã chọn không còn tồn tại. Hãy chọn máy chủ khác.",
     "enterAVmNameToContinue": "Nhập tên VM để tiếp tục.",
     "enterAVmNameOnTheVmNameStep": "Nhập tên VM ở bước Tên VM để bắt đầu khôi phục.",
-    "noRestoreModeAvailable": "Không thể khôi phục snapshot này thành VM. Chỉ có công cụ dựng lại, và công cụ này cần snapshot toàn bộ máy được đánh dấu Có thể khôi phục bare-metal. Hãy chọn một snapshot như vậy."
+    "noRestoreModeAvailable": "Không thể khôi phục snapshot này thành VM. Chỉ có công cụ dựng lại, và công cụ này cần snapshot toàn bộ máy được đánh dấu Có thể khôi phục bare-metal. Hãy chọn một snapshot như vậy.",
+    "snapshotsLoadFailed": "Không thể tải các ảnh chụp nhanh.",
+    "waitingForEstimate": "Có thể bắt đầu khôi phục sau khi đọc được dung lượng của máy đã sao lưu.",
+    "snapshotNotVmRestorable": "Bản sao lưu này không thể chuyển thành máy ảo. Hãy chọn bản sao lưu tệp hoặc ảnh hệ thống.",
+    "noSuitableBackup": "Không có bản sao lưu nào ở đây có thể khôi phục thành máy ảo.",
+    "unsuitableBackups_one": "{{formatted}} bản sao lưu không được liệt kê vì không thể chuyển thành máy ảo tại đây. Bản sao lưu SQL Server và Hyper-V được khôi phục trên tab riêng của chúng.",
+    "unsuitableBackups_other": "{{formatted}} bản sao lưu không được liệt kê vì không thể chuyển thành máy ảo tại đây. Bản sao lưu SQL Server và Hyper-V được khôi phục trên tab riêng của chúng.",
+    "chooseASnapshotToContinue": "Chọn một ảnh chụp nhanh để tiếp tục.",
+    "chooseATargetHostToContinue": "Chọn một máy chủ đích để tiếp tục.",
+    "chooseARebuildHostToContinue": "Chọn một máy chủ dựng lại để tiếp tục.",
+    "enterAnOutputPathToContinue": "Nhập đường dẫn đầu ra để tiếp tục.",
+    "allDevices": "Tất cả thiết bị",
+    "earlyAccess": "Khôi phục bản sao lưu thành máy ảo Hyper-V và Instant Boot đang ở giai đoạn truy cập sớm. Các tính năng này tạo máy ảo mới từ bản sao lưu cấp tệp và có thể cần cài đặt driver thủ công với một số cấu hình phần cứng.",
+    "startFullRestore": "Bắt đầu khôi phục toàn bộ",
+    "startInstantBoot": "Bắt đầu Instant Boot",
+    "fullRestoreStarted": "Đã bắt đầu khôi phục máy ảo thành công.",
+    "instantBootStarted": "Đã khởi tạo Instant Boot. Máy ảo sẽ sớm sẵn sàng."
   },
   "vaultConfigDialog": {
     "device": "Thiết bị",
@@ -807,7 +1255,6 @@
     "type": "Loại",
     "status": "Trạng thái",
     "lastSync": "Đồng bộ lần cuối",
-    "snapshots": "Bản chụp",
     "size": "Dung lượng",
     "actions": "Thao tác",
     "sync": "Đồng bộ",
@@ -817,7 +1264,22 @@
     "syncStarted": "Đã bắt đầu đồng bộ vault",
     "failedToSync": "Không thể bắt đầu đồng bộ vault. Vui lòng thử lại.",
     "failedToDeactivate": "Không thể hủy kích hoạt vault. Vui lòng thử lại.",
-    "deviceConfigNotSent": "Đã lưu vault, nhưng không thể gửi cấu hình đến thiết bị: {{error}}"
+    "deviceConfigNotSent": "Đã lưu vault, nhưng không thể gửi cấu hình đến thiết bị: {{error}}",
+    "deactivateTitle": "Vô hiệu hóa kho lưu trữ trên {{device}}?",
+    "deactivateMessage": "Breeze sẽ yêu cầu thiết bị ngừng sao chép bản sao lưu vào {{path}}. Các bản sao đã có ở đó không bị xóa. Nếu thiết bị có kho lưu trữ khác đang hoạt động, thiết bị sẽ sao chép vào kho đó. Bạn có thể kích hoạt lại kho lưu trữ trên trang này.",
+    "deactivateConfirm": "Vô hiệu hóa kho lưu trữ",
+    "deactivated": "Đã vô hiệu hóa kho lưu trữ. Thiết bị sẽ ngừng sao chép vào kho khi nhận được thay đổi.",
+    "activate": "Kích hoạt",
+    "activated": "Đã kích hoạt kho lưu trữ. Mỗi thiết bị chỉ dùng một kho lưu trữ tại một thời điểm: kho đang hoạt động được thêm gần nhất.",
+    "failedToActivate": "Không thể kích hoạt kho lưu trữ. Vui lòng thử lại.",
+    "earlyAccess": "Bộ nhớ đệm kho lưu trữ cục bộ (ổ đĩa cục bộ/USB) đang ở giai đoạn truy cập sớm. Đồng bộ kho, lưu giữ và khôi phục dự phòng đã hoạt động nhưng chưa được kiểm thử trên mọi cấu hình lưu trữ. Thư mục chia sẻ mạng không được hỗ trợ làm kho lưu trữ.",
+    "state": {
+      "syncing": "Đang đồng bộ",
+      "completed": "Đã hoàn tất",
+      "failed": "Thất bại",
+      "never": "Chưa từng đồng bộ"
+    },
+    "smbUnsupported": "SMB (không được hỗ trợ)"
   },
   "dRDashboard": {
     "loadingDisasterRecovery": "Đang tải khôi phục thảm họa...",
@@ -855,7 +1317,10 @@
     "executeErrorInvalidStepConfig": "Không thể bắt đầu: nhóm khôi phục có cấu hình bước không hợp lệ. Sửa nhóm và chỉnh sửa lại cài đặt.",
     "executeErrorResourceNotFound": "Không thể bắt đầu: bản chụp mà kế hoạch này tham chiếu không còn tồn tại. Sửa nhóm bị ảnh hưởng và chọn bản chụp hiện tại.",
     "executeErrorBackupWriteRequired": "Không thể bắt đầu: kế hoạch này chứa nhóm dựng lại bare-metal, yêu cầu quyền ghi bản sao lưu.",
-    "executeErrorStepTypeUnavailable": "Không thể bắt đầu: kế hoạch này có một nhóm dùng loại bước không khả dụng trên máy chủ này. Hãy đổi loại bước của nhóm đó rồi bắt đầu lại kế hoạch."
+    "executeErrorStepTypeUnavailable": "Không thể bắt đầu: kế hoạch này có một nhóm dùng loại bước không khả dụng trên máy chủ này. Hãy đổi loại bước của nhóm đó rồi bắt đầu lại kế hoạch.",
+    "rehearsalBlocked": "Không thể diễn tập kế hoạch này: diễn tập chỉ chạy các bước dựng lại bare-metal, trên một máy chủ dựng lại.",
+    "rehearsalBlockedGroups": "Các nhóm không thể diễn tập: {{groups}}.",
+    "rehearsalBlockedNext": "Hãy kiểm thử riêng các lần khôi phục đó, hoặc chuyển các nhóm đó sang một kế hoạch riêng."
   },
   "dRExecutionView": {
     "executionDetails": "Chi tiết thực thi",
@@ -933,6 +1398,7 @@
     "chooseAStepTypeForEachGroup": "Chọn loại bước cho mỗi nhóm khôi phục.",
     "rebuildWaitTimeoutOutOfRange": "Thời gian chờ xây dựng lại bare-metal phải là số nguyên từ {{min}} đến {{max}} phút.",
     "rebuildOutputDirMustBeAbsolute": "Thư mục đầu ra xây dựng lại bare-metal phải là đường dẫn tuyệt đối (bắt đầu bằng \"/\" hoặc ổ đĩa Windows như C:\\) và dài tối đa {{max}} ký tự.",
+    "rebuildHostNotShown": "Máy chủ dựng lại của \"{{group}}\" không hiển thị với bạn. Hãy chọn một máy chủ dựng lại trước khi thay đổi thư mục đầu ra hoặc thời gian chờ của nhóm.",
     "partialSaveFailure": "Một phần của kế hoạch này đã được lưu trước khi xảy ra lỗi, do đó kế hoạch và danh sách có thể không đồng bộ. Hãy khắc phục sự cố và lưu lại. Máy chủ phản hồi: {{message}}"
   },
   "dRPlanGroupCard": {
@@ -961,6 +1427,7 @@
     },
     "rebuildHost": "Máy chủ xây dựng lại",
     "rebuildHostHint": "Phải chạy cùng hệ điều hành với các thiết bị diễn tập; Breeze sẽ từ chối cặp không khớp khi điều phối. Thay vào đó, chuyển đổi dự phòng sẽ khởi động phương tiện khôi phục trên từng thiết bị.",
+    "rebuildHostWithheld": "Đã đặt một máy chủ dựng lại nhưng nó không hiển thị với bạn. Máy chủ đó được giữ nguyên trừ khi bạn chọn máy chủ khác.",
     "rebuildHostOs": "Hệ điều hành máy chủ",
     "rebuildHostOsLinux": "Máy chủ Linux",
     "rebuildHostOsWindows": "Máy chủ Windows",
@@ -1076,6 +1543,17 @@
     "codeInstructions": "Nhập mã này khi phương tiện khôi phục Breeze yêu cầu. Mã sẽ hết hạn sau 15 phút và chỉ dùng được một lần.",
     "codeExpires": "Hết hạn lúc {{time}}",
     "overdueNotice": "Chưa kết nối điểm danh — hãy xem bảng điều khiển khôi phục.",
+    "subject": {
+      "title": "Lần phục hồi gần nhất",
+      "device": "Thiết bị",
+      "snapshot": "Thời điểm chụp",
+      "unnamedDevice": "Thiết bị {{id}}",
+      "deviceUnknown": "Không rõ thiết bị",
+      "timeUnknown": "Không rõ thời gian",
+      "notListed": "Không rõ: ảnh chụp nhanh {{id}} không có trong danh sách ảnh chụp nhanh đã đọc",
+      "listUnread": "Không rõ: không thể đọc danh sách ảnh chụp nhanh",
+      "noSnapshot": "Không rõ: lần phục hồi không ghi rõ ảnh chụp nhanh của nó"
+    },
     "fileIndexPreparing": "Đang chuẩn bị chỉ mục tệp cho các tham chiếu chéo bản chụp…",
     "snapshotsLoadFailed": "Không thể tải bản chụp. Tải lại trang để thử lại.",
     "noSnapshots": "Chưa có bản chụp nào có thể khôi phục bare-metal. Cần có bản sao lưu toàn bộ máy được đánh dấu là có thể khôi phục bare-metal.",
@@ -1090,7 +1568,9 @@
       "rebooted": "Đã khởi động lại",
       "checked_in": "Đã điểm danh",
       "completed": "Hoàn tất"
-    }
+    },
+    "fileIndexFailed": "Không thể tạo chỉ mục tệp cho ảnh chụp nhanh này. Nếu thiếu chỉ mục, không thể khôi phục các tệp được giữ trong các bản sao lưu trước.",
+    "fileIndexNotMade": "Chưa có chỉ mục tệp đã xác minh nào cho ảnh chụp nhanh này. Breeze sẽ yêu cầu tạo khi máy khởi động từ phương tiện phục hồi."
   },
   "backupHealth": {
     "title": "Trạng thái sao lưu",
@@ -1267,6 +1747,10 @@
       "label": "Sự cố lưu trữ",
       "hint": "Breeze không thể ghi vào đích sao lưu, hoặc quyền tải lên đã hết hạn. Hãy kiểm tra cấu hình lưu trữ, thông tin xác thực và dung lượng trống."
     },
+    "device_disk_low": {
+      "label": "Thiết bị sắp hết dung lượng ổ đĩa",
+      "hint": "Thiết bị đã hết dung lượng ổ đĩa cho các tệp làm việc của bản sao lưu. Hãy giải phóng dung lượng trên ổ đĩa được nêu trong thông báo. Bản sao lưu tiếp theo sẽ tiếp tục."
+    },
     "staging_volume_low": {
       "label": "Ổ staging sắp hết dung lượng",
       "hint": "Máy chủ Hyper-V đã hết chỗ cho bản sao tạm mà nó tạo cho mỗi VM trước khi tải lên. Hãy giải phóng dung lượng trên ổ đĩa được nêu trong thông báo, hoặc chuyển staging sang ổ đĩa còn nhiều chỗ hơn (xem tài liệu sao lưu Hyper-V)."
@@ -1317,7 +1801,11 @@
       "hint": "Phiên tải lên đã kết thúc trước khi lượt chạy hoàn tất. Lượt chạy tiếp theo sẽ tiếp tục từ nơi lượt này dừng."
     },
     "helper_stopped": {
-      "hint": "Tiến trình sao lưu trên thiết bị bị dừng giữa chừng, thường do thiết bị ngủ, khởi động lại hoặc tắt máy. Hãy giữ thiết bị thức và bật nguồn trong khung giờ sao lưu."
+      "hint": "Phiên làm việc với trình trợ giúp sao lưu đã kết thúc sớm. Hãy kiểm tra xem thiết bị có chuyển sang chế độ ngủ, khởi động lại hay tắt máy không. Giữ thiết bị bật và không ngủ trong khung giờ sao lưu rồi chạy lại bản sao lưu."
+    },
+    "agent_restarted": {
+      "label": "Bị gián đoạn do tác nhân khởi động lại",
+      "hint": "Tác nhân đã được cập nhật hoặc khởi động lại khi bản sao lưu này đang chạy, nên lượt chạy đã dừng. Thiết bị không có vấn đề gì. Lượt chạy tiếp theo sẽ tiếp tục từ chỗ lượt này dừng."
     },
     "run_cancelled_on_device": {
       "hint": "Lượt chạy bị gián đoạn trên thiết bị, thường do khởi động lại hoặc tắt máy."
@@ -1368,7 +1856,60 @@
     "legalHold": "Việc dọn dẹp theo thời gian lưu giữ bị chặn bởi lệnh giữ pháp lý của snapshot này.",
     "policyLegalHold": "Việc dọn dẹp theo thời gian lưu giữ bị chặn bởi lệnh giữ pháp lý đặt trong một chính sách áp dụng cho thiết bị này. Chỉ gỡ lệnh giữ trên snapshot này sẽ không bỏ được nó.",
     "immutable": "Việc dọn dẹp theo thời gian lưu giữ bị chặn bởi khoảng thời gian bất biến của snapshot này.",
-    "lastRestorePoint": "Snapshot này được giữ quá hạn vì đây là điểm khôi phục cuối cùng của thiết bị và cấu hình này.",
+    "lastRestorePoint": "Chính sách lưu giữ giữ ảnh chụp nhanh này quá hạn để thiết bị và cấu hình này luôn có một điểm khôi phục.",
+    "lastComplete": "Chính sách lưu giữ giữ ảnh chụp nhanh này quá hạn cho đến khi có bản sao lưu hoàn chỉnh mới hơn do chính sách sao lưu tạo ra thay thế, hoặc cho đến khi không còn chính sách sao lưu nào bao gồm dữ liệu này.",
     "unknown": "Việc dọn dẹp theo thời gian lưu giữ hiện đang bị chặn cho snapshot này."
+  },
+  "restoreStartUnknown": {
+    "files": "Không nhận được phản hồi cho lần khôi phục từ {{device}} được bắt đầu lúc {{time}}, nên không rõ nó đã bắt đầu hay chưa. Hãy xem lịch sử khôi phục bên dưới trước khi bắt đầu lần khác.",
+    "vm": "Không nhận được phản hồi cho lần khôi phục từ {{device}} được bắt đầu lúc {{time}}, nên không rõ nó đã bắt đầu hay chưa. Hãy xem lịch sử khôi phục trên tab Khôi phục trước khi bắt đầu lần khác.",
+    "toast": "Không nhận được phản hồi, nên không rõ quá trình khôi phục đã bắt đầu hay chưa.",
+    "showHistory": "Hiện lịch sử khôi phục",
+    "allow": "Bắt đầu lại...",
+    "confirmTitle": "Cho phép một lần khôi phục khác?",
+    "confirmFiles": "Lần khôi phục đầu tiên có thể đã chạy, hoặc vẫn đang chạy. Lần thứ hai tại chỗ sẽ ghi đè những gì đã thay đổi kể từ lần đầu.",
+    "confirmVm": "Lần khôi phục đầu tiên có thể đã chạy, hoặc vẫn đang chạy. Lần thứ hai sẽ tạo lại máy ảo hoặc tệp ổ đĩa của nó, và có thể ghi đè những gì lần đầu đã ghi.",
+    "confirm": "Cho phép khôi phục lần nữa",
+    "waiting": "Đang chờ phản hồi cho lần khôi phục từ {{device}} được bắt đầu lúc {{time}}. Cho đến lúc đó, không thể bắt đầu lần khôi phục nào khác tại đây."
+  },
+  "recordStatus": {
+    "checkpointed": "Đã lưu điểm kiểm tra",
+    "completed": "Đã hoàn tất",
+    "running": "Đang chạy",
+    "failed": "Thất bại",
+    "partial": "Một phần",
+    "completed_with_errors": "Hoàn tất có lỗi",
+    "pending": "Đang chờ",
+    "cancelled": "Đã hủy",
+    "passed": "Đạt",
+    "syncing": "Đang đồng bộ",
+    "never": "Chưa từng đồng bộ",
+    "stable": "Ổn định",
+    "waiting": "Đang chờ",
+    "unknown": "Không rõ"
+  },
+  "stats": {
+    "total_backups": "Tổng số tác vụ",
+    "snapshots": "Ảnh chụp nhanh",
+    "success_rate": "Tỷ lệ thành công (24h)",
+    "devices_covered": "Thiết bị có điểm khôi phục",
+    "storage_used": "Dung lượng đã dùng"
+  },
+  "snapshotCards": {
+    "shown": "Đang hiển thị {{shown}} / {{total}}",
+    "showMore": "Hiện thêm"
+  },
+  "backupTabs": {
+    "overview": "Tổng quan",
+    "verification": "Xác minh",
+    "profiles": "Hồ sơ",
+    "restore": "Khôi phục",
+    "vault": "Kho lưu trữ",
+    "sla": "SLA",
+    "encryption": "Mã hóa"
+  },
+  "verificationTypes": {
+    "integrity": "Kiểm tra toàn vẹn",
+    "test_restore": "Khôi phục thử"
   }
 }

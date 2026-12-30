@@ -3,8 +3,8 @@ import { postScriptExecute, type ScriptExecuteResult, type ScriptRunTarget } fro
 import { Terminal, RefreshCw, Eye, X, ChevronDown, ChevronRight, ChevronUp, Copy, Check, Loader2, AlertOctagon, RotateCcw, Square } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
-import { formatDateTime as formatUserDateTime } from '@/lib/dateTimeFormat';
-import { fetchWithAuth } from '../../stores/auth';
+import { formatDateTime as formatUserDateTime, formatRelativeTime } from '@/lib/dateTimeFormat';
+import { useRecordFetch } from '@/hooks/useRecordOrg';
 import { navigateTo } from '@/lib/navigation';
 import { handleActionError } from '@/lib/runAction';
 import {
@@ -15,8 +15,10 @@ import { usePermissions } from '@/lib/permissions';
 import { useHashState } from '@/lib/useHashState';
 import { deviceScriptsViewHash, scriptsViewFromHash, type ScriptsView } from '@/lib/deviceScriptsLink';
 import { groupExecutionsByScript, outputExcerpt } from './scriptLatestResults';
+import { UnknownOutcomeError } from '@/lib/unknownOutcome';
 import { showToast } from '../shared/Toast';
 import { ConfirmDialog } from '../shared/ConfirmDialog';
+import { Dialog } from '../shared/Dialog';
 import { ScopeBadge } from '../shared/ScopeBadge';
 import ScriptExecutionModal from '../scripts/ScriptExecutionModal';
 import {
@@ -24,6 +26,7 @@ import {
   executionDetailStatusConfig,
   resolveExecutionStatusDescription,
   resolveExecutionStatusLabel,
+  resolveEffectiveExecutionStatus,
 } from '../scripts/executionStatus';
 import type { Script } from '../scripts/ScriptList';
 import type { ScriptParameter } from '../scripts/ScriptForm';
@@ -70,6 +73,9 @@ type ScriptExecution = {
   cancelState?: CancelState | null;
   // #13159 — status held when the stop was requested; pending/queued + cancelled = never delivered.
   cancelPrevStatus?: ExecutionStatus | null;
+  // #13116 — when a run still waiting for delivery expires undelivered (ISO).
+  // null/absent: delivered, finished, or no deadline recorded.
+  deliverBy?: string | null;
   // #5022 W02 — who DECIDED this run, projected by GET /devices/:id/scripts.
   // null/absent means "AI initiation not recorded", never "a human did this".
   aiInitiatorKind?: AiInitiatorKind | null;
@@ -126,15 +132,15 @@ function ScriptSourceBadge({ execution, testId }: { execution: ScriptExecution; 
 // gets the disabled "Stopping…" affordance instead of a new stop.
 const CANCELLABLE_STATUSES = new Set<ExecutionStatus>(['pending', 'queued', 'running']);
 
-function formatDateTime(value?: string, timezone?: string) {
-  if (!value) return 'Not reported';
+function formatDateTime(value: string | undefined, timezone: string | undefined, missing: string) {
+  if (!value) return missing;
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? value : formatUserDateTime(date, timezone ? { timeZone: timezone } : undefined);
 }
 
-function formatDuration(ms?: number, seconds?: number) {
+function formatDuration(ms: number | undefined, seconds: number | undefined, missing: string) {
   const totalSeconds = seconds ?? (ms ? Math.round(ms / 1000) : undefined);
-  if (!totalSeconds && totalSeconds !== 0) return 'Not reported';
+  if (!totalSeconds && totalSeconds !== 0) return missing;
   if (totalSeconds < 1) return '<1s';
   if (totalSeconds < 60) return `${totalSeconds}s`;
   const minutes = Math.floor(totalSeconds / 60);
@@ -280,6 +286,7 @@ function ExecutionStatusBadge({
   rawStatus,
   cancelState,
   deviceStatus,
+  deliverBy,
   testId,
 }: {
   executionId: string;
@@ -288,6 +295,7 @@ function ExecutionStatusBadge({
   rawStatus: string;
   cancelState?: CancelState | null;
   deviceStatus?: string;
+  deliverBy?: string | null;
 }) {
   const { t } = useTranslation('scripts');
   if (!status) {
@@ -300,20 +308,54 @@ function ExecutionStatusBadge({
       </span>
     );
   }
-  const config = executionRowStatusConfig[status];
+  // #14316 — past its delivery deadline a queued run takes the reaped (failed) look.
+  const shownStatus = resolveEffectiveExecutionStatus(status, deliverBy);
+  const config = executionRowStatusConfig[shownStatus];
   const StatusIcon = config.icon;
   return (
     <span
       data-testid={testId ?? `device-execution-status-${executionId}`}
       className={cn('inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium', config.color)}
     >
-      <StatusIcon className={cn('h-3 w-3', (status === 'running' || status === 'cancelling') && 'animate-spin')} />
-      {t(/* i18n-dynamic */ `executionHistory.${resolveExecutionStatusLabel(status, cancelState, deviceStatus)}`)}
+      <StatusIcon className={cn('h-3 w-3', (shownStatus === 'running' || shownStatus === 'cancelling') && 'animate-spin')} />
+      {t(/* i18n-dynamic */ `executionHistory.${resolveExecutionStatusLabel(status, cancelState, deviceStatus, deliverBy)}`)}
     </span>
   );
 }
 
+// #13116 — "Expires in 6 days" under a run that is still waiting for delivery;
+// the absolute time rides in the title. An elapsed deadline renders nothing
+// here: the badge already reads as the reaped (failed) run (#14316), and the
+// reaped row carries no expiry note either.
+function QueuedExpiry({
+  executionId,
+  status,
+  deliverBy,
+  timezone,
+}: {
+  executionId: string;
+  status: ExecutionStatus | null;
+  deliverBy?: string | null;
+  timezone?: string;
+}) {
+  const { t } = useTranslation('devices');
+  if (!deliverBy || (status !== 'queued' && status !== 'pending')) return null;
+  const when = new Date(deliverBy);
+  if (Number.isNaN(when.getTime())) return null;
+  if (when.getTime() <= Date.now()) return null;
+  return (
+    <div
+      data-testid={`device-execution-expiry-${executionId}`}
+      title={formatUserDateTime(when, timezone ? { timeZone: timezone } : undefined)}
+      className="mt-1 text-xs text-muted-foreground"
+    >
+      {t('deviceScriptHistory.queuedExpires', { when: formatRelativeTime(when) })}
+    </div>
+  );
+}
+
 export default function DeviceScriptHistory({ deviceId, orgId, timezone, highlightExecutionId, deviceStatus }: DeviceScriptHistoryProps) {
+  const fetchWithAuth = useRecordFetch();
   const { t } = useTranslation('devices');
   const { t: tScripts } = useTranslation('scripts');
   const [executions, setExecutions] = useState<ScriptExecution[]>([]);
@@ -343,7 +385,8 @@ export default function DeviceScriptHistory({ deviceId, orgId, timezone, highlig
   // is the execution in the confirm dialog; `cancelSubmittingId` the one whose
   // request is in flight.
   const { can } = usePermissions();
-  const canCancel = can('scripts', 'execute');
+  // Asked for by Stop and by Run again.
+  const canRun = can('scripts', 'execute');
   const [confirmingCancel, setConfirmingCancel] = useState<ScriptExecution | null>(null);
   const [cancelSubmittingId, setCancelSubmittingId] = useState<string | null>(null);
 
@@ -438,11 +481,11 @@ export default function DeviceScriptHistory({ deviceId, orgId, timezone, highlig
         name: item.scriptName ?? item.name ?? t('deviceScriptHistory.unnamedScript'),
         status,
         executionStatus,
-        startedAt: isCancelledBeforeDelivery(status, item.cancelPrevStatus) ? '—' : formatDateTime(item.startedAt ?? item.createdAt, effectiveTimezone),
-        completedAt: formatDateTime(item.completedAt, effectiveTimezone),
+        startedAt: isCancelledBeforeDelivery(status, item.cancelPrevStatus) ? '—' : formatDateTime(item.startedAt ?? item.createdAt, effectiveTimezone, t('recordWords.notReported')),
+        completedAt: formatDateTime(item.completedAt, effectiveTimezone, t('recordWords.notReported')),
         duration: isCancelledBeforeDelivery(status, item.cancelPrevStatus)
           ? tScripts('executionDetails.fields.durationNotRun')
-          : formatDuration(item.durationMs, item.durationSeconds ?? duration),
+          : formatDuration(item.durationMs, item.durationSeconds ?? duration, t('recordWords.notReported')),
         raw: item,
       };
     });
@@ -481,7 +524,7 @@ export default function DeviceScriptHistory({ deviceId, orgId, timezone, highlig
   };
 
   // #5318 — one cancel path shared with ScriptExecutionsPage; the API
-  // re-checks scripts:execute, so `canCancel` above is UX only.
+  // re-checks scripts:execute, so `canRun` above is UX only.
   const handleCancel = async (execution: ScriptExecution, graceSeconds: number) => {
     if (!execution.id) return;
     setCancelSubmittingId(execution.id);
@@ -492,6 +535,7 @@ export default function DeviceScriptHistory({ deviceId, orgId, timezone, highlig
         errorFallback: tScripts('executionHistory.errors.cancelFailed'),
         noLongerCancellableMessage: tScripts('executionHistory.errors.noLongerCancellable'),
         onUnauthorized: () => void navigateTo('/login', { replace: true }),
+        orgId: orgId || undefined,
       });
       await fetchHistory(true);
     } catch (err) {
@@ -544,7 +588,12 @@ export default function DeviceScriptHistory({ deviceId, orgId, timezone, highlig
       parameters,
       runAs,
       tScripts('scriptExecutionsPage.errors.execute'),
-    );
+      orgId || undefined,
+    ).catch((err: unknown) => {
+      // It may be running, and the message points to the runs. The message does not wait for them.
+      if (err instanceof UnknownOutcomeError) void fetchHistory(true);
+      throw err;
+    });
 
     if (data.targets.some(target => target.admission === 'admitted')) {
       await fetchHistory(true);
@@ -558,13 +607,20 @@ export default function DeviceScriptHistory({ deviceId, orgId, timezone, highlig
           key={row.id}
           data-testid={rowTestId}
           className={cn(
-            'text-sm cursor-pointer hover:bg-muted/40 transition',
+            'text-sm cursor-pointer hover:bg-muted/40 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary',
             // #4886 — the row a post-run redirect sent the operator
             // here to watch, so it's findable even after they close
             // the auto-opened details modal.
             row.id === highlightExecutionId && 'bg-primary/5 ring-1 ring-inset ring-primary/40'
           )}
+          tabIndex={0}
           onClick={() => setSelectedExecution(row.raw)}
+          onKeyDown={(e) => {
+            if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+              e.preventDefault();
+              setSelectedExecution(row.raw);
+            }
+          }}
         >
           <td className="px-4 py-3 font-medium">
             {row.name}
@@ -579,7 +635,9 @@ export default function DeviceScriptHistory({ deviceId, orgId, timezone, highlig
               rawStatus={row.status}
               cancelState={row.raw.cancelState}
               deviceStatus={deviceStatus}
+              deliverBy={row.raw.deliverBy}
             />
+            <QueuedExpiry executionId={row.id} status={row.executionStatus} deliverBy={row.raw.deliverBy} timezone={effectiveTimezone} />
           </td>
           <td className="px-4 py-3 text-xs text-muted-foreground">{row.startedAt}</td>
           <td className="px-4 py-3 text-xs text-muted-foreground">{row.completedAt}</td>
@@ -596,7 +654,7 @@ export default function DeviceScriptHistory({ deviceId, orgId, timezone, highlig
           </td>
           <td className="px-4 py-3">
             <div className="flex items-center justify-end gap-1">
-              {canCancel && row.raw.id && row.executionStatus
+              {canRun && row.raw.id && row.executionStatus
                 && (CANCELLABLE_STATUSES.has(row.executionStatus) || row.executionStatus === 'cancelling') && (
                 <button
                   type="button"
@@ -746,7 +804,9 @@ export default function DeviceScriptHistory({ deviceId, orgId, timezone, highlig
                               rawStatus={group.latest.status}
                               cancelState={group.latest.raw.cancelState}
                               deviceStatus={deviceStatus}
+                              deliverBy={group.latest.raw.deliverBy}
                             />
+                            <QueuedExpiry executionId={group.latest.id} status={group.latest.executionStatus} deliverBy={group.latest.raw.deliverBy} timezone={effectiveTimezone} />
                           </td>
                           <td className="px-4 py-3 text-xs text-muted-foreground">{group.latest.startedAt}</td>
                           <td
@@ -810,15 +870,23 @@ export default function DeviceScriptHistory({ deviceId, orgId, timezone, highlig
         const selectedStatus = toExecutionStatus(selectedExecution.status) ?? 'pending';
         const neverRan = isCancelledBeforeDelivery(selectedStatus, selectedExecution.cancelPrevStatus);
         const purgedNote = selectedExecution.outputPurgedAt
-          ? tScripts('executionDetails.output.purged', { date: formatDateTime(selectedExecution.outputPurgedAt, effectiveTimezone) })
+          ? tScripts('executionDetails.output.purged', { date: formatDateTime(selectedExecution.outputPurgedAt, effectiveTimezone, t('recordWords.notReported')) })
           : undefined;
-        const config = executionDetailStatusConfig[selectedStatus];
+        // #14316 — a queued run past its delivery deadline reads as the reaped (failed) run.
+        const shownStatus = resolveEffectiveExecutionStatus(selectedStatus, selectedExecution.deliverBy);
+        const config = executionDetailStatusConfig[shownStatus];
         const StatusIcon = config.icon;
-        const showStop = canCancel && !!selectedExecution.id
+        const showStop = canRun && !!selectedExecution.id
           && (CANCELLABLE_STATUSES.has(selectedStatus) || selectedStatus === 'cancelling');
         return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 px-4 py-8">
-          <div className="w-full max-w-4xl max-h-[90vh] overflow-hidden rounded-lg border bg-card shadow-lg flex flex-col">
+        <Dialog
+          open
+          onClose={closeExecution}
+          title={t('deviceScriptHistory.detailsTitle')}
+          maxWidth="4xl"
+          className="max-h-[90vh] overflow-hidden flex flex-col"
+        >
+          <>
             {/* Header */}
             <div className="flex items-center justify-between border-b px-6 py-4">
               <div>
@@ -842,16 +910,16 @@ export default function DeviceScriptHistory({ deviceId, orgId, timezone, highlig
                   <StatusIcon className={cn(
                     'h-6 w-6',
                     config.color,
-                    (selectedStatus === 'running' || selectedStatus === 'cancelling') && 'animate-spin'
+                    (shownStatus === 'running' || shownStatus === 'cancelling') && 'animate-spin'
                   )} />
                   <div>
                     <p className={cn('text-lg font-semibold', config.color)}>
-                      {tScripts(/* i18n-dynamic */ `executionDetails.${resolveExecutionStatusLabel(selectedStatus, selectedExecution.cancelState, deviceStatus)}`)}
+                      {tScripts(/* i18n-dynamic */ `executionDetails.${resolveExecutionStatusLabel(selectedStatus, selectedExecution.cancelState, deviceStatus, selectedExecution.deliverBy)}`)}
                     </p>
                     <p className="text-sm text-muted-foreground">
                       {selectedStatus === 'failed' && selectedExecution.errorMessage
                         ? selectedExecution.errorMessage
-                        : tScripts(/* i18n-dynamic */ `executionDetails.${resolveExecutionStatusDescription(selectedStatus, deviceStatus, selectedExecution.cancelPrevStatus)}`)}
+                        : tScripts(/* i18n-dynamic */ `executionDetails.${resolveExecutionStatusDescription(selectedStatus, deviceStatus, selectedExecution.cancelPrevStatus, selectedExecution.deliverBy)}`)}
                     </p>
                   </div>
                 </div>
@@ -862,13 +930,13 @@ export default function DeviceScriptHistory({ deviceId, orgId, timezone, highlig
                 <div className="rounded-md border bg-muted/20 p-4">
                   <p className="text-xs font-medium text-muted-foreground">{t('deviceScriptHistory.metadata.startedAt')}</p>
                   <p className="text-sm font-medium mt-1">
-                    {neverRan ? '—' : formatDateTime(selectedExecution.startedAt ?? selectedExecution.createdAt, effectiveTimezone)}
+                    {neverRan ? '—' : formatDateTime(selectedExecution.startedAt ?? selectedExecution.createdAt, effectiveTimezone, t('recordWords.notReported'))}
                   </p>
                 </div>
                 <div className="rounded-md border bg-muted/20 p-4">
                   <p className="text-xs font-medium text-muted-foreground">{t('deviceScriptHistory.metadata.completedAt')}</p>
                   <p className="text-sm font-medium mt-1">
-                    {formatDateTime(selectedExecution.completedAt, effectiveTimezone)}
+                    {formatDateTime(selectedExecution.completedAt, effectiveTimezone, t('recordWords.notReported'))}
                   </p>
                 </div>
                 <div className="rounded-md border bg-muted/20 p-4">
@@ -884,7 +952,8 @@ export default function DeviceScriptHistory({ deviceId, orgId, timezone, highlig
                     ) : (
                       formatDuration(
                         selectedExecution.durationMs,
-                        selectedExecution.durationSeconds ?? computeDurationSeconds(selectedExecution.startedAt ?? selectedExecution.createdAt, selectedExecution.completedAt)
+                        selectedExecution.durationSeconds ?? computeDurationSeconds(selectedExecution.startedAt ?? selectedExecution.createdAt, selectedExecution.completedAt),
+                        t('recordWords.notReported')
                       )
                     )}
                   </p>
@@ -966,7 +1035,7 @@ export default function DeviceScriptHistory({ deviceId, orgId, timezone, highlig
                     : tScripts('executionHistory.actions.stop')}
                 </button>
               )}
-              {selectedExecution.scriptId && (
+              {canRun && selectedExecution.scriptId && (
                 <button
                   type="button"
                   data-testid="device-script-run-again"
@@ -990,8 +1059,8 @@ export default function DeviceScriptHistory({ deviceId, orgId, timezone, highlig
                 {t('common:actions.close')}
               </button>
             </div>
-          </div>
-        </div>
+          </>
+        </Dialog>
         );
       })()}
 

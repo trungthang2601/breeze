@@ -19,6 +19,7 @@ import {
   type DeployKeyState,
 } from '../../../lib/deployKeyResource';
 import DeployKeyIssueDialog from './DeployKeyIssueDialog';
+import TechnicianTriageSwitch from './TechnicianTriageSwitch';
 import { deployKeyIneligibleMessage, deployKeyRefusalMessage } from './deployKeyCopy';
 import { suppressStepUpToast, useDeployKeyStepUp } from './useDeployKeyStepUp';
 import '../../../lib/i18n';
@@ -247,6 +248,8 @@ export default function DeployKeysPanel({ partnerId = null }: { partnerId?: stri
             )}
           </section>
 
+          <TechnicianTriageSwitch partnerId={partnerId} resolvedPartnerId={listing.partnerId} />
+
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold">{t('deployKeys.title')}</h2>
@@ -299,7 +302,7 @@ export default function DeployKeysPanel({ partnerId = null }: { partnerId?: stri
               testId="deploy-keys-empty"
             />
           ) : (
-            <div className="overflow-x-auto rounded-md border">
+            <div className="relative overflow-x-auto rounded-md border">
               <table className="w-full text-sm" data-testid="deploy-keys-table">
                 <thead className="bg-muted/40 text-left text-xs uppercase text-muted-foreground">
                   <tr>

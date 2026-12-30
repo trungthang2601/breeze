@@ -126,6 +126,8 @@ const WRITE_ROUTES_WITHOUT_PERMISSION_GATE: Record<string, string> = {
   'PUT /api/v1/agents/:id/patches': 'device credential: agentAuthMiddleware (agent bearer token), device-scoped',
   // routes/agents/peripherals.ts
   'PUT /api/v1/agents/:id/peripherals/events': 'device credential: agentAuthMiddleware (agent bearer token), device-scoped',
+  // routes/agents/fileEgress.ts (fork)
+  'PUT /api/v1/agents/:id/file-egress/events': 'device credential: agentAuthMiddleware (agent bearer token), device-scoped',
   // routes/agents/processSample.ts
   'POST /api/v1/agents/:id/process-sample': 'device credential: agentAuthMiddleware (agent bearer token), device-scoped',
   // routes/agents/recoveryKeys.ts
@@ -424,6 +426,10 @@ const WRITE_ROUTES_WITHOUT_PERMISSION_GATE: Record<string, string> = {
   'POST /api/v1/vnc-exchange/:code': 'device credential: one-time VNC connect code is the credential; rate limited',
   'POST /api/v1/vnc-viewer/upgrade-to-webrtc': 'device credential: Viewer token (requireViewerToken) plus live session authority re-check',
   'POST /api/v1/vnc-viewer/downgrade-to-vnc': 'device credential: Viewer token (requireViewerToken) plus live session authority re-check',
+  // routes/userListPreferences.ts
+  'PATCH /api/v1/users/me/preferences/lists/:listId': "self: writes one list preference on the caller's own row",
+  'DELETE /api/v1/users/me/preferences/lists/:listId': "self: removes one list preference from the caller's own row",
+
   // routes/users.ts
   'PATCH /api/v1/users/me/ticket-push-preferences': 'own account: Caller edits own profile/preferences/avatar only (auth.user.id)',
   'PATCH /api/v1/users/me/email-preferences': 'own account: Caller toggles own email opt-outs only (auth.user.id)',

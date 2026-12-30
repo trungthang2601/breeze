@@ -52,10 +52,11 @@ export function isTransientStdoutCommandType(type: string): boolean {
 
 // Literal, not bound: Postgres only uses a partial index when it can prove the
 // query's predicate implies the index's, which needs constants. Module-owned
-// values, no caller input.
-const TRANSIENT_PREDICATE = sql.raw(
-  "type IN ('file_read', 'file_read_chunk') AND result ? 'stdout'",
-);
+// values, no caller input. Built on use, not at import, so tests that mock
+// drizzle-orm without `sql.raw` can still import commandQueue.
+function transientPredicate(): SQL {
+  return sql.raw("type IN ('file_read', 'file_read_chunk') AND result ? 'stdout'");
+}
 
 function erasedResult(): SQL {
   return sql`(${deviceCommands.result} - 'stdout'::text) || jsonb_build_object('stdoutErased', true)`;
@@ -76,7 +77,7 @@ export async function eraseDeliveredCommandStdout(commandId: string, type: strin
           .where(and(
             eq(deviceCommands.id, commandId),
             sql`jsonb_typeof(${deviceCommands.result}) = 'object'`,
-            TRANSIENT_PREDICATE,
+            transientPredicate(),
           ))
           .returning({ id: deviceCommands.id }),
       'transientCommandResult.eraseDelivered',
@@ -105,7 +106,7 @@ export async function eraseStaleTransientStdout(): Promise<number> {
     .set({ result: erasedResult() })
     .where(sql`${deviceCommands.id} IN (
       SELECT id FROM device_commands
-      WHERE ${TRANSIENT_PREDICATE}
+      WHERE ${transientPredicate()}
         AND completed_at < ${cutoff}
         AND jsonb_typeof(result) = 'object'
       ORDER BY completed_at

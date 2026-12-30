@@ -6,6 +6,7 @@
 // same way here before anything is saved. Protocol:
 // agent/internal/remote/tools/fileops_chunked.go.
 import { fetchWithAuth } from '@/stores/auth';
+import { randomUuid } from '@/lib/randomUuid';
 
 /** Machine-readable reasons a chunked transfer stops, for localized copy. */
 export type ChunkedTransferErrorCode =
@@ -129,7 +130,7 @@ export async function uploadFileChunked(
   remotePath: string,
   opts: ChunkedTransferOptions,
 ): Promise<{ path: string }> {
-  const transferId = crypto.randomUUID();
+  const transferId = randomUuid();
   const url = `/system-tools/devices/${deviceId}/files/upload-chunk`;
   const total = file.size;
   const hash = await sha256Hex(await file.arrayBuffer());

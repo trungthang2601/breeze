@@ -1,6 +1,6 @@
 import { jsPDF } from 'jspdf';
 import { autoTable, type CellHookData } from 'jspdf-autotable';
-import type { PostureControls, PostureProduct, PostureSummary } from '../types/postureReport';
+import type { PostureControls, PosturePrivilegedAccess, PostureProduct, PostureSummary } from '../types/postureReport';
 import type { ExecutiveSummary } from '../types/executiveSummaryReport';
 import type { HardwareLifecycleSummary } from '../types/hardwareLifecycleReport';
 import { memoryModuleLines } from '../utils/memoryModules';
@@ -58,6 +58,7 @@ import {
   reportPageGeometry,
   resolveReportLocale,
   type ReportDateFormat,
+  type ReportDateTimeLocale,
   type ReportLocale,
   type ReportPageGeometry,
   type ReportPageSize,
@@ -254,6 +255,9 @@ export type BuildOpts = {
   locale?: string | null;
   /** Fork: Unicode font to embed so diacritics print as typed; without it text is folded to ASCII. */
   font?: PdfFont | null;
+  /** Device groups the report is scoped to (#13138). One "Device group:" line
+   *  per group is printed under the first title block, whatever the renderer. */
+  deviceGroups?: Array<{ name: string; evaluationState: 'pending' | 'partial' | 'current'; evaluatedAt: string | null; static: boolean }>;
   /** Called when a type with a designed renderer falls through to the generic
    *  row table (its summary is missing or the wrong shape) — the designed
    *  body, notes included, is lost. The shared package cannot reach error
@@ -291,6 +295,22 @@ let L: ReportLocale = DEFAULT_LOCALE;
 /** A date in the report's locale, or `fallback` when there is none. */
 const fmtDate = (value: string | Date | null | undefined, fallback = '—'): string => formatReportDate(value, L) ?? fallback;
 const fmtDateTime = (value: string | Date | null | undefined, fallback = '—'): string => formatReportDateTime(value, L) ?? fallback;
+/** Group lines still owed to the first title block of this build (#13138). */
+let GROUP_LINES: { lines: string[] } = { lines: [] };
+
+/** The one-line statement of a scoped device group and when its members were
+ *  last evaluated; the PDF and the report email print the same words. */
+export function reportDeviceGroupLine(
+  group: NonNullable<BuildOpts['deviceGroups']>[number],
+  locale: ReportDateTimeLocale,
+): string {
+  const head = `Device group: ${group.name}`;
+  if (group.static) return `${head}. Static group`;
+  if (group.evaluationState === 'pending') return `${head}. Evaluation pending`;
+  const at = group.evaluatedAt ? formatReportDateTime(group.evaluatedAt, locale) : null;
+  return at ? `${head}. Members evaluated ${at}` : head;
+}
+
 const TOTAL_TOKEN = '{tpc}'; // jsPDF total-page-count placeholder
 
 const set = {
@@ -539,6 +559,11 @@ function drawTitleBlock(doc: jsPDF, title: string, subtitle: string, meta: strin
   const metaLines: string[] = doc.splitTextToSize(meta, PAGE.w - PAGE.mx * 2);
   doc.text(metaLines, PAGE.mx, y);
   y += (metaLines.length - 1) * 4;
+  // Group lines go under the first title block only, not continuation pages.
+  for (const line of GROUP_LINES.lines.splice(0)) {
+    y += 4.5;
+    doc.text(doc.splitTextToSize(line, PAGE.w - PAGE.mx * 2), PAGE.mx, y);
+  }
   return y + 4;
 }
 
@@ -1077,6 +1102,20 @@ function newPostureContinuationPage(flow: PostureFlow): void {
   flow.chromePending = true;
 }
 
+/** Counted per device; a snapshot from before the count has only the organization's on or off. */
+function uacInterceptionMetric(p: PosturePrivilegedAccess): Metric {
+  const label = 'UAC interception';
+  if (p.uacInterceptionWindowsDevices === undefined) {
+    return { label, value: p.uacInterceptionEnabled ? 'Enabled' : 'Disabled', status: p.uacInterceptionEnabled ? 'good' : 'warn' };
+  }
+  if (p.uacInterceptionWindowsDevices === 0) return { label, value: 'No Windows devices', status: 'neutral' };
+  return {
+    label,
+    value: `${p.uacInterceptionDevices ?? 0} of ${p.uacInterceptionWindowsDevices} Windows devices`,
+    status: p.uacInterceptionEnabled ? 'good' : 'warn',
+  };
+}
+
 function renderPostureCover(
   doc: jsPDF,
   summary: PostureSummary,
@@ -1147,7 +1186,7 @@ function renderPostureCover(
 
   y = drawSectionHeading(doc, 'Privileged access (PAM)', y + 2.5);
   const pamMetrics: Metric[] = [
-    { label: 'UAC interception', value: p.uacInterceptionEnabled ? 'Enabled' : 'Disabled', status: p.uacInterceptionEnabled ? 'good' : 'warn' },
+    uacInterceptionMetric(p),
     { label: 'Active PAM rules', value: String(p.activePamRules ?? 0), status: (p.activePamRules ?? 0) > 0 ? 'good' : 'neutral' },
     {
       // Legacy snapshots predate windowDays; fall back to the undated label.
@@ -1239,7 +1278,13 @@ function buildRecommendations(summary: PostureSummary, agg: PostureAggregates): 
     recs.push({ severity: 'warn', text: `Set a minimum password length and account lockout on remaining devices (currently ${c.passwordComplexityPct}% meet the policy).` });
   }
   if (p.uacInterceptionEnabled === false) {
-    recs.push({ severity: 'warn', text: 'Enable UAC interception so admin elevations are governed and auditable.' });
+    const on = p.uacInterceptionDevices ?? 0;
+    recs.push({
+      severity: 'warn',
+      text: on > 0
+        ? `Enable UAC interception on the remaining Windows devices (currently ${on} of ${p.uacInterceptionWindowsDevices}) so admin elevations are governed and auditable.`
+        : 'Enable UAC interception so admin elevations are governed and auditable.',
+    });
   }
   // A device with no protection evidence is not assessed, not a failure — but
   // it still needs a next step, or the gap stays invisible.
@@ -3241,7 +3286,7 @@ export function buildDeviceListPdf(input: DeviceListPdfInput, opts: DeviceListPd
   // Same build state as buildReportPdf: the partner's palette, page size and
   // date conventions (#12048), plus the fork's UI language and font.
   const locale = resolveReportLocale(opts.branding, opts.timezone);
-  const state: BuildState = { C: paletteForBranding(opts.branding), PAGE: reportPageGeometry(locale.pageSize), L: locale };
+  const state: BuildState = { C: paletteForBranding(opts.branding), PAGE: reportPageGeometry(locale.pageSize), L: locale, G: { lines: [] } };
   enterLocale(opts);
   try {
     return withBuildState(state, () => renderDeviceListPdf(input, opts));
@@ -3330,7 +3375,12 @@ export function buildReportPdf(rows: unknown[], opts: BuildOpts): jsPDF {
   // Restores whatever was active before (the defaults, or an enclosing
   // build's state), even when the build throws.
   const locale = resolveReportLocale(opts.branding, opts.timezone);
-  const state: BuildState = { C: paletteForBranding(opts.branding), PAGE: reportPageGeometry(locale.pageSize), L: locale };
+  const state: BuildState = {
+    C: paletteForBranding(opts.branding),
+    PAGE: reportPageGeometry(locale.pageSize),
+    L: locale,
+    G: { lines: (opts.deviceGroups ?? []).map((g) => reportDeviceGroupLine(g, locale)) },
+  };
   // Fork: the UI language and Unicode font are entered and restored around the
   // build, like the palette (enterLocale/exitLocale above).
   enterLocale(opts);
@@ -3343,12 +3393,13 @@ export function buildReportPdf(rows: unknown[], opts: BuildOpts): jsPDF {
 }
 
 /** The palette, page geometry and locale one build renders with. */
-type BuildState = { C: Palette; PAGE: ReportPageGeometry; L: ReportLocale };
+type BuildState = { C: Palette; PAGE: ReportPageGeometry; L: ReportLocale; G: { lines: string[] } };
 
 /** Run `fn` with `state` as the module's active build state, then restore
  *  whatever was active before (nothing leaks either way). */
 function withBuildState<R>(state: BuildState, fn: () => R): R {
-  const prev: BuildState = { C, PAGE, L };
+  const prev: BuildState = { C, PAGE, L, G: GROUP_LINES };
+  GROUP_LINES = state.G;
   C = state.C;
   PAGE = state.PAGE;
   L = state.L;
@@ -3358,12 +3409,13 @@ function withBuildState<R>(state: BuildState, fn: () => R): R {
     C = prev.C;
     PAGE = prev.PAGE;
     L = prev.L;
+    GROUP_LINES = prev.G;
   }
 }
 
 /** `chrome` for one build, bound to the build state active when it is made. */
 function boundChrome(opts: RenderOpts) {
-  const state: BuildState = { C, PAGE, L };
+  const state: BuildState = { C, PAGE, L, G: GROUP_LINES };
   const locale = state.L;
   return {
     C: state.C,

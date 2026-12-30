@@ -17,7 +17,7 @@
  * embeds its parameters.
  */
 import { Worker, type Job } from 'bullmq';
-import { and, eq, sql } from 'drizzle-orm';
+import { and, eq, lt, sql } from 'drizzle-orm';
 import { db, withSystemDbAccessContext } from '../../db';
 import { portalDirectoryRuns } from '../../db/schema';
 import { attachWorkerObservability } from '../../jobs/workerObservability';
@@ -94,14 +94,25 @@ async function staleApplyingRuns(now: Date): Promise<Array<{ id: string; orgId: 
     .from(portalDirectoryRuns)
     .where(and(
       eq(portalDirectoryRuns.disposition, 'applying'),
-      // An MSP Apply moves a held run to `applying` at decided_at. The bound is
-      // an ISO string cast in SQL: inside a raw `sql` fragment there is no
-      // column to encode a Date, and postgres.js rejects the bare Date
-      // (ERR_INVALID_ARG_TYPE), which failed this leg every hour.
-      sql`coalesce(${portalDirectoryRuns.decidedAt}, ${portalDirectoryRuns.createdAt}) < ${before.toISOString()}::timestamptz`,
+      // An MSP Apply moves a held run to `applying` at decided_at. The left side
+      // is raw SQL, so the column must be named to encode the Date (#14021).
+      lt(
+        sql`coalesce(${portalDirectoryRuns.decidedAt}, ${portalDirectoryRuns.createdAt})`,
+        sql.param(before, portalDirectoryRuns.createdAt),
+      ),
     ))
     .orderBy(portalDirectoryRuns.createdAt)
     .limit(RECOVER_BATCH), 'portalDirectory.recoverApplying');
+}
+
+/**
+ * The driver's message for a failed query. Never the wrapper's: drizzle puts the
+ * parameters in it. Postgres quotes an offending value after `: ` or `value `,
+ * so those are blanked; other quoted names (relations, constraints) stay.
+ */
+function causeMessage(err: unknown): string | null {
+  const cause = err instanceof Error ? err.cause : undefined;
+  return cause instanceof Error ? cause.message.replace(/(: |\bvalue )".*"/s, '$1"<redacted>"').slice(0, 300) : null;
 }
 
 /** D10 `recover`: three independent legs; one failing never skips the others. */
@@ -114,6 +125,7 @@ export async function runDirectoryRecovery(now: Date): Promise<Record<string, un
       failures.push(name);
       console.error(`${LOG} recover leg failed`, {
         leg: name, error: err instanceof Error ? err.name : 'unknown', code: pgErrorCode(err) ?? null,
+        cause: causeMessage(err),
       });
       return fallback;
     }

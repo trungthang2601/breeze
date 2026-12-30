@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import ChangeSiteModal, { type ChangeSiteSubject } from './ChangeSiteModal';
 import { fetchWithAuth } from '../../stores/auth';
-import type { Device } from './DeviceList';
+import type { Device } from './deviceTypes';
 
 vi.mock('../../stores/auth', () => ({
   fetchWithAuth: vi.fn(),
@@ -53,10 +53,10 @@ describe('ChangeSiteModal', () => {
 
     await waitFor(() => {
       // `fetchAllSites` (#6412) pages to exhaustion, so the request also
-      // carries explicit `page`/`limit` params and an (undefined) init arg.
+      // carries explicit `page`/`limit` params, pinned to that organization.
       expect(fetchWithAuthMock).toHaveBeenCalledWith(
         `/orgs/sites?organizationId=${device.orgId}&page=1&limit=100`,
-        undefined,
+        { orgIdOverride: device.orgId },
       );
     });
   });
@@ -197,7 +197,7 @@ describe('ChangeSiteModal — generalised subject + submit (network assets)', ()
     await waitFor(() => {
       expect(fetchWithAuthMock).toHaveBeenCalledWith(
         `/orgs/sites?organizationId=${subject.orgId}&page=1&limit=100`,
-        undefined,
+        { orgIdOverride: subject.orgId },
       );
     });
     expect(screen.getByText('Core switch')).toBeInTheDocument();

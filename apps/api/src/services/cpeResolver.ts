@@ -320,12 +320,19 @@ export function resolve(
   // A single shared word is not the same product: "Chrome Remote Desktop
   // Host" (vendor Google) matched the Chrome browser on "chrome" alone and
   // inherited ~2,500 browser CVEs per device. Require the matched words to be
-  // at least half of the name's distinctive words.
-  const distinctive = [...queryWords].filter((w) => !STOPWORDS.has(w)).length;
-  if (best.score * 2 < distinctive) return NONE;
-
+  // at least half of the name's distinctive words — unless a matched word is
+  // the vendor's own name ("Wireshark Protocol Analyzer" by Wireshark
+  // Foundation is Wireshark; "chrome" is not part of "Google LLC").
   const m = index.meta.get(best.id);
   if (!m) return NONE;
+  const distinctive = [...queryWords].filter((w) => !STOPWORDS.has(w)).length;
+  if (best.score * 2 < distinctive) {
+    const vendorWords = new Set(tokenize(vendor ?? ''));
+    const namesVendor = [...queryWords].some(
+      (w) => !STOPWORDS.has(w) && m.productTokens.has(w) && vendorWords.has(w),
+    );
+    if (!namesVendor) return NONE;
+  }
   if (m.cpe && !isWellFormedCpe(m.cpe)) return NONE;
   return {
     productId: best.id,

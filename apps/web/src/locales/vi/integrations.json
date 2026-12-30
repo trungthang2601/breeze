@@ -64,7 +64,8 @@
       "syncNow": "Đồng bộ ngay",
       "syncFailed": "Không thể yêu cầu đồng bộ tenant.",
       "syncSucceeded": "Đã yêu cầu đồng bộ tenant.",
-      "connectTenant": "Kết nối tenant"
+      "connectTenant": "Kết nối tenant",
+      "retestNeedsAttention": "Đã kiểm tra lại xong, nhưng kết nối vẫn cần chú ý."
     },
     "sync": {
       "lastSynced": "Đã đồng bộ lần cuối {{relative}}",
@@ -284,8 +285,8 @@
   },
   "connectionHealthPanel": {
     "title": "Trạng thái kết nối",
-    "allHealthy": "Tất cả các kết nối đều hoạt động tốt",
-    "allHealthyDetail": "Các tích hợp được kết nối sẽ tự động kiểm tra. Sự cố sẽ hiển thị ở đây và bên cạnh tích hợp trong danh sách.",
+    "allHealthy": "Không có sự cố ở các kết nối bạn thấy được",
+    "allHealthyDetail": "Mục này bao gồm các tích hợp đã kết nối mà Breeze tự động kiểm tra và nằm trong quyền truy cập của bạn. Sự cố sẽ hiển thị ở đây và bên cạnh tích hợp trong danh sách.",
     "loadError": "Không thể tải trạng thái kết nối.",
     "retry": "Thử lại",
     "since": "từ {{time}}",
@@ -373,7 +374,17 @@
     "hideKey": "Ẩn khóa",
     "showKey": "Hiển thị khóa",
     "updateConnection": "Cập nhật kết nối",
-    "saveAndVerify": "Lưu & xác thực"
+    "saveAndVerify": "Lưu & xác thực",
+    "chooseOrganization": "Một Google Workspace thuộc về một tổ chức. Hãy chọn tổ chức để xem hoặc kết nối Workspace của tổ chức đó.",
+    "needsAttention": "Cần chú ý",
+    "checkFailedAt": "Lần kiểm tra gần nhất của kết nối này đã thất bại ({{time}}). Breeze không thể dùng Workspace cho đến khi lỗi được khắc phục.",
+    "checkFailed": "Lần kiểm tra gần nhất của kết nối này đã thất bại. Breeze không thể dùng Workspace cho đến khi lỗi được khắc phục.",
+    "loadFailed": "Không thể tải kết nối Google Workspace",
+    "disconnectConfirm": {
+      "title": "Ngắt kết nối Google Workspace?",
+      "message": "Breeze sẽ xóa khóa tài khoản dịch vụ đã lưu cho {{domain}}, và các công cụ Google Workspace sẽ ngừng hoạt động cho tổ chức này. Để kết nối lại, bạn cần tệp khóa. Không có gì thay đổi trong Google."
+    },
+    "pasteTheKeyAgain": "(hãy dán lại: khóa đã lưu thuộc về tên miền hoặc quản trị viên trước đó)"
   },
   "huntressIntegration": {
     "disconnect": "Ngắt kết nối",
@@ -600,7 +611,14 @@
     "unmappedWorkloads": "Khối lượng công việc chưa ánh xạ",
     "unmappedWorkloadsSummary": "{{customers}} khách hàng chưa ánh xạ, {{devices}} khối lượng công việc",
     "workloadMappingHelp": "Ánh xạ từng khách hàng nhà cung cấp với một tổ chức Breeze. Khối lượng công việc thuộc khách hàng chưa ánh xạ sẽ được đếm nhưng không bao giờ lưu trữ.",
-    "deleteWorkloadsConfirm": "Xóa \"{{name}}\"? Các khối lượng công việc và lịch sử đã đồng bộ của nó sẽ bị xóa khỏi Breeze. Bản thân sản phẩm sao lưu vẫn được giữ nguyên."
+    "deleteWorkloadsConfirm": "Xóa \"{{name}}\"? Các khối lượng công việc và lịch sử đã đồng bộ của nó sẽ bị xóa khỏi Breeze. Bản thân sản phẩm sao lưu vẫn được giữ nguyên.",
+    "errorLoadCustomers": "Không thể tải khách hàng của kết nối này",
+    "remapConfirm": {
+      "title": "Đổi tổ chức của {{customer}}?",
+      "message": "{{customer}} sẽ chuyển từ {{from}} sang {{to}}. Breeze sẽ xóa ngay các thiết bị đã lưu ({{devices}}) và lịch sử sao lưu của chúng. Lần đồng bộ tiếp theo sẽ đưa các thiết bị trở lại dưới tổ chức mới, nhưng không kèm lịch sử trước đó. Các bản sao lưu tại nhà cung cấp không bị ảnh hưởng.",
+      "confirm": "Đổi và xóa",
+      "unmapMessage": "{{customer}} sẽ không còn thuộc {{from}}. Breeze sẽ xóa ngay các thiết bị đã lưu ({{devices}}) và lịch sử sao lưu của chúng. Các thiết bị sẽ không xuất hiện cho đến khi bạn chọn lại tổ chức cho {{customer}}; lịch sử trước đó sẽ không được khôi phục. Các bản sao lưu tại nhà cung cấp không bị ảnh hưởng."
+    }
   },
   "linkSubscriptionPicker": {
     "couldNotLoadContractsForThisOrganizationClose": "Không thể tải hợp đồng cho tổ chức này. Đóng và thử lại.",
@@ -621,7 +639,8 @@
     "billingQuantityRequired": "Nhập số lượng tính phí Breeze.",
     "billingQuantityInvalid": "Nhập số 0 hoặc số dương có tối đa hai chữ số thập phân.",
     "trackQuantityForDrift": "Theo dõi số lượng Pax8 báo cáo để phát hiện chênh lệch (không bao giờ ghi đè hóa đơn Breeze)",
-    "linkSubscription": "Liên kết đăng ký"
+    "linkSubscription": "Liên kết đăng ký",
+    "lineCreatedNotLinked": "Đã tạo dòng hợp đồng, nhưng gói đăng ký chưa được liên kết. Liên kết gói đăng ký sẽ thử liên kết lại và không thêm dòng thứ hai."
   },
   "m365Integration": {
     "connectionVerifiedAndSaved": "Kết nối đã được xác minh và lưu.",
@@ -698,7 +717,9 @@
     "tenantIdGuidHint": "Sử dụng ID Thư mục (đối tượng thuê) (mã GUID) từ phần Tổng quan đăng ký ứng dụng Entra, không phải tên miền contoso.onmicrosoft.com.",
     "savingRequiresMfa": " Việc lưu yêu cầu xác minh MFA.",
     "clientSecretPlaceholder": "bí mật máy khách của ứng dụng",
-    "clientSecretStoredPlaceholder": "•••••••••• (đã lưu, được mã hóa)"
+    "clientSecretStoredPlaceholder": "•••••••••• (đã lưu, được mã hóa)",
+    "loadFailed": "Không thể tải kết nối Microsoft 365",
+    "enterTheSecretAgain": "(hãy nhập lại: khóa bí mật đã lưu thuộc về tenant hoặc ứng dụng trước đó)"
   },
   "psaConnectionList": {
     "ticketsCompaniesAndConfigs": "Phiếu hỗ trợ, công ty và cấu hình",
@@ -844,10 +865,18 @@
     "connectPax8": "Kết nối Pax8",
     "never": "Không bao giờ",
     "notYetRun": "Chưa chạy",
+    "lastSyncFailed": "Lần đồng bộ gần nhất thất bại",
+    "syncStates": {
+      "success": "Thành công",
+      "failed": "Thất bại",
+      "running": "Đang chạy"
+    },
     "observingQuantity": "đang theo dõi số lượng",
     "observationPaused": "đã tạm dừng theo dõi",
     "pauseObservations": "Tạm dừng theo dõi",
-    "resumeObservations": "Tiếp tục theo dõi"
+    "resumeObservations": "Tiếp tục theo dõi",
+    "searchSubscriptions": "Tìm theo sản phẩm, nhà cung cấp hoặc công ty",
+    "subscriptionsLoadFailed": "Không thể tải các gói đăng ký"
   },
   "accountingProviders": {
     "connected": "Đã kết nối",
@@ -947,7 +976,11 @@
     "reconciliationError": "Đối soát hoàn tiền không chạy: {{reason}} Thay thế khóa Stripe bằng khóa có quyền đọc Sự kiện.",
     "revocationCredentialUnavailable": "Không thể hủy {{count}} liên kết thanh toán trực tuyến vì khóa Stripe tạo ra chúng không còn khả dụng. Các liên kết đó có thể vẫn thanh toán được trên Stripe — hãy hủy chúng trong bảng điều khiển Stripe và phát hành lại hóa đơn.",
     "revocationChargedRepair": "{{count}} liên kết thanh toán trực tuyến đã được thanh toán sau khi Breeze yêu cầu Stripe hủy chúng. Tiền đã được chuyển thực tế — hãy đối soát các khoản thanh toán đó (và hoàn tiền nếu hóa đơn đã được thanh toán theo cách khác).",
-    "revocationBlocked": "Không thể hủy {{count}} liên kết thanh toán trực tuyến — Stripe từ chối yêu cầu với khóa hiện có. Hãy lưu khóa Stripe hoạt động để thử lại hoặc hủy các liên kết trong bảng điều khiển Stripe."
+    "revocationBlocked": "Không thể hủy {{count}} liên kết thanh toán trực tuyến — Stripe từ chối yêu cầu với khóa hiện có. Hãy lưu khóa Stripe hoạt động để thử lại hoặc hủy các liên kết trong bảng điều khiển Stripe.",
+    "disconnectConfirm": {
+      "title": "Ngắt kết nối Stripe?",
+      "message": "Khách hàng sẽ không thể thanh toán hóa đơn trực tuyến nữa, các liên kết thanh toán đang mở sẽ bị hủy và khóa đã lưu sẽ bị xóa. Các khoản thanh toán đã nhận vẫn được giữ. Để kết nối lại, bạn nhập khóa từ Stripe."
+    }
   },
   "unifiIntegration": {
     "failedToSaveSiteMappings": "Không thể lưu ánh xạ chi nhánh.",
@@ -1079,7 +1112,67 @@
     "channel": "Kênh",
     "width": "Độ rộng",
     "wlanStandard": "Chuẩn WLAN",
-    "txRetries": "Số lần truyền lại TX"
+    "txRetries": "Số lần truyền lại TX",
+    "failedToAddKey": "Không thể thêm khóa API.",
+    "failedToRemoveKey": "Không thể gỡ khóa API.",
+    "failedToTestKey": "Không thể kiểm tra khóa API.",
+    "failedToUpdateKey": "Không thể cập nhật khóa API.",
+    "hostsIncompleteBanner": "Không đọc được ít nhất một khóa API, nên danh sách này có thể thiếu chi nhánh. Việc lưu không bao giờ gỡ ánh xạ của chi nhánh không được hiển thị.",
+    "hostsKeysRejected": "UniFi đã từ chối các khóa API này: {{keys}}. Hãy thay khóa trong thẻ Khóa API trên trang này, rồi làm mới.",
+    "hostsKeysRejectedAction": "Đến Khóa API",
+    "hostsLoadFailed": "Không thể tải các máy chủ UniFi. Hãy thử lại bằng Làm mới.",
+    "keyAdd": "Thêm khóa",
+    "keyAdded": "Đã thêm khóa API",
+    "keyApiKeyPlaceholder": "Khóa API UniFi Site Manager",
+    "keyConfirmAffected": "Các chi nhánh đã ánh xạ này chỉ hiển thị qua khóa này và sẽ ngừng đồng bộ:",
+    "keyConfirmDisableTitle": "Tắt khóa \"{{label}}\"?",
+    "keyConfirmIncomplete": "Danh sách chi nhánh chưa đầy đủ, nên các chi nhánh đã ánh xạ khác cũng có thể chỉ phụ thuộc vào khóa này.",
+    "keyConfirmNoneAffected": "Không có chi nhánh đã ánh xạ nào chỉ phụ thuộc vào khóa này.",
+    "keyConfirmRemoveTitle": "Gỡ khóa \"{{label}}\"?",
+    "keyDisable": "Tắt",
+    "keyDisabled": "Đã tắt khóa API",
+    "keyEnable": "Bật",
+    "keyEnabled": "Đã bật khóa API",
+    "keyHostsSeen": "Máy chủ thấy được",
+    "keyLabelField": "Nhãn khóa",
+    "keyLabelPlaceholder": "Nhãn, ví dụ Tài khoản chính",
+    "keyLabelTaken": "Một khóa khác đã dùng nhãn đó.",
+    "keyLastEnabled": "Phải có ít nhất một khóa được bật. Hãy thêm khóa khác trước.",
+    "keyLastOk": "Lần đồng bộ thành công gần nhất",
+    "keyLimitReached": "Kết nối này đã có số khóa API tối đa.",
+    "keyNotFound": "Khóa API đó không còn tồn tại. Hãy làm mới trang.",
+    "keyRemove": "Gỡ",
+    "keyRemoved": "Đã gỡ khóa API",
+    "keyRename": "Đổi tên",
+    "keyRenamed": "Đã đổi tên khóa API",
+    "keyReplace": "Thay khóa",
+    "keyReplaced": "Đã thay khóa API",
+    "keySave": "Lưu",
+    "keysDescription": "Mỗi khóa đọc các console mà tài khoản UniFi của nó thấy được. Chi nhánh thấy được qua nhiều khóa chỉ đồng bộ một lần.",
+    "keysEmpty": "Chưa có khóa API nào.",
+    "keySitesSeen": "Chi nhánh thấy được",
+    "keyStatusConnected": "Đã kết nối",
+    "keyStatusDisabled": "Đã tắt",
+    "keyStatusError": "Lỗi",
+    "keyStatusPending": "Đang chờ",
+    "keyStatusReauth": "Khóa bị từ chối",
+    "keysTitle": "Khóa API Site Manager",
+    "keyTest": "Kiểm tra",
+    "keyTestOk": "Khóa hoạt động. Số máy chủ tìm thấy: {{hosts}}, số chi nhánh tìm thấy: {{sites}}.",
+    "keyUniqueIncomplete": "(chưa đầy đủ: không đọc được một khóa)",
+    "keyUniqueSites": "Chi nhánh riêng biệt",
+    "reauthKeysBanner": "UniFi đã từ chối mọi khóa API đang bật của kết nối này, nên không có gì được đồng bộ. Hãy thay hoặc gỡ các khóa bị từ chối trong thẻ Khóa API bên dưới.",
+    "reviewApiKeys": "Xem lại khóa API",
+    "runKeyRejected": "Khóa bị từ chối",
+    "runKeyResults": "Hiển thị kết quả theo từng khóa",
+    "runKeySeen": "Máy chủ {{hosts}}, chi nhánh {{sites}}",
+    "saveNeedsReload": "Các ánh xạ này đã thay đổi ở tab hoặc phiên khác. Hãy tải lại trang, rồi lưu lại.",
+    "viaKey": "qua {{label}}",
+    "mappingsLoadFailed": "Không thể tải các ánh xạ chi nhánh đã lưu",
+    "disconnectConfirm": {
+      "title": "Ngắt kết nối UniFi?",
+      "message": "Việc đồng bộ sẽ dừng, và các mục sau bị xóa cho mọi tổ chức: các khóa API đã lưu, mọi ánh xạ chi nhánh, các bộ thu thập cùng khóa controller của chúng, các thiết bị UniFi đã đồng bộ cùng dữ liệu đo từ xa, và lịch sử đồng bộ. Không thể hoàn tác thao tác này."
+    }
   },
   "webhookEditor": {
     "failedToSaveWebhook": "Không thể lưu webhook",
@@ -1227,7 +1320,9 @@
     "disconnectConfirm": {
       "title": "Ngắt kết nối khỏi {{provider}}?",
       "message": "Breeze sẽ ngừng đồng bộ với {{provider}} và xóa kết nối của nó trong {{provider}}. Bạn có thể kết nối lại bất cứ lúc nào.",
-      "confirm": "Ngắt kết nối"
+      "confirm": "Ngắt kết nối",
+      "messageLocal": "Breeze sẽ ngừng đồng bộ với {{provider}}. Bạn có thể kết nối lại bất cứ lúc nào.",
+      "deletes": "Bị xóa trong Breeze: thông tin đăng nhập đã lưu, cài đặt đồng bộ, và mọi ánh xạ khách hàng, mặt hàng, hóa đơn và thanh toán. Dữ liệu trong {{provider}} được giữ nguyên."
     },
     "reconnectKeepsOrganisation": "Kết nối lại giữ nguyên tổ chức {{provider}} hiện tại của bạn. Bất kỳ tổ chức nào khác bạn tích chọn trên màn hình {{provider}} sẽ được giải phóng.",
     "pendingTenant": "Chọn một tổ chức",
@@ -1344,12 +1439,11 @@
     "errorSync": "Không thể đưa đồng bộ vào hàng đợi.",
     "errorDelete": "Không thể xóa kết nối.",
     "errorMap": "Không thể cập nhật ánh xạ đối tượng thuê.",
+    "errorMappedElsewhere": "Tenant này đã được ánh xạ qua kết nối \"{{connection}}\". Hãy bỏ ánh xạ ở đó trước.",
     "errorLink": "Không thể liên kết điểm cuối.",
     "errorLoadTenants": "Không thể tải đối tượng thuê của nhà cung cấp. Thử lại.",
     "errorLoadEndpoints": "Không thể tải điểm cuối. Thử lại.",
-    "errorLoadDevices": "Không thể tải thiết bị",
     "tenantRemapConfirm": "Thay đổi ánh xạ cho {{tenant}} từ {{from}} sang {{to}} sẽ xóa các điểm cuối đã đồng bộ của đối tượng thuê này khỏi {{from}} và ngắt kết nối phát hiện của đối tượng đó. Chúng sẽ đồng bộ lại theo ánh xạ mới. Tiếp tục?",
-    "devicesTruncated": "Hiển thị 200 thiết bị đầu tiên.",
     "createdToast": "Đã thêm kết nối",
     "savedToast": "Đã lưu kết nối",
     "deletedToast": "Đã xóa kết nối",
@@ -1434,7 +1528,6 @@
     "stateAsOf": "tính đến {{time}}",
     "health": "Trạng thái",
     "device": "Thiết bị",
-    "selectDevice": "Chọn thiết bị",
     "link": "Liên kết",
     "healthValue": {
       "healthy": "Khỏe mạnh",
@@ -1469,7 +1562,9 @@
     "pushTestError": "Không thể gửi sự kiện kiểm tra.",
     "pushTestNote": "Sự kiện kiểm tra có thể mất vài phút để đến nơi.",
     "pushLast": "Sự kiện đẩy lần cuối: {{relative}}",
-    "pushNone": "Chưa nhận được sự kiện đẩy nào"
+    "pushNone": "Chưa nhận được sự kiện đẩy nào",
+    "linkDevice": "Liên kết với thiết bị",
+    "linkEndpointTitle": "Liên kết {{name}} với thiết bị"
   },
   "connectionHealthSettings": {
     "title": "Thông báo trạng thái",

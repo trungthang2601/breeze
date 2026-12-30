@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import '../../lib/i18n';
 import { Dialog } from '../shared/Dialog';
 import { OSIcon } from './osIcons';
-import type { Device } from './DeviceList';
+import type { Device } from './deviceTypes';
 
 /**
  * Host picker for creating a vm_host link group (#2308).

@@ -47,8 +47,8 @@ describe('legacy /policies pages', () => {
     expect(existsSync(join(SRC, 'components', 'automations', `${name}.test.tsx`))).toBe(false);
   });
 
-  it('covers all eight locales', () => {
-    expect(LOCALES).toHaveLength(8);
+  it('covers all nine locales (fork: + vi)', () => {
+    expect(LOCALES).toHaveLength(9);
   });
 
   it.each(LOCALES)('%s carries no strings for the removed pages', (locale) => {

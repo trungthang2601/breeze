@@ -223,6 +223,8 @@ export interface AiAgentRunListItemDto {
    */
   summaryExcerpt: string | null;
   queuedAt: string;
+  /** Null while the run waits in the queue, and for a run that ended without ever starting. */
+  startedAt: string | null;
   finishedAt: string | null;
   costCents: number;
 }
@@ -577,6 +579,8 @@ export interface AiAgentRunSweepFindingDto {
   severity: AiSweepSeverity;
   deviceId: string | null;
   deviceHostname: string | null;
+  /** The device's display name, null when it has none or the device is not readable; show it, else the hostname. */
+  deviceDisplayName: string | null;
   title: string;
   detail: string;
   evidence: Record<string, string | number | boolean | null>;

@@ -3,9 +3,10 @@ package agentapp
 import (
 	"fmt"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"strings"
+
+	"github.com/breeze-rmm/agent/internal/procspawn"
 )
 
 // Fork: per-user Linux installs (the web one-liner's "Breeze RMM Agent (user)"
@@ -72,7 +73,7 @@ func reconcileUserUnitStopTimeout() {
 	if !changed {
 		return
 	}
-	if out, err := exec.Command("systemctl", "--user", "daemon-reload").CombinedOutput(); err != nil {
+	if out, err := procspawn.Command("systemctl", "--user", "daemon-reload").CombinedOutput(); err != nil {
 		fmt.Fprintf(os.Stderr, "Warning: wrote the stop-timeout drop-in but systemctl --user daemon-reload failed: %s\n",
 			strings.TrimSpace(string(out)))
 	}

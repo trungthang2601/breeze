@@ -104,6 +104,7 @@
     "remoteProxyTunnel": "Proxy mạng",
     "remoteQuickSupport": "Hỗ trợ nhanh",
     "remoteSessions": "Lịch sử phiên",
+    "remoteDesktopDevice": "Điều khiển từ xa",
     "remoteTerminalDevice": "Terminal từ xa",
     "remoteTerminal": "Bắt đầu phiên Terminal",
     "remoteTools": "Công cụ từ xa",
@@ -191,7 +192,8 @@
     "aiTask": "Tác vụ AI",
     "settingsAi": "Cài đặt AI",
     "settingsFlowLimits": "Giới hạn luồng",
-    "ticketsImport": "Nhập phiếu hỗ trợ"
+    "ticketsImport": "Nhập phiếu hỗ trợ",
+    "adminPatchAdvisories": "Khuyến cáo bản vá"
   },
   "layout": {
     "metaDescription": "Breeze RMM - Giám sát và Quản lý Từ xa",
@@ -363,6 +365,9 @@
     "loading": "Đang tải Công cụ từ xa...",
     "loadingHint": "Chọn một thiết bị để truy cập các công cụ quản lý từ xa"
   },
+  "remoteDesktopPage": {
+    "loading": "Đang tải Điều khiển từ xa..."
+  },
   "remoteTerminalPage": {
     "loading": "Đang tải Thiết bị đầu cuối từ xa...",
     "loadingDeviceName": "Đang tải thiết bị..."
@@ -388,5 +393,8 @@
   "maturity": {
     "beta": "Beta",
     "betaDisclaimer": "Tính năng này đang ở giai đoạn beta. Tính năng hoạt động được, nhưng có thể thay đổi và chưa được kiểm thử trên mọi cấu hình."
+  },
+  "breadcrumbs": {
+    "alertsDelivery": "Gửi thông báo"
   }
 }

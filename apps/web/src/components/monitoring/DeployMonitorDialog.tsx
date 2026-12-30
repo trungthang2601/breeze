@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Dialog } from '../shared/Dialog';
-import { fetchWithAuth } from '../../stores/auth';
+import { fetchWithAuth, useAuthStore } from '../../stores/auth';
 import { fetchAllSites } from '@/lib/fetchAllSites';
 import { useOrgStore } from '../../stores/orgStore';
 import { runAction, handleActionError, ActionError } from '../../lib/runAction';
 import { navigateTo } from '@/lib/navigation';
+import { fetchAllPages, ListFetchError } from '@/lib/fetchAllPages';
+import { useListLoad, type ListLoadResult } from './useListLoad';
+import ListLoadNotice from './ListLoadNotice';
+import { StateRegion } from '../shared/states/StateRegion';
 
 type ConfigPolicy = { id: string; name: string };
 type Site = { id: string; name: string };
@@ -13,6 +17,20 @@ type Group = { id: string; name: string; ownerScope?: 'organization' | 'partner'
 type MonitorOption = { id: string; name: string; orgId: string | null };
 
 const UNAUTHORIZED = () => void navigateTo('/login', { replace: true });
+
+/** Every active policy: the route answers 25 by default and at most 100. */
+async function loadActivePolicies(): Promise<ListLoadResult<ConfigPolicy>> {
+  let truncated = false;
+  const data = await fetchAllPages<ConfigPolicy>(async (page, limit) => {
+    const response = await fetchWithAuth(`/configuration-policies?status=active&limit=${limit}&page=${page}`);
+    if (!response.ok) throw new ListFetchError(response.status, `Policies read failed (status ${response.status})`);
+    return response.json();
+  }, { strictShape: true, onTruncated: () => { truncated = true; } });
+  if (data === null) throw new Error('Policies response was empty');
+  return { data, truncated };
+}
+
+const loadSites = async (): Promise<ListLoadResult<Site>> => ({ data: await fetchAllSites<Site>('/orgs/sites'), truncated: false });
 
 type TargetLevel = 'organization' | 'site' | 'device_group';
 
@@ -39,8 +57,9 @@ export interface DeployMonitorDialogProps {
    * Who owns the preselected group. The server refuses an organization-owned
    * monitor on a partner-wide group, and a monitor of one organization on
    * another organization's group (`validateAssignmentTarget`); a partner-wide
-   * monitor is accepted on any group of its partner. The picker offers only
-   * the monitors it accepts.
+   * monitor is accepted on any group of its partner, from a caller with
+   * partner-wide write (deploying it creates a partner-wide policy). The
+   * picker offers only the monitors the server accepts from this caller.
    */
   preselectedGroupOwner?: { ownerScope: 'organization' | 'partner'; orgId: string | null };
   open: boolean;
@@ -61,10 +80,14 @@ export default function DeployMonitorDialog({ monitorId, orgId, preselectedGroup
   // Org-owned monitor: deploy to its own org. Partner-wide monitor (orgId
   // null): fall back to whichever org is currently selected in the app chrome.
   const currentOrgId = useOrgStore((s) => s.currentOrgId);
+  // The server's canManagePartnerWidePolicies, as /users/me reports it. Unknown
+  // (not read yet) offers the monitor and leaves the refusal to the server.
+  const canDeployPartnerWide = useAuthStore((s) => s.user?.canManagePartnerWide) !== false;
   const organizationTargetId = monitorOrgId ?? currentOrgId ?? null;
   const [mode, setMode] = useState<'existing' | 'new'>(preselectedGroupId ? 'new' : 'existing');
-  const [policies, setPolicies] = useState<ConfigPolicy[]>([]);
-  const [sites, setSites] = useState<Site[]>([]);
+  const policies = useListLoad(loadActivePolicies, open);
+  const siteList = useListLoad(loadSites, open);
+  const sites = siteList.data;
   const [groups, setGroups] = useState<Group[]>([]);
   const [groupsError, setGroupsError] = useState<string>();
   const [selectedPolicyId, setSelectedPolicyId] = useState('');
@@ -76,13 +99,6 @@ export default function DeployMonitorDialog({ monitorId, orgId, preselectedGroup
 
   useEffect(() => {
     if (!open) return;
-    void fetchWithAuth('/configuration-policies?status=active')
-      .then((res) => (res.ok ? res.json() : { data: [] }))
-      .then((data) => setPolicies(Array.isArray(data?.data) ? data.data : []))
-      .catch(() => setPolicies([]));
-    void fetchAllSites<Site>('/orgs/sites')
-      .then((list) => setSites(list))
-      .catch(() => setSites([]));
     setGroupsError(undefined);
     // A preselected group may be partner-wide, so list every owner for it.
     void fetchWithAuth(monitorOrgId && !preselectedGroupId ? '/groups' : '/groups?ownerScope=all')
@@ -166,12 +182,17 @@ export default function DeployMonitorDialog({ monitorId, orgId, preselectedGroup
 
   if (!open) return null;
 
-  // Opened from a group: only the monitors the server accepts on that group.
-  const offeredMonitors = !preselectedGroupOwner
+  // Opened from a group: only the monitors the server accepts on that group,
+  // from this caller. A partner-wide monitor needs partner-wide write.
+  const acceptedOnGroup = !preselectedGroupOwner
     ? monitors
     : preselectedGroupOwner.ownerScope === 'partner'
       ? monitors.filter((monitor) => monitor.orgId === null)
       : monitors.filter((monitor) => monitor.orgId === null || monitor.orgId === preselectedGroupOwner.orgId);
+  const offeredMonitors = preselectedGroupOwner && !canDeployPartnerWide
+    ? acceptedOnGroup.filter((monitor) => monitor.orgId !== null)
+    : acceptedOnGroup;
+  const partnerWideHidden = offeredMonitors.length < acceptedOnGroup.length;
   const noMonitorsOffered = Boolean(preselectedGroupOwner) && monitorsLoaded && !monitorsError && offeredMonitors.length === 0;
 
   const canSubmit = Boolean(effectiveMonitorId) && (
@@ -202,6 +223,11 @@ export default function DeployMonitorDialog({ monitorId, orgId, preselectedGroup
                 <option key={monitor.id} value={monitor.id}>{monitor.name}</option>
               ))}
             </select>
+            {partnerWideHidden && (
+              <p className="text-sm text-muted-foreground" data-testid="deploy-monitor-partner-wide-hidden">
+                {t('deploy.partnerWideMonitorsHidden')}
+              </p>
+            )}
             {noMonitorsOffered && (
               <p className="text-sm text-muted-foreground" data-testid="deploy-monitor-no-monitors">
                 {preselectedGroupOwner?.ownerScope === 'partner'
@@ -224,7 +250,7 @@ export default function DeployMonitorDialog({ monitorId, orgId, preselectedGroup
             />
             {t('deploy.existingPolicy')}
           </label>
-          {mode === 'existing' && (
+          {mode === 'existing' && <>
             <select
               data-testid="deploy-monitor-existing-select"
               className="h-9 w-full rounded-md border bg-background px-3 text-sm focus:outline-hidden focus:ring-2 focus:ring-ring"
@@ -232,13 +258,14 @@ export default function DeployMonitorDialog({ monitorId, orgId, preselectedGroup
               onChange={(e) => setSelectedPolicyId(e.target.value)}
             >
               <option value="">{t('deploy.selectPolicy')}</option>
-              {policies.map((policy) => (
+              {policies.data.map((policy) => (
                 <option key={policy.id} value={policy.id}>
                   {policy.name}
                 </option>
               ))}
             </select>
-          )}
+            <ListLoadNotice list={policies} failedText={t('deploy.errors.loadPolicies')} testId="deploy-monitor-policies" />
+          </>}
         </div>
 
         <div className="space-y-2">
@@ -274,6 +301,7 @@ export default function DeployMonitorDialog({ monitorId, orgId, preselectedGroup
                 </p>
               )}
               {level === 'site' && (
+                <StateRegion label={t('deploy.levels.site')} className="space-y-2">
                 <select
                   data-testid="deploy-monitor-target-select"
                   className="h-9 w-full rounded-md border bg-background px-3 text-sm focus:outline-hidden focus:ring-2 focus:ring-ring"
@@ -287,6 +315,8 @@ export default function DeployMonitorDialog({ monitorId, orgId, preselectedGroup
                     </option>
                   ))}
                 </select>
+                <ListLoadNotice list={siteList} failedText={t('deploy.errors.loadSites')} testId="deploy-monitor-sites" />
+                </StateRegion>
               )}
               {level === 'device_group' && (
                 <select

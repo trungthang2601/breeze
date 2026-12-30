@@ -13,7 +13,8 @@
         "duration": "Thời lượng"
       },
       "showCost": "Hiển thị chi phí",
-      "hideCost": "Ẩn chi phí"
+      "hideCost": "Ẩn chi phí",
+      "notStarted": "Chưa bắt đầu"
     },
     "detail": {
       "notFoundDescription": "Lượt chạy này có thể đã bị xóa hoặc liên kết đã quá hạn.",
@@ -79,6 +80,27 @@
       "triage": {
         "categoryLabel": "Danh mục",
         "categoryUnresolved": "Được đề xuất — không có tên trong giao diện này"
+      },
+      "failure": {
+        "failedTitle": "Lý do lần chạy này thất bại",
+        "blockedTitle": "Lý do lần chạy này bị chặn",
+        "notRecorded": "Không có lý do nào được ghi lại.",
+        "wallClock": "Đã đạt giới hạn thời gian trước khi có kết quả.",
+        "budget": "Đã đạt ngân sách cho một lần chạy trước khi có kết quả.",
+        "orgBudget": "Ngân sách AI của tổ chức đã hết.",
+        "maxTurns": "Đã dùng hết số bước cho phép trước khi có kết quả.",
+        "modelUnavailable": "Không thể kết nối tới mô hình AI.",
+        "modelRefused": "Mô hình AI đã từ chối yêu cầu này.",
+        "modelUnderpowered": "Mô hình AI đã chọn không thể thực hiện công việc của tác nhân này.",
+        "modelError": "Mô hình AI đã kết thúc lần chạy với lỗi.",
+        "badOutput": "Mô hình AI không trả kết quả ở dạng dùng được.",
+        "stalled": "Đã ngừng phản hồi và bị kết thúc.",
+        "notStarted": "Không thể bắt đầu.",
+        "grantInactive": "Quyền mà nó hoạt động theo đã bị tạm dừng, thu hồi hoặc hết hạn.",
+        "ownership": "Thiết bị hoặc tác nhân không còn thuộc tổ chức nơi lần chạy bắt đầu.",
+        "evidence": "Không thể đọc dữ liệu cần thiết.",
+        "unexpected": "Đã kết thúc với lỗi không mong muốn.",
+        "other": "Mã lỗi: {{code}}"
       }
     },
     "headerLinks": {
@@ -162,7 +184,6 @@
     "saveFailed": "Không thể lưu service principal",
     "loading": "Đang tải service principal…",
     "loadFailed": "Không thể tải service principal.",
-    "retry": "Thử lại",
     "empty": "Chưa có service principal nào. Hãy tạo một cái để bắt đầu.",
     "name": "Tên",
     "principalDescription": "Mô tả",
@@ -247,7 +268,18 @@
       "ai_write": "Công cụ MCP thay đổi dữ liệu.",
       "ai_execute": "Công cụ MCP thực thi hành động trên thiết bị.",
       "ai_execute_admin": "Công cụ MCP chạy các thao tác quản trị. Chỉ cấp cho ứng dụng khách mà bạn hoàn toàn tin tưởng."
-    }
+    },
+    "enable": "Bật",
+    "enabled": "Đã bật service principal",
+    "enableFailed": "Không thể bật service principal",
+    "ownerOnlyEnableTooltip": "Chỉ {{owner}} có thể bật lại",
+    "disableTitle": "Tắt service principal?",
+    "disableConfirm": "Mọi thứ dùng \"{{name}}\" sẽ mất quyền truy cập cho đến khi chủ sở hữu bật lại. Các khóa sẽ ngừng hoạt động: {{keys}}.",
+    "disableConfirmNoKeys": "\"{{name}}\" không có khóa nào đang hoạt động. Không thể cấp khóa cho nó cho đến khi chủ sở hữu bật lại.",
+    "rotateTitle": "Xoay vòng khóa?",
+    "rotateConfirm": "Khóa \"{{name}}\" của {{principal}} sẽ ngừng hoạt động ngay lập tức. Mọi thứ dùng khóa này cần khóa mới, khóa mới chỉ hiển thị một lần.",
+    "revokeTitle": "Thu hồi khóa?",
+    "revokeConfirm": "Khóa \"{{name}}\" của {{principal}} sẽ ngừng hoạt động ngay lập tức và mọi thứ dùng khóa này sẽ mất quyền truy cập. Không thể hoàn tác."
   },
   "language": {
     "title": "Ngôn ngữ",
@@ -286,7 +318,8 @@
       "twelveHour": "12 giờ",
       "twentyFourHour": "24 giờ",
       "language": "Ngôn ngữ",
-      "languageDescription": "Ngôn ngữ mặc định cho cài đặt đối tác."
+      "languageDescription": "Ngôn ngữ mặc định cho cài đặt đối tác.",
+      "notSet": "Chưa đặt"
     }
   },
   "partnerAiBudgets": {
@@ -615,6 +648,8 @@
       "verifyQueued": "Đã xếp hàng kiểm tra mô hình",
       "verifyFailed": "Không thể xếp hàng kiểm tra mô hình.",
       "verifyGatewayHint": "Chạy thử gọi công cụ trên endpoint của bạn. Xem ghi chú chi phí ở trên.",
+      "verifyFailureTitle": "Lý do xác minh thất bại",
+      "verifyNeedsResponsesApi": "Mô hình này không chấp nhận công cụ hàm trên Chat Completions API. Nó cần Responses API, mà Breeze chưa hỗ trợ trên kết nối này.",
       "remove": "Xóa mô hình",
       "removeTitle": "Xóa mô hình này?",
       "removeMessage": "“{{model}}” sẽ bị xóa khỏi kết nối này. Lịch sử sử dụng và chi phí trước đây được giữ lại. Bạn có thể thêm lại sau.",
@@ -1010,7 +1045,8 @@
       "CL": "Chile",
       "CO": "Colombia",
       "VN": "Việt Nam"
-    }
+    },
+    "nameRequired": "Nhập tên công ty."
   },
   "partnerBranding": {
     "trayIcon": "Biểu tượng khay của Assist",
@@ -1065,6 +1101,8 @@
     "sessionTimeout": "Thời gian chờ phiên (phút)",
     "maxSessions": "Số phiên đồng thời tối đa",
     "requireMfa": "Yêu cầu MFA cho tất cả người dùng",
+    "allowIdpStepUp": "Cho phép MFA của nhà cung cấp danh tính khi di chuyển thiết bị",
+    "allowIdpStepUpHelp": "Kỹ thuật viên của đối tác có thể xác minh việc di chuyển thiết bị bằng MFA mới từ một nhà cung cấp OIDC được liên kết và tin cậy rõ ràng. Mặc định tắt. Đăng ký Breeze và các hành động nhạy cảm khác không thay đổi.",
     "ipAllowlist": "Danh sách IP được phép",
     "inactiveWarning": "Đã cấu hình danh sách cho phép nhưng đang <strong>không hoạt động</strong> — API không nhận được IP thực của khách hàng. Hãy cấu hình proxy trust (<first>TRUST_PROXY_HEADERS</first> + <second>TRUSTED_PROXY_CIDRS</second>) để tính năng này có hiệu lực.",
     "statusUnavailable": "Không thể xác minh trạng thái danh sách cho phép. Máy chủ vẫn thực thi mọi danh sách cho phép đã lưu — hãy kiểm tra kỹ IP của bạn đã được bao gồm chưa trước khi lưu.",
@@ -1421,6 +1459,11 @@
       "fields": {
         "defaultProvider": "Nhà cung cấp công cụ điều khiển từ xa mặc định"
       }
+    },
+    "orgChoice": {
+      "notSet": "Chưa đặt, mỗi tổ chức tự quyết định",
+      "yes": "Có, cho mọi tổ chức",
+      "no": "Không, cho mọi tổ chức"
     }
   },
   "partnerSendingDomains": {
@@ -1673,10 +1716,28 @@
     "deleting": "Đang xóa...",
     "deleteKey": "Xóa khóa",
     "rotateTitle": "Đổi khóa đăng ký",
-    "rotateConfirm": "Đổi khóa \"{{name}}\" ngay bây giờ? Các lượt đăng ký hiện tại sẽ tiếp tục hoạt động, nhưng các lượt đăng ký mới phải sử dụng khóa mới.",
+    "rotateConfirm": "Xoay vòng \"{{name}}\" ngay? Các thiết bị đã đăng ký không bị ảnh hưởng. Với mọi thứ khác:",
     "rotateKey": "Đổi khóa",
     "deleteExpiredTitle": "Xóa các khóa đăng ký đã hết hạn",
-    "deleteExpiredConfirm": "Xóa tất cả các khóa đăng ký đã hết hạn? Các khóa vẫn đang hỗ trợ liên kết tải xuống trình cài đặt trực tiếp sẽ được giữ lại. Hành động này không thể hoàn tác."
+    "validUntil": "Có hiệu lực đến {{date}}",
+    "rotateStopsKey": "Khóa hiện tại sẽ ngừng hoạt động cho các lần đăng ký mới.",
+    "rotateStopsInstallers": "Các trình cài đặt tạo từ khóa này mà chưa được dùng sẽ ngừng hoạt động. Hãy tải lại chúng sau đó.",
+    "rotateStopsLink": "Liên kết rút gọn sẽ có địa chỉ mới. Liên kết bạn đã chia sẻ sẽ ngừng hoạt động.",
+    "rotateResetsUses": "Số lần sử dụng được đặt lại về 0.",
+    "rotateExpired": "Khóa này đã hết hạn. Khóa mới sẽ có ngày hết hạn mới, hiển thị cùng khóa mới.",
+    "deleteExpiredKept": "Các khóa mà liên kết trình cài đặt vẫn phụ thuộc vào sẽ được giữ lại. Không thể hoàn tác thao tác này.",
+    "deleteExpiredScope": "Xóa khóa hết hạn của ai",
+    "deleteExpiredScopeOne": "Chỉ {{organization}}",
+    "deleteExpiredScopeAll": "Tất cả tổ chức",
+    "deleteExpiredCounting": "Đang đếm khóa hết hạn…",
+    "deleteExpiredCountFailed": "Không thể đếm các khóa hết hạn, nên chưa thể xóa gì.",
+    "deleteExpiredNone": "Không có khóa đăng ký hết hạn nào để xóa.",
+    "deleteExpiredCountOne": "Xóa {{count}} khóa đăng ký hết hạn của {{organization}}?",
+    "deleteExpiredCountOne_one": "Xóa {{count}} khóa đăng ký hết hạn của {{organization}}?",
+    "deleteExpiredCountOne_other": "Xóa {{count}} khóa đăng ký hết hạn của {{organization}}?",
+    "deleteExpiredCountAll": "Xóa {{count}} khóa đăng ký hết hạn?",
+    "deleteExpiredCountAll_one": "Xóa {{count}} khóa đăng ký hết hạn?",
+    "deleteExpiredCountAll_other": "Xóa {{count}} khóa đăng ký hết hạn?"
   },
   "emailTemplates": {
     "title": "Mẫu email",
@@ -1777,13 +1838,15 @@
       "invoice_autopay": "Hóa đơn kèm thông báo thanh toán tự động",
       "payment_reminder": "Nhắc nhở thanh toán",
       "payment_overdue": "Nhắc nhở thanh toán quá hạn"
-    }
+    },
+    "resetConfirm": "Tiêu đề, đề mục, nhãn nút và nội dung bạn đặt cho email này sẽ bị xóa, và khách hàng sẽ nhận bản mặc định. Không thể hoàn tác thao tác này.",
+    "resetConfirmNoButton": "Tiêu đề, đề mục và nội dung bạn đặt cho email này sẽ bị xóa, và khách hàng sẽ nhận bản mặc định. Không thể hoàn tác thao tác này."
   },
   "inboundEmail": {
     "saveError": "Không thể lưu cài đặt email đến — phiên làm việc của bạn có thể cần xác thực lại MFA. Thử lại.",
     "orgNotAccessible": "Tổ chức đó không có sẵn dưới đối tác của bạn.",
     "saved": "Đã lưu cài đặt email đến",
-    "changeAddressConfirm": "Khách hàng sử dụng địa chỉ hiện tại của bạn vẫn sẽ liên hệ được với bạn. Các phản hồi mới sẽ được gửi từ địa chỉ mới. Thay đổi chứ?",
+    "changeAddressConfirm": "Khách hàng dùng {{current}} vẫn liên hệ được với bạn. Các phản hồi mới sẽ được gửi từ {{next}}.",
     "addressUpdated": "Đã cập nhật địa chỉ email đến",
     "addressCopied": "Đã sao chép địa chỉ email đến",
     "loadFailed": "Không thể tải cài đặt email đến.",
@@ -1835,7 +1898,10 @@
       "ticketSubject": "Email không đồng bộ hóa",
       "requesterName": "Người yêu cầu mẫu",
       "partnerName": "Công ty của bạn"
-    }
+    },
+    "changeAddressTitle": "Đổi địa chỉ nhận thư?",
+    "changeAddress": "Đổi địa chỉ",
+    "changeAddressStops": "Thư gửi đến {{current}} sẽ không còn đến bạn ngay khi bạn đổi. Hãy báo trước cho khách hàng đang dùng địa chỉ đó. {{permanent}} luôn hoạt động. Các phản hồi mới sẽ được gửi từ {{next}}."
   },
   "m365Mailbox": {
     "consentNotCompleted": "Chưa hoàn tất sự đồng thuận",
@@ -1889,7 +1955,30 @@
     "addressPlaceholder": "support@yourmsp.com",
     "displayName": "Tên hiển thị (tùy chọn)",
     "namePlaceholder": "Hỗ trợ",
-    "connect": "Kết nối"
+    "connect": "Kết nối",
+    "loadFailed": "Không thể tải hộp thư."
+  },
+  "imapMailbox": {
+    "title": "Hộp thư IMAP",
+    "description": "Xác minh và lưu hộp thư hỗ trợ tự lưu trữ. Tính năng nhập thư chưa được bật trong bản dựng này.",
+    "unavailable": "Người vận hành máy chủ đã tắt thiết lập IMAP.",
+    "loadFailed": "Không thể tải hộp thư IMAP.",
+    "verified": "Đã xác minh kết nối",
+    "add": "Thêm hộp thư IMAP",
+    "edit": "Sửa kết nối",
+    "address": "Địa chỉ hộp thư",
+    "host": "Tên máy chủ IMAP",
+    "username": "Tên người dùng IMAP",
+    "password": "Mật khẩu ứng dụng IMAP",
+    "folder": "Thư mục IMAP",
+    "save": "Kiểm tra và lưu",
+    "cancel": "Hủy",
+    "saved": "Đã xác minh và lưu kết nối IMAP.",
+    "saveFailed": "Không thể lưu kết nối IMAP.",
+    "disable": "Tắt hộp thư",
+    "disableDescription": "Thao tác này xóa mật khẩu ứng dụng đã lưu. Bạn sẽ cần nhập lại để kết nối lại.",
+    "disabled": "Đã tắt hộp thư",
+    "disableFailed": "Không thể tắt hộp thư IMAP."
   },
   "gmailMailbox": {
     "title": "Hộp thư hỗ trợ Google Workspace",
@@ -2021,7 +2110,6 @@
       "help": "Hiển thị trong cổng khách hàng của tổ chức này và trên báo giá, hóa đơn và báo cáo của tổ chức. Để trống để dùng logo của đối tác.",
       "inheritedSource": "Logo đối tác",
       "remove": "Gỡ bỏ",
-      "loadError": "Không thể tải logo đã lưu. Tải lên bị tắt cho đến khi tải xong.",
       "legacyNotice": "Logo này đã được lưu trước đây nhưng chưa từng hiển thị cho khách hàng. Lưu để bắt đầu sử dụng, hoặc gỡ bỏ."
     },
     "colors": {
@@ -2030,17 +2118,14 @@
       "primaryInheritedSource": "Màu thương hiệu đối tác",
       "primaryHelp": "Màu điểm nhấn trên báo giá, hóa đơn và tài liệu khách hàng khác của tổ chức này. Để trống để sử dụng màu thương hiệu của đối tác.",
       "primaryInvalid": "Nhập mã màu hex như #2563eb.",
-      "primaryLoadError": "Không thể tải màu chính đã lưu. Tính năng chỉnh sửa bị vô hiệu hóa cho đến khi tải xong.",
       "secondaryInheritedSource": "Màu phụ của đối tác",
-      "secondaryHelp": "Màu tiêu đề trên PDF báo giá của tổ chức này, khi đủ tối để đọc, và màu nhấn trên PDF báo cáo. Để trống để dùng màu phụ của đối tác.",
-      "secondaryLoadError": "Không thể tải màu phụ đã lưu. Chỉnh sửa bị tắt cho đến khi tải xong."
+      "secondaryHelp": "Màu tiêu đề trên PDF báo giá của tổ chức này, khi đủ tối để đọc, và màu nhấn trên PDF báo cáo. Để trống để dùng màu phụ của đối tác."
     },
     "customCss": {
       "title": "CSS tùy chỉnh (nâng cao)",
-      "description": "Sử dụng kiểu tùy chỉnh để tinh chỉnh khoảng cách, phông chữ hoặc bố cục.",
-      "loadError": "Không thể tải CSS tùy chỉnh hiện được lưu của bạn. Tính năng chỉnh sửa bị vô hiệu hóa cho đến khi tải xong.",
-      "saveBlockedByLoadError": "CSS tùy chỉnh chưa được lưu: không thể xác minh giá trị hiện tại. Tải lại trang và thử lại."
-    }
+      "description": "Sử dụng kiểu tùy chỉnh để tinh chỉnh khoảng cách, phông chữ hoặc bố cục."
+    },
+    "loadError": "Không thể tải cài đặt thương hiệu"
   },
   "orgDefaultsEditor": {
     "title": "Cài đặt mặc định",
@@ -2178,7 +2263,6 @@
       "smtpHost": "Máy chủ SMTP",
       "port": "Cổng",
       "username": "Tên đăng nhập",
-      "password": "Mật khẩu",
       "encryption": "Mã hóa",
       "tls": "TLS",
       "ssl": "SSL",
@@ -2187,9 +2271,7 @@
     "slack": {
       "title": "Tích hợp Slack",
       "webhookUrl": "URL Webhook",
-      "defaultChannel": "Kênh mặc định",
-      "test": "Kiểm tra",
-      "testSent": "Đã gửi kiểm tra đến {{channel}}."
+      "defaultChannel": "Kênh mặc định"
     },
     "webhooks": {
       "title": "Thông báo Webhook",
@@ -2213,7 +2295,8 @@
         "updates": "Cập nhật Agent",
         "billing": "Thông báo thanh toán"
       }
-    }
+    },
+    "notSet": "Chưa đặt"
   },
   "orgPortalSettingsEditor": {
     "preview": {
@@ -2478,7 +2561,9 @@
       "reactivated": "Đã kích hoạt lại người dùng",
       "disabled": "Đã vô hiệu hóa người dùng",
       "removed": "Đã xóa người dùng",
-      "browserAccessGranted": "Đã cấp quyền truy cập trình duyệt"
+      "browserAccessGranted": "Đã cấp quyền truy cập trình duyệt",
+      "resendEmailFailed": "Không thể gửi email lời mời.",
+      "pendingInvitedPartly": "Đã gửi lời mời: {{sent}}. Chưa gửi được email: {{failed}}. Bỏ qua: {{skipped}}."
     },
     "errors": {
       "load": "Không thể tải người dùng cổng thông tin.",
@@ -2498,12 +2583,8 @@
     "sites": {
       "title": "Chi nhánh",
       "empty": "(Không có chi nhánh nào trong tổ chức này)",
-      "activeCount": "{{count}} hoạt động"
-    },
-    "policy": {
-      "title": "Chính sách hiệu lực",
-      "edit": "Sửa chính sách",
-      "empty": "(Chưa gán chính sách truy cập từ xa)"
+      "activeCount": "{{count}} hoạt động",
+      "search": "Tìm chi nhánh"
     },
     "allowlist": {
       "title": "Danh sách cho phép đích",
@@ -2522,7 +2603,12 @@
         "discovery": "phát hiện",
         "policy": "chính sách",
         "manual": "thủ công"
-      }
+      },
+      "added": "Đã thêm quy tắc",
+      "updated": "Đã cập nhật quy tắc",
+      "deleted": "Đã xóa quy tắc",
+      "deleteTitle": "Xóa quy tắc này?",
+      "deleteMessage": "Đích {{pattern}} sẽ không còn được quy tắc này cho phép."
     },
     "tunnels": {
       "title": "Đường hầm hoạt động",
@@ -2536,32 +2622,32 @@
         "vnc": "VNC",
         "proxy": "PROXY"
       },
-      "units": {
-        "bytes": "B",
-        "kilobytes": "KB",
-        "megabytes": "MB"
-      },
       "columns": {
         "target": "Mục tiêu",
-        "viaAgent": "Qua Agent",
-        "duration": "Thời lượng",
-        "bytes": "Byte"
-      }
+        "duration": "Thời lượng"
+      },
+      "openDevice": "Mở thiết bị",
+      "closed": "Đã đóng đường hầm",
+      "closeTitle": "Đóng đường hầm này?",
+      "closeMessage": "Kết nối đến {{target}} sẽ kết thúc ngay đối với người đang dùng nó."
     },
     "errors": {
       "loadAllowlist": "Tải danh sách cho phép thất bại",
       "loadActiveTunnels": "Tải đường hầm hoạt động thất bại",
-      "loadTunnels": "Tải đường hầm thất bại",
       "addRule": "Thêm quy tắc thất bại",
       "updateRule": "Cập nhật quy tắc thất bại",
       "deleteRule": "Xóa quy tắc thất bại",
-      "closeTunnel": "Đóng đường hầm thất bại"
+      "closeTunnel": "Đóng đường hầm thất bại",
+      "loadSites": "Không thể tải các chi nhánh"
+    },
+    "policy": {
+      "note": "Chính sách cấu hình quyết định thiết bị cho phép những kiểu truy cập từ xa nào.",
+      "link": "Chính sách của chi nhánh này"
     }
   },
   "accessReviewForm": {
     "reviewNameIsRequired": "Tên đánh giá là bắt buộc",
     "basics": "Cơ bản",
-    "scopeReviewers": "Phạm vi & Người đánh giá",
     "deadline": "Hạn chót",
     "createAccessReview": "Tạo đánh giá quyền truy cập",
     "startANewAccessReviewToAuditUserPermissionsThisWillGener": "Bắt đầu đánh giá quyền truy cập mới để kiểm toán quyền của người dùng. Thao tác này sẽ tạo các mục đánh giá cho tất cả người dùng trong phạm vi.",
@@ -2570,25 +2656,20 @@
     "q12024AccessReview": "Đánh giá quyền truy cập Q1 2024",
     "descriptionOptional": "Mô tả (tùy chọn)",
     "describeThePurposeOfThisAccessReview": "Mô tả mục đích của đánh giá quyền truy cập này...",
-    "scope": "Phạm vi",
-    "currentWorkspace": "Không gian làm việc hiện tại",
-    "organization": "Tổ chức",
-    "partner": "Đối tác",
-    "scopeIsDeterminedByYourCurrentOrganizationOrPartnerConte": "Phạm vi được xác định bởi ngữ cảnh tổ chức hoặc đối tác hiện tại của bạn.",
-    "reviewers": "Người đánh giá",
     "searchReviewers": "Tìm kiếm người đánh giá",
     "noReviewersFound": "Không tìm thấy người đánh giá nào.",
-    "reviewer": "người đánh giá",
-    "selected": "đã chọn.",
+    "reviewer": "Người rà soát",
     "setADeadlineToKeepReviewersOnSchedule": "Đặt hạn chót để giữ người đánh giá đúng tiến độ.",
-    "emailReviewersWhenTheCampaignStarts": "Gửi email cho người đánh giá khi chiến dịch bắt đầu.",
     "cancel": "Hủy",
     "back": "Quay lại",
     "next": "Tiếp theo",
     "creating": "Đang tạo...",
     "createReview": "Tạo đánh giá",
-    "reviewersSelectedCount_one": "Đã chọn {{count}} người đánh giá.",
-    "reviewersSelectedCount_other": "Đã chọn {{count}} người đánh giá."
+    "oneReviewer": "Mỗi đợt rà soát có một người rà soát. Nếu bạn không chọn ai, bạn sẽ là người rà soát.",
+    "youDefault": "Bạn (mặc định)",
+    "coversPartnerStaff": "Đợt này rà soát toàn bộ nhân viên của đối tác bạn. Người của các tổ chức khách hàng không thuộc phạm vi này.",
+    "coversOrganization": "Đợt này rà soát tất cả mọi người trong tổ chức của bạn.",
+    "emailReviewerWhenTheReviewStarts": "Gửi email cho người rà soát khi đợt rà soát bắt đầu."
   },
   "accessReviewList": {
     "noDeadline": "Không có hạn chót",
@@ -2624,7 +2705,6 @@
     "dueToday": "Đến hạn hôm nay",
     "pleaseReviewAllItemsBeforeCompleting": "Vui lòng xem xét tất cả các mục trước khi hoàn thành",
     "loadingAccessReviews": "Đang tải đợt xem xét quyền truy cập...",
-    "tryAgain": "Thử lại",
     "accessReviews": "Xem xét quyền truy cập",
     "conductPeriodicReviewsOfUserAccessAndPermissionsToEnsure": "Thực hiện xem xét định kỳ quyền truy cập và phân quyền của người dùng để đảm bảo tuân thủ.",
     "reviewHistory": "Lịch sử xem xét",
@@ -2694,7 +2774,6 @@
     "noReviewerEmailsAvailableForNotifications": "Không có email người xem xét để gửi thông báo",
     "unableToLaunchEmailNotification": "Không thể khởi chạy ứng dụng email thông báo",
     "reviewersEmailed": "Đã gửi email thông báo cho người xem xét được chỉ định",
-    "assignedReviewerEmailedOnly": "Đã gửi email thông báo cho người xem xét được chỉ định. Các người xem xét khác được chọn không nhận được email — hệ thống chỉ lưu một người xem xét được chỉ định.",
     "fallbackToMailClient": "{{reason}} Thay vào đó, đang mở ứng dụng email của bạn.",
     "fallbackEmailNotConfigured": "Chức năng gửi email chưa được cấu hình trên máy chủ này.",
     "fallbackNoReviewerEmail": "Người xem xét được chỉ định không có địa chỉ email trong hồ sơ.",
@@ -2719,7 +2798,11 @@
     "selfDecidedHint": "Do chính người dùng được xem xét tự quyết định, vì không có quản trị viên nào khác có thể xem xét (ngoại lệ quản trị viên đơn lẻ).",
     "ownItemBlocked": "Bạn không thể tự quyết định quyền truy cập của chính mình. Quản trị viên khác có quyền quản lý người dùng phải xem xét mục này.",
     "ownItemBlockedShort": "Cần người xem xét khác",
-    "ownItemSelfDecisionWarning": "Bạn là quản trị viên duy nhất có thể xem xét việc này, vì vậy bạn có thể tự quyết định quyền truy cập của mình. Thao tác này sẽ được ghi lại là tự quyết định."
+    "ownItemSelfDecisionWarning": "Bạn là quản trị viên duy nhất có thể xem xét việc này, vì vậy bạn có thể tự quyết định quyền truy cập của mình. Thao tác này sẽ được ghi lại là tự quyết định.",
+    "reviewCreated": "Đã tạo đợt rà soát quyền truy cập",
+    "reviewCompleted": "Đã hoàn tất đợt rà soát quyền truy cập",
+    "createdButNotNotified": "Đã tạo đợt rà soát, nhưng người rà soát chưa được thông báo.",
+    "reviewerNotNotified": "Người rà soát chưa được thông báo về đợt rà soát này."
   },
   "aiUsagePage": {
     "aIUsageBudget": "Mức sử dụng AI",
@@ -2790,7 +2873,11 @@
     "todaysCost": "Chi phí hôm nay",
     "monthlyCost": "Chi phí tháng này",
     "messagesToday": "Tin nhắn hôm nay",
-    "tokensThisMonth": "Token tháng này"
+    "tokensThisMonth": "Token tháng này",
+    "usageLoadFailed": "Không thể tải mức sử dụng AI",
+    "sessionsLoadFailed": "Không thể tải các phiên AI",
+    "selectOrgForSessions": "Các phiên được liệt kê theo từng tổ chức. Số liệu phía trên bao gồm tất cả tổ chức.",
+    "noFlaggedSessions": "Không có phiên AI nào bị gắn cờ"
   },
   "aiAgentsPage": {
     "schedules": {
@@ -2937,6 +3024,8 @@
       "label": "Không hoạt động",
       "hint": "Chưa có cơ sở toàn đối tác nào cho loại này. Tác nhân chỉ thuộc tổ chức chỉ ghi đè cơ sở, nên sẽ không có hiệu lực cho đến khi cơ sở được tạo."
     },
+    "ungrantedOperationsBadge_one": "{{count}} thao tác chưa được cấp cần xem xét",
+    "ungrantedOperationsBadge_other": "{{count}} thao tác chưa được cấp cần xem xét",
     "lastRun": {
       "never": "Chưa chạy lần nào",
       "at": "Chạy lần cuối {{at}}"
@@ -3317,13 +3406,15 @@
           "managed_by_vendor_updates": "Được quản lý bởi cập nhật của nhà cung cấp",
           "blocked_by_app_rule": "Bị chặn bởi quy tắc ứng dụng",
           "blocked_by_feature_update_policy": "Đã bị loại trừ bởi chính sách cập nhật tính năng Windows của vòng",
+          "held_version": "Phiên bản này đang bị giữ lại",
           "awaiting_manual_approval": "Đang chờ phê duyệt thủ công",
           "awaiting_device_report": "Đang chờ thiết bị báo cáo lại bản cập nhật",
           "explicitly_declined": "Đã từ chối rõ ràng",
           "no_ring_resolved": "Thiết bị không có vòng cập nhật nào",
           "ring_reference_invalid": "Vòng cập nhật của chính sách không hợp lệ",
           "unsupported_user_scope": "Breeze cài đặt theo từng người dùng chưa thể áp dụng",
-          "device_not_in_org": "Thiết bị không thuộc tổ chức này"
+          "device_not_in_org": "Thiết bị không thuộc tổ chức này",
+          "deferred_by_decision": "Hoãn lại: chờ đến ngày đã định hoặc có quyết định mới"
         },
         "failureClasses": {
           "transient": "Tạm thời",
@@ -3436,7 +3527,8 @@
           "preview": "Xem trước",
           "attachToTicket": "Đính kèm làm ghi chú nội bộ",
           "attach": "Đính kèm {{name}} làm ghi chú nội bộ",
-          "ticketIdPlaceholder": "Mã phiếu hỗ trợ",
+          "chooseTicket": "Phiếu hỗ trợ nhận tệp",
+          "ticketMissing": "Chọn phiếu hỗ trợ nhận tệp.",
           "attachedToTicket": "Đã đính kèm vào phiếu hỗ trợ như một ghi chú nội bộ",
           "attachFailed": "Không thể đính kèm tệp vào phiếu hỗ trợ đó",
           "attachedButCommentFailed": "Tệp đã được đính kèm nhưng không thể thêm ghi chú vào phiếu hỗ trợ",
@@ -4728,6 +4820,7 @@
           "membership_log": "Lịch sử thành viên nhóm",
           "preview": "Xem trước thành viên nhóm",
           "remove_devices": "Xóa thiết bị khỏi nhóm",
+          "review_state": "Trạng thái rà soát của nhóm đã rà soát",
           "update": "Cập nhật nhóm thiết bị"
         },
         "manage_hyperv_checkpoints": {
@@ -4940,8 +5033,12 @@
           "clear": "Xóa quyết định phần mềm",
           "deny": "Chặn phần mềm",
           "devices": "Thiết bị có phần mềm",
+          "keep_removing_off": "Tắt chế độ tiếp tục gỡ bỏ",
           "list": "Liệt kê kho phần mềm",
-          "names": "Tìm kiếm tên phần mềm"
+          "names": "Tìm kiếm tên phần mềm",
+          "remove": "Gỡ phần mềm khỏi thiết bị",
+          "remove_preview": "Xem trước việc gỡ phần mềm",
+          "stop_removal": "Dừng gỡ bỏ"
         },
         "manage_software_policies": {
           "create": "Tạo chính sách phần mềm",
@@ -5094,7 +5191,9 @@
         "query_backups": {
           "list_configs": "Liệt kê cấu hình sao lưu",
           "list_jobs": "Liệt kê tác vụ sao lưu",
-          "list_policies": "Liệt kê chính sách sao lưu"
+          "list_policies": "Liệt kê chính sách sao lưu",
+          "list_seed_outstanding": "Liệt kê các tệp bị bỏ sót trong lần sao lưu đầu tiên",
+          "list_seed_series": "Liệt kê các lần sao lưu đầu tiên đang chạy"
         },
         "query_custom_fields": {
           "get_device_values": "Giá trị trường tùy chỉnh cho thiết bị",
@@ -5192,6 +5291,12 @@
       "capabilityCount_other": "{{count}} tính năng",
       "allowlistCapRefused_one": "Thao tác đó sẽ thêm {{count}} quyền công cụ, trong khi agent này chỉ còn chỗ cho {{left}} quyền nữa. Mỗi agent có tối đa {{max}} quyền công cụ. Hãy bỏ chọn các khả năng không cần thiết trước.",
       "allowlistCapRefused_other": "Thao tác đó sẽ thêm {{count}} quyền công cụ, trong khi agent này chỉ còn chỗ cho {{left}} quyền nữa. Mỗi agent có tối đa {{max}} quyền công cụ. Hãy bỏ chọn các khả năng không cần thiết trước.",
+      "ungrantedOperations_one": "{{count}} thao tác chưa được cấp cần xem xét",
+      "ungrantedOperations_other": "{{count}} thao tác chưa được cấp cần xem xét",
+      "ungrantedOperationsReview": "Xem xét",
+      "ungrantedOperationsHint": "Năng lực này đã được chọn toàn bộ, nhưng tác nhân này không có các thao tác dưới đây. Đánh dấu những thao tác nó nên có, rồi lưu. Ngừng theo dõi sẽ xóa ghi chú này và không cấp gì cả.",
+      "ungrantedOperationTag": "Chưa được cấp",
+      "ungrantedOperationsStopTracking": "Ngừng theo dõi",
       "highImpactConfirm": {
         "title": "Cấp các thao tác {{capability}}?",
         "message_one": "{{capability}} là khả năng có tác động lớn. Thao tác này thêm {{count}} thao tác mà agent này có thể sử dụng.",
@@ -5415,35 +5520,26 @@
       "split": "Đã chi hôm nay tại {{org}}: {{total}} (kết luận cảnh báo {{verdict}}, phân loại cảnh báo {{alertTriage}}, đánh giá của Wisp {{assessment}}, lượt chạy khác {{other}}).",
       "total": "Đã chi hôm nay tại {{org}}: {{total}}.",
       "shareRule": "Kết luận cảnh báo, phân loại cảnh báo và đánh giá của Wisp mỗi loại có thể dùng tối đa {{percent}}% ngân sách hằng ngày. Khi một loại đạt đến phần của mình, chỉ loại đó bị từ chối; các lượt chạy khác tiếp tục cho đến khi hết ngân sách hằng ngày."
+    },
+    "unsavedAgent": {
+      "closeBlocked": "Lưu các thay đổi cho tác nhân này, hoặc chọn Hủy để bỏ chúng.",
+      "discardTitle": "Bỏ các thay đổi cho tác nhân này?",
+      "discardMessage": "Các thay đổi của bạn chưa được lưu. Đóng trình chỉnh sửa sẽ bỏ chúng, cùng mọi lịch bạn đang sửa.",
+      "discardConfirm": "Bỏ thay đổi",
+      "discardNewTitle": "Bỏ tác nhân mới này?",
+      "discardNewMessage": "Tác nhân chưa được tạo. Rời đi sẽ bỏ mọi thứ bạn đã nhập.",
+      "leaveConfirm": "Tác nhân này có thay đổi chưa lưu. Rời trang này và bỏ các thay đổi?"
     }
   },
   "apiKeyForm": {
     "devicesRead": "Thiết bị: Đọc",
-    "viewDeviceInformationAndStatus": "Xem thông tin và trạng thái thiết bị",
     "devicesWrite": "Thiết bị: Ghi",
-    "createUpdateAndDeleteDevices": "Tạo, cập nhật và xóa thiết bị",
-    "scriptsRead": "Tập lệnh: Đọc",
-    "viewScriptsAndExecutionHistory": "Xem tập lệnh và lịch sử thực thi",
-    "scriptsWrite": "Tập lệnh: Ghi",
-    "createAndModifyScripts": "Tạo và sửa đổi tập lệnh",
-    "scriptsExecute": "Tập lệnh: Thực thi",
-    "runScriptsOnDevices": "Chạy tập lệnh trên thiết bị",
-    "alertsRead": "Cảnh báo: Đọc",
-    "viewAlertsAndNotifications": "Xem cảnh báo và thông báo",
-    "alertsWrite": "Cảnh báo: Ghi",
-    "createAndManageAlertRules": "Tạo và quản lý quy tắc cảnh báo",
-    "reportsRead": "Báo cáo: Đọc",
-    "viewAndDownloadReports": "Xem và tải xuống báo cáo",
-    "reportsWrite": "Báo cáo: Ghi",
-    "createAndScheduleReports": "Tạo và lên lịch báo cáo",
     "aIRead": "AI: Đọc",
     "queryDevicesAlertsAndMetricsViaAIMCP": "Truy vấn thiết bị, cảnh báo và số liệu qua AI/MCP",
     "aIWrite": "AI: Ghi",
     "createAutomationsAndManageAlertsViaAIMCP": "Tạo tự động hóa và quản lý cảnh báo qua AI/MCP",
     "aIExecute": "AI: Thực thi",
     "executeCommandsAndScriptsViaAIMCP": "Thực thi lệnh và tập lệnh qua AI/MCP",
-    "usersRead": "Người dùng: Đọc",
-    "viewUserInformation": "Xem thông tin người dùng",
     "aPIKeyCreated": "Đã tạo khóa API",
     "yourNewAPIKeyHasBeenCreatedSuccessfully": "Khóa API mới của bạn đã được tạo thành công.",
     "thisKeyWillOnlyBeShownOncePleaseCopyAndStoreItSecurely": "Khóa này sẽ chỉ hiển thị một lần. Vui lòng sao chép và lưu trữ an toàn.",
@@ -5467,7 +5563,10 @@
     "createKey": "Tạo khóa",
     "organization": "Tổ chức",
     "selectOrganization": "Chọn một tổ chức…",
-    "organizationRequired": "Chọn tổ chức sở hữu khóa này"
+    "organizationRequired": "Chọn tổ chức sở hữu khóa này",
+    "readCustomFieldValues": "Đọc giá trị trường tùy chỉnh của thiết bị",
+    "writeCustomFieldValues": "Thay đổi giá trị trường tùy chỉnh của thiết bị",
+    "closeWithoutCopying": "Đóng mà không sao chép khóa?"
   },
   "apiKeyList": {
     "aPIKeys": "Khóa API",
@@ -5491,13 +5590,13 @@
     "next": "Sau",
     "allStatuses": "Tất cả trạng thái",
     "createYourFirstAPIKeyToGetStarted": "Tạo khóa API đầu tiên của bạn để bắt đầu.",
-    "tryAdjustingYourSearchOrFilters": "Thử điều chỉnh tìm kiếm hoặc bộ lọc của bạn.",
     "active": "Hoạt động",
     "revoked": "Đã thu hồi",
     "expired": "Đã hết hạn",
     "statusFilterLabel": "Trạng thái",
     "expires": "Hết hạn",
-    "neverExpires": "Không bao giờ"
+    "neverExpires": "Không bao giờ",
+    "organizationUnknown": "Không có tên tổ chức"
   },
   "apiKeysPage": {
     "loadingAPIKeys": "Đang tải khóa API...",
@@ -5622,10 +5721,10 @@
     "close": "Đóng",
     "imported": "Đã nhập \"{{name}}\" vào danh mục",
     "importedWithoutCleanup": "Đã nhập \"{{name}}\" — AI không khả dụng, giữ nguyên tiêu đề gốc.",
-    "couldNotImportTheDistributorItem": "Không thể nhập mục nhà phân phối."
+    "couldNotImportTheDistributorItem": "Không thể nhập mục nhà phân phối.",
+    "markupNotRead": "Không thể đọc mức cộng giá mặc định. Giá khởi điểm là giá niêm yết."
   },
   "catalogItemEditorDrawer": {
-    "couldNotLoadThisItemSComponentsAndPricingReopenToRetryBe": "Không thể tải thành phần và giá của mục này. Mở lại để thử lại trước khi lưu.",
     "pickAnOrganization": "Chọn một tổ chức.",
     "enterAValidOverridePrice": "Nhập giá ghi đè hợp lệ.",
     "overrideSaved": "Đã lưu giá ghi đè",
@@ -5662,6 +5761,9 @@
     "saveTheItemFirstThenAddAProductImage": "Lưu mục trước, sau đó thêm hình ảnh sản phẩm.",
     "thisItemIsABundle": "Mục này là một gói",
     "groupsOtherCatalogItemsSoldTogether": "Nhóm các mục danh mục khác bán kèm nhau.",
+    "taxable": "Chịu thuế",
+    "taxableHint": "Các dòng mới nhận giá trị này. Các dòng trên báo giá và hóa đơn giữ nguyên giá trị của chúng; hóa đơn tiếp theo từ hợp đồng sẽ nhận giá trị mới của mục. Linh kiện của phiếu hỗ trợ luôn được lập hóa đơn là chịu thuế.",
+    "taxableBundleHint": "Gói được thêm vào hóa đơn luôn chịu thuế, bất kể cài đặt ở đây. Các dòng mới nhận giá trị này. Các dòng trên báo giá và hóa đơn giữ nguyên giá trị của chúng; hóa đơn tiếp theo từ hợp đồng sẽ nhận giá trị mới của mục. Linh kiện của phiếu hỗ trợ luôn được lập hóa đơn là chịu thuế.",
     "itemsIncludedInThisBundle": "Các mục bao gồm trong gói này",
     "addComponent": "Thêm thành phần",
     "loadingComponents": "Đang tải thành phần.",
@@ -5721,7 +5823,11 @@
     "frequencyAnnual": "Hàng năm",
     "commitmentTerm": "Thời hạn cam kết (tháng)",
     "commitmentTermPlaceholder": "ví dụ: 12",
-    "commitmentTermRange": "Thời hạn cam kết: nhập số nguyên từ 1–120 tháng."
+    "commitmentTermRange": "Thời hạn cam kết: nhập số nguyên từ 1–120 tháng.",
+    "itemDetails": "Chi tiết mục",
+    "detailNotRead": "Không thể đọc giá theo tổ chức và nội dung gói của mục này",
+    "orgPricesUnknown": "Không rõ: không thể đọc giá theo tổ chức.",
+    "choicesNotRead": "Không thể đọc các mục bạn có thể thêm"
   },
   "catalogItemsTab": {
     "viewActive": "Hoạt động",
@@ -5742,16 +5848,15 @@
     "importFromPax8": "Nhập từ Pax8",
     "addItem": "Thêm mục",
     "catalogFailedToLoad": "Tải danh mục thất bại.",
-    "tryAgain": "Thử lại",
     "noArchivedItems": "Không có mục nào đã lưu trữ.",
     "buildYourCatalog": "Xây dựng danh mục của bạn",
     "addTheHardwareSoftwareAndServiceItemsYouSellCatalogItems": "Thêm các mặt hàng phần cứng, phần mềm và dịch vụ bạn bán. Các mặt hàng trong danh mục dùng cho báo giá, hợp đồng và hóa đơn.",
     "addYourFirstItem": "Thêm mặt hàng đầu tiên",
-    "noItemsMatchTheseFilters": "Không có mặt hàng nào khớp với bộ lọc này.",
     "type": "Loại",
     "sKU": "SKU",
     "cost": "Chi phí",
     "bundle": "Gói sản phẩm",
+    "notTaxable": "Không chịu thuế",
     "loadingComponents": "Đang tải thành phần.",
     "couldnRsquoTLoadComponents": "Không thể tải thành phần.",
     "retry": "Thử lại",
@@ -5759,7 +5864,6 @@
     "onInvoice": "trên hóa đơn",
     "componentCost": "Chi phí thành phần",
     "bundleMargin": "Biên độ gói sản phẩm",
-    "capNote": "Hiển thị {{limit}} mặt hàng đầu tiên. Sử dụng tìm kiếm để thu hẹp danh sách.",
     "archiveItem": "Lưu trữ mặt hàng",
     "rowActions": "Thao tác hàng",
     "edit": "Sửa",
@@ -5781,7 +5885,8 @@
     "marginUnavailable": "Không có biên độ",
     "marginUnavailableCostIn": "Chi phí bằng {{currency}} — không có biên độ",
     "marginUnknownMissingCost_one": "Không rõ biên độ — {{count}} thành phần không có chi phí",
-    "marginUnknownMissingCost_other": "Không rõ biên độ — {{count}} thành phần không có chi phí"
+    "marginUnknownMissingCost_other": "Không rõ biên độ — {{count}} thành phần không có chi phí",
+    "listLabel": "Mục danh mục"
   },
   "catalogSettingsPage": {
     "productCatalog": "Danh mục sản phẩm",
@@ -5957,7 +6062,11 @@
     "removeTotpBackupDescription": "Bạn sẽ tiếp tục đăng nhập bằng passkey. Mã khôi phục của bạn giữ nguyên.",
     "removeTotpPrimaryDescription": "Passkey sẽ trở thành phương thức đăng nhập chính của bạn. Mã khôi phục của bạn giữ nguyên.",
     "removeTotpConfirmWithPasskey": "Bạn sẽ xác nhận bằng passkey.",
-    "removing": "Đang gỡ..."
+    "removing": "Đang gỡ...",
+    "smsNoLongerAllowed": "Tổ chức của bạn không còn cho phép mã SMS, nên không thể gửi mã để tắt tính năng này. Hãy nhờ quản trị viên đặt lại đăng nhập hai lớp của bạn.",
+    "smsPasskeysFirst": "Hãy xóa passkey của bạn trước. Sau đó có thể tắt mã SMS.",
+    "smsSentToVerifiedPhone": "Mã SMS được gửi đến số điện thoại đã xác minh của bạn.",
+    "smsWillBeSentToVerifiedPhone": "Mã SMS sẽ được gửi đến số điện thoại đã xác minh của bạn."
   },
   "pax8CatalogDrawer": {
     "importFromPax8": "Nhập từ Pax8",
@@ -6002,7 +6111,6 @@
     "onboarding": "Giới thiệu",
     "resetTheProductTourToSeeTheWelcomeWalkthroughAgain": "Đặt lại hướng dẫn sản phẩm để xem lại phần giới thiệu chào mừng.",
     "restartTour": "Xem lại hướng dẫn",
-    "failedToFetchUserData": "Không thể lấy dữ liệu người dùng",
     "failedToLoadProfileData": "Không thể tải dữ liệu hồ sơ",
     "profileUpdatedSuccessfully": "Đã cập nhật hồ sơ thành công",
     "avatarSavedButNameUpdateFailed": "Đã lưu thay đổi ảnh, nhưng không thể cập nhật tên của bạn: {{error}}",
@@ -6173,7 +6281,8 @@
     "inheritedFromParentRole": "Kế thừa từ vai trò cha",
     "waitingForPermissionCatalog": "Đang đợi danh mục quyền tải",
     "summary": "{{filtered}} / {{total}} vai trò",
-    "typeFilterLabel": "Loại vai trò"
+    "typeFilterLabel": "Loại vai trò",
+    "inheritedPermissionsNotLoaded": "Không thể tải các quyền được kế thừa"
   },
   "roleSelector": {
     "currentRole": "Vai trò hiện tại",
@@ -6198,7 +6307,9 @@
     "failedToCloneRole": "Không thể nhân bản vai trò",
     "roleClonedButApplyingTheEditedPermissionsFailedEditTheNe": "Đã nhân bản vai trò, nhưng việc áp dụng các quyền đã chỉnh sửa không thành công. Hãy sửa vai trò mới để thử lại.",
     "failedToDeleteRole": "Không thể xóa vai trò",
-    "anErrorOccurred": "Đã xảy ra lỗi"
+    "anErrorOccurred": "Đã xảy ra lỗi",
+    "roleClonedWithoutParent": "Đã nhân bản vai trò \"{{name}}\", nhưng vai trò này không kế thừa từ vai trò cha của bản gốc. Vai trò thiếu: {{permissions}}.",
+    "roleClonedWithoutParentNothingMissing": "Đã nhân bản vai trò \"{{name}}\", nhưng vai trò này không kế thừa từ vai trò cha của bản gốc. Hiện vai trò có mọi quyền mà bản gốc đang có."
   },
   "settingsSectionNav": {
     "settingsSection": "Mục cài đặt",
@@ -6270,6 +6381,8 @@
     "enforceSSOOnlyLogin": "Bắt buộc đăng nhập chỉ bằng SSO",
     "usersMustUseSSOToSignInPasswordLoginWillBeDisabled": "Người dùng phải sử dụng SSO để đăng nhập. Đăng nhập bằng mật khẩu sẽ bị vô hiệu hóa.",
     "trustThisProvidersMFA": "Tin tưởng MFA của nhà cung cấp này",
+    "stepUpAcrLabel": "Ngữ cảnh MFA mới cho việc chuyển thiết bị (ACR)",
+    "stepUpAcrHelp": "Tùy chọn, dành cho nhà cung cấp OIDC do đối tác sở hữu có MFA đáng tin cậy. Nhập chính xác ACR được ánh xạ tới MFA bắt buộc ở mỗi lần xác minh. Với Keycloak, ánh xạ nó tới một mức xác thực MFA có LoA Max Age 0 và đưa acr, auth_time và amr (mfa hoặc phr) vào ID token đã ký. Phiên MFA được ghi nhớ không được đáp ứng ngữ cảnh này. Để trống để chỉ dùng các yếu tố của Breeze.",
     "trustThisProvidersMFAHelperText": "Khi nhà cung cấp danh tính của bạn báo cáo xác thực đa yếu tố hoặc chống lừa đảo (ví dụ: passkey) (`amr: mfa` / `amr: phr`), coi như đã đạt yêu cầu MFA trong Breeze. IdP của bạn phải bao gồm xác thực `amr` trong token ID của nó — hầu hết yêu cầu phải bật tính năng này một cách rõ ràng. Tắt theo mặc định.",
     "warningSSOEnforcementEnabled": "Cảnh báo: Đã bật bắt buộc SSO",
     "usersWillNotBeAbleToSignInWithPasswordsMakeSureYourSSOCo": "Người dùng sẽ không thể đăng nhập bằng mật khẩu. Hãy đảm bảo cấu hình SSO của bạn hoạt động chính xác trước khi bật tùy chọn này. Nên có ít nhất một tài khoản quản trị viên có thể bỏ qua SSO để truy cập khẩn cấp.",
@@ -6359,7 +6472,8 @@
     "providerUpdated": "Đã cập nhật nhà cung cấp",
     "providerDeleted": "Đã xóa nhà cung cấp",
     "providerEnabled": "Đã bật nhà cung cấp",
-    "providerDisabled": "Đã tắt nhà cung cấp"
+    "providerDisabled": "Đã tắt nhà cung cấp",
+    "loadDetailsFailed": "Không thể tải cài đặt của {{name}}"
   },
   "ssoCallbackAddress": {
     "title": "URI chuyển hướng",
@@ -6430,7 +6544,6 @@
     "description": "Mô tả",
     "cancel": "Hủy",
     "imported": "Đã nhập {{name}}",
-    "failed": "thất bại",
     "tDSYNNEXSettingsFailedToSave": "Lưu cài đặt TD SYNNEX thất bại.",
     "tDSYNNEXConnectionTestFailed": "Kiểm tra kết nối TD SYNNEX thất bại.",
     "tDSYNNEXItemImportFailed": "Nhập mục TD SYNNEX thất bại.",
@@ -6640,7 +6753,9 @@
     "theseAreYourPartnerWideSLADefaultsEachTicketUsesTheMostS": "Đây là các mặc định SLA cho toàn bộ đối tác của bạn. Mỗi phiếu sử dụng SLA cụ thể nhất được áp dụng — ghi đè theo từng phiếu, sau đó đến danh mục, rồi đến ghi đè tổ chức — và nếu không sẽ quay về các mặc định này. Để trống một trường để dùng mặc định tích hợp sẵn (Chỉ mức Khẩn cấp và Cao).",
     "couldnTSavePrioritiesAndSLAsRetry": "Không thể lưu độ ưu tiên và SLA. Thử lại.",
     "saving": "Đang lưu…",
-    "save": "Lưu"
+    "save": "Lưu",
+    "slaTimeFormat": "Nhập mục tiêu theo phút, hoặc kèm giờ, ví dụ 4h hoặc 1h 30m.",
+    "slaTimeInvalid": "Không phải thời gian hợp lệ. Nhập số phút, hoặc giờ và phút như 4h hoặc 1h 30m, tối đa một năm."
   },
   "ticketStatusesTab": {
     "statusUpdated": "Đã cập nhật trạng thái",
@@ -6843,7 +6958,8 @@
         "autoReissueDescription": "Agent tự động nhận chứng chỉ mới khi chứng chỉ hiện tại hết hạn. Điều này đảm bảo kết nối liên tục.",
         "quarantineDescription": "Thiết bị bị cách ly khi chứng chỉ hết hạn. Quản trị viên phải thủ công phê duyệt thiết bị trước khi có thể kết nối lại."
       }
-    }
+    },
+    "notSet": "Chưa đặt"
   },
   "orgSettingsPage": {
     "loading": "Đang tải cài đặt tổ chức...",
@@ -7388,6 +7504,14 @@
         "payment_in_flight": "Thanh toán cho tổ chức sắp bị hợp nhất vẫn đang xử lý. Vui lòng đợi hoàn tất rồi thử hợp nhất lại.",
         "lineage_depth": "Các tổ chức này đã được hợp nhất quá nhiều lần, và thao tác này sẽ vượt quá giới hạn độ sâu lịch sử hợp nhất tối đa.",
         "entra_tenant_conflict": "Tổ chức bị gộp có một tenant Microsoft đã được xác minh, và tổ chức được giữ lại cũng đã liên kết với một tenant Microsoft. Hãy gỡ một trong hai liên kết tenant, rồi thử gộp lại."
+      },
+      "progressUnknown": {
+        "title": "Không thể đọc tiến độ hợp nhất",
+        "hint": "Việc hợp nhất vẫn tiếp tục mà không cần cửa sổ này. Bạn có thể đóng nó, hoặc thử đọc lại tiến độ."
+      },
+      "progressNotFound": {
+        "title": "Không rõ kết quả hợp nhất",
+        "hint": "Máy chủ không còn bản ghi về lần hợp nhất này. Hãy đóng cửa sổ này và kiểm tra danh sách tổ chức."
       }
     },
     "archive": {
@@ -7443,16 +7567,15 @@
       "generic": "Đã xảy ra lỗi",
       "notFound": "Không tìm thấy chi nhánh hoặc không thể tải.",
       "loadAssignments": "Không thể tải các phân công chính sách",
+      "loadAppliedPolicies": "Không thể tải các chính sách cũng áp dụng ở đây",
       "saveSite": "Không thể lưu chi nhánh",
       "assignPolicy": "Không thể gán chính sách",
-      "removeAssignment": "Không thể xóa phân công chính sách"
+      "removeAssignment": "Không thể xóa phân công chính sách",
+      "loadPolicyChoices": "Không thể tải các chính sách để chọn"
     },
     "saveStatus": {
       "unsaved": "Thay đổi chưa được lưu",
       "savedAt": "Đã lưu lúc {{time}}"
-    },
-    "sidebar": {
-      "title": "Cài đặt chi nhánh"
     },
     "tabs": {
       "details": "Chi tiết",
@@ -7470,7 +7593,7 @@
       "sendMessage": "Gửi tin nhắn"
     },
     "policies": {
-      "assignedTitle": "Chính sách đã gán",
+      "assignedTitle": "Được gán tại chi nhánh này",
       "empty": "Chưa có chính sách cấu hình nào được gán cho chi nhánh này.",
       "policyName": "Tên chính sách",
       "priority": "Độ ưu tiên",
@@ -7478,7 +7601,22 @@
       "policy": "Chính sách",
       "selectPolicy": "Chọn chính sách...",
       "assigning": "Đang gán...",
-      "assign": "Gán chính sách"
+      "assign": "Gán chính sách",
+      "remove": "Gỡ gán chính sách",
+      "allOrgPolicies": "Tất cả chính sách của {{organization}}",
+      "removeConfirmMessage": "“{{policy}}” sẽ không còn áp dụng cho thiết bị của chi nhánh này, trừ khi nó cũng được gán ở cấp khác.",
+      "appliedTitle": "Cũng áp dụng ở đây",
+      "appliedHelp": "Với hầu hết tính năng, cấp gần nhất sẽ được ưu tiên. Mở một thiết bị để xem những gì đang có hiệu lực trên nó, bao gồm cả các chính sách chỉ gán riêng cho thiết bị đó.",
+      "appliedEmpty": "Không có chính sách cấu hình nào khác áp dụng ở đây.",
+      "configurationPolicy": "Chính sách cấu hình",
+      "level": "Cấp",
+      "devicesHere": "Thiết bị ở đây",
+      "features": "Tính năng",
+      "allDevices_one": "{{total}} / {{total}}",
+      "allDevices_other": "Tất cả {{total}}",
+      "someDevices": "{{matching}} / {{total}}",
+      "noDevices": "Không có thiết bị",
+      "filterOnly": "Chỉ {{names}}"
     },
     "devices": {
       "title": "Thiết bị",
@@ -7493,6 +7631,40 @@
       }
     },
     "allContactsLink": "Tất cả liên hệ của khách hàng này"
+  },
+  "siteRecord": {
+    "tabs": {
+      "overview": "Tổng quan"
+    },
+    "header": {
+      "scopeLine": "Thanh đầu trang hiển thị {{currentOrg}}; trang này hiển thị {{orgName}}",
+      "scopeLineAll": "Thanh đầu trang hiển thị tất cả tổ chức; trang này hiển thị {{orgName}}",
+      "edit": "Sửa"
+    },
+    "states": {
+      "forbiddenTitle": "Bạn không có quyền truy cập chi nhánh này",
+      "forbiddenDescription": "Chi nhánh này nằm ngoài tổ chức của bạn hoặc ngoài các chi nhánh bạn có thể mở. Hãy hỏi quản trị viên nếu bạn cần quyền truy cập.",
+      "notFoundTitle": "Không tìm thấy chi nhánh này",
+      "notFoundDescription": "Chi nhánh có thể đã bị xóa, hoặc liên kết bị sai.",
+      "errorTitle": "Không thể tải chi nhánh này",
+      "errorDescription": "Đã xảy ra lỗi khi đọc chi nhánh. Hãy thử lại."
+    },
+    "overview": {
+      "factsTitle": "Chi tiết chi nhánh",
+      "notSet": "Chưa đặt",
+      "ticketsFor": "Phiếu hỗ trợ của {{orgName}}",
+      "ticketsForOrg": "Phiếu hỗ trợ của tổ chức",
+      "couldNotLoad": "Không thể tải",
+      "noOpenAlerts": "Không có cảnh báo đang mở",
+      "noNetworkAssets": "Không có tài sản mạng",
+      "noPolicies": "Không có chính sách nào được gán ở đây",
+      "subAgent": "tác nhân",
+      "subNetwork": "mạng",
+      "subManual": "thủ công",
+      "subCritical": "nghiêm trọng",
+      "subHigh": "cao",
+      "noDevices": "Không có thiết bị"
+    }
   },
   "siteForm": {
     "description": "Chỉ yêu cầu tên chi nhánh. Địa chỉ và thông tin liên hệ là tùy chọn — bạn có thể điền sau.",
@@ -7745,7 +7917,9 @@
     "ownerScope": {
       "legend": "Áp dụng cho",
       "allOrganizations": "Tất cả tổ chức (toàn đối tác)",
-      "thisOrganizationOnly": "Chỉ tổ chức này"
+      "thisOrganizationOnly": "Chỉ tổ chức này",
+      "oneOrganizationOnly": "Chỉ một tổ chức",
+      "chooseOrganization": "Chọn tổ chức"
     },
     "actions": {
       "add": "Thêm trường tùy chỉnh",
@@ -7762,9 +7936,12 @@
       "nameRequired": "Tên là bắt buộc",
       "keyRequired": "Khóa trường là bắt buộc",
       "keyFormat": "Khóa trường phải bắt đầu bằng chữ cái và chỉ chứa chữ thường, số và dấu gạch dưới",
-      "dropdownChoices": "Trường danh sách thả xuống cần ít nhất 2 lựa chọn",
+      "dropdownChoices": "Trường danh sách thả xuống cần ít nhất 2 lựa chọn có nhãn và giá trị",
       "save": "Không thể lưu trường tùy chỉnh",
-      "delete": "Không thể xóa trường tùy chỉnh"
+      "delete": "Không thể xóa trường tùy chỉnh",
+      "organizationRequired": "Chọn tổ chức dành cho trường này.",
+      "organizationUnknown": "Không xác định được tổ chức. Hãy tải lại trang và thử lại.",
+      "limitsContradict": "Giá trị tối thiểu không được lớn hơn giá trị tối đa."
     },
     "empty": {
       "filtered": "Không có trường tùy chỉnh nào khớp với bộ lọc của bạn",
@@ -7829,7 +8006,8 @@
       "deviceTypesHelp": "Để trống để hiển thị trên tất cả các loại thiết bị",
       "requiredField": "Trường bắt buộc",
       "scriptWrite": "Cho phép script ghi vào trường này",
-      "scriptWriteHelp": "Các script chạy trên thiết bị có thể đặt trường này bằng cách in ra lệnh ::breeze:custom-fields:: {\"key\": \"value\"}. Giá trị cũng xuất hiện trong đầu ra đã lưu của script — tuyệt đối không ghi thông tin bí mật theo cách này."
+      "scriptWriteHelp": "Các script chạy trên thiết bị có thể đặt trường này bằng cách in ra lệnh ::breeze:custom-fields:: {\"key\": \"value\"}. Giá trị cũng xuất hiện trong đầu ra đã lưu của script — tuyệt đối không ghi thông tin bí mật theo cách này.",
+      "minLength": "Độ dài tối thiểu (tùy chọn)"
     },
     "delete": {
       "title": "Xóa trường tùy chỉnh",
@@ -7871,7 +8049,8 @@
       "email": "Nhập địa chỉ email hợp lệ",
       "nameRequired": "Bắt buộc nhập tên",
       "roleRequired": "Chọn một vai trò",
-      "orgRequired": "Cung cấp ít nhất một tổ chức"
+      "orgRequired": "Cung cấp ít nhất một tổ chức",
+      "siteRequired": "Chọn ít nhất một chi nhánh"
     },
     "actions": {
       "sendInvite": "Gửi lời mời",
@@ -7885,6 +8064,17 @@
       "name": "Nguyễn Văn A",
       "email": "name@company.com",
       "role": "Chọn vai trò"
+    },
+    "siteAccess": {
+      "title": "Quyền truy cập chi nhánh",
+      "all": "Tất cả chi nhánh",
+      "selected": "Chi nhánh cụ thể",
+      "sites": "Chi nhánh",
+      "searchPlaceholder": "Tìm chi nhánh...",
+      "noSites": "Tổ chức này không có chi nhánh nào.",
+      "noMatches": "Không có chi nhánh nào khớp với tìm kiếm của bạn.",
+      "removeSite": "Gỡ {{name}}",
+      "loadError": "Không thể tải các chi nhánh."
     },
     "orgAccess": {
       "title": "Quyền truy cập tổ chức",
@@ -7902,7 +8092,7 @@
   },
   "userList": {
     "title": "Người dùng",
-    "description": "Quản lý quyền truy cập, vai trò và hoạt động cho tổ chức của bạn.",
+    "description": "Quản lý quyền truy cập và vai trò.",
     "actions": {
       "invite": "Mời người dùng",
       "resendInvite": "Gửi lại lời mời",
@@ -7913,7 +8103,13 @@
     "searchLabel": "Tìm kiếm người dùng",
     "searchPlaceholder": "Tìm theo tên, email hoặc vai trò",
     "count": "{{filtered}} / {{total}} người dùng",
+    "siteAccess": {
+      "all": "Tất cả chi nhánh",
+      "count_one": "{{count}} chi nhánh",
+      "count_other": "{{count}} chi nhánh"
+    },
     "columns": {
+      "siteAccess": "Quyền truy cập chi nhánh",
       "email": "Email",
       "role": "Vai trò",
       "lastLogin": "Đăng nhập lần cuối",
@@ -7932,7 +8128,11 @@
       "overdue": "Quá hạn",
       "notRequired": "Không bắt buộc"
     },
-    "empty": "Không tìm thấy người dùng phù hợp."
+    "empty": "Không tìm thấy người dùng phù hợp.",
+    "partnerTitle": "Nhân viên đối tác",
+    "partnerDescription": "Những người trong nhóm của bạn, bất kể khách hàng nào đang được chọn. Người dùng của khách hàng không được liệt kê ở đây.",
+    "organizationTitle": "Người dùng tổ chức",
+    "organizationDescription": "Những người đăng nhập cho tổ chức này, cùng vai trò và lần đăng nhập gần nhất của họ."
   },
   "usersPage": {
     "loading": "Đang tải người dùng...",
@@ -7965,7 +8165,8 @@
     },
     "edit": {
       "title": "Sửa người dùng",
-      "description": "Cập nhật vai trò và quyền hạn cho {{name}}."
+      "description": "Cập nhật vai trò và quyền hạn cho {{name}}.",
+      "roleHint": "Vai trò mới sẽ đăng xuất người dùng này ở mọi nơi."
     },
     "fields": {
       "email": "Email",
@@ -7977,6 +8178,7 @@
       "messageSuffix": " Họ sẽ mất quyền truy cập ngay lập tức."
     },
     "toasts": {
+      "noInviteLink": "Chưa gửi lời mời cho {{email}}: không thể tạo liên kết mời. Hãy gửi lại lời mời sau.",
       "resendManual": "Đã gửi lại lời mời cho {{email}} nhưng không thể gửi email. Hãy sao chép liên kết lời mời để chia sẻ thủ công.",
       "resent": "Đã gửi lại lời mời tới {{email}}",
       "inviteManual": "Đã tạo lời mời cho {{email}} nhưng không thể gửi email. Hãy sao chép liên kết lời mời để chia sẻ thủ công.",
@@ -7984,7 +8186,7 @@
       "copied": "Đã sao chép!",
       "copyLink": "Sao chép liên kết",
       "mfaReset": "Đã đặt lại MFA cho {{email}}",
-      "roleUpdated": "Đã cập nhật vai trò",
+      "roleUpdated": "Đã cập nhật vai trò. Người dùng đã bị đăng xuất ở mọi nơi.",
       "orgAccessUpdated": "Đã cập nhật quyền truy cập tổ chức",
       "userRemoved": "Đã xóa {{name}}"
     },
@@ -7993,6 +8195,65 @@
       "messagePrefix": "Thao tác này sẽ xóa yếu tố xác thực thứ hai đối với",
       "messageSuffix": " Họ sẽ đăng nhập chỉ bằng mật khẩu, được nhắc thiết lập lại MFA và mọi phiên hoạt động sẽ bị đăng xuất.",
       "confirm": "Đặt lại MFA"
+    }
+  },
+  "moveUserToOrg": {
+    "action": "Chuyển sang tổ chức…",
+    "actionFor": "Chuyển {{name}} sang tổ chức này…",
+    "title": "Chuyển sang tổ chức",
+    "description": "{{person}} sẽ rời nhóm của bạn và trở thành thành viên của một tổ chức.",
+    "descriptionTo": "{{person}} sẽ rời nhóm của bạn và trở thành thành viên của {{orgName}}.",
+    "fields": {
+      "org": "Tổ chức"
+    },
+    "placeholders": {
+      "org": "Chọn tổ chức"
+    },
+    "noOrgs": "Không có tổ chức đang hoạt động",
+    "orgsError": "Không thể tải các tổ chức.",
+    "rolesError": "Không thể tải các vai trò của tổ chức.",
+    "consequences": {
+      "heading": "Những gì thay đổi với {{name}}",
+      "access": "Họ rời nhóm của bạn và mất quyền truy cập vào mọi tổ chức khác. Từ đó họ chỉ làm việc trong {{orgName}}.",
+      "sessions": "Họ bị đăng xuất ở mọi nơi, và các phiên từ xa đang diễn ra của họ sẽ kết thúc.",
+      "signIn": "Họ đăng nhập lại bằng cùng mật khẩu hoặc passkey và cùng MFA.",
+      "signInSso": "{{orgName}} bắt buộc đăng nhập một lần, nên từ đó họ đăng nhập qua nhà cung cấp của tổ chức này.",
+      "signInUnknown": "Họ đăng nhập lại bằng cùng mật khẩu hoặc passkey, hoặc qua nhà cung cấp của {{orgName}} nếu tổ chức này bắt buộc đăng nhập một lần.",
+      "apiKeys": "Mọi khóa API do chính họ tạo, trong bất kỳ tổ chức nào của bạn, đều bị thu hồi.",
+      "servicePrincipalKeys": "Khóa của các service principal thuộc tổ chức mà họ đã tạo vẫn hoạt động. Hãy xoay vòng các khóa đó sau khi chuyển.",
+      "tickets": "Các phiếu hỗ trợ đang mở của tổ chức khác sẽ không còn được giao cho họ.",
+      "noUndo": "Không có thao tác đơn lẻ nào hoàn tác được việc này."
+    },
+    "keys": {
+      "heading": "Khóa API đang hoạt động do họ tạo ({{total}})",
+      "note": "Danh sách này không phân biệt được khóa nào thuộc service principal. Các khóa đó vẫn hoạt động; các khóa khác bị thu hồi.",
+      "error": "Không thể tải các khóa API đang hoạt động do họ tạo, nên chúng không được liệt kê ở đây."
+    },
+    "noFactor": "Việc chuyển này cần ứng dụng xác thực hoặc passkey trên tài khoản của chính bạn, nhưng tài khoản chưa có cái nào. Hãy thiết lập một cái, rồi thử lại.",
+    "submit": "Chuyển sang tổ chức",
+    "confirm": "Xác minh và chuyển",
+    "moving": "Đang chuyển…",
+    "success": "Đã chuyển {{name}} sang {{orgName}}",
+    "error": "Không thể chuyển người này",
+    "outcomeUnknown": "Breeze không nhận được phản hồi rõ ràng, nên người này có thể đã được chuyển. Hãy kiểm tra danh sách trước khi thử lại.",
+    "links": {
+      "servicePrincipals": "Mở service principal",
+      "sso": "Mở cài đặt đăng nhập một lần"
+    },
+    "refusals": {
+      "self": "Bạn không thể tự chuyển chính mình. Hãy nhờ một quản trị viên khác trong nhóm thực hiện.",
+      "platformAdmin": "Người này là quản trị viên nền tảng, và tài khoản như vậy không thể thuộc một tổ chức. Hãy liên hệ bộ phận hỗ trợ để gỡ quyền đó trước.",
+      "otherPartner": "Người này cũng thuộc một đối tác khác, nên không thể chuyển. Họ phải rời đối tác kia trước, hoặc bạn có thể mời một địa chỉ email khác vào tổ chức.",
+      "partnerMismatch": "Tài khoản này thuộc một đối tác khác và không thể chuyển. Hãy liên hệ bộ phận hỗ trợ, hoặc mời một địa chỉ email khác vào tổ chức.",
+      "hasOrgMembership": "Người này thuộc nhóm của bạn và đã là thành viên của một tổ chức, nên không thể chuyển. Không thể gỡ tư cách thành viên nào trong Breeze khi tư cách kia còn tồn tại: hãy liên hệ bộ phận hỗ trợ.",
+      "ownsServicePrincipals": "Người này sở hữu các service principal đang hoạt động, và khóa của chúng sẽ ngừng hoạt động sau khi chuyển. Hãy tắt từng cái trước. Khi chủ sở hữu đã rời nhóm, service principal đã tắt không thể bật lại, nên hãy lên kế hoạch thay thế.",
+      "notActive": "Chỉ có thể chuyển tài khoản đang hoạt động. Nếu người này chưa chấp nhận lời mời, hãy gỡ họ khỏi nhóm của bạn và mời họ vào tổ chức. Tài khoản đã tắt phải được bật lại trước.",
+      "noSignIn": "Người này không có mật khẩu và tổ chức không có nhà cung cấp đăng nhập một lần đang hoạt động, nên họ sẽ không thể đăng nhập sau khi chuyển. Hãy thiết lập đăng nhập một lần cho tổ chức trước.",
+      "outranked": "Vai trò của người này trong nhóm cao hơn vai trò của bạn. Hãy nhờ người có vai trò đó hoặc cao hơn chuyển họ.",
+      "notFound": "Người này không còn trong nhóm của bạn, hoặc bạn không còn truy cập được tổ chức. Hãy kiểm tra danh sách và mở lại hộp thoại này.",
+      "choiceUnavailable": "Vai trò hoặc một trong các chi nhánh không còn dùng được trong tổ chức này. Hãy chọn lại.",
+      "roleAboveYours": "Vai trò này có những quyền mà vai trò của bạn không có, nên bạn không thể cấp nó. Hãy chọn vai trò khác.",
+      "changed": "Không ai được chuyển. Người này hoặc quyền truy cập của chính bạn đã thay đổi trong lúc thực hiện, hoặc tổ chức đang bị tạm ngưng. Hãy kiểm tra danh sách và thử lại."
     }
   },
   "tenantVariablesPage": {
@@ -8005,8 +8266,7 @@
       "save": "Lưu",
       "cancel": "Hủy",
       "edit": "Sửa biến",
-      "delete": "Xóa biến",
-      "confirmDelete": "Xác nhận"
+      "delete": "Xóa biến"
     },
     "fields": {
       "key": "Khóa",
@@ -8055,6 +8315,18 @@
       "saveFailed": "Không thể lưu biến",
       "deleted": "Đã xóa biến",
       "deleteFailed": "Không thể xóa biến"
+    },
+    "delete": {
+      "title": "Xóa {{name}}?",
+      "message": "Giá trị đã lưu sẽ bị xóa và không thể khôi phục. Tập lệnh dùng biến này sẽ thất bại, trừ khi có giá trị khác áp dụng cho tổ chức của thiết bị.",
+      "usageLoading": "Đang kiểm tra tập lệnh nào dùng biến này…",
+      "usageUnknown": "Không thể kiểm tra tập lệnh nào dùng biến này.",
+      "usageNone": "Không có tập lệnh nào bạn thấy được dùng biến này.",
+      "usedBy_one": "{{count}} tập lệnh dùng biến này:",
+      "usedBy_other": "{{count}} tập lệnh dùng biến này:",
+      "moreScripts_one": "và {{count}} tập lệnh khác",
+      "moreScripts_other": "và {{count}} tập lệnh khác",
+      "packagesNote": "Gói phần mềm cũng có thể dùng biến; chúng không được kiểm tra ở đây."
     }
   },
   "officeAddinBindings": {
@@ -8217,7 +8489,9 @@
     "unknownSite": "Chi nhánh không khả dụng",
     "empty": "Chưa có liên hệ nào. Hãy thêm mới hoặc nhập tệp CSV từ công cụ cũ của bạn.",
     "loading": "Đang tải liên hệ…",
+    "deleteTitle": "Xóa liên hệ?",
     "confirmDelete": "Xóa {{name}}? Thao tác này không thể hoàn tác.",
+    "deleteNotKnown": "Không nhận được phản hồi, nên không rõ {{name}} đã bị xóa hay chưa. Danh sách đang được đọc lại.",
     "actions": {
       "add": "Thêm liên hệ",
       "import": "Nhập CSV",
@@ -8343,12 +8617,14 @@
       "title": "Giới hạn đối tác",
       "description": "Cài đặt tối đa mà mọi tổ chức thuộc đối tác này có thể sử dụng. Các tổ chức riêng lẻ chỉ có thể thu hẹp giới hạn này.",
       "readOnly": "Chỉ quản trị viên đối tác có quyền truy cập đầy đủ vào tổ chức mới có thể thay đổi giới hạn này.",
+      "readFailed": "Không thể đọc giới hạn trần của đối tác.",
       "missing": "Đối tác của bạn chưa cấp giới hạn, do đó không thể bật chế độ tự động chạy tại đây."
     },
     "orgCard": {
       "title": "Tổ chức này",
       "description": "Cấp phép tường minh. Chế độ tự động chạy sẽ tắt cho đến khi cả giới hạn đối tác và công tắc này cho phép.",
-      "noOrgSelected": "Chọn một tổ chức để quản lý cài đặt soạn thảo tập lệnh."
+      "noOrgSelected": "Chọn một tổ chức để quản lý cài đặt soạn thảo tập lệnh.",
+      "notSavedAfterSwitch": "Tổ chức đã bị đổi trước khi cài đặt được lưu. Chưa có gì được lưu."
     },
     "fields": {
       "proposingEnabled": "Cho phép AI đề xuất tập lệnh",
@@ -8727,6 +9003,15 @@
       "description": "Quản trị viên nền tảng đã bật các tính năng này cho tài khoản của bạn trước khi chúng hoàn thiện.",
       "unsupported": "Bản xem trước không được hỗ trợ: có thể không hoạt động và có thể thay đổi.",
       "since": "Từ {{date}}"
+    },
+    "limits": {
+      "maxWakesPerRun": "Số lần kiểm tra mỗi lượt chạy",
+      "maxRepairsPerStep": "Số lần thử sửa mỗi bước",
+      "perRunCostCents": "Chi phí cao nhất mỗi lượt chạy",
+      "maxVerifiedPackages": "Gói đã xác minh",
+      "maxGrants": "Số lượng Wisp",
+      "budgetCentsPerDayCeiling": "Ngân sách hằng ngày cao nhất",
+      "minFloorTickMinutes": "Khoảng kiểm tra ngắn nhất (phút)"
     }
   },
   "ticketRouting": {
@@ -8743,6 +9028,7 @@
     "limitedOrgs": "Chỉ {{count}} tổ chức",
     "catchAll": "Khớp mọi phiếu hỗ trợ",
     "noActions": "Không thiết lập gì",
+    "categoryOff": "Danh mục đã tắt: {{name}}",
     "enabledLabel": "Bật quy tắc {{name}}",
     "enabledOn": "Đã bật quy tắc",
     "enabledOff": "Đã tắt quy tắc",
@@ -8819,6 +9105,9 @@
       "noChange": "Không thay đổi",
       "unavailableUser": "Người dùng không khả dụng",
       "unavailableStatus": "Trạng thái không khả dụng",
+      "unavailableCategory": "Danh mục không khả dụng",
+      "categoryOff": "{{name}} (đã tắt)",
+      "categoryNotRead": "Danh mục đã lưu, không thể đọc tên của nó",
       "enabled": "Đã bật",
       "save": "Lưu",
       "saving": "Đang lưu...",
@@ -9403,5 +9692,26 @@
       "saveError": "Không thể lưu thông báo",
       "loadFailed": "Không thể tải thông báo"
     }
+  },
+  "notificationSettingsUnused": {
+    "text": "Các cài đặt này đã được lưu nhưng chưa được dùng: Breeze không gửi gì bằng các cài đặt người gửi, máy chủ thư, Slack, webhook và loại cảnh báo ở đây. Cảnh báo được gửi qua các kênh thông báo.",
+    "link": "Mở phân phối cảnh báo",
+    "partnerText": "Các cài đặt người gửi, máy chủ thư và Slack ở đây đã được lưu nhưng chưa được dùng: Breeze không gửi gì bằng chúng. Cài đặt Pushover có được dùng. Cảnh báo được gửi qua các kênh thông báo."
+  },
+  "discardChanges": {
+    "title": "Bỏ các thay đổi chưa lưu?",
+    "message": "Những gì bạn đã nhập chưa được lưu. Đóng cửa sổ sẽ bỏ chúng.",
+    "confirm": "Bỏ"
+  },
+  "remoteToolSettings": {
+    "title": "Công cụ từ xa ưu tiên",
+    "description": "Công cụ truy cập từ xa mà Kết nối dùng cho bạn. Chỉ ảnh hưởng đến phiên của riêng bạn.",
+    "loadFailed": "Không thể tải các công cụ từ xa khả dụng. Hãy tải lại trang để thử lại.",
+    "noneConfigured": "Chưa có công cụ từ xa nào được cấu hình cho tổ chức của bạn.",
+    "useDefault": "Dùng mặc định của tổ chức",
+    "useDefaultNamed": "Dùng mặc định của tổ chức ({{name}})",
+    "savedToolGone": "Công cụ bạn đã lưu không còn khả dụng, nên các phiên dùng mặc định của tổ chức.",
+    "saved": "Đã lưu công cụ từ xa ưu tiên.",
+    "saveFailed": "Không thể lưu công cụ từ xa ưu tiên của bạn"
   }
 }

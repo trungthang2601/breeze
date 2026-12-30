@@ -3,10 +3,11 @@ import { ArrowLeft, FileText } from 'lucide-react';
 import ReportBuilder, { type ReportBuilderFormValues } from './ReportBuilder';
 import ReportPreview from './ReportPreview';
 import type { ReportType } from './ReportsList';
-import { exportReport, getBrowserTimezone } from './reportExport';
+import { exportReport, getBrowserTimezone, type ReportDeviceGroups } from './reportExport';
 import { fetchWithAuth } from '../../stores/auth';
 import { isDeviceDetailSummary } from '@breeze/shared';
 import { useTranslation } from 'react-i18next';
+import { showToast } from '../shared/Toast';
 
 type ReportData = {
   type: ReportType;
@@ -72,12 +73,20 @@ export default function ReportBuilderPage({ timezone }: ReportBuilderPageProps =
     if (!previewData) return;
 
     try {
-      const data = previewData.data as { rows?: unknown[]; summary?: unknown };
-      const rows = data?.rows ?? [];
+      const data = previewData.data as { rows?: unknown[]; summary?: unknown; deviceGroups?: ReportDeviceGroups } | undefined;
       // The Device Detail layout lives in `summary`; without it the PDF would
       // fall back to the inventory table.
       const summary = isDeviceDetailSummary(data?.summary) ? data.summary : undefined;
-      await exportReport(rows, { format, reportType: previewData.type, timezone: effectiveTimezone, summary });
+      const saved = await exportReport(data?.rows ?? [], {
+        format,
+        reportType: previewData.type,
+        timezone: effectiveTimezone,
+        summary,
+        deviceGroups: data?.deviceGroups,
+      });
+      if (format === 'pdf' && saved === 'csv') {
+        showToast({ type: 'info', message: t('reports.reportsList.notes.pdfTooLarge') });
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : t('reports.reportBuilderPage.errors.exportFailed'));
     }

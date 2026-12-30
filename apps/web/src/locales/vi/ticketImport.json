@@ -9,7 +9,7 @@
     "currentSource": "Nguồn: {{label}}",
     "sourceMissing": "Nguồn này không còn tồn tại. Có thể đã bị xóa.",
     "sourceLoadFailed": "Không tải được nguồn này.",
-    "retry": "Thử lại"
+    "orgsLoadFailed": "Không thể tải các tổ chức. Tên tổ chức và các lựa chọn trong ánh xạ bị thiếu."
   },
   "common": {
     "continue": "Tiếp tục",
@@ -40,6 +40,7 @@
     "newTitle": "Kết nối nguồn",
     "intro": "Nhập địa chỉ help desk và API token của một người dùng riêng, chỉ có quyền đọc. Token được lưu mã hóa và sẽ không hiển thị lại.",
     "module": "Help desk",
+    "modulesFailed": "Không thể tải các hệ thống help desk được hỗ trợ.",
     "label": "Nhãn",
     "labelPlaceholder": "vd: Zammad",
     "baseUrl": "URL gốc",
@@ -158,6 +159,9 @@
     "groupsTitle": "Nhóm sang danh mục",
     "groupsHelp": "Nhóm không ánh xạ tới danh mục nào sẽ nhập phiếu không có danh mục.",
     "noCategory": "Không có danh mục",
+    "categoriesFailed": "Không thể tải danh mục phiếu hỗ trợ. Có thể lưu ánh xạ sau khi danh mục đã tải xong.",
+    "categoriesDenied": "Không thể ánh xạ nhóm sang danh mục ở đây. Khi lưu, các danh mục đã ánh xạ được giữ nguyên; các nhóm khác nhập phiếu hỗ trợ không có danh mục.",
+    "saveNeedsCategories": "Đang chờ tải danh mục phiếu hỗ trợ.",
     "prioritiesTitle": "Mức ưu tiên",
     "priority": {
       "low": "Thấp",
@@ -234,6 +238,7 @@
     "frozen": "Help desk đã bị đóng băng: các kênh email đã dừng và nhân viên không còn làm việc ở đó. API của nó vẫn truy cập được để nhập.",
     "missing": "Lượt chạy này không còn tồn tại.",
     "readFailed": "Không thể làm mới lượt chạy; đang thử lại.",
+    "listFailed": "Không thể tải các lượt chạy của nguồn này. Một lượt chạy trước đó có thể bị thiếu ở đây.",
     "progress": "Đã xem {{seen}} phiếu · {{phase}}",
     "state": {
       "queued": "Đang chờ",

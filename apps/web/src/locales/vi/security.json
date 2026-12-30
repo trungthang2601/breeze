@@ -2,17 +2,54 @@
   "aiRisk": {
     "tiers": {
       "tier1": {
-        "label": "Tier 1 — Đọc"
+        "label": "Tier 1 — Đọc",
+        "description": "Các thao tác chỉ đọc, tự động thực thi mà không cần phê duyệt hay ghi nhật ký."
       },
       "tier2": {
-        "label": "Tier 2 — Thao tác và ghi nhật ký"
+        "label": "Tier 2 — Thao tác và ghi nhật ký",
+        "description": "Các thay đổi rủi ro thấp và thao tác đọc có kiểm toán, luôn được ghi vào nhật ký kiểm toán. Mục chỉ đọc tự động thực thi ở mọi chế độ phê duyệt; thay đổi tự động thực thi trừ khi dùng phê duyệt từng bước, khi đó sẽ hỏi xác nhận nhanh."
       },
       "tier3": {
-        "label": "Tier 3 — Hỏi trước"
+        "label": "Tier 3 — Hỏi trước",
+        "description": "Các thao tác phá hủy hoặc thay đổi, cần người dùng phê duyệt rõ ràng trước khi thực thi."
       },
       "tier4": {
-        "label": "Tier 4 — Bị chặn"
+        "label": "Tier 4 — Bị chặn",
+        "description": "Các thao tác không bao giờ được phép, chẳng hạn truy cập dữ liệu giữa các tổ chức hoặc công cụ không xác định."
       }
+    },
+    "categories": {
+      "devices": "Thiết bị & Phần cứng",
+      "network": "Mạng & DNS",
+      "security": "Bảo mật & Tuân thủ",
+      "alerts": "Cảnh báo & Thông báo",
+      "files": "Tệp, Ổ đĩa & Registry",
+      "logs": "Nhật ký & Kiểm toán",
+      "services": "Dịch vụ & Tiến trình",
+      "scripts": "Tập lệnh & Tự động hóa",
+      "policies": "Chính sách cấu hình",
+      "fleet": "Vận hành đội thiết bị",
+      "backup": "Sao lưu & Khôi phục",
+      "monitoring": "Giám sát & Phân tích",
+      "remote": "Truy cập & Điều khiển từ xa",
+      "integrations": "Tích hợp",
+      "ticketing": "Phiếu hỗ trợ",
+      "billing": "Thanh toán",
+      "aiGovernance": "Quản trị AI",
+      "other": "Khác"
+    },
+    "errors": {
+      "device_offline": "Thiết bị đang ngoại tuyến.",
+      "agent_update_required": "Cần cập nhật tác nhân trên thiết bị trước.",
+      "approval_required": "Hành động này cần phê duyệt.",
+      "rate_limited": "Đã đạt giới hạn tần suất.",
+      "invalid_input": "Dữ liệu nhập không hợp lệ.",
+      "not_found": "Không tìm thấy.",
+      "tool_returned_error": "Công cụ đã báo lỗi.",
+      "rbac_denied": "Thiếu quyền.",
+      "agent_policy_denied": "Chính sách của tác nhân AI không cho phép điều này.",
+      "kill_switch_engaged": "Các hành động AI đã bị tắt.",
+      "external_tool_disabled": "Công cụ bên ngoài đã bị tắt."
     }
   },
   "aiRiskAiRiskDashboard": {
@@ -22,7 +59,6 @@
     "denials": "Từ chối",
     "discovery": "Khám phá công cụ",
     "proposals": "Đề xuất script",
-    "failedToLoadData": "Không thể tải dữ liệu",
     "failedToLoadToolExecutions": "Không thể tải lịch sử chạy công cụ",
     "guardrails": "Rào cản",
     "rateLimits": "Giới hạn tần suất",
@@ -33,7 +69,13 @@
     "updated": "Đã cập nhật {{time}}",
     "value24h": "24h",
     "value30d": "30d",
-    "value7d": "7d"
+    "value7d": "7d",
+    "chooseOrganization": "Các số liệu và danh sách này dành cho một tổ chức. Chọn một tổ chức để xem AI của tổ chức đó đã làm gì.",
+    "newestOnly": "Đang hiển thị {{shown}} mục mới nhất. Các mục cũ hơn trong khoảng thời gian này không có trong danh sách; hãy chọn khoảng thời gian ngắn hơn hoặc một trạng thái để thu hẹp.",
+    "failedToLoadRequests": "Không thể tải các yêu cầu hành động",
+    "requestsScope": "Danh sách này gồm các lệnh gọi công cụ trong một phiên và các yêu cầu hành động mà mục Phê duyệt hành động hiển thị cho bạn. Các yêu cầu chỉ người khác thấy được không có trong danh sách này.",
+    "openApprovals": "Mở Phê duyệt hành động",
+    "openRequest": "Mở yêu cầu"
   },
   "aiRiskScriptProposalsPanel": {
     "title": "Đề xuất script",
@@ -46,7 +88,9 @@
     "laneOpen": "Mở (tạm dừng sau khi xác thực thất bại liên tiếp)",
     "laneClosed": "Đóng",
     "laneNotConfigured": "Chưa được cấu hình cho tổ chức này",
-    "noData": "Không có đề xuất script trong khoảng thời gian này"
+    "noData": "Không có đề xuất script trong khoảng thời gian này",
+    "loadFailed": "Không thể tải các đề xuất tập lệnh",
+    "featureOff": "Tính năng AI soạn tập lệnh đã bị tắt trên máy chủ này."
   },
   "aiRiskToolDiscovery": {
     "title": "Khám phá công cụ",
@@ -82,11 +126,12 @@
     "retry": "Thử lại"
   },
   "aiRiskApprovalHistoryFeed": {
+    "contentWithheld": "Các đối số không được hiển thị: hành động này do nhân viên của nhà cung cấp dịch vụ của bạn thực hiện và có thể liên quan đến tổ chức khác.",
     "all2": "Tất cả",
     "approved": "Đã phê duyệt",
     "error": "Lỗi",
     "exec": "Chạy: {{duration}}ms",
-    "noTier3ToolExecutionsFound": "Không tìm thấy lần chạy công cụ Tier 3 nào.",
+    "noTier3ToolExecutionsFound": "Không có hành động cần phê duyệt nào trong khoảng thời gian này, trong số các lệnh gọi công cụ và yêu cầu bạn có thể thấy.",
     "pending": "Đang chờ",
     "rejected": "Đã từ chối",
     "status": {
@@ -95,7 +140,9 @@
       "executing": "Đang chạy",
       "completed": "Đã hoàn thành",
       "failed": "Thất bại",
-      "rejected": "Đã từ chối"
+      "rejected": "Đã từ chối",
+      "expired": "Đã hết hạn",
+      "cancelled": "Đã hủy"
     },
     "session": "Phiên: {{sessionId}}",
     "tempPasswordAlreadyRevealed": "Mật khẩu tạm thời đã được hiển thị.",
@@ -107,7 +154,7 @@
     "tempPasswordRevealFailed": "Không thể hiển thị mật khẩu tạm thời",
     "tempPasswordShownOnce": "Lưu lại ngay — mật khẩu này sẽ không hiển thị lần nữa. Người dùng phải đổi mật khẩu khi đăng nhập lần tới.",
     "tempPasswordTitle": "Mật khẩu tạm thời",
-    "tier3ApprovalHistory": "Lịch sử phê duyệt Tier 3",
+    "tier3ApprovalHistory": "Hành động cần phê duyệt",
     "toolInput": "Đầu vào công cụ",
     "wait": "Chờ: {{duration}}"
   },
@@ -134,7 +181,7 @@
     "denied": "Bị chặn",
     "error": "Lỗi",
     "failed": "Thất bại",
-    "noRejectionsOrDenialsFound": "Không tìm thấy hành động bị từ chối, chặn hoặc thất bại nào.",
+    "noRejectionsOrDenialsFound": "Không tìm thấy hành động bị từ chối, bị chặn hoặc thất bại nào trong số các lệnh gọi và yêu cầu bạn có thể thấy.",
     "rejected": "Đã từ chối",
     "rejectionsAndDenials": "Đã từ chối & chặn",
     "stopped": "Đã dừng",
@@ -174,10 +221,10 @@
     "defaultAccts": "TK mặc định",
     "device": "Thiết bị",
     "enabled": "Đã bật",
-    "invalidResponseFromServer": "Phản hồi không hợp lệ từ máy chủ",
     "issues": "Vấn đề",
     "lastLogin": "Đăng nhập lần cuối",
     "linux": "Linux",
+    "loadFailed": "Không thể tải các tài khoản quản trị viên",
     "macos": "macOS",
     "next": "Tiếp theo",
     "no": "Không",
@@ -207,35 +254,26 @@
   },
   "securityAntivirusPage": {
     "active": "Hoạt động",
-    "allOS": "Tất cả HĐH",
-    "allStatuses": "Tất cả trạng thái",
     "antivirusCoverage": "Độ phủ Antivirus",
-    "atRisk": "Có rủi ro",
     "coverage": "Độ phủ",
-    "device": "Thiết bị",
     "endpointProtectionStatusAcrossAllDevices": "Trạng thái bảo vệ điểm cuối trên tất cả thiết bị",
     "inactive": "Không hoạt động",
-    "invalidResponseFromServer": "Phản hồi không hợp lệ từ máy chủ",
     "linux": "Linux",
     "macos": "macOS",
-    "next": "Tiếp theo",
     "noDevicesFound": "Không tìm thấy thiết bị nào.",
     "offline": "Ngoại tuyến",
-    "os": "HĐH",
-    "pageOf": "Trang {{page}} / {{totalPages}}",
-    "previous": "Trang trước",
     "protected": "Được bảo vệ",
     "provider": "Nhà cung cấp",
     "providerDistribution": "Phân phối nhà cung cấp",
+    "providersFailed": "Không thể tải phân bố nhà cung cấp.",
     "realTime": "Thời gian thực",
-    "searchDevices": "Tìm kiếm thiết bị...",
     "status": "Trạng thái",
+    "statusUnknown": "Không xác định",
     "totalDevices": "Tổng thiết bị",
     "unknown": "Không rõ",
     "unprotected": "Chưa bảo vệ",
-    "windows": "Windows",
-    "statusFilterLabel": "Trạng thái",
-    "osFilterLabel": "Hệ điều hành"
+    "updating": "Đang cập nhật",
+    "windows": "Windows"
   },
   "securityDeviceSecurityStatus": {
     "agentDefinitions": "Agent/Định nghĩa",
@@ -249,6 +287,7 @@
     "guardianGatekeeper": "Guardian (Gatekeeper)",
     "lastScan": "Quét lần cuối",
     "loadingSecurityStatus": "Đang tải trạng thái bảo mật...",
+    "loadFailed": "Không thể tải trạng thái bảo mật của thiết bị này",
     "noDeviceSecurityDataAvailable": "Không có dữ liệu bảo mật thiết bị.",
     "policyEnforced": "Đã áp dụng chính sách",
     "quickScan": "Quét nhanh",
@@ -260,8 +299,16 @@
     "unknownVendor": "Nhà  cung cấp không rõ",
     "unknown": "Không rõ"
   },
+  "securityDeviceList": {
+    "notReported": "Chưa báo cáo",
+    "securityReport": "Đã nhận báo cáo bảo mật",
+    "totalsFailed": "Không thể tải tổng số."
+  },
   "securityEdrPage": {
     "endpointDetectionAndAmpResponse": "Phát hiện & Phản hồi Điểm cuối",
+    "connectProvider": "Kết nối {{provider}}",
+    "notConnectedTitle": "{{provider}} chưa được kết nối",
+    "notConnectedDescription": "Kết nối {{provider}} trong mục Tích hợp để xem các phát hiện của nó tại đây.",
     "huntressIncidents": "Sự cố Huntress",
     "sentineloneThreats": "Mối đe dọa SentinelOne",
     "threatsAndIncidentsAcrossYourFleetFrom": "Các mối đe dọa và sự cố trên hệ thống của bạn từ SentinelOne và Huntress.",
@@ -272,6 +319,7 @@
     "statusError": "Không thể kiểm tra các nhà cung cấp EDR khác.",
     "title": "Phát hiện EDR khác",
     "loading": "Đang tải phát hiện...",
+    "loadFailed": "Không thể tải các phát hiện",
     "showing": "Hiển thị {{from}}-{{to}} của {{total}}",
     "refresh": "Làm mới",
     "filters": {
@@ -339,88 +387,71 @@
     "next": "Trang sau"
   },
   "securityEdrSummaryPanel": {
-    "edrStatusUnavailable": "Không thể tải trạng thái EDR. Làm mới để thử lại.",
+    "edrStatusUnavailable": "Không thể tải trạng thái EDR",
+    "providerFailed": "Không thể tải trạng thái {{provider}}.",
+    "providerDenied": "Bạn không có quyền truy cập trạng thái {{provider}}.",
+    "coverageFailed": "Không thể tải độ phủ tác nhân bảo mật.",
+    "coverageDenied": "Bạn không có quyền truy cập độ phủ tác nhân bảo mật.",
     "endpointDetectionAndAmpResponse": "Endpoint Detection & Response",
     "huntressAgents": "Agent Huntress",
     "huntressOpenIncidents": "Sự cố Huntress đang mở",
     "loadingEDRPosture": "Đang tải trạng thái EDR...",
     "sentineloneActiveThreats": "Mối đe dọa hoạt động SentinelOne",
-    "sentineloneAgents": "Agent SentinelOne"
+    "sentineloneAgents": "Agent SentinelOne",
+    "highOrCriticalCount_one": "{{count}} cao/nghiêm trọng",
+    "highOrCriticalCount_other": "{{count}} cao/nghiêm trọng",
+    "infectedCount_one": "{{count}} bị nhiễm",
+    "infectedCount_other": "{{count}} bị nhiễm",
+    "offlineCount_one": "{{count}} ngoại tuyến",
+    "offlineCount_other": "{{count}} ngoại tuyến",
+    "unmappedCount_one": "{{count}} chưa ánh xạ",
+    "unmappedCount_other": "{{count}} chưa ánh xạ"
   },
   "securityEncryptionPage": {
-    "allEscrowStates": "Tất cả trạng thái lưu khóa",
-    "allOS": "Tất cả HĐH",
-    "allStatuses": "Tất cả trạng thái",
     "bitlocker": "BitLocker",
-    "device": "Thiết bị",
     "diskEncryptionAcrossAllDevices": "Mã hóa ổ đĩa trên tất cả thiết bị",
     "encrypted": "Đã mã hóa",
     "encryptionStatus": "Trạng thái mã hóa",
     "escrowed": "Đã lưu khóa",
     "filevault": "FileVault",
     "fullyEncrypted": "Đã mã hóa hoàn toàn",
-    "invalidResponseFromServer": "Phản hồi không hợp lệ từ máy chủ",
     "keyEscrowed": "Đã lưu khóa",
     "keyMissing": "Thiếu khóa",
     "linux": "Linux",
     "luks": "LUKS",
+    "zfs": "ZFS",
+    "other": "Khác",
     "macos": "macOS",
     "method": "Phương thức",
     "missing": "Thiếu",
-    "next": "Tiếp theo",
     "no": "Không",
     "noDevicesFound": "Không tìm thấy thiết bị nào.",
     "none": "Không có",
     "unknown": "Không xác định",
-    "tpmNotReported": "Agent không báo cáo",
-    "os": "HĐH",
-    "pageOf": "Trang {{page}} / {{totalPages}}",
     "partial": "Một phần",
-    "previous": "Trước",
     "recoveryKey": "Khóa khôi phục",
-    "searchDevices": "Tìm kiếm thiết bị...",
     "status": "Trạng thái",
     "totalDevices": "Tổng số thiết bị",
-    "tpm": "TPM",
     "unencrypted": "Chưa mã hóa",
     "volume": "Phân vùng",
     "windows": "Windows",
     "yes": "Có",
-    "statusFilterLabel": "Trạng thái",
-    "osFilterLabel": "Hệ điều hành",
-    "escrowFilterLabel": "Lưu khóa"
+    "details": "Chi tiết"
   },
   "securityFirewallPage": {
-    "active": "Đang hoạt động",
-    "allOS": "Tất cả HĐH",
-    "allStatuses": "Tất cả trạng thái",
     "coverage": "Độ bao phủ",
-    "device": "Thiết bị",
     "disabled": "Đã tắt",
+    "unknown": "Không xác định",
+    "unknownFilterChip": "Tường lửa: Không xác định",
     "enabled": "Đã bật",
     "firewall": "Tường lửa",
     "firewallStatus": "Trạng thái tường lửa",
-    "inactive": "Không hoạt động",
-    "inbound": "Đến",
-    "invalidResponseFromServer": "Phản hồi không hợp lệ từ máy chủ",
     "linux": "Linux",
     "macos": "macOS",
     "networkProtectionAcrossAllDevices": "Bảo vệ mạng trên tất cả thiết bị",
-    "next": "Tiếp theo",
     "noDevicesFound": "Không tìm thấy thiết bị nào.",
-    "os": "HĐH",
-    "outbound": "Đi",
-    "pageOf": "Trang {{page}} / {{totalPages}}",
-    "previous": "Trước",
-    "profile": "Cấu hình",
-    "rules": "Quy tắc",
-    "searchDevices": "Tìm kiếm thiết bị...",
-    "status": "Trạng thái",
     "totalDevices": "Tổng số thiết bị",
-    "windows": "Windows",
-    "statusFilterLabel": "Trạng thái",
-    "osFilterLabel": "Hệ điều hành",
-    "unknown": "Không xác định"
+    "windows": "Windows"
   },
   "securityHuntressIncidentList": {
     "disconnectedIntegration": "Tích hợp đã ngắt kết nối",
@@ -455,36 +486,30 @@
   },
   "securityPasswordPolicyPage": {
     "adminAccts": "TK Quản trị",
-    "all": "Tất cả",
-    "allOS": "Tất cả HĐH",
     "commonFailures": "Lỗi phổ biến",
+    "commonFailuresFailed": "Không thể tải các lỗi thường gặp",
+    "commonFailuresDenied": "Bạn không có quyền truy cập các lỗi thường gặp.",
     "compliance": "Tuân thủ",
     "compliant": "Tuân thủ",
     "current": "Hiện tại",
-    "device": "Thiết bị",
     "fail": "Thất bại",
-    "invalidResponseFromServer": "Phản hồi không hợp lệ từ máy chủ",
     "linux": "Linux",
     "localAccts": "TK Cục bộ",
     "macos": "macOS",
-    "next": "Sau",
     "noDevicesFound": "Không tìm thấy thiết bị nào.",
     "nonCompliant": "Không tuân thủ",
-    "os": "HĐH",
-    "pageOf": "Trang {{page}} / {{totalPages}}",
     "pass": "Đạt",
     "passwordComplianceAcrossAllDevices": "Tuân thủ mật khẩu trên tất cả thiết bị",
     "passwordPolicy": "Chính sách mật khẩu",
-    "previous": "Trước",
     "required": "Bắt buộc",
     "result": "Kết quả",
     "rule": "Quy tắc",
-    "searchDevices": "Tìm kiếm thiết bị...",
     "status": "Trạng thái",
     "totalDevices": "Tổng số thiết bị",
     "windows": "Windows",
-    "complianceFilterLabel": "Tuân thủ",
-    "osFilterLabel": "Hệ điều hành"
+    "details": "Chi tiết",
+    "unknown": "Không xác định",
+    "unknownFilterChip": "Tuân thủ: Không xác định"
   },
   "securityRecommendationsPage": {
     "actionFailed": "Không thể cập nhật khuyến nghị.",
@@ -506,13 +531,16 @@
     "hideSteps": "Ẩn các bước",
     "high": "Cao",
     "impact": "Tác động: {{value}}",
-    "invalidResponseFromServer": "Phản hồi không hợp lệ từ máy chủ",
     "low": "Thấp",
     "markComplete": "Đánh dấu hoàn thành",
     "reopen": "Mở lại",
     "medium": "Trung bình",
     "next": "Sau",
-    "noRecommendationsMatchYourFilters": "Không có khuyến nghị nào khớp với bộ lọc.",
+    "loadFailed": "Không thể tải các khuyến nghị",
+    "notMeasuredTitle": "Chưa có dữ liệu",
+    "notMeasuredDescription": "Chưa có thiết bị nào gửi dữ liệu bảo mật. Khuyến nghị sẽ xuất hiện sau lần đọc đầu tiên.",
+    "nothingToFixTitle": "Không có gì cần khắc phục",
+    "nothingToFixDescription": "Không có khuyến nghị nào cho các thiết bị đã được đo.",
     "open": "Mở",
     "pageOf": "Trang {{page}} / {{totalPages}}",
     "passwordPolicy": "Chính sách mật khẩu",
@@ -526,7 +554,10 @@
     "categoryFilterLabel": "Danh mục",
     "statusFilterLabel": "Trạng thái",
     "remediationSteps_one": "{{count}} bước khắc phục",
-    "remediationSteps_other": "{{count}} bước khắc phục"
+    "remediationSteps_other": "{{count}} bước khắc phục",
+    "noData": "Không có dữ liệu: {{value}}",
+    "noDataByCategory": "Thiết bị không có dữ liệu, theo danh mục: {{list}}",
+    "noDataDevices": "Thiết bị không có dữ liệu"
   },
   "securityRecoveryKeysPanel": {
     "aNewBitLockerRecoveryPasswordWillBe": "Mật khẩu khôi phục BitLocker mới sẽ được tạo và lưu trữ an toàn; khóa cũ sẽ bị xóa sau khi khóa mới được áp dụng.",
@@ -547,6 +578,8 @@
     "keyRotationQueuedTheNewKeyWill": "Đã xếp hàng đợi xoay vòng khóa — khóa mới sẽ được lưu trữ khi agent hoàn tất",
     "macosOnlyRevealsTheFileVaultPersonalRecovery": "macOS chỉ hiển thị khóa khôi phục cá nhân FileVault khi khóa đó được xoay vòng và việc xoay vòng phải được ủy quyền bởi người dùng được bật FileVault (hoặc khóa khôi phục hiện tại). Thông tin đăng nhập chỉ được sử dụng một lần và không được lưu trữ.",
     "noRecoveryKeysEscrowed": "Không có khóa khôi phục nào được lưu trữ.",
+    "loadFailed": "Không thể tải các khóa khôi phục",
+    "refreshFailed": "Không thể đọc lại các khóa khôi phục. Danh sách và lịch sử truy cập gần đây bên dưới có thể đã cũ.",
     "or": "— hoặc —",
     "password": "Mật khẩu",
     "recentAccess": "Truy cập gần đây",
@@ -606,19 +639,20 @@
     "c2": "C+",
     "c3": "C-",
     "category": "Danh mục",
-    "dataMayBeOutdated": "Dữ liệu có thể đã cũ — {{error}}",
     "devicesAudited": "Thiết bị đã kiểm tra",
     "grade": "Xếp hạng",
-    "invalidResponseFromServer": "Phản hồi không hợp lệ từ máy chủ",
     "overallScore": "Điểm tổng thể",
-    "retry": "Thử lại",
     "score": "Điểm",
     "scoreBreakdownByCategory": "Phân tích điểm theo danh mục",
     "securityScore": "Điểm bảo mật",
     "status": "Trạng thái",
     "unableToLoadScoreData": "Không thể tải dữ liệu điểm.",
+    "notMeasuredTitle": "Chưa có thiết bị nào được đo",
+    "notMeasuredDescription": "Điểm sẽ xuất hiện sau khi một thiết bị gửi dữ liệu bảo mật.",
     "weight": "Trọng số",
-    "weighted": "Đã có trọng số"
+    "weighted": "Đã có trọng số",
+    "noData_one": "{{countLabel}} thiết bị không gửi dữ liệu",
+    "noData_other": "{{countLabel}} thiết bị không gửi dữ liệu"
   },
   "securitySecurityDashboard": {
     "acrossAllAssets": "Trên tất cả tài sản",
@@ -627,13 +661,10 @@
     "adminAccountAudit": "Kiểm toán tài khoản quản trị",
     "antivirusCoverage": "Độ bao phủ Antivirus",
     "bitlockerEnabled": "Đã bật BitLocker",
-    "complianceRate": "Tỷ lệ tuân thủ",
-    "compliant": "tuân thủ",
     "critical": "Nghiêm trọng",
     "dataUnavailable": "Không có dữ liệu",
     "defaultAdmins": "Quản trị viên mặc định",
     "devicesAudited": "{{count}} thiết bị đã kiểm tra",
-    "devicesFlagged": "{{count}} thiết bị bị đánh dấu",
     "devicesReviewed_one": "{{countLabel}} thiết bị được xem xét",
     "devicesReviewed_other": "{{countLabel}} thiết bị được xem xét",
     "devicesTracked": "{{count}} thiết bị được theo dõi",
@@ -651,7 +682,6 @@
     "medium": "Trung bình",
     "moreDevices": "+{{count}} mục khác",
     "networkDefense": "Phòng thủ mạng",
-    "noDataAvailable": "Không có dữ liệu",
     "noDevicesReportingYet": "Chưa có thiết bị nào báo cáo",
     "noRecommendationsRightNowKeepMonitoringFor": "Chưa có khuyến nghị nào. Tiếp tục theo dõi để có hướng dẫn mới.",
     "noWeakAdminAccountsDetected": "Không phát hiện tài khoản quản trị yếu nào.",
@@ -687,7 +717,24 @@
     "unknown": "Không xác định",
     "bitlockerPartial": "BitLocker một phần",
     "filevaultPartial": "FileVault một phần",
-    "refreshTooltip": "Tải lại ảnh chụp nhanh bảo mật mới nhất. Điểm số được tính toán lại theo lịch trình, không phải khi nhấp."
+    "refreshTooltip": "Tải lại ảnh chụp nhanh bảo mật mới nhất. Điểm số được tính toán lại theo lịch trình, không phải khi nhấp.",
+    "devicesFlagged_one": "{{countLabel}} thiết bị bị gắn cờ",
+    "devicesFlagged_other": "{{countLabel}} thiết bị bị gắn cờ",
+    "devicesFlaggedAtLeast_one": "Ít nhất {{countLabel}} thiết bị bị gắn cờ",
+    "devicesFlaggedAtLeast_other": "Ít nhất {{countLabel}} thiết bị bị gắn cờ",
+    "viewAllFlagged": "Xem tất cả thiết bị bị gắn cờ",
+    "adminReportingUnknown": "Không rõ có bao nhiêu thiết bị đã báo cáo tài khoản quản trị.",
+    "adminNotReported_one": "{{countLabel}} thiết bị chưa báo cáo tài khoản quản trị.",
+    "adminNotReported_other": "{{countLabel}} thiết bị chưa báo cáo tài khoản quản trị.",
+    "adminNoDevices": "Không có thiết bị nào.",
+    "compliantDevices": "Thiết bị tuân thủ",
+    "passwordCompliantOf_one": "{{compliant}} trên {{measured}} thiết bị đã đo",
+    "passwordCompliantOf_other": "{{compliant}} trên {{measured}} thiết bị đã đo",
+    "passwordNoData": "Chưa có thiết bị nào gửi dữ liệu chính sách mật khẩu.",
+    "passwordNotReported_one": "{{countLabel}} thiết bị không gửi dữ liệu",
+    "passwordNotReported_other": "{{countLabel}} thiết bị không gửi dữ liệu",
+    "passwordUnknown_one": "{{countLabel}} thiết bị có chính sách mật khẩu không đọc được",
+    "passwordUnknown_other": "{{countLabel}} thiết bị có chính sách mật khẩu không đọc được"
   },
   "securitySecurityPageHeader": {
     "refresh": "Làm mới",
@@ -760,18 +807,16 @@
     "devicesSelected": "Đã chọn {{count}} thiết bị",
     "devicesSelected_one": "Đã chọn {{count}} thiết bị",
     "devicesSelected_other": "Đã chọn {{count}} thiết bị",
+    "devicesShown": "Đang hiển thị {{shown}} trên {{total}} thiết bị. Tìm kiếm để thấy các thiết bị khác.",
     "duration": "Thời lượng",
     "failed": "Thất bại",
     "fullScan": "Quét toàn bộ",
-    "historyShowsTheLatestCompletedAndFailed": "Lịch sử hiển thị các lần quét đã hoàn thành và thất bại gần đây nhất.",
-    "loadingDevices": "Đang tải thiết bị...",
     "multiSelect": "Chọn nhiều",
     "noActiveScans": "Không có quét nào đang hoạt động.",
     "noScanHistoryYet": "Chưa có lịch sử quét.",
     "quickScan": "Quét nhanh",
     "scanClean": "Sạch",
     "scanHistory": "Lịch sử quét",
-    "scanHistoryPartiallyUnavailable": "Không thể tải lịch sử quét cho {{failed}} trong tổng số {{total}} thiết bị — danh sách này chưa đầy đủ.",
     "scanHistoryUnavailable": "Không thể tải lịch sử quét.",
     "scanRequestFailed": "Yêu cầu quét thất bại",
     "scanThreatsFound_one": "Phát hiện {{count}} mối đe dọa",
@@ -796,7 +841,71 @@
     "startedColumn": "Đã bắt đầu",
     "status": "Trạng thái: {{status}}",
     "status2": "Trạng thái",
-    "type": "Loại"
+    "type": "Loại",
+    "submittingScans_one": "Đang gửi lệnh quét tới {{count}} thiết bị...",
+    "submittingScans_other": "Đang gửi lệnh quét tới {{count}} thiết bị...",
+    "activeScansUnavailable": "Không thể tải các lần quét đang hoạt động.",
+    "allDevices": "Tất cả thiết bị",
+    "clearDevice": "Hiển thị lần quét của tất cả thiết bị",
+    "filterDevice": "Lọc theo thiết bị: {{device}}",
+    "filterState": "Lọc theo trạng thái",
+    "historyAsOf": "Các lần quét tính đến {{time}}. Lần quét mới hơn nằm ở trang đầu.",
+    "noActiveScansOnDevice": "Không có lần quét đang hoạt động trên thiết bị này.",
+    "noScanHistoryOnDevice": "Không có lần quét đã kết thúc trên thiết bị này.",
+    "oneDevice": "Một thiết bị",
+    "stateActive": "Đang chờ hoặc đang chạy",
+    "stateAll": "Tất cả lần quét",
+    "stateEnded": "Đã kết thúc"
+  },
+  "threatActionDialog": {
+    "kill": {
+      "label": "Dừng",
+      "title": "Dừng mối đe dọa trên {{device}}?",
+      "message": "SentinelOne dừng tiến trình đang chạy của mối đe dọa. Công việc chưa lưu trong tiến trình đó sẽ bị mất."
+    },
+    "rollback": {
+      "label": "Hoàn tác",
+      "title": "Hoàn tác các thay đổi của mối đe dọa trên {{device}}?",
+      "message": "SentinelOne khôi phục bản sao trước đó của các tệp mà mối đe dọa đã thay đổi. Các thay đổi trên những tệp đó kể từ lúc ấy có thể bị mất."
+    },
+    "s1Quarantine": {
+      "message": "SentinelOne chuyển tệp vào khu cách ly. Không ai có thể mở tệp ở đó, và chương trình cần tệp này sẽ ngừng hoạt động."
+    },
+    "quarantine": {
+      "label": "Cách ly",
+      "title": "Cách ly mối đe dọa trên {{device}}?",
+      "titleMany_one": "Cách ly {{count}} mối đe dọa?",
+      "titleMany_other": "Cách ly {{count}} mối đe dọa?",
+      "message_one": "Khi thiết bị nhận được yêu cầu, nó sẽ chuyển tệp vào khu cách ly. Không ai có thể mở tệp ở đó, và chương trình cần tệp này sẽ ngừng hoạt động.",
+      "message_other": "Khi mỗi thiết bị nhận được yêu cầu, nó sẽ chuyển tệp vào khu cách ly. Không ai có thể mở các tệp ở đó, và các chương trình cần chúng sẽ ngừng hoạt động."
+    },
+    "remove": {
+      "label": "Gỡ bỏ",
+      "title": "Gỡ bỏ mối đe dọa trên {{device}}?",
+      "titleMany_one": "Gỡ bỏ {{count}} mối đe dọa?",
+      "titleMany_other": "Gỡ bỏ {{count}} mối đe dọa?",
+      "message_one": "Khi thiết bị nhận được yêu cầu, nó sẽ xóa tệp khỏi ổ đĩa. Breeze không thể khôi phục tệp.",
+      "message_other": "Khi mỗi thiết bị nhận được yêu cầu, nó sẽ xóa tệp khỏi ổ đĩa. Breeze không thể khôi phục các tệp."
+    },
+    "restore": {
+      "label": "Khôi phục",
+      "title": "Khôi phục tệp trên {{device}}?",
+      "message": "Breeze yêu cầu thiết bị đặt tệp trở lại nơi nó được tìm thấy. Nếu thiết bị làm được, tệp có thể được mở và chạy lại ở đó, kể cả khi nó độc hại. Nếu không, tệp vẫn ở trong khu cách ly."
+    },
+    "target": "“{{threat}}” trên {{device}}",
+    "targetInOrganization": "“{{threat}}” trên {{device}}, tổ chức {{organization}}",
+    "more_one": "và {{count}} mục khác",
+    "more_other": "và {{count}} mục khác",
+    "devices_one": "Trên {{count}} thiết bị.",
+    "devices_other": "Trên {{count}} thiết bị.",
+    "unknownDevice": "Thiết bị không xác định",
+    "unknownThreat": "Mối đe dọa không xác định",
+    "deviceInFlight": "Một yêu cầu cho thiết bị này vẫn đang được gửi",
+    "threatInFlight": "Một yêu cầu cho mối đe dọa này vẫn đang được gửi",
+    "s1Requested": "{{action}}: đã gửi yêu cầu tới SentinelOne",
+    "s1RequestedWithWarning": "{{action}}: đã gửi yêu cầu tới SentinelOne, kèm cảnh báo",
+    "s1Failed": "{{action}}: yêu cầu thất bại",
+    "onlyActive": "Chỉ có thể cách ly hoặc gỡ bỏ mối đe dọa đang hoạt động"
   },
   "securityThreatDetail": {
     "actionFailed": "Thao tác thất bại",
@@ -811,18 +920,21 @@
     "otherDetectionsOnThisDevice": "Các phát hiện khác trên thiết bị này.",
     "provider": "Nhà cung cấp",
     "providerUnknown": "Không xác định",
-    "quarantine": "Cách ly",
     "quarantineQueued": "Đã đưa vào hàng đợi cách ly. Thiết bị sẽ phản hồi sau.",
     "relatedThreats": "Mối đe dọa liên quan",
-    "remove": "Gỡ bỏ",
     "removeQueued": "Đã đưa vào hàng đợi gỡ bỏ. Thiết bị sẽ phản hồi sau.",
-    "restore": "Khôi phục",
     "restoreQueued": "Đã đưa vào hàng đợi khôi phục. Thiết bị sẽ phản hồi sau.",
+    "quarantineFailed": "Thiết bị không thể cách ly tệp này.",
+    "removeFailed": "Thiết bị không thể gỡ bỏ tệp này.",
+    "restoreFailed": "Thiết bị không thể khôi phục tệp này.",
+    "failedWithoutReason": "Thiết bị không cho biết lý do.",
     "severity": "Mức độ nghiêm trọng",
     "status": "Trạng thái",
     "threatDetail": "Chi tiết mối đe dọa",
     "threatDetected": "Đã phát hiện mối đe dọa",
     "threatFileWasRemovedFromEndpointStorage": "Tệp đe dọa đã bị xóa khỏi bộ nhớ của điểm cuối.",
+    "fileRestored": "Đã khôi phục tệp",
+    "fileWasPutBack": "Tệp đã được đặt lại nơi phát hiện mối đe dọa.",
     "threatID": "ID mối đe dọa",
     "threatQuarantined": "Đã cách ly mối đe dọa",
     "threatRemoved": "Đã xóa mối đe dọa",
@@ -848,7 +960,10 @@
       "copy": "Sao chép SHA-256",
       "quarantinedTo": "Đã cách ly đến (tại thời điểm quét)",
       "quarantineFailed": "Tự động cách ly thất bại"
-    }
+    },
+    "noneAmongThreatsRead": "Không tìm thấy mối đe dọa nào khác trong số các mối đe dọa đã xem của thiết bị này. Có thể còn nhiều hơn.",
+    "moreRelatedPossible": "Thiết bị này có thể có nhiều mối đe dọa hơn số đang hiển thị.",
+    "relatedShownOfTotal": "Đang hiển thị {{shown}} trên {{total}} mối đe dọa khác trên thiết bị này."
   },
   "securityThreatList": {
     "active": "Đang hoạt động",
@@ -861,7 +976,6 @@
     "detected": "Đã phát hiện",
     "device": "Thiết bị",
     "high": "Cao",
-    "loadingThreats": "Đang tải mối đe dọa...",
     "low": "Thấp",
     "medium": "Trung bình",
     "noThreatsFound": "Không tìm thấy mối đe dọa nào.",
@@ -890,19 +1004,18 @@
     "antivirus": "Diệt virus",
     "change": "Thay đổi",
     "currentScore": "Điểm số Hiện tại",
-    "dataMayBeOutdated": "Dữ liệu có thể đã lỗi thời — {{error}}",
     "encryption": "Mã hóa",
     "firewall": "Tường lửa",
-    "invalidResponseFromServer": "Phản hồi không hợp lệ từ máy chủ",
     "overall": "Tổng quan",
     "passwordPolicy": "Chính sách Mật khẩu",
     "patchCompliance": "Tuân thủ Bản vá",
     "previousScore": "Điểm số Trước đó",
-    "retry": "Thử lại",
     "scoreMovementOverTime": "Biến động điểm số theo thời gian",
     "securityTrends": "Xu hướng Bảo mật",
     "trend": "Xu hướng",
     "unableToLoadTrendsData": "Không thể tải dữ liệu xu hướng.",
+    "notMeasuredTitle": "Không có thiết bị nào được đo trong khoảng thời gian này",
+    "notMeasuredDescription": "Điểm sẽ xuất hiện sau khi một thiết bị gửi dữ liệu bảo mật.",
     "value30Days": "30 Ngày",
     "value7Days": "7 Ngày",
     "value90Days": "90 Ngày",
@@ -916,7 +1029,7 @@
     "failedToLoadUserRiskEvaluation": "Không thể tải đánh giá rủi ro của người dùng",
     "failedToLoadUserRiskScores": "Không thể tải điểm rủi ro của người dùng",
     "falsePositive": "Dương tính giả",
-    "falsePositiveLabelSaved": "Đã lưu nhãn dương tính giả",
+    "falsePositiveLabelSaved": "Đã lưu nhãn dương tính giả cho {{name}}",
     "labels": "Nhãn",
     "loadingEvidence": "Đang tải bằng chứng",
     "noRecentEvidenceFoundForThisScore": "Không tìm thấy bằng chứng gần đây cho điểm số này.",
@@ -934,7 +1047,7 @@
     "topDrivers": "Yếu tố chính",
     "trainingCompletion": "Hoàn thành đào tạo",
     "truePositive": "Âm tính giả",
-    "truePositiveLabelSaved": "Đã lưu nhãn âm tính giả",
+    "truePositiveLabelSaved": "Đã lưu nhãn dương tính thật cho {{name}}",
     "userRisk": "Rủi ro Người dùng",
     "userRiskScoringIsDisabledForThis": "Tính năng chấm điểm rủi ro người dùng đã bị vô hiệu hóa đối với tổ chức này.",
     "factors": {
@@ -984,7 +1097,7 @@
     "detectedThreatsAcrossAllDevices": "Các mối đe dọa được phát hiện trên tất cả thiết bị",
     "device": "Thiết bị",
     "high": "Cao",
-    "invalidResponseFromServer": "Phản hồi không hợp lệ từ máy chủ",
+    "loadFailed": "Không thể tải các mối đe dọa",
     "low": "Thấp",
     "malware": "Mã độc",
     "medium": "Trung bình",
@@ -993,10 +1106,9 @@
     "pageOfTotal": "Trang {{page}} / {{totalPages}} (Tổng số {{total}})",
     "previous": "Trang trước",
     "pup": "PUP",
-    "quarantine": "Cách ly",
     "quarantined": "Đã cách ly",
     "ransomware": "Ransomware",
-    "remove": "Gỡ bỏ",
+    "refreshFailed": "Không thể làm mới các mối đe dọa. Danh sách đang hiển thị phản hồi gần nhất.",
     "removed": "Đã gỡ bỏ",
     "searchThreats": "Tìm kiếm mối đe dọa...",
     "selectAllThreats": "Chọn tất cả mối đe dọa",
@@ -1011,7 +1123,16 @@
     "vulnerabilities": "Mối đe dọa",
     "severityFilterLabel": "Mức độ nghiêm trọng",
     "statusFilterLabel": "Trạng thái",
-    "categoryFilterLabel": "Danh mục"
+    "categoryFilterLabel": "Danh mục",
+    "quarantineSent": "Đã gửi lệnh cách ly, thiết bị chưa xác nhận",
+    "removalSent": "Đã gửi lệnh gỡ bỏ, thiết bị chưa xác nhận",
+    "quarantineSentCount_one": "Đã gửi lệnh cách ly cho {{count}} mối đe dọa. Đang chờ thiết bị.",
+    "quarantineSentCount_other": "Đã gửi lệnh cách ly cho {{count}} mối đe dọa. Mỗi lệnh đang chờ thiết bị của nó.",
+    "removalSentCount_one": "Đã gửi lệnh gỡ bỏ cho {{count}} mối đe dọa. Đang chờ thiết bị.",
+    "removalSentCount_other": "Đã gửi lệnh gỡ bỏ cho {{count}} mối đe dọa. Mỗi lệnh đang chờ thiết bị của nó.",
+    "requestFailed": "Không thể gửi yêu cầu",
+    "requestsFailed_one": "{{count}} yêu cầu thất bại, mối đe dọa của nó vẫn được chọn. Lý do: {{reason}}",
+    "requestsFailed_other": "{{count}} yêu cầu thất bại, các mối đe dọa của chúng vẫn được chọn. Lý do gần nhất: {{reason}}"
   },
   "pamEnforcement": {
     "declineRecordUntrusted": "Từ chối: không có bản ghi quyết định của thiết bị",
@@ -1028,7 +1149,6 @@
   },
   "pamPamAuditTab": {
     "errors": {
-      "loadWithStatus": "Tải lịch sử kiểm toán thất bại (HTTP {{status}})",
       "load": "Tải lịch sử kiểm toán thất bại",
       "exportWithStatus": "Xuất thất bại (HTTP {{status}})",
       "export": "Xuất thất bại"
@@ -1045,11 +1165,6 @@
       "exporting": "Đang xuất…",
       "exportCsv": "Xuất CSV"
     },
-    "loading": "Đang tải lịch sử kiểm toán…",
-    "empty": {
-      "title": "Không có lịch sử phù hợp",
-      "description": "Điều chỉnh bộ lọc để xem lịch sử yêu cầu nâng quyền."
-    },
     "table": {
       "requested": "Đã yêu cầu",
       "device": "Thiết bị",
@@ -1062,6 +1177,10 @@
     "pagination": {
       "previous": "Trang trước",
       "pageOf": "Trang {{page}} / {{totalPages}}"
+    },
+    "export": {
+      "limit": "Một lần xuất chứa {{limit}} yêu cầu mới nhất trong số {{total}} yêu cầu này. Thu hẹp bộ lọc để xuất phần còn lại.",
+      "partial": "Đã xuất {{exported}} trên {{total}} yêu cầu. Các yêu cầu cũ hơn không có trong tệp."
     }
   },
   "pamPamOverviewTab": {
@@ -1098,7 +1217,9 @@
     },
     "recent": {
       "title": "Quyết định gần đây",
-      "empty": "Chưa có quyết định nào."
+      "empty": "Chưa có quyết định nào.",
+      "newest": "{{count}} quyết định gần đây, mới nhất trước",
+      "partFailed": "Không thể đọc một số quyết định, nên có thể thiếu các quyết định mới hơn ở đây."
     },
     "expires": {
       "expired": "đã hết hạn"
@@ -1121,7 +1242,6 @@
   },
   "pamPamRequestsTab": {
     "errors": {
-      "loadWithStatus": "Tải yêu cầu thất bại (HTTP {{status}})",
       "load": "Tải yêu cầu thất bại"
     },
     "filters": {
@@ -1135,11 +1255,9 @@
       "requestCount_one": "{{count}} yêu cầu",
       "requestCount_other": "{{count}} yêu cầu"
     },
-    "loading": "Đang tải yêu cầu…",
     "empty": {
       "title": "Không có yêu cầu nâng quyền",
       "pendingDescription": "Không có gì cần xử lý. Lời nhắc UAC mới, yêu cầu quản trị JIT và hành động công cụ AI sẽ xếp hàng ở đây.",
-      "filteredDescription": "Các yêu cầu khớp với bộ lọc hiện tại sẽ hiển thị ở đây.",
       "policyPrefix": "Không thấy các yêu cầu mong đợi? Việc bắt UAC được kiểm soát theo thiết bị tại",
       "policyLink": "Chính sách Cấu hình → Truy cập Đặc quyền"
     },
@@ -1264,6 +1382,14 @@
       "toolIgnoreVerdict": "Quy tắc thao tác công cụ không thể sử dụng kết quả Bỏ qua (Ignore).",
       "updateRule": "Không thể cập nhật quy tắc",
       "createRule": "Không thể tạo quy tắc",
+      "organizationsFailed": "Không thể tải các tổ chức.",
+      "organizationsDenied": "Bạn không có quyền truy cập danh sách tổ chức.",
+      "sitesFailed": "Không thể tải các chi nhánh.",
+      "sitesDenied": "Bạn không có quyền truy cập các chi nhánh của tổ chức này.",
+      "sitesDeniedWaits": "Nếu không có chúng, quy tắc mới sẽ áp dụng cho toàn bộ tổ chức, nên không thể tạo ở đây.",
+      "signerGroupsFailed": "Không thể tải các nhóm người ký.",
+      "signerGroupsDenied": "Bạn không có quyền truy cập các nhóm người ký.",
+      "saveWaits": "Có thể tạo quy tắc khi chúng đã được tải.",
       "network": "Lỗi mạng"
     },
     "sections": {
@@ -1294,7 +1420,8 @@
       "none": "— không có —",
       "daysNoneEveryDay": "Ngày (trống = tất cả các ngày)",
       "timezoneOptional": "Múi giờ (tùy chọn)",
-      "enabled": "Đã bật"
+      "enabled": "Đã bật",
+      "chooseOrganization": "Chọn một tổ chức"
     },
     "fields": {
       "signer": "Người ký",
@@ -1343,11 +1470,11 @@
   "pamPamRulesTab": {
     "errors": {
       "updateDefaultVerdict": "Không thể cập nhật kết quả mặc định",
-      "loadWithStatus": "Không thể tải quy tắc (HTTP {{status}})",
       "load": "Không thể tải quy tắc",
       "updateRule": "Không thể cập nhật quy tắc",
       "deleteRule": "Không thể xóa quy tắc",
-      "reapproveRule": "Không thể duyệt lại quy tắc"
+      "reapproveRule": "Không thể duyệt lại quy tắc",
+      "loadDefaultVerdict": "Không thể tải phán quyết mặc định"
     },
     "toasts": {
       "defaultVerdictSet": "Kết quả mặc định được đặt thành {{verdict}}",
@@ -1368,9 +1495,9 @@
       "label": "Kết quả mặc định",
       "requireApproval": "Yêu cầu phê duyệt",
       "autoDeny": "Tự động từ chối",
-      "help": "Kết quả khi yêu cầu nâng quyền không khớp với chính sách hoặc quy tắc nào."
+      "help": "Kết quả khi yêu cầu nâng quyền không khớp với chính sách hoặc quy tắc nào.",
+      "orgRequired": "Phán quyết mặc định được đặt theo từng tổ chức. Chọn một tổ chức để xem và thay đổi."
     },
-    "loading": "Đang tải quy tắc…",
     "empty": {
       "title": "Chưa có quy tắc PAM nào",
       "description": "Nếu không có quy tắc, mọi yêu cầu nâng quyền sẽ phải chờ quyết định thủ công."
@@ -1401,7 +1528,6 @@
   },
   "pamPamSignerGroupsTab": {
     "errors": {
-      "loadWithStatus": "Không thể tải nhóm nhà ký (HTTP {{status}})",
       "load": "Không thể tải nhóm nhà ký",
       "deleteGroup": "Không thể xóa nhóm nhà ký"
     },
@@ -1412,7 +1538,6 @@
     "actions": {
       "addSignerGroup": "Thêm nhóm nhà ký"
     },
-    "loading": "Đang tải nhóm nhà ký…",
     "empty": {
       "title": "Chưa có nhóm nhà ký nào",
       "description": "Tạo nhóm để tái sử dụng danh sách nhà phát hành tin cậy trên nhiều quy tắc."
@@ -1459,6 +1584,8 @@
   "sensitiveDataCreateScanModal": {
     "errors": {
       "createScan": "Không thể tạo bản quét",
+      "policiesLoadFailed": "Không thể tải các chính sách.",
+      "policiesDenied": "Bạn không có quyền truy cập các chính sách quét.",
       "devicesRequired": "Chọn ít nhất một thiết bị",
       "devicesNotReady": "Danh sách thiết bị vẫn đang tải hoặc chưa hoàn tất. Vui lòng đợi hoàn tất rồi thử lại.",
       "devicesLoadFailed": "Không thể tải danh sách thiết bị. Hãy dùng Thử lại trong danh sách thiết bị rồi thử lại."
@@ -1481,8 +1608,7 @@
       "noDataYet": "Chưa có dữ liệu"
     },
     "errors": {
-      "fetchDashboard": "Không thể lấy dữ liệu tổng quan",
-      "generic": "Đã xảy ra lỗi"
+      "fetchDashboard": "Không thể lấy dữ liệu tổng quan"
     },
     "stats": {
       "totalFindings": "Tổng số kết quả",
@@ -1498,7 +1624,6 @@
   "sensitiveDataFindingsTab": {
     "errors": {
       "fetchFindings": "Không thể lấy kết quả",
-      "generic": "Đã xảy ra lỗi",
       "updateFinding": "Không thể cập nhật kết quả",
       "actionFailed": "Thao tác thất bại"
     },
@@ -1527,7 +1652,14 @@
       "actions": "Thao tác"
     },
     "empty": {
-      "noFilterMatches": "Không có kết quả nào khớp với bộ lọc hiện tại.",
+      "neverScannedTitle": "Chưa quét gì",
+      "neverScannedDescription": "Bắt đầu quét để tìm dữ liệu nhạy cảm trên các thiết bị của bạn.",
+      "unfinishedTitle": "Chưa có lần quét nào hoàn tất",
+      "unfinishedDescription": "Kết quả phát hiện xuất hiện khi lần quét hoàn tất. Thẻ Lần quét cho biết những gì đang chạy và đã thất bại.",
+      "cleanTitle": "Không tìm thấy dữ liệu nhạy cảm",
+      "cleanDescription": "Các lần quét đã hoàn tất không tìm thấy gì khớp với các loại phát hiện của chúng.",
+      "scansUnknown": "Không có kết quả phát hiện, và Breeze không thể kiểm tra liệu đã có lần quét nào chạy chưa",
+      "goToScans": "Đi tới lần quét",
       "noSearchMatches": "Không có kết quả nào trên trang này khớp với tìm kiếm của bạn."
     },
     "pagination": {
@@ -1543,7 +1675,6 @@
   "sensitiveDataPoliciesTab": {
     "errors": {
       "fetchPolicies": "Không thể tải chính sách",
-      "generic": "Đã xảy ra lỗi",
       "savePolicy": "Không thể lưu chính sách",
       "saveFailed": "Lưu thất bại",
       "deletePolicy": "Không thể xóa chính sách",
@@ -1637,16 +1768,17 @@
       "placeholder": "Nhập mã thông báo phê duyệt thứ hai"
     },
     "result": {
+      "failedList": "Thất bại:",
+      "nothingQueued": "Không có gì được đưa vào hàng đợi.",
+      "partial": "Chỉ một phần việc khắc phục được thực hiện.",
+      "queuedOf": "Đã đưa vào hàng đợi: {{queued}} trên {{total}}",
       "success": "Đã khởi tạo khắc phục thành công.",
-      "updated": "Đã cập nhật {{count}} kết quả",
-      "queued": "Đã đưa vào hàng đợi {{count}} lệnh",
-      "failed": "{{count}} thất bại"
+      "updated": "Đã cập nhật {{count}} kết quả"
     }
   },
   "sensitiveDataScansTab": {
     "errors": {
-      "fetchScans": "Không thể tải các lần quét",
-      "generic": "Đã xảy ra lỗi"
+      "fetchScans": "Không thể tải các lần quét"
     },
     "duration": {
       "running": "Đang chạy..."
@@ -1777,8 +1909,8 @@
       "createPolicy": "Tạo chính sách"
     },
     "messages": {
-      "loadIntegrationsHttpError": "Không thể tải tích hợp (HTTP {{status}})",
       "loadIntegrationsFailed": "Không thể tải tích hợp",
+      "integrationsDenied": "Bạn không có quyền truy cập các tích hợp DNS.",
       "pickIntegrationFirst": "Chọn một tích hợp trước",
       "createFailed": "Không thể tạo chính sách",
       "createSuccess": "Đã tạo chính sách \"{{name}}\"",
@@ -1787,7 +1919,7 @@
   },
   "dnsSecurityDnsSecurityPage": {
     "title": "Bảo Mật DNS",
-    "description": "Tích hợp lọc DNS, chính sách danh sách chặn/cho phép và sự kiện mối đe dọa trên Umbrella, Cloudflare Gateway, DNSFilter, Pi-hole, OpenDNS, Quad9 và AdGuard Home.",
+    "description": "Tích hợp lọc DNS, chính sách danh sách chặn/cho phép và sự kiện mối đe dọa trên Umbrella, Cloudflare Gateway, DNSFilter, Pi-hole và AdGuard Home.",
     "tabs": {
       "overview": "Tổng quan",
       "integrations": "Tích hợp",
@@ -1797,7 +1929,9 @@
   },
   "dnsSecurityDnsSecurityOverviewTab": {
     "messages": {
-      "loadFailed": "Không thể tải tổng quan"
+      "countsFailed": "Không thể tải số lượng truy vấn.",
+      "loadFailed": "Không thể tải tổng quan",
+      "topBlockedFailed": "Không thể tải các tên miền bị chặn nhiều nhất."
     },
     "stats": {
       "totalQueries": "Tổng số truy vấn",
@@ -1834,7 +1968,6 @@
       "editRetention": "Dữ liệu đã lưu trữ"
     },
     "messages": {
-      "loadHttpError": "Không thể tải tích hợp (HTTP {{status}})",
       "loadFailed": "Không thể tải tích hợp",
       "syncFailed": "Không thể kích hoạt đồng bộ cho {{name}}",
       "syncQueued": "Đã đưa vào hàng đợi đồng bộ cho {{name}}",
@@ -1846,7 +1979,7 @@
     "loading": "Đang tải tích hợp…",
     "empty": {
       "title": "Chưa cấu hình tích hợp DNS nào",
-      "description": "Kết nối một trong 7 nhà cung cấp được hỗ trợ để bắt đầu thu thập nhật ký truy vấn DNS."
+      "description": "Kết nối một nhà cung cấp được hỗ trợ để bắt đầu thu thập nhật ký truy vấn DNS."
     },
     "table": {
       "name": "Tên",
@@ -1905,12 +2038,10 @@
       "add": "Thêm"
     },
     "messages": {
-      "loadHttpError": "Không thể tải chính sách (HTTP {{status}})",
       "loadFailed": "Không thể tải chính sách",
       "updateDomainsFailed": "Không thể cập nhật tên miền",
       "domainsUpdated": "Đã cập nhật tên miền"
     },
-    "loading": "Đang tải chính sách…",
     "empty": {
       "title": "Chưa cấu hình chính sách DNS nào",
       "description": "Tạo danh sách chặn hoặc danh sách cho phép gắn liền với một trong các tích hợp DNS của bạn."
@@ -1929,13 +2060,23 @@
     "addDomainsHelp": "(mỗi dòng một tên miền, phân tách bằng dấu phẩy, hoặc dán danh sách)",
     "placeholders": {
       "domains": "malware.example.com\nphish.example.com"
+    },
+    "sync": {
+      "synced": "Đã đồng bộ",
+      "syncedAt": "Đã đồng bộ {{time}}",
+      "pending": "Đang chờ đồng bộ",
+      "failed": "Đồng bộ thất bại",
+      "unknown": "Không rõ trạng thái đồng bộ",
+      "lastSynced": "Đồng bộ lần cuối {{time}}",
+      "never": "Chưa từng đồng bộ",
+      "reason": "Lý do: {{reason}}"
     }
   },
   "dnsSecurityDnsSecurityEventsTab": {
     "title": "Sự kiện truy vấn DNS",
     "messages": {
-      "loadHttpError": "Không thể tải sự kiện (HTTP {{status}})",
-      "loadFailed": "Không thể tải sự kiện"
+      "loadFailed": "Không thể tải sự kiện",
+      "loadMoreFailed": "Không thể tải thêm sự kiện."
     },
     "loading": "Đang tải…",
     "eventCount_one": "{{shown}} / {{total}} sự kiện",
@@ -1959,7 +2100,6 @@
       "blocked": "đã chặn",
       "redirected": "đã chuyển hướng"
     },
-    "loadingEvents": "Đang tải sự kiện…",
     "empty": {
       "allTitle": "Không có sự kiện DNS nào được ghi lại",
       "blockedTitle": "Không có sự kiện DNS nào bị chặn",
@@ -1996,7 +2136,10 @@
     "failingDevices": "Thiết bị không đạt",
     "activeBaselines": "Cơ sở đang hoạt động",
     "pendingRemediations": "Khắc phục chờ xử lý",
-    "pendingRemediationsTooltip": "Bản sửa lỗi tự động đang chờ phê duyệt. Xem lại trước khi áp dụng -- một số thay đổi có thể ảnh hưởng đến hành vi hệ thống."
+    "pendingRemediationsTooltip": "Bản sửa lỗi tự động đang chờ phê duyệt. Xem lại trước khi áp dụng -- một số thay đổi có thể ảnh hưởng đến hành vi hệ thống.",
+    "notScannedYet": "Chưa quét gì",
+    "scanFailed_one": "Quét thất bại trên {{count}} thiết bị",
+    "scanFailed_other": "Quét thất bại trên {{count}} thiết bị"
   },
   "cisHardeningCisComplianceTab": {
     "searchPlaceholder": "Tìm kiếm tên máy hoặc cơ sở...",
@@ -2025,10 +2168,14 @@
       "high": "cao",
       "critical": "nghiêm trọng"
     },
-    "noFailedFindings": "Không có phát hiện không đạt."
+    "noFailedFindings": "Không có phát hiện không đạt.",
+    "scanFailed": "Quét thất bại",
+    "nothingEvaluated": "Lần quét không đánh giá mục kiểm tra nào.",
+    "noReason": "Thiết bị không cho biết lý do."
   },
   "cisHardeningCisBaselinesTab": {
     "title": "Cơ sở",
+    "searchPlaceholder": "Tìm tên đường cơ sở...",
     "actions": {
       "newBaseline": "Cơ sở mới",
       "edit": "Sửa",
@@ -2036,7 +2183,12 @@
     },
     "messages": {
       "triggerScanFailed": "Không thể kích hoạt quét",
-      "triggerScanQueued": "Đã xếp hàng quét cho {{name}}"
+      "triggerScanQueued": "Đã xếp hàng quét cho {{name}}",
+      "triggerScanQueuedDevices": "Đã đưa lần quét {{name}} vào hàng đợi trên {{count}} thiết bị",
+      "triggerScanQueuedDevices_one": "Đã đưa lần quét {{name}} vào hàng đợi trên {{count}} thiết bị",
+      "triggerScanQueuedDevices_other": "Đã đưa lần quét {{name}} vào hàng đợi trên {{count}} thiết bị",
+      "scanNoneEligible": "Không có lần quét nào được bắt đầu cho {{name}}: không có thiết bị nào đủ điều kiện cho đường cơ sở này.",
+      "scanUnknown": "Phản hồi không cho biết liệu đã có lần quét nào được đưa vào hàng đợi cho {{name}} hay chưa."
     },
     "table": {
       "name": "Tên",
@@ -2124,6 +2276,7 @@
   },
   "cisHardeningCisRemediationsTab": {
     "title": "Khắc phục",
+    "searchPlaceholder": "Tìm mục kiểm tra, thiết bị hoặc đường cơ sở...",
     "tooltip": "Bản sửa lỗi tự động cho các kiểm tra CIS không đạt. Mỗi bản sửa lỗi phải được phê duyệt trước khi thực thi trên thiết bị mục tiêu.",
     "filters": {
       "allStatuses": "Tất cả trạng thái",
@@ -2239,18 +2392,12 @@
   "auditBaselinesBaselineList": {
     "messages": {
       "fetchFailed": "Không thể tải danh sách baseline",
-      "deleteFailed": "Không thể xóa baseline",
-      "toggleFailed": "Không thể chuyển đổi trạng thái baseline",
-      "genericError": "Đã xảy ra lỗi"
+      "toggleFailed": "Không thể chuyển đổi trạng thái baseline"
     },
     "loading": "Đang tải danh sách baseline...",
     "actions": {
-      "tryAgain": "Thử lại",
       "newBaseline": "Baseline Mới",
-      "edit": "Sửa",
-      "delete": "Xóa",
-      "cancel": "Hủy",
-      "deleting": "Đang xóa..."
+      "edit": "Sửa"
     },
     "baselineCount": "{{count}} baseline",
     "baselineCount_one": "{{count}} baseline",
@@ -2263,7 +2410,7 @@
       "updated": "Đã cập nhật",
       "actions": "Thao tác"
     },
-    "empty": "Không tìm thấy baseline nào. Hãy tạo một cái để bắt đầu.",
+    "emptyHint": "Tạo đường cơ sở để kiểm tra thiết bị theo nó và áp dụng nó.",
     "os": {
       "windows": "Windows",
       "macos": "macOS",
@@ -2277,11 +2424,6 @@
     "status": {
       "active": "Hoạt động",
       "inactive": "Không hoạt động"
-    },
-    "deleteModal": {
-      "title": "Xóa Baseline",
-      "confirmPrefix": "Bạn có chắc chắn muốn xóa",
-      "confirmSuffix": "? Thao tác này cũng sẽ xóa tất cả kết quả tuân thủ. Không thể hoàn tác hành động này."
     }
   },
   "auditBaselinesBaselineDetailPage": {
@@ -2291,15 +2433,10 @@
       "apply": "Áp dụng"
     },
     "messages": {
-      "fetchFailed": "Không thể tải baseline",
-      "notFound": "Không tìm thấy baseline",
-      "genericError": "Đã xảy ra lỗi"
+      "fetchFailed": "Không thể tải baseline"
     },
     "loading": "Đang tải baseline...",
     "backToAuditBaselines": "Quay lại Kiểm toán Baseline",
-    "actions": {
-      "tryAgain": "Thử lại"
-    },
     "breadcrumbs": {
       "auditBaselines": "Kiểm toán Baseline",
       "baseline": "Baseline"
@@ -2307,7 +2444,8 @@
     "status": {
       "active": "Hoạt động",
       "inactive": "Không hoạt động"
-    }
+    },
+    "object": "đường cơ sở"
   },
   "auditBaselinesBaselineOverviewTab": {
     "title": "Chi tiết Baseline",
@@ -2367,16 +2505,12 @@
   },
   "auditBaselinesComplianceDashboard": {
     "messages": {
-      "fetchFailed": "Không thể tải tóm tắt tuân thủ",
-      "genericError": "Đã xảy ra lỗi"
-    },
-    "loading": "Đang tải dữ liệu tuân thủ...",
-    "actions": {
-      "tryAgain": "Thử lại"
+      "fetchFailed": "Không thể tải tóm tắt tuân thủ"
     },
     "empty": {
       "title": "Chưa có dữ liệu tuân thủ",
-      "description": "Kích hoạt tiêu chuẩn cơ sở và đợi chu kỳ đánh giá độ lệch tiếp theo để xem kết quả tại đây."
+      "description": "Kích hoạt tiêu chuẩn cơ sở và đợi chu kỳ đánh giá độ lệch tiếp theo để xem kết quả tại đây.",
+      "action": "Tạo hoặc áp dụng đường cơ sở"
     },
     "cards": {
       "devicesEvaluated": "Thiết bị đã đánh giá",
@@ -2414,7 +2548,12 @@
       "createApprovalFailed": "Không thể tạo yêu cầu phê duyệt",
       "processDecisionFailed": "Không thể xử lý quyết định",
       "applyFailed": "Không thể áp dụng tiêu chuẩn cơ sở",
-      "genericError": "Đã xảy ra lỗi"
+      "genericError": "Đã xảy ra lỗi",
+      "approved": "Yêu cầu đã được phê duyệt.",
+      "rejected": "Yêu cầu đã bị từ chối.",
+      "executed": "Số thiết bị được yêu cầu áp dụng đường cơ sở: {{asked}}. Bị bỏ qua: {{leftOut}}. Thất bại: {{failed}}.",
+      "executedNone": "Không có thiết bị nào được yêu cầu áp dụng đường cơ sở. Bị bỏ qua: {{leftOut}}. Thất bại: {{failed}}.",
+      "executedUnknown": "Máy chủ đã nhận yêu cầu, nhưng phản hồi không cho biết bao nhiêu thiết bị đã được yêu cầu."
     },
     "steps": {
       "select": "1. Chọn thiết bị",
@@ -2427,6 +2566,7 @@
       "os": "HĐH",
       "status": "Trạng thái"
     },
+    "windowsOnlyNotice": "Chỉ có thể áp dụng cho đường cơ sở Windows, nên Xem trước thay đổi bị tắt cho đường cơ sở này.",
     "selectedDevices": "Đã chọn {{selected}} trên tổng số {{total}} thiết bị",
     "actions": {
       "previewChanges": "Xem trước thay đổi",
@@ -2457,7 +2597,8 @@
       "devices": "Thiết bị",
       "created": "Đã tạo",
       "expires": "Hết hạn",
-      "actions": "Thao tác"
+      "actions": "Thao tác",
+      "requestedBy": "Người yêu cầu"
     },
     "baselineState": {
       "changed": "Baseline đã thay đổi kể từ khi yêu cầu này được tạo. Hãy gửi yêu cầu mới để áp dụng cài đặt hiện tại.",
@@ -2466,6 +2607,20 @@
     "recordedSettings": {
       "summary": "Cài đặt đã ghi lại ({{count}})",
       "target": "Hệ điều hành: {{osType}} · Hồ sơ: {{profile}}"
+    },
+    "parties": {
+      "requestedBy": "Người yêu cầu: {{name}}",
+      "you": "Bạn",
+      "requesterLoading": "Đang tải tên...",
+      "requesterUnnamed": "Người dùng khác (không có tên)",
+      "namesLoading": "Đang tải tên thiết bị...",
+      "unnamedDevices_one": "Thêm {{count}} thiết bị không thể hiển thị tên",
+      "unnamedDevices_other": "Thêm {{count}} thiết bị không thể hiển thị tên"
+    },
+    "executeQuestion": {
+      "title_one": "Thay đổi cài đặt bảo mật của {{count}} thiết bị?",
+      "title_other": "Thay đổi cài đặt bảo mật của {{count}} thiết bị?",
+      "message": "Breeze sẽ áp dụng đường cơ sở “{{baseline}}” cho các thiết bị này ngay bây giờ:"
     }
   },
   "securityScansPage": {
@@ -2674,6 +2829,7 @@
     "subtitle": "Bộ quy tắc quét IOC và săn lùng mối đe dọa. Mọi thay đổi đều được kiểm tra trên máy chủ trước khi thiết bị nhận được.",
     "listHelp": "Đính kèm bộ quy tắc vào tab Bảo mật của Chính sách cấu hình để sử dụng chúng trong quá trình quét IOC.",
     "newRuleSet": "Bộ quy tắc mới",
+    "ruleSet": "bộ quy tắc",
     "back": "Quay lại bộ quy tắc",
     "loadFailed": "Không thể tải bộ quy tắc.",
     "empty": "Chưa có bộ quy tắc nào.",
@@ -2929,5 +3085,40 @@
     "secretHidden": "đã ẩn (bí mật)",
     "variableWithheld": "được đặt bởi biến tenant của nó",
     "stale": "Yêu cầu này không còn khớp với đề xuất, tập lệnh của nó hoặc một giá trị mà nó đọc. Phê duyệt sẽ không cho phép nó chạy; hãy yêu cầu tạo yêu cầu mới."
+  },
+  "securityLabels": {
+    "factor": {
+      "openPorts": "Cổng đang mở",
+      "osCurrency": "Phiên bản hệ điều hành"
+    },
+    "threatStatus": {
+      "restored": "Đã khôi phục"
+    },
+    "threatCategory": {
+      "pua": "PUA",
+      "adware": "Phần mềm quảng cáo"
+    },
+    "scoreStatus": {
+      "good": "Tốt",
+      "warning": "Cảnh báo",
+      "critical": "Nghiêm trọng",
+      "noData": "Không có dữ liệu"
+    },
+    "trend": {
+      "improving": "Đang cải thiện",
+      "stable": "Ổn định",
+      "declining": "Đang giảm"
+    },
+    "scanStatus": {
+      "queued": "Đang chờ",
+      "waitingForDevice": "Đang chờ thiết bị"
+    }
+  },
+  "securityPromotion": {
+    "title": "Tạo sự cố bảo mật?",
+    "message": "Breeze sẽ tạo một sự cố bảo mật trong Ứng phó bảo mật từ phát hiện này. Không có gì thay đổi trên thiết bị.",
+    "confirm": "Tạo sự cố",
+    "created": "Đã tạo sự cố bảo mật.",
+    "open": "Mở sự cố"
   }
 }

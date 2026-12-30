@@ -1,6 +1,8 @@
 {
   "patchApprovalModal": {
     "title": "Xem lại bản vá",
+    "unapproveTitle": "Hủy phê duyệt bản vá",
+    "unapproveSummary": "Thao tác này gỡ phê duyệt của bản vá này. Bản vá sẽ không được triển khai nữa cho đến khi được phê duyệt lại.",
     "close": "Đóng",
     "cancel": "Hủy",
     "deferUntil": "Hoãn đến",
@@ -15,7 +17,7 @@
       },
       "defer": {
         "label": "Hoãn",
-        "description": "Trì hoãn quyết định và xem xét lại sau."
+        "description": "Hoãn quyết định. Bản vá không được vòng cập nhật nào cài trước ngày đó; sau ngày đó, các quy tắc riêng của vòng lại có hiệu lực."
       }
     },
     "notes": {
@@ -25,13 +27,16 @@
     "errors": {
       "partnerLevel": "Việc phê duyệt bản vá được quản lý ở cấp đối tác",
       "chooseDeferUntil": "Chọn thời điểm hoãn bản vá đến",
-      "updateFailed": "Không thể cập nhật phê duyệt bản vá"
+      "updateFailed": "Không thể cập nhật phê duyệt bản vá",
+      "deferUntilPast": "Chọn một thời điểm trong tương lai. Trước thời điểm đó bản vá sẽ không được cài đặt."
     },
     "toast": {
       "approved": "Đã phê duyệt bản vá",
       "declined": "Đã từ chối bản vá",
       "declinedAllRings": "Đã từ chối bản vá cho tất cả vòng cập nhật",
-      "deferred": "Đã hoãn bản vá"
+      "deferred": "Đã hoãn bản vá",
+      "unapproved": "Đã gỡ phê duyệt. Bản vá sẽ không được cài đặt cho đến khi được phê duyệt lại.",
+      "unapprovedAllRings": "Đã gỡ phê duyệt ở tất cả vòng cập nhật. Bản vá sẽ không được cài đặt cho đến khi được phê duyệt lại."
     },
     "allRings": {
       "label": "Xóa tất cả phê duyệt vòng",
@@ -47,24 +52,14 @@
     "checkingAccess": "Đang kiểm tra quyền truy cập của bạn..."
   },
   "patchComplianceView": {
-    "unknownDevice": "Không xác định",
     "emptyValue": "—",
-    "searchPlaceholder": "Tìm kiếm thiết bị...",
-    "showing": "Hiển thị {{shown}} trên {{total}}",
     "empty": "Không tìm thấy thiết bị nào.",
-    "emptyFiltered": "Không có thiết bị nào khớp với bộ lọc của bạn.",
     "errors": {
-      "fetchData": "Không thể tải dữ liệu bản vá",
-      "loadPendingPatches": "Không thể tải các bản vá đang chờ cho thiết bị {{deviceId}}"
+      "summary": "Không thể tải tổng số của tất cả thiết bị."
     },
     "actions": {
-      "tryAgain": "Thử lại",
       "export": "Xuất",
       "refreshCompliance": "Làm mới dữ liệu tuân thủ",
-      "clear": "Xóa",
-      "scan": "Quét",
-      "install": "Cài đặt",
-      "installCount": "Cài đặt ({{count}})",
       "view": "Xem"
     },
     "export": {
@@ -80,7 +75,7 @@
     },
     "summary": {
       "compliantPercent": "Tuân thủ {{percent}}%",
-      "devices": "{{compliant}} / {{total}} thiết bị",
+      "devices": "{{compliant}} trên {{total}} thiết bị đã quét",
       "pendingDevices": "{{count}} có bản vá đang chờ",
       "approved": "{{count}} đã phê duyệt",
       "pendingApproval": "{{count}} chờ phê duyệt",
@@ -89,49 +84,28 @@
       "critical": "{{count}} nghiêm trọng",
       "reboot": "{{count}} khởi động lại",
       "imagesNotChecked_one": "{{count}} ảnh container chưa được kiểm tra",
-      "imagesNotChecked_other": "{{count}} ảnh container chưa được kiểm tra"
-    },
-    "filters": {
-      "allDevices": "Tất cả thiết bị ({{count}})",
-      "statusFilterLabel": "Bộ lọc trạng thái tuân thủ",
-      "pendingPatches": "Bản vá đang chờ ({{count}})",
-      "critical": "Nghiêm trọng ({{count}})",
-      "failed": "Cài đặt thất bại ({{count}})",
-      "pendingReboot": "Chờ khởi động lại ({{count}})",
-      "thirdPartyPending": "Bản vá bên thứ ba đang chờ ({{count}})",
-      "compliant": "Tuân thủ ({{count}})"
-    },
-    "selection": {
-      "selected": "Đã chọn {{count}}",
-      "selectAll": "Chọn tất cả",
-      "deselectAll": "Bỏ chọn tất cả",
-      "selectDevice": "Chọn {{name}}",
-      "deselectDevice": "Bỏ chọn {{name}}"
+      "imagesNotChecked_other": "{{count}} ảnh container chưa được kiểm tra",
+      "noneScanned": "Chưa có thiết bị nào được quét bản vá",
+      "notScanned_one": "{{count}} thiết bị chưa được quét",
+      "notScanned_other": "{{count}} thiết bị chưa được quét"
     },
     "table": {
-      "device": "Thiết bị",
       "status": "Trạng thái",
       "approved": "Đã phê duyệt",
-      "approvedTitle": "Các bản vá nổi bật đã được phê duyệt cài đặt",
       "pendingApproval": "Chờ phê duyệt",
-      "pendingApprovalTitle": "Các bản vá nổi bật vẫn đang chờ phê duyệt",
       "failed": "Thất bại",
-      "failedTitle": "Các bản vá nổi bật có lần cài đặt gần nhất thất bại",
       "osPatches": "Bản vá HĐH",
-      "osPatchesTitle": "Bản cập nhật nổi bật từ Windows Update, Apple hoặc trình quản lý gói Linux",
       "thirdParty": "Bên thứ ba",
-      "thirdPartyTitle": "Bản cập nhật nổi bật từ bên thứ ba hoặc nguồn tùy chỉnh",
       "critical": "Nghiêm trọng",
-      "criticalTitle": "Các bản vá nổi bật được xếp hạng mức độ nghiêm trọng cao",
       "lastActivity": "Hoạt động gần nhất",
-      "lastActivityTitle": "Hoạt động cài đặt hoặc quét bản vá gần đây nhất",
-      "reboot": "Khởi động lại",
-      "rebootTitle": "HĐH báo cáo đang chờ khởi động lại — bất kỳ nguyên nhân nào (bản cập nhật Windows, CBS, đổi tên tệp đang chờ); được báo cáo bởi agent. Đối với thiết bị ngoại tuyến, điều này phản ánh trạng thái lúc kết nối gần nhất.",
-      "actions": "Thao tác"
+      "reboot": "Khởi động lại"
     },
     "status": {
       "ok": "OK",
-      "outstanding": "{{count}} chưa xử lý"
+      "outstanding": "{{count}} chưa xử lý",
+      "imagesBehind_one": "{{count}} image lỗi thời",
+      "imagesBehind_other": "{{count}} image lỗi thời",
+      "notScanned": "Chưa quét"
     },
     "reboot": {
       "offlineTitle": "Thiết bị ngoại tuyến — điều này phản ánh trạng thái HĐH lúc kết nối gần nhất và có thể đã cũ.",
@@ -155,22 +129,69 @@
     },
     "confirm": {
       "title": "Xác nhận thao tác trên hệ thống",
-      "selectedOrganization": "tổ chức được chọn",
       "scanAction": "Quét bản vá",
       "installAction": "Cài đặt bản vá",
       "messageOne": "{{action}} trên {{count}} thiết bị tại {{org}}?",
       "messageMany": "{{action}} trên {{count}} thiết bị tại {{org}}?",
-      "messageMultiOrg": "{{action}} trên {{count}} thiết bị trên {{orgCount}} tổ chức ({{orgNames}})?"
+      "messageMultiOrg": "{{action}} trên {{count}} thiết bị trên {{orgCount}} tổ chức ({{orgNames}})?",
+      "chosen": "Đã chọn ở tab Bản vá: {{patches}}",
+      "leftOut_one": "{{count}} trong {{ticked}} thiết bị đã chọn bị loại ra: {{reason}}.",
+      "leftOut_other": "{{count}} trong {{ticked}} thiết bị đã chọn bị loại ra: {{reason}}."
     },
-    "pager": {
-      "range": "{{from}}–{{to}} của {{total}}",
-      "previous": "Trang trước",
-      "next": "Trang sau"
+    "quickFilters": {
+      "needsPatches": "Bản vá đang chờ",
+      "critical": "Nghiêm trọng",
+      "failed": "Cài đặt thất bại",
+      "reboot": "Đang chờ khởi động lại",
+      "thirdParty": "Bên thứ 3 đang chờ",
+      "compliant": "Tuân thủ",
+      "notScanned": "Chưa quét"
+    },
+    "fields": {
+      "compliant": "Tuân thủ bản vá",
+      "pending": "Bản vá còn thiếu",
+      "approved": "Bản vá đã phê duyệt",
+      "awaitingApproval": "Bản vá đang chờ phê duyệt",
+      "failed": "Lượt cài bản vá thất bại",
+      "os": "Bản vá hệ điều hành",
+      "thirdParty": "Bản vá bên thứ 3",
+      "critical": "Bản vá nghiêm trọng",
+      "important": "Bản vá quan trọng",
+      "staleImages": "Container image lỗi thời",
+      "lastActivity": "Hoạt động bản vá gần nhất",
+      "lastInstalledAt": "Lần cài bản vá gần nhất",
+      "lastScannedAt": "Lần quét bản vá gần nhất"
+    },
+    "install": {
+      "queued_one": "Đã xếp hàng cài bản vá trên {{count}} thiết bị.",
+      "queued_other": "Đã xếp hàng cài bản vá trên {{count}} thiết bị.",
+      "skippedNoApproved": "{{count}} bị bỏ qua: không có bản vá đã phê duyệt để cài",
+      "skippedUnavailable": "{{count}} bị bỏ qua: không tìm thấy hoặc không có quyền truy cập",
+      "skippedRemoved": "{{count}} bị bỏ qua: đã bị gỡ khỏi Breeze",
+      "ringNote": "Mỗi thiết bị cài những gì vòng cập nhật của nó cho phép, nên tác vụ vẫn có thể bỏ qua một số. Mở kết quả để xem từng thiết bị.",
+      "viewResults": "Xem kết quả",
+      "viewResultsFor": "Xem kết quả cho {{org}}",
+      "dismiss": "Bỏ qua",
+      "failed": "Không thể xếp hàng cài bản vá",
+      "noneQueued": "Không có gì được xếp hàng: không có bản vá đã phê duyệt để cài trên các thiết bị đã chọn",
+      "notStarted": "{{count}} trong {{total}} tác vụ bản vá đã được tạo nhưng chưa bắt đầu. Breeze sẽ tự động thử lại.",
+      "nothingApproved": "Không có bản vá đã phê duyệt để cài",
+      "busy": "Một lượt quét hoặc cài bản vá vẫn đang được gửi. Hãy đợi nó hoàn tất."
+    },
+    "held": {
+      "heading": "Các phiên bản bị giữ lại sẽ không được cài:",
+      "deferredHeading": "Các bản vá bị hoãn sẽ không được cài:",
+      "item_one": "{{title}} (trên {{count}} thiết bị)",
+      "item_other": "{{title}} (trên {{count}} thiết bị)",
+      "more_one": "và {{count}} mục khác",
+      "more_other": "và {{count}} mục khác",
+      "checking": "Đang kiểm tra các phiên bản bị giữ lại và bản vá bị hoãn...",
+      "failed": "Không thể kiểm tra các phiên bản bị giữ lại và bản vá bị hoãn. Tác vụ sẽ loại chúng ra và cho biết là mục nào.",
+      "matching": "Các phiên bản bị giữ lại và bản vá bị hoãn sẽ không được cài. Tác vụ sẽ nêu tên từng mục bị loại ra."
     }
   },
   "patchInstallHistory": {
     "title": "Lịch sử thao tác bản vá",
-    "loading": "Đang tải lịch sử bản vá...",
     "empty": "Không tìm thấy thao tác bản vá nào.",
     "emptyValue": "--",
     "unknownPatch": "Bản vá không xác định",
@@ -180,10 +201,8 @@
       "fetchHistory": "Không thể lấy lịch sử bản vá"
     },
     "actions": {
-      "retry": "Thử lại",
       "refresh": "Làm mới",
-      "refreshing": "Đang làm mới...",
-      "clearFilters": "Xóa bộ lọc"
+      "refreshing": "Đang làm mới..."
     },
     "filters": {
       "allTypes": "Tất cả loại",
@@ -201,6 +220,7 @@
       "pending": "Đang chờ",
       "running": "Đang chạy",
       "timeout": "Hết thời gian",
+      "cancelled": "Đã hủy",
       "unknown": "Không xác định"
     },
     "table": {
@@ -251,13 +271,16 @@
     "summary": "{{shown}} / {{total}} bản vá",
     "searchPlaceholder": "Tìm kiếm bản vá...",
     "loading": "Đang tải bản vá...",
-    "empty": "Không tìm thấy bản vá. Hãy thử điều chỉnh tìm kiếm hoặc bộ lọc.",
+    "emptyTitle": "Chưa có bản vá nào",
+    "emptyDescription": "Bản vá sẽ xuất hiện ở đây sau khi một thiết bị được quét cập nhật.",
+    "object": "bản vá",
     "vendorBy": "bởi {{vendor}}",
     "moreCves": "+{{count}} mục khác",
     "sortBy": "Sắp xếp theo {{label}}",
     "errors": {
       "approvePatches": "Không thể phê duyệt bản vá",
       "declinePatches": "Không thể từ chối bản vá",
+      "loadFailed": "Không thể tải các bản vá.",
       "staleList": "{{message}} Đang hiển thị danh sách đã tải trước đó, có thể đã cũ."
     },
     "severity": {
@@ -274,7 +297,11 @@
       "pending": "Đang chờ",
       "approved": "Đã phê duyệt",
       "declined": "Đã từ chối",
-      "deferred": "Đã hoãn"
+      "deferred": "Đã hoãn",
+      "approvedByRing": "Được vòng cập nhật phê duyệt",
+      "approvedByRingHint": "Các quy tắc riêng của vòng cập nhật phê duyệt bản vá này, và lần chạy theo lịch tiếp theo sẽ cài nó. Không ai phải quyết định.",
+      "deferredUntil": "Hoãn đến {{date}}",
+      "deferredUndated": "Hoãn đến khi có người quyết định"
     },
     "filters": {
       "allSeverities": "Tất cả mức độ",
@@ -297,7 +324,8 @@
       "declineCount": "Từ chối {{count}}",
       "deployCount": "Triển khai {{count}}",
       "clearSelection": "Bỏ chọn",
-      "tryAgain": "Thử lại"
+      "tryAgain": "Thử lại",
+      "change": "Thay đổi"
     },
     "selection": {
       "selected": "Đã chọn {{count}}",
@@ -340,31 +368,55 @@
       "error": "Không thể tải danh sách thiết bị.",
       "showing": "Đang hiển thị {{shown}} / {{total}}",
       "loadMore": "Tải thêm",
-      "lastChecked": "Kiểm tra lần cuối: {{when}}"
+      "lastChecked": "Kiểm tra lần cuối: {{when}}",
+      "openAsList": "Mở dạng danh sách"
     },
     "disambiguator": {
       "version": "Phiên bản gói {{version}}",
       "id": "ID danh mục {{id}}",
       "title": "Một mục danh mục khác có cùng tiêu đề. Mỗi mục được phê duyệt riêng."
+    },
+    "bulkDecline": {
+      "titleOne": "Từ chối {{count}} bản vá?",
+      "titleMany": "Từ chối {{count}} bản vá?",
+      "allRingsMessage": "Các phê duyệt của chúng cho toàn đối tác và ở mọi vòng cập nhật sẽ bị xóa. Chúng sẽ không được cài cho đến khi được phê duyệt lại.",
+      "ringMessage": "Đã từ chối trong vòng {{ring}}. Phê duyệt ở các vòng khác không bị xóa, nhưng việc cài thủ công bị chặn ở mọi vòng cho đến khi bản vá được phê duyệt lại.",
+      "partnerMessage": "Đã từ chối cho toàn đối tác. Các phê duyệt trước đó ở từng vòng riêng lẻ không bị xóa, nhưng quyết định mới hơn này sẽ ghi đè chúng cho đến khi một vòng phê duyệt lại."
+    },
+    "bulkApprove": {
+      "title_one": "Phê duyệt {{count}} bản vá?",
+      "title_other": "Phê duyệt {{count}} bản vá?",
+      "ringMessage": "Phê duyệt áp dụng cho các thiết bị trong vòng {{ring}}, ở tất cả tổ chức. Nó cũng cho phép cài thủ công trên mọi thiết bị thuộc đối tác của bạn, kể cả nơi vòng khác đã từ chối bản vá.",
+      "partnerMessage": "Phê duyệt áp dụng cho tất cả tổ chức thuộc đối tác của bạn. Nó cũng thay thế lần từ chối trước đó ở một vòng riêng lẻ.",
+      "deferredUntil_one": "{{count}} trong số các bản vá này đang bị hoãn, chậm nhất đến {{date}}. Phê duyệt sẽ chấm dứt việc hoãn.",
+      "deferredUntil_other": "{{count}} trong số các bản vá này đang bị hoãn, chậm nhất đến {{date}}. Phê duyệt sẽ chấm dứt việc hoãn.",
+      "deferredUndated_one": "{{count}} trong số các bản vá này đang bị hoãn không có ngày kết thúc. Phê duyệt sẽ chấm dứt việc hoãn.",
+      "deferredUndated_other": "{{count}} trong số các bản vá này đang bị hoãn, ít nhất một bản không có ngày kết thúc. Phê duyệt sẽ chấm dứt việc hoãn."
     }
   },
   "patchesPage": {
     "title": "Quản lý bản vá",
     "description": "Quản lý vòng cập nhật, phê duyệt, tuân thủ và triển khai bản vá.",
     "ringScopeHint": "Vòng cập nhật được quản lý ở cấp đối tác",
+    "approvalsPermissionRequired": "Phê duyệt, từ chối hoặc hoãn bản vá cần quyền devices:execute.",
+    "partnerWideAccess": {
+      "approvals": "Phê duyệt, từ chối hoặc hoãn bản vá cần quyền truy cập tất cả tổ chức.",
+      "rings": "Tạo, sửa hoặc xóa vòng cập nhật cần quyền truy cập tất cả tổ chức."
+    },
     "loadingRings": "Đang tải vòng cập nhật...",
     "tabs": {
       "compliance": "Tuân thủ",
       "patches": "Bản vá",
       "vendorUpdates": "Cập nhật của nhà sản xuất",
       "jobs": "Tác vụ",
-      "updateRings": "Vòng cập nhật"
+      "updateRings": "Vòng cập nhật",
+      "missingApps": "Ứng dụng bị thiếu",
+      "heldVersions": "Phiên bản bị giữ lại"
     },
     "actions": {
       "runScan": "Chạy quét",
       "scanning": "Đang quét...",
       "newRing": "Vòng mới",
-      "tryAgain": "Thử lại",
       "scan": "Quét",
       "close": "Đóng",
       "saving": "Đang lưu...",
@@ -373,14 +425,12 @@
       "createRing": "Tạo vòng"
     },
     "errors": {
-      "fetchRings": "Không thể tải vòng cập nhật",
-      "fetchPatches": "Không thể tải bản vá",
+      "fetchRingsSentence": "Không thể tải các vòng cập nhật.",
       "fetchJobs": "Không thể tải tác vụ vá",
       "partnerLevel": "Phê duyệt bản vá được quản lý ở cấp đối tác",
       "approvePatches": "Không thể phê duyệt bản vá",
       "approveCountOne": "Không thể phê duyệt {{count}} bản vá",
       "approveCountMany": "Không thể phê duyệt {{count}} bản vá",
-      "declineCount": "Không thể từ chối {{count}} bản vá",
       "loadDevicesForScan": "Không thể tải thiết bị để quét",
       "noDevicesForScan": "Không có thiết bị nào khả dụng để quét",
       "updateRing": "Không thể cập nhật vòng",
@@ -388,13 +438,20 @@
       "deleteRing": "Không thể xóa vòng",
       "approveUnknown": "Trạng thái phê duyệt không xác định — không thể đọc phản hồi từ máy chủ. Làm mới để xác nhận bản vá nào đã được phê duyệt.",
       "approveAbortedWithFailures": "{{message}} ({{count}} bản vá cũng đã bị máy chủ từ chối trước đó.)",
-      "checkRingLinks": "Không thể kiểm tra chính sách nào đang sử dụng vòng này — không có gì bị xóa"
+      "checkRingLinks": "Không thể kiểm tra chính sách nào đang sử dụng vòng này — không có gì bị xóa",
+      "declineResult": "Đã từ chối: {{declined}}. Thất bại: {{failed}}.",
+      "declineStopped": "Chưa gửi: {{notSent}}. Đã dừng vì máy chủ không phản hồi nhiều lần liên tiếp.",
+      "declineNotKnown": "Không có phản hồi, nên không rõ: {{unknown}}."
     },
     "toast": {
       "ringSaved": "Đã lưu vòng cập nhật",
       "ringCreated": "Đã tạo vòng cập nhật",
       "ringDeleted": "Đã xóa vòng cập nhật",
-      "chooseDevicesForInstall": "Chọn các thiết bị để cài đặt bản vá này từ tab Tuân thủ."
+      "chooseDevicesForInstall": "Chọn thiết bị cho lần cài đặt này.",
+      "bulkApproved_one": "Đã phê duyệt {{count}} bản vá",
+      "bulkApproved_other": "Đã phê duyệt {{count}} bản vá",
+      "bulkDeclined_one": "Đã từ chối {{count}} bản vá",
+      "bulkDeclined_other": "Đã từ chối {{count}} bản vá"
     },
     "scan": {
       "confirmTitle": "Xác nhận quét bản vá",
@@ -426,11 +483,23 @@
       "messageOne": "1 chính sách sẽ dừng việc vá lỗi theo lịch trình cho đến khi bạn chọn vòng khác.",
       "messageMany": "{{count}} chính sách sẽ dừng việc vá lỗi theo lịch trình cho đến khi bạn chọn vòng khác.",
       "confirm": "Xóa vòng"
+    },
+    "installChoice": {
+      "headingOne": "Cài {{patch}} trên…",
+      "headingMany": "Cài {{count}} bản vá trên…",
+      "neededBy": "Vẫn cần cho",
+      "howTo": "Chọn thiết bị trong danh sách bên dưới, rồi chọn “{{action}}”.",
+      "installsAllApproved": "Mỗi thiết bị nhận mọi bản vá đã phê duyệt mà nó cần, không chỉ lựa chọn này.",
+      "listShowsAll": "Danh sách bên dưới hiển thị tất cả thiết bị. Để chỉ xem các thiết bị cần một bản vá, hãy mở số thiết bị của bản vá đó và chọn “{{action}}”.",
+      "dismiss": "Bỏ các bản vá đã chọn"
+    },
+    "heldNotice": {
+      "message": "Chỉ hiển thị các bản vá đang chờ mà vòng cập nhật này giữ lại vô thời hạn: chúng không có ngày phát hành, nên thời gian hoãn của vòng không bao giờ kết thúc. Hãy phê duyệt thủ công để giải phóng chúng.",
+      "showAll": "Hiển thị tất cả bản vá"
     }
   },
   "patchJobsList": {
     "empty": "Chưa có tác vụ vá nào. Các tác vụ do chính sách, vòng cập nhật hoặc Breeze AI tạo ra sẽ xuất hiện ở đây.",
-    "loading": "Đang tải tác vụ vá...",
     "columns": {
       "name": "Tác vụ",
       "status": "Trạng thái",
@@ -452,14 +521,10 @@
     "createdBySystem": "Hệ thống",
     "notScheduled": "—",
     "actions": {
-      "tryAgain": "Thử lại",
       "previousPage": "Trước",
       "nextPage": "Sau"
     },
-    "pagination": "Trang {{page}} / {{totalPages}}",
-    "filters": {
-      "allStatuses": "Tất cả trạng thái"
-    }
+    "pagination": "Trang {{page}} / {{totalPages}}"
   },
   "patchJobDetail": {
     "title": "Tác vụ vá",
@@ -494,16 +559,30 @@
       "all_managed_by_vendor_updates": "Đã bỏ qua: mọi bản cập nhật đang chờ trên thiết bị này đều do Cập nhật của nhà sản xuất quản lý, nên không cần phê duyệt.",
       "requested_patches_not_eligible": "Đã bỏ qua: không bản cập nhật nào được chọn cho tác vụ này có thể cài trên thiết bị theo chính sách cập nhật hiện tại.",
       "invalid_patch_ids": "Đã bỏ qua: danh sách bản cập nhật được chọn cho tác vụ này không hợp lệ, nên không có gì được cài.",
-      "requested_patches_no_longer_eligible": "Đã hủy trước khi gửi: ít nhất một bản cập nhật được chọn cho tác vụ này không còn đủ điều kiện trên thiết bị. Chạy cài đặt lại để cài các bản vẫn còn đủ điều kiện."
+      "requested_patches_no_longer_eligible": "Đã hủy trước khi gửi: ít nhất một bản cập nhật được chọn cho tác vụ này không còn đủ điều kiện trên thiết bị. Chạy cài đặt lại để cài các bản vẫn còn đủ điều kiện.",
+      "held_version": "Bị bỏ qua: phiên bản cung cấp cho thiết bị này đang bị giữ lại, nên không được cài.",
+      "agent_too_old_for_held_package": "Bị bỏ qua: gói này có phiên bản bị giữ lại và tác nhân của thiết bị quá cũ để kiểm tra phiên bản nào sẽ được cài. Hãy cập nhật tác nhân để cài gói này.",
+      "all_patches_held": "Bị bỏ qua: mọi bản cập nhật được phê duyệt cho thiết bị này đều bị giữ lại, hoặc cần tác nhân mới hơn để kiểm tra phiên bản bị giữ lại.",
+      "held_versions_changed": "Đã hủy trước khi gửi: một phiên bản của gói trong lượt cài này bị giữ lại sau khi đã được xếp hàng. Hãy chạy lại lượt cài để gửi các phiên bản bị giữ lại hiện tại.",
+      "deferred_by_decision": "Bị bỏ qua: có người đã hoãn bản vá này, nên nó chờ đến ngày đã định hoặc một quyết định mới.",
+      "declined": "Bị bỏ qua: có người đã từ chối bản vá này.",
+      "all_patches_left_out_by_decision": "Bị bỏ qua: mọi bản cập nhật cho thiết bị này đã bị ai đó từ chối hoặc hoãn, nên không có gì được cài."
+    },
+    "restartHold": {
+      "bitlocker_agent_too_old": "Tạm giữ khởi động lại: tác nhân quá cũ để tạm ngưng BitLocker. Hãy cập nhật tác nhân, hoặc khởi động lại thiết bị mà không tạm ngưng BitLocker.",
+      "bitlocker_suspend_failed": "Tạm giữ khởi động lại: không thể tạm ngưng BitLocker, nên thiết bị chưa được khởi động lại.",
+      "unknown": "Tạm giữ khởi động lại."
     },
     "errors": {
       "load": "Không thể tải tác vụ vá"
-    }
+    },
+    "object": "tác vụ bản vá"
   },
   "ringSelector": {
     "label": "Vòng cập nhật:",
     "allRings": "Tất cả các vòng",
-    "ringOption": "{{name}} (Thứ tự {{order}}, +{{days}}n)"
+    "ringOption": "{{name}} (Thứ tự {{order}}, +{{days}}n)",
+    "unknownRing": "Vòng đã chọn (chưa tải được tên)"
   },
   "sourceFilterChips": {
     "sources": {
@@ -612,6 +691,21 @@
       "cancel": "Hủy",
       "saving": "Đang lưu...",
       "saveRing": "Lưu vòng"
+    },
+    "outcomeSwitches": {
+      "holdFailing": {
+        "label": "Giữ lại các phiên bản bị lỗi",
+        "description": "Khi một phiên bản gỡ mất ứng dụng hoặc cài thất bại trên nhiều thiết bị, Breeze ngừng cài nó cho tổ chức đó, và cho tất cả tổ chức khi có tổ chức thứ hai báo cáo."
+      },
+      "restorePrevious": {
+        "label": "Khôi phục phiên bản trước khi bản cập nhật gỡ mất ứng dụng",
+        "description": "Nếu bản cập nhật làm mất ứng dụng, tác nhân sẽ cài lại phiên bản mà thiết bị có trước đó."
+      }
+    },
+    "heldIndefinitely": {
+      "count": "Bản vá đang chờ không có ngày phát hành: {{patches}} (thiết bị đang chờ: {{devices}})",
+      "explanation": "Thời gian giữ được tính từ ngày phát hành, nên với các cài đặt này nó không bao giờ kết thúc với các bản vá đó. Chúng sẽ bị giữ lại cho đến khi bạn phê duyệt thủ công.",
+      "previewFailed": "Không thể tải số bản vá mà vòng này giữ lại không có ngày kết thúc."
     }
   },
   "updateRingList": {
@@ -634,7 +728,8 @@
       "compliance": "Tuân thủ",
       "updated": "Đã cập nhật",
       "actions": "Hành động",
-      "autoApprove": "Tự động phê duyệt"
+      "autoApprove": "Tự động phê duyệt",
+      "heldIndefinitely": "Giữ vô thời hạn"
     },
     "badges": {
       "manual": "Thủ công",
@@ -644,7 +739,10 @@
       "appRules_other": "{{count}} quy tắc ứng dụng",
       "featureUpdatesNewest": "Cập nhật tính năng: mới nhất",
       "featureUpdatesPinned": "Cập nhật tính năng: {{release}}"
-    }
+    },
+    "heldIndefinitely": "{{patches}} bị giữ vô thời hạn trong {{ring}} (thiết bị đang chờ: {{devices}}). Hiển thị các bản vá này.",
+    "heldIndefinitelyHint": "Bản vá đang chờ không có ngày phát hành. Thời gian hoãn của vòng không bao giờ kết thúc với chúng, nên chúng chờ phê duyệt thủ công.",
+    "heldIndefinitelyFailed": "Không thể tải số bản vá bị giữ vô thời hạn."
   },
   "ringAppRules": {
     "applicationRules": "Quy tắc ứng dụng",
@@ -669,6 +767,9 @@
   },
   "patchDetails": {
     "unknown": "Không rõ",
+    "heading": "Chi tiết bản vá",
+    "object": "bản vá",
+    "loadFailed": "Không thể tải bản vá.",
     "source": "Nguồn",
     "packageId": "KB / ID gói",
     "severity": "Mức độ nghiêm trọng",
@@ -688,13 +789,8 @@
   },
   "vendorUpdates": {
     "description": "Công cụ cập nhật riêng của từng nhà sản xuất, được chính sách cấu hình duy trì chạy theo lịch. Các thiết bị không thuộc chính sách nào như vậy sẽ hiển thị là Không được quản lý.",
-    "loadError": "Không thể tải bản cập nhật của nhà cung cấp.",
     "retry": "Thử lại",
-    "pickOrganization": "Chọn một tổ chức để xem các bản cập nhật của nhà cung cấp.",
-    "loading": "Đang tải bản cập nhật của nhà cung cấp",
     "empty": "Không có thiết bị nào khớp với bộ lọc này.",
-    "vendorFilter": "Nhà cung cấp",
-    "allVendors": "Tất cả nhà cung cấp",
     "state": {
       "upToDate": "Đã cập nhật",
       "overdue": "Quá hạn",
@@ -702,12 +798,10 @@
       "notSupported": "Không được hỗ trợ",
       "notManaged": "Không được quản lý",
       "waitingForReboot": "Đang chờ khởi động lại",
-      "rebootOverdue": "Quá hạn khởi động lại"
+      "rebootOverdue": "Quá hạn khởi động lại",
+      "pendingRefresh": "Đang đánh giá"
     },
     "columns": {
-      "device": "Thiết bị",
-      "organization": "Tổ chức",
-      "site": "Chi nhánh",
       "vendor": "Nhà cung cấp",
       "state": "Trạng thái",
       "lastRun": "Lần chạy cuối",
@@ -715,8 +809,172 @@
     },
     "never": "Chưa bao giờ",
     "scheduleNotHandedBack": "Breeze không thể trả lại lịch cho công cụ của nhà cung cấp",
-    "range": "{{from}}–{{to}} trên {{total}}",
-    "previous": "Trước",
-    "next": "Tiếp"
+    "pendingRefreshHint": "Breeze chưa xác định được chính sách cập nhật của nhà cung cấp cho thiết bị này. Trạng thái sẽ hiển thị khi làm mới xong.",
+    "pendingNotice_one": "{{count}} thiết bị vẫn đang được đánh giá và hiển thị là Đang đánh giá cho đến khi xong. Nhấn Làm mới để xem phần còn lại khi đã xong.",
+    "pendingNotice_other": "{{count}} thiết bị vẫn đang được đánh giá và hiển thị là Đang đánh giá cho đến khi xong. Nhấn Làm mới để xem phần còn lại khi đã xong.",
+    "refresh": "Làm mới",
+    "actions": {
+      "view": "Xem bản cập nhật của nhà cung cấp"
+    },
+    "pickOrganizationToRefresh": "Chọn một tổ chức để xác định chính sách cập nhật của nhà cung cấp cho các thiết bị đang hiển thị là Đang đánh giá.",
+    "refreshError": "Không thể làm mới trạng thái cập nhật của nhà cung cấp. Không có số liệu."
+  },
+  "missingApps": {
+    "presetLabel": "Ứng dụng bị thiếu sau cập nhật",
+    "empty": "Không có thiết bị nào bị thiếu ứng dụng sau cập nhật.",
+    "columns": {
+      "missingApp": "Ứng dụng bị thiếu"
+    },
+    "app": "{{name}} {{fromVersion}} → {{failedVersion}}",
+    "appNoPrevious": "{{name}} → {{failedVersion}}",
+    "appCount_one": "{{count}} ứng dụng",
+    "appCount_other": "{{count}} ứng dụng",
+    "actions": {
+      "reinstall": "Cài lại"
+    },
+    "confirm": {
+      "reinstall_one": "Cài lại {{apps}} trên {{count}} thiết bị?",
+      "reinstall_other": "Cài lại {{apps}} trên {{count}} thiết bị?",
+      "recheck_one": "Kiểm tra lại {{apps}} trên {{count}} thiết bị?",
+      "recheck_other": "Kiểm tra lại {{apps}} trên {{count}} thiết bị?",
+      "dismiss_one": "Bỏ qua cảnh báo về {{apps}} trên {{count}} thiết bị?",
+      "dismiss_other": "Bỏ qua các cảnh báo về {{apps}} trên {{count}} thiết bị?",
+      "reinstallNote": "Mỗi thiết bị nhận lại phiên bản nó có trước khi cập nhật. Ứng dụng được cài ở chế độ nền; với thiết bị ngoại tuyến thì ngay khi thiết bị trực tuyến trở lại.",
+      "choose": "Một thiết bị đã chọn bị thiếu nhiều hơn một ứng dụng. Hãy chọn ứng dụng:",
+      "chooseFirst": "Chọn ít nhất một ứng dụng.",
+      "reading": "Đang đọc những ứng dụng bị thiếu…",
+      "nothing": "Không có gì cần làm trên các thiết bị đã chọn."
+    },
+    "leftOut": {
+      "unread_one": "Không thể đọc {{count}} thiết bị nên đã loại ra: {{names}}.",
+      "unread_other": "Không thể đọc {{count}} thiết bị nên đã loại ra: {{names}}.",
+      "closed_one": "{{count}} thiết bị không còn thiếu ứng dụng.",
+      "closed_other": "{{count}} thiết bị không còn thiếu ứng dụng.",
+      "noPrevious": "Bị loại ra vì không rõ phiên bản trước khi cập nhật: {{names}}. Hãy mở thiết bị để cài phiên bản mới nhất.",
+      "sent": "Bị loại ra vì đã được gửi từ trang này: {{names}}. Thiết bị sẽ báo cáo kết quả. Để gửi lại, hãy tải lại trang này."
+    },
+    "result": {
+      "reinstall_one": "Đã xếp hàng cài lại trên {{count}} thiết bị. Thiết bị sẽ báo cáo kết quả.",
+      "reinstall_other": "Đã xếp hàng cài lại trên {{count}} thiết bị. Các thiết bị sẽ báo cáo kết quả.",
+      "recheck_one": "Đã xếp hàng kiểm tra lại trên {{count}} thiết bị. Thiết bị sẽ báo cáo kết quả.",
+      "recheck_other": "Đã xếp hàng kiểm tra lại trên {{count}} thiết bị. Các thiết bị sẽ báo cáo kết quả.",
+      "dismiss_one": "Đã bỏ qua trên {{count}} thiết bị.",
+      "dismiss_other": "Đã bỏ qua trên {{count}} thiết bị.",
+      "failed": "Chưa thực hiện trên: {{names}}",
+      "unknown": "Không nhận được phản hồi cho các mục này. Có thể chúng đã được thực hiện, nên không gửi lại gì. Hãy kiểm tra các thiết bị trước:",
+      "busy": "Thao tác trước vẫn đang được gửi. Hãy đợi đến khi hoàn tất.",
+      "left_one": "{{count}} thao tác với ứng dụng bị thiếu đã thất bại hoặc không có phản hồi. Mở {{tab}} để xem những ứng dụng nào vẫn còn thiếu.",
+      "left_other": "{{count}} thao tác với ứng dụng bị thiếu đã thất bại hoặc không có phản hồi. Mở {{tab}} để xem những ứng dụng nào vẫn còn thiếu."
+    }
+  },
+  "brokenInstall": {
+    "title": "{{name}} bị thiếu sau khi cập nhật lên {{failedVersion}} (trước đó là {{fromVersion}}).",
+    "titleNoPrevious": "{{name}} bị thiếu sau khi cập nhật lên {{failedVersion}}.",
+    "restoreFailed": "Breeze đã thử khôi phục {{fromVersion}} nhưng không thành công.",
+    "loadFailed": "Không thể kiểm tra ứng dụng bị thiếu trên thiết bị này.",
+    "actions": {
+      "reinstall": "Cài lại {{fromVersion}}",
+      "latest": "Cài bản mới nhất",
+      "recheck": "Kiểm tra lại",
+      "dismiss": "Bỏ qua"
+    },
+    "dismissConfirm": {
+      "title": "Bỏ qua cảnh báo này?",
+      "message": "Ứng dụng này vốn được dự định gỡ bỏ."
+    },
+    "toasts": {
+      "repairQueued": "Đã xếp hàng cài đặt lại. Thiết bị sẽ báo cáo kết quả.",
+      "latestQueued": "Đã xếp hàng phiên bản mới nhất. Thiết bị sẽ báo cáo kết quả.",
+      "recheckQueued": "Đã xếp hàng kiểm tra lại. Thiết bị sẽ báo cáo kết quả.",
+      "dismissed": "Đã bỏ qua."
+    },
+    "errors": {
+      "agentTooOld": "Hãy cập nhật tác nhân Breeze trên thiết bị này để sửa chữa từ đây.",
+      "mfaRequired": "Cài đặt lại hoặc kiểm tra lại cần một phiên đăng nhập bằng xác thực hai yếu tố. Hãy đăng nhập lại với yếu tố thứ hai của bạn.",
+      "notOpen": "Cảnh báo này đã được đóng.",
+      "previousVersionUnknown": "Không rõ phiên bản thiết bị này có trước khi cập nhật. Hãy cài phiên bản mới nhất thay thế.",
+      "failed": "Thao tác thất bại. Hãy thử lại.",
+      "unknown": "Không nhận được phản hồi, nên việc này có thể đã được thực hiện. Hãy kiểm tra thiết bị trước khi thử lại.",
+      "alreadyQueued": "Một lần cài đặt lại hoặc kiểm tra lại ứng dụng này trước đó vẫn chưa xong trên thiết bị. Hãy chờ kết quả.",
+      "notSent": "Chưa gửi, vì phiên của bạn không thể gia hạn lúc này. Bạn vẫn đang đăng nhập: hãy thử lại sau giây lát."
+    },
+    "refreshFailed": "Không thể làm mới danh sách này. Nội dung hiển thị có thể đã cũ."
+  },
+  "heldVersions": {
+    "loading": "Đang tải các phiên bản bị giữ lại",
+    "loadFailed": "Không thể tải các phiên bản bị giữ lại.",
+    "refreshFailed": "Không thể làm mới danh sách. Đang hiển thị kết quả gần nhất.",
+    "description": "Các phiên bản Breeze sẽ không cài đặt. Một phiên bản áp dụng cho mọi thiết bị thuộc tài khoản đối tác của bạn, trừ khi ghi rõ chỉ giữ lại cho một tổ chức.",
+    "onlyFor": "Chỉ cho {{organization}}. Sẽ giữ lại cho tất cả nếu một tổ chức thứ hai báo cáo phiên bản này.",
+    "oneOrganization": "một tổ chức",
+    "holdForAll": "Giữ lại cho tất cả",
+    "holdForAllRow": "Giữ lại {{packageId}} {{version}} cho tất cả tổ chức",
+    "holdButton": "Giữ lại một phiên bản",
+    "empty": "Không có phiên bản nào bị giữ lại.",
+    "release": "Bỏ giữ",
+    "untilReleased": "Đến khi bỏ giữ",
+    "fixesCves": "Khắc phục {{cves}}",
+    "columns": {
+      "package": "Gói",
+      "version": "Phiên bản",
+      "why": "Lý do",
+      "until": "Đến khi",
+      "actions": "Thao tác"
+    },
+    "why": {
+      "removesApp_one": "Đã gỡ mất ứng dụng trên {{count}} thiết bị của bạn",
+      "removesApp_other": "Đã gỡ mất ứng dụng trên {{count}} thiết bị của bạn",
+      "failsToInstall_one": "Cài đặt thất bại trên {{count}} thiết bị của bạn",
+      "failsToInstall_other": "Cài đặt thất bại trên {{count}} thiết bị của bạn",
+      "removesAppNoCount": "Đã gỡ mất ứng dụng sau một lần cập nhật",
+      "failsToInstallNoCount": "Cài đặt thất bại",
+      "heldBy": "Được giữ lại bởi {{name}}",
+      "heldManually": "Giữ lại thủ công",
+      "advisoryRemovesApp": "Khuyến cáo của Breeze: gỡ mất ứng dụng",
+      "advisoryFailsToInstall": "Khuyến cáo của Breeze: cài đặt thất bại"
+    },
+    "releaseConfirm": {
+      "title": "Bỏ giữ phiên bản này?",
+      "message": "{{packageId}} {{version}} có thể được cài đặt lại trên mọi thiết bị thuộc tài khoản đối tác của bạn."
+    },
+    "toasts": {
+      "heldForAll": "{{packageId}} {{version}} hiện được giữ lại cho tất cả tổ chức cho đến khi bạn bỏ giữ.",
+      "released": "Đã bỏ giữ {{packageId}} {{version}}",
+      "held": "Đang giữ lại {{packageId}} {{version}}"
+    },
+    "errors": {
+      "mfaRequired": "Giữ lại hoặc bỏ giữ một phiên bản cần một phiên đăng nhập bằng xác thực hai yếu tố. Hãy đăng nhập lại với yếu tố thứ hai của bạn.",
+      "releaseFailed": "Không thể bỏ giữ phiên bản",
+      "holdFailed": "Không thể giữ lại phiên bản"
+    },
+    "dialog": {
+      "title": "Giữ lại một phiên bản",
+      "explain": "Việc giữ lại này áp dụng cho mọi tổ chức thuộc tài khoản đối tác của bạn. Breeze sẽ không cài phiên bản này cho đến khi bạn bỏ giữ.",
+      "packageLabel": "ID gói",
+      "packagePlaceholder": "vd: Zoom.Zoom",
+      "packageInvalid": "Nhập ID gói winget, chẳng hạn Zoom.Zoom.",
+      "versionLabel": "Phiên bản",
+      "versionPlaceholder": "vd: 6.4.1.1234",
+      "versionInvalid": "Nhập một phiên bản, không có khoảng trắng.",
+      "noteLabel": "Ghi chú (không bắt buộc)",
+      "notePlaceholder": "Lý do phiên bản này bị giữ lại",
+      "submit": "Giữ lại phiên bản"
+    },
+    "releaseRow": "Bỏ giữ {{packageId}} {{version}}"
+  },
+  "missingPatch": {
+    "heading": "Thiết bị thiếu {{patch}}",
+    "headingUnnamed": "Thiết bị thiếu một bản vá",
+    "chip": "Thiếu: {{patch}}",
+    "chipUnnamed": "Thiếu một bản vá",
+    "scopeAll": "Chỉ liệt kê các thiết bị thiếu bản vá này, từ tất cả tổ chức.",
+    "scopeOrg": "Chỉ liệt kê thiết bị của {{org}}. Để xem các tổ chức khác, hãy đổi tổ chức ở thanh đầu trang.",
+    "installNote": "“{{action}}” cài mọi bản vá đã phê duyệt mà thiết bị cần, không chỉ bản này. Bản vá này chỉ được cài nếu đã được phê duyệt.",
+    "showAll": "Hiện tất cả thiết bị",
+    "empty": "Không còn thiết bị nào thiếu bản vá này.",
+    "emptyOrg": "Không có thiết bị nào của {{org}} thiếu bản vá này.",
+    "notFound": "Bản vá này không còn tồn tại, hoặc không thiết bị nào của bạn báo cáo nó.",
+    "unreadable": "Liên kết không chỉ định bản vá nào, nên không có thiết bị nào được liệt kê.",
+    "nameFailed": "Không thể tải tên bản vá. Danh sách vẫn chỉ hiện các thiết bị thiếu bản vá này."
   }
 }

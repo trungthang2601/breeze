@@ -11,6 +11,9 @@ import (
 	"strconv"
 	"sync"
 	"time"
+
+	"github.com/breeze-rmm/agent/internal/procspawn"
+	"github.com/breeze-rmm/agent/internal/remote/rtcguard"
 )
 
 // =============================================================================
@@ -216,7 +219,7 @@ func (e *ffmpegNVENCEncoder) start() error {
 		"-f", "h264", "pipe:1",
 	}
 
-	cmd := exec.Command(e.ffmpegPath, args...)
+	cmd := procspawn.Command(e.ffmpegPath, args...)
 	stdin, err := cmd.StdinPipe()
 	if err != nil {
 		return fmt.Errorf("stdin pipe: %w", err)
@@ -238,8 +241,8 @@ func (e *ffmpegNVENCEncoder) start() error {
 	e.aus = make(chan []byte, 8)
 	e.readErr = nil
 
-	go e.readLoop(stdout)
-	go logFFmpegStderr(stderr)
+	go rtcguard.Func("nvenc read loop", func() { e.readLoop(stdout) })()
+	go rtcguard.Func("nvenc stderr", func() { logFFmpegStderr(stderr) })()
 
 	e.inited = true
 	slog.Info("ffmpeg-nvenc encoder started",

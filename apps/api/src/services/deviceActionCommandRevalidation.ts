@@ -2,7 +2,7 @@
  * Delivery-time authority re-derivation for device actions and software
  * installs.
  *
- * Reboot, shutdown, safe-mode and forced reboot, incident containment,
+ * Reboot, shutdown, safe-mode and forced reboot, session lock, incident containment,
  * software install, uninstall and update, and service restart are queued on
  * `devices:execute` (the device command, force-reboot, device software,
  * software deployment, software policy and remediation routes, and the AI
@@ -14,13 +14,15 @@
  * `devices:execute` as the grant. An automation's install carries the
  * automation's creator as requester, so it is re-checked the same way. A row
  * with no requester (the maintenance reboot sweep, a policy-owned or
- * configuration-policy automation install, an automatic software policy
- * uninstall) is left alone.
+ * configuration-policy automation install) is left alone, except an automatic
+ * software policy uninstall: its authority is the policy, which is asked again
+ * (softwareUninstallRevalidation.ts).
  */
 import {
   auditClaimCancels,
   registerCommandRevalidation,
   type CommandRevalidationReader,
+  type CommandRevalidationResult,
   type CommandRevalidationRow,
   type ClaimCancelReason,
 } from './commandClaimEligibility';
@@ -32,6 +34,8 @@ export const DEVICE_ACTION_REVALIDATED_TYPES: readonly string[] = [
   'shutdown',
   'reboot_safe_mode',
   'force_reboot',
+  // #14375: lock a device's signed-in session, queued on devices:execute.
+  'lock',
   'execute_containment',
   'software_install',
   // The device software tab and the assistant's device software tool queue
@@ -44,6 +48,11 @@ export const DEVICE_ACTION_REVALIDATED_TYPES: readonly string[] = [
   // service tool. A service monitor's restart runs on the agent's own watch
   // and queues nothing here.
   'restart_service',
+  // #14129: the broken-install Repair route queues repair_package and the
+  // Re-check route verify_packages, both on devices:execute. A sweep-queued
+  // verify_packages has no requester and is left alone.
+  'repair_package',
+  'verify_packages',
 ];
 
 export async function revalidateDeviceActionAuthority(
@@ -53,8 +62,19 @@ export async function revalidateDeviceActionAuthority(
   return revalidateRequesterPermission(reader, row, PERMISSIONS.DEVICES_EXECUTE);
 }
 
+export async function revalidateSoftwareUninstall(
+  reader: CommandRevalidationReader,
+  row: CommandRevalidationRow,
+): Promise<CommandRevalidationResult> {
+  if (row.createdBy != null) return revalidateDeviceActionAuthority(reader, row);
+  // DYNAMIC, as in installPatchesRevalidation: this module is on the claim
+  // module's load path and the policy resolver must not be.
+  const { automaticUninstallRefusal } = await import('./softwareUninstallRevalidation');
+  return automaticUninstallRefusal(reader, row);
+}
+
 for (const type of DEVICE_ACTION_REVALIDATED_TYPES) {
-  registerCommandRevalidation(type, revalidateDeviceActionAuthority);
+  registerCommandRevalidation(type, type === 'software_uninstall' ? revalidateSoftwareUninstall : revalidateDeviceActionAuthority);
 }
 // Every claim-time cancel of these types is audited and names its reason on
 // the deployment result or automation action it owned.

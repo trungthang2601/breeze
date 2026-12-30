@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from "react";
-import { Link2, Link2Off, Circle, Plus } from "lucide-react";
-import { fetchWithAuth } from "../../stores/auth";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Link2, Link2Off, Plus } from "lucide-react";
+import { useRecordFetch } from "@/hooks/useRecordOrg";
 import { runAction, handleActionError } from "../../lib/runAction";
 import { ConfirmDialog } from "../shared/ConfirmDialog";
 import LinkGroupAddMemberDialog from "./LinkGroupAddMemberDialog";
@@ -11,36 +11,21 @@ import {
 } from "./linkGroupSelection";
 import { useTranslation } from "react-i18next";
 import "../../lib/i18n";
+import { useDeviceListPreview } from "./list/useDeviceListPreview";
+import { LinkedProfilesList } from "./LinkedProfilesList";
+import DeviceLinkedProfilesTable from "./DeviceLinkedProfilesTable";
+import {
+  linkedProfileRow,
+  orderedMembers,
+  type LinkedProfile,
+  type LinkGroupSummary,
+} from "./linkedProfileRows";
 
-/** One member (boot profile, host server, or guest VM) of a link group. */
-export interface LinkedProfile {
-  deviceId: string;
-  hostname: string;
-  displayName: string | null;
-  osType: string;
-  osVersion: string;
-  agentVersion: string;
-  status: string;
-  lastSeenAt: string | null;
-  /** vm_host groups (#2308): 'host' | 'guest'. null for multiboot peers. */
-  role?: string | null;
-}
+export type { LinkedProfile } from "./linkedProfileRows";
 
 interface LinkGroupResponse {
-  group: { id: string; orgId?: string; kind?: string; name: string | null } | null;
+  group: LinkGroupSummary | null;
   members: LinkedProfile[];
-}
-
-function formatLastSeen(iso: string | null): string {
-  if (!iso) return "Never";
-  const then = new Date(iso).getTime();
-  if (Number.isNaN(then)) return "Unknown";
-  const mins = Math.floor((Date.now() - then) / 60000);
-  if (mins < 1) return "Just now";
-  if (mins < 60) return `${mins}m ago`;
-  const hours = Math.floor(mins / 60);
-  if (hours < 24) return `${hours}h ago`;
-  return new Date(iso).toLocaleDateString();
 }
 
 export default function DeviceLinkedProfilesTab({
@@ -48,7 +33,9 @@ export default function DeviceLinkedProfilesTab({
 }: {
   deviceId: string;
 }) {
+  const fetchWithAuth = useRecordFetch();
   const { t } = useTranslation("devices");
+  const preview = useDeviceListPreview();
   const [data, setData] = useState<LinkGroupResponse | null>(null);
   const [loading, setLoading] = useState(true);
   // 'none' = ok, 'denied' = 403 (a Retry can never succeed), 'other' = a
@@ -97,9 +84,9 @@ export default function DeviceLinkedProfilesTab({
   const group = data?.group ?? null;
   const isVmHost = group?.kind === 'vm_host';
   // vm_host (#2308): host first, then guests, preserving API order within each.
-  const members = isVmHost
-    ? [...(data?.members ?? [])].sort((a, b) => (a.role === 'host' ? -1 : 0) - (b.role === 'host' ? -1 : 0))
-    : data?.members ?? [];
+  const members = useMemo(() => orderedMembers(data?.members ?? [], group?.kind), [data, group?.kind]);
+  // The shared list's rows: the same members, in the same order.
+  const rows = useMemo(() => (group ? members.map((m) => linkedProfileRow(m, group)) : []), [members, group]);
   // Room left under the API's group-size ceiling, and never more than one
   // PATCH accepts.
   const addRoom = Math.max(
@@ -146,12 +133,12 @@ export default function DeviceLinkedProfilesTab({
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ removeDeviceIds: [deviceId] }),
           }),
-        errorFallback: t("linkedProfilesTab.toasts.unlinkFailed"),
-        successMessage: t("linkedProfilesTab.toasts.unlinked"),
+        errorFallback: t("recordWords.linked.unlinkFailed"),
+        successMessage: t("recordWords.linked.unlinked"),
       });
       await load();
     } catch (err) {
-      handleActionError(err, t("linkedProfilesTab.toasts.unlinkFailed"));
+      handleActionError(err, t("recordWords.linked.unlinkFailed"));
     } finally {
       setBusy(false);
     }
@@ -166,12 +153,12 @@ export default function DeviceLinkedProfilesTab({
           fetchWithAuth(`/devices/link-groups/${group.id}`, {
             method: "DELETE",
           }),
-        errorFallback: t("linkedProfilesTab.toasts.removeFailed"),
-        successMessage: t("linkedProfilesTab.toasts.removed"),
+        errorFallback: t("recordWords.linked.removeFailed"),
+        successMessage: t("recordWords.linked.removed"),
       });
       await load();
     } catch (err) {
-      handleActionError(err, t("linkedProfilesTab.toasts.removeFailed"));
+      handleActionError(err, t("recordWords.linked.removeFailed"));
     } finally {
       setBusy(false);
       // Close on FAILURE as well as success. runAction surfaces the failure as a
@@ -183,7 +170,7 @@ export default function DeviceLinkedProfilesTab({
     }
   };
 
-  if (loading) {
+  if (loading || !preview.settled) {
     return (
       <div className="rounded-lg border bg-card p-6 text-sm text-muted-foreground">
         {t("deviceLinkedProfilesTab.loadingLinkedProfiles")}
@@ -243,9 +230,7 @@ export default function DeviceLinkedProfilesTab({
           {t("deviceLinkedProfilesTab.toGroupThemWhenOnlyOne")}{" "}
         </p>
         <p className="mt-2 max-w-prose text-sm text-muted-foreground">
-          {t("linkedProfilesTab.vmHostHintBefore")}{" "}
-          <span className="font-medium">{t("linkVmHostModal.title")}</span>{" "}
-          {t("linkedProfilesTab.vmHostHintAfter")}
+          {t("recordWords.linked.vmHostHint", { action: t("deviceListV2.actions.linkVmHost") })}
         </p>
       </div>
     );
@@ -259,8 +244,8 @@ export default function DeviceLinkedProfilesTab({
           <h3 className="text-sm font-semibold">
             {group.name ||
               (isVmHost
-                ? t("linkedProfilesTab.vmHostGroup")
-                : t("linkedProfilesTab.linkedBootProfiles"))}
+                ? t("deviceLinkedProfilesTab.vmHostTitle")
+                : t("deviceLinkedProfilesTab.multibootTitle"))}
           </h3>
           <span className="rounded-full border px-2 py-0.5 text-xs text-muted-foreground">
             {isVmHost
@@ -345,102 +330,11 @@ export default function DeviceLinkedProfilesTab({
         />
       )}
 
-      <div className="overflow-hidden rounded-lg border">
-        <table className="w-full text-sm">
-          <thead className="bg-muted/50 text-left text-xs uppercase text-muted-foreground">
-            <tr>
-              <th className="px-3 py-2 font-medium">
-                {isVmHost
-                  ? t("common:labels.device")
-                  : t("deviceLinkedProfilesTab.profile")}
-              </th>
-              {isVmHost && (
-                <th className="px-3 py-2 font-medium">
-                  {t("linkedProfilesTab.role")}
-                </th>
-              )}
-              <th className="px-3 py-2 font-medium">
-                {t("deviceLinkedProfilesTab.os")}
-              </th>
-              <th className="px-3 py-2 font-medium">
-                {t("deviceLinkedProfilesTab.status")}
-              </th>
-              <th className="px-3 py-2 font-medium">
-                {t("deviceLinkedProfilesTab.agent")}
-              </th>
-              <th className="px-3 py-2 font-medium">
-                {t("deviceLinkedProfilesTab.lastSeen")}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {members.map((m) => {
-              const isOnline = m.status === "online";
-              const isCurrent = m.deviceId === deviceId;
-              return (
-                <tr
-                  key={m.deviceId}
-                  data-testid={`linked-profile-${m.deviceId}`}
-                  className={`border-t ${isOnline ? "" : "text-muted-foreground"} ${isCurrent ? "bg-muted/30" : ""}`}
-                >
-                  <td className="px-3 py-2">
-                    <div className="font-medium">
-                      {m.displayName || m.hostname}
-                      {isCurrent && (
-                        <span className="ml-2 text-xs text-muted-foreground">
-                          {t("deviceLinkedProfilesTab.thisDevice")}
-                        </span>
-                      )}
-                    </div>
-                    <div className="text-xs text-muted-foreground">
-                      {m.hostname}
-                    </div>
-                  </td>
-                  {isVmHost && (
-                    <td className="px-3 py-2" data-testid={`linked-profile-${m.deviceId}-role`}>
-                      <span
-                        className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium ${
-                          m.role === 'host' ? 'border-primary/40 text-primary' : 'text-muted-foreground'
-                        }`}
-                      >
-                        {/* Only assert a role the data actually carries — a
-                            null/unknown role (invariant violation, stale
-                            payload) renders a neutral dash, not "Guest". */}
-                        {m.role === 'host'
-                          ? t("linkedProfilesTab.roleHost")
-                          : m.role === 'guest'
-                            ? t("linkedProfilesTab.roleGuest")
-                            : '—'}
-                      </span>
-                    </td>
-                  )}
-                  <td className="px-3 py-2 capitalize">
-                    {m.osType}{" "}
-                    <span className="text-xs text-muted-foreground">
-                      {m.osVersion}
-                    </span>
-                  </td>
-                  <td className="px-3 py-2">
-                    <span
-                      className={`inline-flex items-center gap-1.5 ${isOnline ? "text-success" : "text-muted-foreground"}`}
-                      data-testid={`linked-profile-${m.deviceId}-status`}
-                    >
-                      <Circle
-                        className={`h-2 w-2 ${isOnline ? "fill-success" : "fill-muted-foreground"}`}
-                      />
-                      {isOnline
-                        ? t("deviceLinkedProfilesTab.online")
-                        : m.status}
-                    </span>
-                  </td>
-                  <td className="px-3 py-2">v{m.agentVersion}</td>
-                  <td className="px-3 py-2">{formatLastSeen(m.lastSeenAt)}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+      {preview.available ? (
+        <LinkedProfilesList rows={rows} deviceId={deviceId} isVmHost={isVmHost} />
+      ) : (
+        <DeviceLinkedProfilesTable members={members} deviceId={deviceId} isVmHost={isVmHost} />
+      )}
     </div>
   );
 }

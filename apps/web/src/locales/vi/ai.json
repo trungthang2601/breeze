@@ -16,6 +16,26 @@
     "pendingApproverTitle": "Đang chờ người phê duyệt",
     "selfApproveTitle": "Cần có sự phê duyệt của bạn",
     "pendingApproverDescription": "Thao tác này cần được phê duyệt trong mục Phê duyệt hoặc ứng dụng di động Breeze.",
+    "askReason": {
+      "standing_instruction": "Hỏi vì một chỉ dẫn thường trực áp dụng cho một thiết bị trong yêu cầu này",
+      "chat_paused": "Hỏi vì cuộc trò chuyện này đang tạm dừng",
+      "pause_unknown": "Hỏi vì Breeze không thể kiểm tra cuộc trò chuyện này có đang tạm dừng hay không",
+      "outside_plan": "Hỏi vì đây không phải bước tiếp theo của kế hoạch đã phê duyệt",
+      "many_devices": "Hỏi vì thao tác này ảnh hưởng đến {{count}} thiết bị",
+      "all_customers": "Hỏi vì thao tác này có thể ảnh hưởng đến mọi tổ chức thuộc đối tác",
+      "runs_as_admin": "Hỏi vì thao tác này chạy trên thiết bị với quyền quản trị viên",
+      "remote_control": "Hỏi vì thao tác này điều khiển từ xa một thiết bị",
+      "customer_sees": "Hỏi vì thao tác này có thể đến được khách hàng hoặc người dùng cuối",
+      "changes_access": "Hỏi vì thao tác này thay đổi tài khoản hoặc quyền truy cập",
+      "affects_billing": "Hỏi vì thao tác này ảnh hưởng đến thanh toán",
+      "reads_private": "Hỏi vì thao tác này có thể đọc dữ liệu riêng tư trên thiết bị",
+      "lowers_protection": "Hỏi vì thao tác này gỡ bỏ một lớp bảo vệ an ninh",
+      "cannot_undo": "Hỏi vì thao tác này không thể hoàn tác",
+      "changes_policy": "Hỏi vì thao tác này thay đổi một chính sách",
+      "runs_on_its_own": "Hỏi vì thao tác này thay đổi những gì chạy tự động",
+      "changes_alerting": "Hỏi vì thao tác này thay đổi cảnh báo hoặc giám sát",
+      "needs_approver": "Hỏi vì loại thao tác này cần người phê duyệt"
+    },
     "timeRemaining": "Còn lại {{minutes}} phút {{seconds}} giây",
     "urgentWarning": "Còn lại dưới 30 giây. Yêu cầu này sẽ bị từ chối tự động.",
     "progressLabel": "Thời gian còn lại trước khi tự động từ chối",
@@ -65,6 +85,7 @@
     "policyRefused": "Chính sách phê duyệt của tổ chức bạn yêu cầu xác minh mạnh hơn để phê duyệt thao tác này. Thao tác vẫn đang chờ: hãy phê duyệt trong trang Phê duyệt.",
     "openInApprovals": "Mở trong Phê duyệt",
     "codeRejected": "Mã đó không được chấp nhận. Mỗi mã chỉ dùng được một lần, hãy đợi mã tiếp theo từ ứng dụng xác thực rồi thử lại.",
+    "partnerApproverRequired": "Thao tác này thuộc về chính đối tác, nên cần một người ở đối tác phê duyệt, không phải tổ chức liên quan.",
     "approverScopeRequired": "Phê duyệt này ảnh hưởng đến mọi tổ chức thuộc đối tác, nên cần người phê duyệt cấp đối tác có quyền truy cập tất cả tổ chức.",
     "noApproverDevice": "Tự phê duyệt yêu cầu đòi hỏi Touch ID / Windows Hello.",
     "freshFactorRequired": "Kiểm tra này cần xác nhận passkey mới (Touch ID, Windows Hello hoặc khóa phần cứng) dành riêng cho lần phê duyệt này. Thử lại.",
@@ -86,7 +107,8 @@
     "waiting": "Đang chờ phản hồi...",
     "placeholder": "Hỏi về các thiết bị của bạn...",
     "stopResponse": "Dừng phản hồi",
-    "send": "Gửi tin nhắn"
+    "send": "Gửi tin nhắn",
+    "armed": "Sẽ gửi khi câu trả lời này xong. Nhấn Esc để giữ lại."
   },
   "aiChatMessages": {
     "title": "Breeze AI",
@@ -97,6 +119,8 @@
     "unattendedRelease": "Được xem xét bởi bộ đánh giá tập lệnh AI và phát hành mà không cần thẻ phê duyệt.",
     "openScriptProposal": "Mở đề xuất để xem các lần chạy hoặc lưu vào thư viện",
     "pauseAi": "Tạm dừng AI",
+    "paused": "Cuộc trò chuyện này đang tạm dừng. Mọi thay đổi đều hỏi trước.",
+    "resumeAi": "Tiếp tục",
     "quickActions": {
       "serverHealth": {
         "label": "Kiểm tra sức khỏe máy chủ",
@@ -154,7 +178,13 @@
     "noConversations": "Chưa có cuộc trò chuyện nào",
     "m365Customer": "Khách hàng M365",
     "noM365Customer": "Không phải khách hàng M365",
-    "dismiss": "Bỏ qua"
+    "dismiss": "Bỏ qua",
+    "tabs": {
+      "label": "Chế độ trợ lý",
+      "session": "Phiên trực tiếp",
+      "sessionHint": "Tự xử lý việc này. Breeze AI thao tác trong cuộc trò chuyện này và hỏi tại đây khi cần phê duyệt.",
+      "wispHint": "Trợ lý thường trực của bạn. Wisp giao các việc dài hơn cho chuyên viên và báo cáo lại."
+    }
   },
   "aiConversationMove": {
     "openInAssistant": "Mở trong Breeze AI",
@@ -306,7 +336,11 @@
       "ruleNameRequired": "Mỗi quy tắc DLP tùy chỉnh cần có một tên",
       "invalidPattern": "Quy tắc DLP \"{{ruleName}}\" có mẫu không hợp lệ — hãy sửa trước khi lưu",
       "save": "Không thể lưu chính sách",
-      "load": "Không thể tải chính sách tổ chức."
+      "load": "Không thể tải chính sách tổ chức.",
+      "loadUsers": "Không thể tải người dùng của tổ chức này.",
+      "limitRange": "Nhập một số nguyên từ {{min}} đến {{max}}.",
+      "wholeOrBlank": "Nhập một số nguyên từ {{min}} đến {{max}}, hoặc để trống.",
+      "amountOrBlank": "Nhập một số tiền từ {{min}} đến {{max}} với tối đa hai chữ số thập phân, hoặc để trống nếu không giới hạn."
     },
     "messages": {
       "saved": "Đã lưu chính sách"
@@ -379,7 +413,12 @@
     "matchCount_other": "{{count}} kết quả khớp trong mẫu",
     "patternCompiles": "Mẫu hợp lệ — thêm mẫu kiểm tra ở trên để xem kết quả khớp",
     "patternError": "Lỗi mẫu: {{error}}",
-    "savePolicy": "Lưu chính sách"
+    "savePolicy": "Lưu chính sách",
+    "titleFor": "Chính sách cho {{organization}}",
+    "unsavedConfirm": "Chính sách này có thay đổi chưa lưu. Rời đi và bỏ các thay đổi?",
+    "discardTitle": "Bỏ các thay đổi của chính sách này?",
+    "discardMessage": "Các thay đổi của bạn chưa được lưu. Rời khỏi chính sách sẽ bỏ chúng.",
+    "discardConfirm": "Bỏ thay đổi"
   },
   "sessionsTab": {
     "toolStatus": {
@@ -508,10 +547,13 @@
   "workspaceChatPanel": {
     "errors": {
       "autoDraft": "Không thể tự động soạn thảo từ cuộc trò chuyện này — bạn có thể điền phiếu hỗ trợ thủ công.",
-      "createTicket": "Không thể tạo phiếu hỗ trợ."
+      "createTicket": "Không thể tạo phiếu hỗ trợ.",
+      "restore": "Không thể tải cuộc trò chuyện này.",
+      "restoreHint": "Các tin nhắn vẫn được lưu. Hãy thử lại để đọc chúng."
     },
     "createTicket": "Tạo phiếu hỗ trợ",
-    "dismiss": "Bỏ qua"
+    "dismiss": "Bỏ qua",
+    "conversation": "Cuộc trò chuyện"
   },
   "workspaceEmptyState": {
     "title": "Breeze AI",
@@ -721,6 +763,7 @@
       "opening": "Đang mở…",
       "grantEnded": "Wisp không còn bật cho phạm vi này. Xác nhận đó là bạn để bật lại.",
       "unattendedReadsTitle": "Bật đọc không cần giám sát",
+      "eventLogsTitle": "Cho phép Wisp đọc thêm nhật ký sự kiện",
       "actingTitle": "Cho phép Wisp hành động trong phạm vi chính sách",
       "actingExplain": "Tùy chọn này cho phép Wisp khởi động lại một dịch vụ đã dừng mà không cần hỏi, nhưng chỉ khi chính sách tác nhân AI của bạn cho phép và đã có hai người nâng cấp loại khởi động lại đó. Bạn có thể hạ mức này bất cứ lúc nào.",
       "actingNeedsFactor": "Bật tùy chọn này cần passkey hoặc ứng dụng xác thực. Hãy thiết lập trong hồ sơ của bạn trước.",
@@ -764,6 +807,10 @@
         "registryKey": "Đọc khóa registry",
         "registryValue": "Đọc giá trị registry",
         "securityLog": "Tìm kiếm nhật ký sự kiện Security",
+        "eventLogs": "Tìm kiếm các nhật ký sự kiện sau: Application, WMI, Windows Hello, đăng nhập Microsoft Entra, Hyper-V, in ấn và tác vụ đã lên lịch, cùng các tìm kiếm có lọc trong System và Setup",
+        "eventLogsNote": "Các chương trình tự ghi văn bản vào những nhật ký này, nên chúng có thể chứa dữ liệu cá nhân hoặc mật khẩu. Nhật ký PowerShell luôn hỏi trước.",
+        "eventLogsNew": "Mới: công tắc này giờ cũng có thể áp dụng cho nhiều nhật ký sự kiện hơn, như nhật ký Application, Hyper-V và đăng nhập. Wisp vẫn hỏi trước khi đọc chúng cho đến khi bạn xác nhận.",
+        "eventLogsConfirm": "Xem lại và xác nhận",
         "deviceNote": "Lưu ghi chú về thiết bị",
         "applies": "Áp dụng cho hội thoại mới và lượt chạy nền mới."
       },
@@ -826,6 +873,8 @@
       "resumeFailed": "Không thể tiếp tục Wisp",
       "unattendedReadsOn": "Đã bật đọc không cần giám sát",
       "unattendedReadsOnFailed": "Không thể bật đọc không cần giám sát",
+      "eventLogsOn": "Wisp giờ có thể đọc các nhật ký sự kiện này mà không cần hỏi",
+      "eventLogsOnFailed": "Không thể thêm các nhật ký sự kiện này",
       "unattendedReadsOff": "Đã tắt đọc không cần giám sát",
       "unattendedReadsOffFailed": "Không thể tắt đọc không cần giám sát",
       "summaryRefineOn": "Đã bật ghi chú phiên",
@@ -1008,7 +1057,8 @@
       },
       "cancel": "Hủy kiểm tra lại",
       "cancelled": "Đã hủy kiểm tra lại",
-      "cancelFailed": "Không thể hủy kiểm tra lại."
+      "cancelFailed": "Không thể hủy kiểm tra lại.",
+      "labelledUntil": "{{label}} · dừng chờ lúc {{time}}"
     },
     "welcome": {
       "title": "Tôi đang xem xét {{scope}}.",
@@ -1094,6 +1144,13 @@
         "patch_install": "cài bản vá",
         "any_change": "thực hiện bất kỳ thay đổi nào"
       }
+    },
+    "nextMoves": {
+      "label": "Trả lời nhanh",
+      "accept": "Được, tiến hành đi",
+      "acceptPrompt": "Được, tiến hành đi.",
+      "about": "Thêm về {{name}}",
+      "aboutPrompt": "Cho tôi biết thêm về {{name}}."
     }
   },
   "wispConcerns": {

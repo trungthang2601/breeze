@@ -35,6 +35,11 @@
     "confirm": "Vẫn giải quyết",
     "cancel": "Quay lại"
   },
+  "deleteConfirm": {
+    "title": "Xóa bước?",
+    "message": "Thao tác này xóa vĩnh viễn “{{step}}” khỏi danh sách kiểm tra. Không thể hoàn tác.",
+    "notKnown": "Không có phản hồi, nên chưa rõ bước đã được xóa hay chưa. Danh sách kiểm tra đang được đọc lại."
+  },
   "errors": {
     "loadFailed": "Không thể tải danh sách công việc.",
     "saveFailed": "Không thể lưu bước trong danh sách.",

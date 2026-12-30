@@ -1,4 +1,37 @@
 {
+  "startChat": {
+    "menuLabel": "Bắt đầu trò chuyện",
+    "title": "Bắt đầu trò chuyện",
+    "who": "Người nhận",
+    "signedInNow": "Đang đăng nhập",
+    "sharedAccount": "Yêu cầu này thuộc về tài khoản đó.",
+    "openRequests": "Yêu cầu đang mở",
+    "openTicket": "Mở phiếu hỗ trợ",
+    "firstMessage": "Tin nhắn",
+    "subject": "Chủ đề",
+    "explain": "{{name}} sẽ nhận được thông báo trên {{device}} và nội dung này được mở thành một yêu cầu trong Breeze Assist. Một phiếu hỗ trợ sẽ được tạo và giao cho bạn.",
+    "explainOffline": "{{device}} đang ngoại tuyến. {{name}} sẽ thấy nội dung này khi thiết bị trực tuyến trở lại.",
+    "send": "Gửi và tham gia",
+    "noAccount": "Không ai dùng Breeze Assist trên thiết bị này trong 30 ngày qua.",
+    "createTicket": "Tạo phiếu hỗ trợ",
+    "sendMessage": "Gửi tin nhắn",
+    "maybeSent": "Lần gửi trước của bạn có thể đã tạo một phiếu hỗ trợ. Hãy kiểm tra các yêu cầu đang mở ở trên trước khi gửi lại.",
+    "accountsChanged": "Các tài khoản hệ điều hành trên thiết bị này đã thay đổi. Hãy chọn lại. Tin nhắn của bạn vẫn còn ở đây.",
+    "loadFailed": "Không thể tải các tài khoản trên thiết bị này.",
+    "unavailable": "Không thể bắt đầu trò chuyện trên thiết bị này.",
+    "retry": "Thử lại",
+    "retryJoin": "Thử tham gia lại",
+    "created": "Đã tạo {{number}}",
+    "reasons": {
+      "requests_off": "Yêu cầu đang tắt cho tổ chức này.",
+      "messaging_off": "Nhắn tin đang tắt trong chính sách cấu hình của thiết bị này.",
+      "agent_unsupported": "Tác nhân của thiết bị này quá cũ để hỗ trợ yêu cầu.",
+      "no_recipient": "Không ai dùng Breeze Assist trên thiết bị này trong 30 ngày qua.",
+      "no_permission": "Bạn không có quyền bắt đầu trò chuyện.",
+      "rate_limited": "Đã bắt đầu quá nhiều cuộc trò chuyện. Hãy thử lại sau một phút.",
+      "device_unreachable": "Hiện không thể kết nối tới thiết bị này, nên không ai trên đó sẽ thấy yêu cầu. Hãy thử lại khi thiết bị hoạt động trở lại."
+    }
+  },
   "timeSync": {
     "title": "Thời gian",
     "loading": "Đang tải trạng thái thời gian…",
@@ -351,8 +384,8 @@
   },
   "changeSiteModal": {
     "failedToLoadSites": "Không thể tải danh sách chi nhánh",
-    "failedToChangeSite": "Không thể đổi chi nhánh",
-    "changeSite": "Đổi chi nhánh",
+    "failedToChangeSite": "Không thể chuyển thiết bị sang chi nhánh",
+    "changeSite": "Chuyển sang chi nhánh",
     "move": "Di chuyển",
     "toADifferentSiteWithin": "đến một chi nhánh khác trong",
     "currentSite": "Chi nhánh hiện tại",
@@ -379,13 +412,8 @@
     "moveDevices_one": "Di chuyển {{count}} thiết bị",
     "moveDevices_other": "Di chuyển {{count}} thiết bị",
     "bulkPolicyNote": "Việc di chuyển sẽ thay đổi chính sách cấu hình, thời gian bảo trì, định tuyến cảnh báo và báo cáo của chi nhánh nào áp dụng cho các thiết bị này. Breeze sẽ không tự động di chuyển chúng về lại.",
-    "failedToMoveDevices": "Không thể di chuyển các thiết bị. Vui lòng thử lại."
-  },
-  "decommissionedHiddenHint": {
-    "label": "đã ẩn {{count}} mục",
-    "show": "hiện",
-    "shownLabel": "đã hiện {{count}} mục",
-    "hide": "ẩn"
+    "failedToMoveDevices": "Không thể di chuyển các thiết bị. Vui lòng thử lại.",
+    "moveDevice": "Chuyển thiết bị"
   },
   "deviceActions": {
     "moreActions": "Thêm hành động",
@@ -399,10 +427,6 @@
       "notOnline": "Thiết bị không trực tuyến",
       "unknown": "Thiết bị chưa được thăm dò"
     },
-    "gateHint": {
-      "liveSessionOnly": "{{reason}} — Thiết bị đầu cuối từ xa cần agent kết nối. Các lệnh xếp hàng vẫn sẽ chạy khi kết nối lại.",
-      "allCommands": "{{reason}} — thiết bị không có agent để chạy lệnh."
-    },
     "confirm": {
       "reboot": {
         "title": "Khởi động lại thiết bị",
@@ -415,14 +439,14 @@
         "confirm": "Khởi động lại vào Chế độ an toàn"
       },
       "shutdown": {
-        "title": "Tắt nguồn thiết bị",
-        "message": "Bạn có chắc chắn muốn tắt nguồn {{hostname}} không? Thiết bị sẽ ngoại tuyến và cần được bật nguồn thủ công trở lại.",
-        "confirm": "Tắt nguồn"
+        "title": "Tắt thiết bị",
+        "message": "Bạn có chắc muốn tắt {{hostname}}? Thiết bị sẽ ngoại tuyến và cần được bật nguồn lại thủ công.",
+        "confirm": "Tắt máy"
       },
       "exitMaintenance": {
-        "title": "Thoát chế độ bảo trì",
-        "message": "Bạn có chắc chắn muốn thoát chế độ bảo trì cho {{hostname}} không?",
-        "confirm": "Thoát bảo trì"
+        "title": "Kết thúc bảo trì",
+        "message": "Kết thúc bảo trì cho {{hostname}}?",
+        "confirm": "Kết thúc bảo trì"
       },
       "enterMaintenance": {
         "title": "Vào chế độ bảo trì",
@@ -453,12 +477,12 @@
       },
       "clearSessions": {
         "title": "Đóng các phiên",
-        "message": "Kết thúc tất cả phiên điều khiển từ xa đang hoạt động cho {{hostname}}? Thao tác này sẽ ngắt kết nối của mọi người dùng hiện đang kết nối qua thiết bị đầu cuối, màn hình nền hoặc truyền tệp.",
+        "message": "Xóa các phiên từ xa bị treo của chính bạn cho {{hostname}}? Thao tác này kết thúc các lần thử kết nối do bạn khởi tạo mà chưa hoàn tất. Phiên của người dùng khác và các phiên đang kết nối không bị ảnh hưởng.",
         "confirm": "Xóa phiên"
       },
       "installHomebrew": {
         "title": "Cài đặt Homebrew",
-        "message": "Cài đặt Homebrew cho người dùng đang đăng nhập bằng bản sao chính thức của trình cài đặt được ghim mã xác thực checksum. Yêu cầu phiên console quản trị có quyền sudo đang hoạt động hoặc không cần mật khẩu; nếu không, quá trình cài đặt sẽ thất bại và lỗi được báo cáo lại.",
+        "message": "Cài đặt Homebrew trên {{hostname}} dưới quyền người dùng đang đăng nhập, bằng bản trình cài đặt chính thức đã được ghim phiên bản và xác minh checksum. Yêu cầu phiên console quản trị có thông tin sudo đang hoạt động hoặc không cần mật khẩu; nếu không, việc cài đặt sẽ thất bại và lỗi được báo cáo lại.",
         "confirm": "Cài đặt Homebrew"
       },
       "restartAgent": {
@@ -496,31 +520,19 @@
       "leaveHint": "Máy vẫn chạy tác nhân nhưng không thể quản lý.",
       "confirm": "Gỡ"
     },
-    "runScript": "Chạy tập lệnh",
     "runScriptQueuedLabel": "Chạy tập lệnh khi trực tuyến",
     "runScriptQueuedHint": "{{reason}}. Tập lệnh đã được xếp hàng và sẽ chạy khi thiết bị điểm danh lần tiếp theo.",
     "remoteTools": "Công cụ từ xa",
     "reRunAgentInventoryCollectorsSo": "Thu thập kiểm kê mới ngay",
     "refresh": "Làm mới",
-    "reboot": "Khởi động lại",
     "forceRebootNow": "Buộc khởi động lại ngay",
     "forceRebootHint": "Khởi động lại ngay lập tức và đóng các ứng dụng đang chạy. Dữ liệu chưa lưu sẽ bị mất.",
     "forceRebootAgentUpgradeRequired": "Yêu cầu nâng cấp tác nhân: buộc khởi động lại cần tác nhân từ phiên bản {{version}} trở lên",
     "forceRebootQueued": "Đã xếp hàng lệnh buộc khởi động lại cho {{hostname}}. Lệnh sẽ chạy ngay khi thiết bị không chạy tác vụ nào khác.",
-    "wake": "Đánh thức",
-    "rebootToSafeMode": "Khởi động lại vào Chế độ An toàn",
-    "deploySoftware": "Triển khai phần mềm",
     "clearSessions": "Xóa phiên",
-    "changeSite": "Đổi chi nhánh",
     "moveOrg": "Chuyển đến tổ chức",
-    "exitMaintenance": "Thoát chế độ bảo trì",
-    "enterMaintenance": "Vào chế độ bảo trì",
-    "decommission": "Gỡ",
-    "restore": "Khôi phục",
-    "permanentlyDelete": "Xóa vĩnh viễn",
     "sendAWakeOnLanPacket": "Gửi gói tin Wake-on-LAN thông qua tác nhân ngang hàng trực tuyến trên mạng LAN của thiết bị",
     "power": "Nguồn",
-    "shutdown": "Tắt máy",
     "editDetails": "Sửa chi tiết",
     "installHomebrew": "Cài đặt Homebrew",
     "restartAgent": "Khởi động lại tác nhân",
@@ -741,11 +753,9 @@
     "filterByDeviceClass": "Lọc theo loại thiết bị"
   },
   "deviceCompare": {
-    "failedToLoadDevices": "Không thể tải thiết bị",
     "failedToLoadDeviceDetails": "Không thể tải chi tiết thiết bị",
     "loadingDevices": "Đang tải thiết bị...",
     "deviceComparison": "So sánh thiết bị",
-    "compareHardwareSoftwarePatchesAndConfiguration": "So sánh phần cứng, phần mềm, bản vá và cấu hình trên toàn bộ hệ thống của bạn.",
     "exportPdf": "Xuất PDF",
     "exportCsv": "Xuất CSV",
     "linkCopied": "Đã sao chép liên kết",
@@ -765,7 +775,6 @@
     "fetchingComparisonData": "Đang tải dữ liệu so sánh...",
     "specsAtAGlance": "Thông số nhanh",
     "sideBySideHardwareAndAgent": "Chi tiết phần cứng và agent cạnh nhau.",
-    "devices": "thiết bị",
     "spec": "Thông số",
     "os": "HĐH",
     "disk": "Ổ đĩa",
@@ -778,23 +787,10 @@
     "uniqueTo": "Riêng cho",
     "noUniqueSoftware": "Không có phần mềm riêng.",
     "patchStatusComparison": "So sánh trạng thái bản vá",
-    "trackMissingAndInstalledPatchesPer": "Theo dõi bản vá thiếu và đã cài trên mỗi thiết bị.",
     "patchesTracked": "bản vá được theo dõi",
-    "installed": "đã cài",
-    "pending": "đang chờ",
-    "missing": "còn thiếu",
-    "missing2": "Thiếu:",
     "patch": "Bản vá",
     "noPatchDataAvailable": "Không có dữ liệu bản vá.",
-    "installed2": "Đã cài",
-    "missing3": "Thiếu",
     "pending2": "Đang chờ",
-    "unknown": "Không rõ",
-    "configurationDiff": "So sánh cấu hình",
-    "compareConfigurationValuesAcrossDevices": "So sánh các giá trị cấu hình giữa các thiết bị.",
-    "showAllKeys": "Hiển thị tất cả khóa",
-    "key": "Khóa",
-    "noConfigurationDifferencesDetected": "Không phát hiện sự khác biệt về cấu hình.",
     "performanceComparison": "So sánh hiệu năng",
     "compareCpuRamAndDiskUtilization": "So sánh xu hướng sử dụng CPU, RAM và ổ đĩa.",
     "noPerformanceDataAvailable": "Không có dữ liệu hiệu năng.",
@@ -807,19 +803,8 @@
     "deviceCount": "{{count}} thiết bị",
     "deviceCount_one": "{{count}} thiết bị",
     "deviceCount_other": "{{count}} thiết bị",
-    "errors": {
-      "fetchDevices": "Không thể tải thiết bị",
-      "fetchDevice": "Không thể tải thiết bị",
-      "unexpectedResponse": "Phản hồi bất ngờ",
-      "detailsCount": "Không thể tải chi tiết cho {{count}} thiết bị",
-      "detailsCount_one": "Không thể tải chi tiết cho {{count}} thiết bị",
-      "detailsCount_other": "Không thể tải chi tiết cho {{count}} thiết bị"
-    },
     "values": {
-      "device": "Thiết bị",
-      "patch": "Bản vá",
-      "unknown": "Không rõ",
-      "none": "Không có"
+      "device": "Thiết bị"
     },
     "status": {
       "online": "Trực tuyến",
@@ -843,11 +828,10 @@
     },
     "timeRangeSelectLabel": "Khoảng thời gian",
     "labels": {
-      "os": "HĐH",
       "cpu": "CPU",
       "ram": "RAM",
       "disk": "Ổ đĩa",
-      "agentVersion": "Phiên bản Agent"
+      "organization": "Tổ chức"
     },
     "csv": {
       "category": "Danh mục",
@@ -857,16 +841,26 @@
       "common": "Chung",
       "uniqueToDevice": "Riêng cho {{hostname}}",
       "patches": "Bản vá",
-      "missingForDevice": "{{hostname}} thiếu",
-      "configuration": "Cấu hình",
-      "filename": "device-comparison-{{timestamp}}.csv"
+      "filename": "device-comparison-{{timestamp}}.csv",
+      "performance": "Hiệu năng"
     },
     "report": {
       "title": "Báo cáo so sánh thiết bị",
-      "generated": "Đã tạo",
-      "noSoftwareData": "Không có dữ liệu phần mềm",
-      "configuration": "Cấu hình"
-    }
+      "generated": "Đã tạo"
+    },
+    "compareHardwareSoftwarePatchesAndPerformance": "So sánh phần cứng, phần mềm, bản vá và hiệu năng trên toàn bộ thiết bị của bạn.",
+    "notReported": "Chưa báo cáo",
+    "loadingSoftware": "Đang tải phần mềm...",
+    "loadingPatches": "Đang tải bản vá...",
+    "noSoftwareRecorded": "Không có phần mềm nào được ghi nhận cho các thiết bị này.",
+    "noSoftwareRecordedOnDevice": "Không có phần mềm nào được ghi nhận.",
+    "deviceNotRead": "Không đọc được {{hostname}} nên thiết bị này bị loại khỏi phép so sánh.",
+    "tooFewDevicesRead": "Đọc được ít hơn hai thiết bị đã chọn, nên không có gì để so sánh.",
+    "softwareNotLoaded": "Không thể tải phần mềm của {{hostnames}}.",
+    "patchesNotLoaded": "Không thể tải bản vá của {{hostnames}}.",
+    "noDataInLast24Hours": "{{hostname}}: không có dữ liệu trong 24 giờ qua.",
+    "noDataRecordedInRange": "{{hostname}}: không có dữ liệu được ghi nhận trong khoảng này.",
+    "dataStartsLater": "{{hostname}}: dữ liệu hiện có bắt đầu từ {{time}}, muộn hơn thời điểm bắt đầu của khoảng này."
   },
   "deviceComplianceTab": {
     "failedToLoadComplianceStatus": "Không thể tải trạng thái tuân thủ",
@@ -888,21 +882,14 @@
     "notCollectedProbeLimitHint": "Danh sách probe tuân thủ của tổ chức này đã đầy, nên ít nhất một kiểm tra ở đây chưa được thu thập. Kiểm tra đó sẽ không được đánh giá, cảnh báo hay khắc phục cho đến khi danh sách còn chỗ."
   },
   "deviceDetailPage": {
-    "failedToFetchDevice": "Không thể tải thiết bị",
     "refreshAfterEditFailed": "Đã lưu, nhưng không thể làm mới trang này. Hãy tải lại để thấy thay đổi ở mọi nơi.",
     "movedToOrg": "{{hostname}} đã được chuyển đến {{orgName}}",
-    "online": "trực tuyến",
-    "offline": "ngoại tuyến",
     "rebootToSafeMode": "Khởi động vào Chế độ An toàn",
-    "takenOutOf": "đã đưa ra khỏi",
-    "putInto": "đã đưa vào",
     "s": "s",
     "decommissionCancelled": "Đã hủy thao tác xóa",
     "permanentDeleteCancelled": "Đã hủy xóa vĩnh viễn",
     "failedToQueueScript": "Không thể đưa tập lệnh vào hàng đợi",
-    "loadingDevice": "Đang tải thiết bị...",
     "backToDevices": "Quay lại thiết bị",
-    "goBack": "Quay lại",
     "devices": "Thiết bị",
     "devicesCrumbOtherOrg": "Mở tab Thiết bị của {{deviceOrg}}; tổ chức làm việc của bạn vẫn là {{workingOrg}}",
     "devicesCrumbOtherOrgUnnamed": "Mở tab Thiết bị của {{deviceOrg}}; tổ chức làm việc của bạn không thay đổi",
@@ -911,7 +898,11 @@
       "queued": "Đã yêu cầu khởi động lại Agent cho {{hostname}}. Watchdog sẽ chạy tác vụ này ở lần kết nối tiếp theo.",
       "alreadyPending": "Yêu cầu khởi động lại Agent cho {{hostname}} đã được xếp hàng chờ watchdog.",
       "failed": "Không thể yêu cầu khởi động lại Agent cho {{hostname}}"
-    }
+    },
+    "movedLostValues_one": "Đã xóa {{count}} giá trị trường tùy chỉnh",
+    "movedLostValues_other": "Đã xóa {{count}} giá trị trường tùy chỉnh",
+    "movedLostGroups_one": "Đã kết thúc {{count}} tư cách thành viên nhóm tĩnh",
+    "movedLostGroups_other": "Đã kết thúc {{count}} tư cách thành viên nhóm tĩnh"
   },
   "deviceDetails": {
     "overview": "Tổng quan",
@@ -982,12 +973,9 @@
     "restartSourceOemUpdates": "Được yêu cầu bởi một lần chạy cập nhật của nhà sản xuất",
     "restartSourceManual": "Được yêu cầu bởi kỹ thuật viên",
     "restartSourceUnknown": "Khởi động lại theo lịch",
-    "agentV": "Agent v",
     "uptime": "Thời gian hoạt động",
     "lastSeen": "Lần cuối Thấy",
     "loggedInUser": "Người dùng đã đăng nhập",
-    "rail": "thanh",
-    "strip": "dải",
     "networkAsset": "Tài sản mạng",
     "networkAssets": "Tài sản mạng",
     "operatorTasks": "Tác vụ AI",
@@ -1046,15 +1034,8 @@
     "goToConfigPolicies": "Đi tới Chính sách cấu hình",
     "viewBreezeDefaults": "Xem mặc định của Breeze",
     "effectiveConfiguration": "Cấu hình hiệu lực",
-    "resolvedConfigurationFrom": "Cấu hình đã phân giải từ",
-    "assigned": "đã gán",
-    "policy": "chính sách",
-    "policies": "chính sách",
-    "enforcedFeature": "tính năng được áp dụng",
-    "s": "s",
     "refresh": "Làm mới",
     "from": "Từ:",
-    "linkedPolicy": "Chính sách liên kết:",
     "inheritedFrom": "Dựa trên {{name}}",
     "notEnforced": "Không áp dụng",
     "usingBreezeDefaults": "— sử dụng mặc định của Breeze",
@@ -1064,7 +1045,7 @@
     "policy2": "Chính sách",
     "features": "Tính năng",
     "patchApproval": {
-      "label": "phê duyệt",
+      "label": "Phê duyệt",
       "byRing": "được đặt bởi vòng cập nhật liên kết",
       "manualOnly": "chỉ phê duyệt thủ công (không liên kết vòng cập nhật)"
     },
@@ -1131,8 +1112,163 @@
         "name_email": "Tên và email",
         "name": "Chỉ tên",
         "generic": "Chung chung"
-      }
-    }
+      },
+      "peripheralExplainAdmission": "Thiết bị chưa được chấp nhận vào nhóm này, nên cho đến khi được chấp nhận, chính sách của nhóm chỉ áp dụng cho các lớp thiết bị mà nó nghiêm ngặt ít nhất bằng quy tắc thiết bị nhận được theo cách khác. Quy tắc của thiết bị theo từng lớp:",
+      "peripheralExplain": "Nhóm này không được dùng để chạy bất cứ thứ gì trên các thiết bị của nó, nên chính sách của nhóm chỉ áp dụng cho các lớp thiết bị mà nó nghiêm ngặt ít nhất bằng quy tắc thiết bị nhận được theo cách khác. Quy tắc của thiết bị theo từng lớp:",
+      "afterAdmission": "Khi thiết bị được chấp nhận vào nhóm, chính sách này sẽ áp dụng đầy đủ.",
+      "peripheralRule": "{{action}}, từ {{policy}}",
+      "peripheralFromRestriction": "nghiêm ngặt hơn, nên chính sách của nhóm được áp dụng",
+      "peripheralNoRule": "Không lớp thiết bị nào có quy tắc, nên thiết bị ngoại vi được cho phép.",
+      "peripheralClassesUnreadable": "Không đọc được quy tắc của thiết bị theo từng lớp thiết bị. Tab Thiết bị ngoại vi của nó hiển thị các quy tắc mà nó nhận được."
+    },
+    "summaryPolicies_one": "Được tổng hợp từ {{count}} chính sách đã gán",
+    "summaryPolicies_other": "Được tổng hợp từ {{count}} chính sách đã gán",
+    "summaryFeatures_one": "{{count}} tính năng được áp dụng",
+    "summaryFeatures_other": "{{count}} tính năng được áp dụng",
+    "settingValue": {
+      "daily": "hằng ngày",
+      "weekly": "hằng tuần",
+      "monthly": "hằng tháng",
+      "once": "một lần",
+      "never": "không bao giờ",
+      "always": "luôn luôn",
+      "if_required": "khi cần",
+      "maintenance_window": "khung bảo trì",
+      "manual": "thủ công",
+      "interval": "theo chu kỳ",
+      "info": "thông tin",
+      "warning": "cảnh báo",
+      "error": "lỗi",
+      "critical": "nghiêm trọng",
+      "monitor": "theo dõi",
+      "auto": "tự động"
+    },
+    "fields": {
+      "enabled": "Đã bật",
+      "version": "Phiên bản",
+      "items": "Mục",
+      "timezone": "Múi giờ",
+      "schedule": "Lịch",
+      "vendors": "Nhà cung cấp",
+      "purgeRemovedAfterDays": "Xóa hẳn thiết bị đã gỡ sau (ngày)",
+      "sources": "Nguồn",
+      "scheduleFrequency": "Tần suất",
+      "scheduleTime": "Thời gian",
+      "scheduleDayOfWeek": "Ngày trong tuần",
+      "scheduleDayOfMonth": "Ngày trong tháng",
+      "offlineBehavior": "Hành vi khi ngoại tuyến",
+      "rebootPolicy": "Khởi động lại",
+      "rebootDelayMinutes": "Độ trễ khởi động lại (phút)",
+      "rebootAllowDeferral": "Cho phép hoãn khởi động lại",
+      "rebootMaxDeferrals": "Số lần hoãn khởi động lại tối đa",
+      "rebootDeferralMinutes": "Thời lượng mỗi lần hoãn (phút)",
+      "rebootPromptTitle": "Tiêu đề thông báo khởi động lại",
+      "rebootPromptBody": "Nội dung thông báo khởi động lại",
+      "rebootPromptButton": "Nút của thông báo khởi động lại",
+      "rebootSuspendBitLocker": "Tạm dừng BitLocker khi khởi động lại",
+      "exclusiveWindowsUpdate": "Windows Update chỉ qua Breeze",
+      "applicationProviders": "Nhà cung cấp ứng dụng",
+      "retentionDays": "Thời gian lưu giữ (ngày)",
+      "maxEventsPerCycle": "Số sự kiện tối đa mỗi chu kỳ",
+      "collectCategories": "Danh mục được thu thập",
+      "minimumLevel": "Mức tối thiểu",
+      "collectionIntervalMinutes": "Chu kỳ thu thập (phút)",
+      "rateLimitPerHour": "Giới hạn mỗi giờ",
+      "detectionClasses": "Lớp phát hiện",
+      "includePaths": "Đường dẫn bao gồm",
+      "excludePaths": "Đường dẫn loại trừ",
+      "fileTypes": "Loại tệp",
+      "maxFileSizeBytes": "Tệp lớn nhất (byte)",
+      "workers": "Tiến trình xử lý",
+      "timeoutSeconds": "Thời gian chờ (giây)",
+      "suppressPatternIds": "Mẫu bị bỏ qua",
+      "scheduleType": "Loại lịch",
+      "intervalMinutes": "Chu kỳ (phút)",
+      "cron": "Cron",
+      "silentAccountConfig": "Thiết lập tài khoản tự động",
+      "filesOnDemand": "Files On-Demand",
+      "kfmSilentOptIn": "Tự động di chuyển thư mục đã biết",
+      "kfmFolders": "Thư mục đã biết cần di chuyển",
+      "kfmBlockOptOut": "Ngăn di chuyển thư mục đã biết trở lại",
+      "tenantAssociationId": "ID tenant Microsoft",
+      "restartOnChange": "Khởi động lại khi thay đổi",
+      "libraries": "Thư viện",
+      "backupMode": "Chế độ sao lưu",
+      "paths": "Đường dẫn",
+      "destinationConfigId": "ID đích",
+      "backupProfileId": "ID hồ sơ sao lưu",
+      "stagingDir": "Thư mục tạm",
+      "skipAppCaches": "Bỏ qua bộ nhớ đệm ứng dụng",
+      "recurrence": "Lặp lại",
+      "windowStart": "Bắt đầu khung giờ",
+      "durationHours": "Thời lượng (giờ)",
+      "suppressAlerts": "Tạm ẩn cảnh báo",
+      "suppressPatching": "Tạm dừng vá",
+      "suppressAutomations": "Tạm dừng tự động hóa",
+      "suppressScripts": "Tạm dừng tập lệnh",
+      "rebootIfPending": "Khởi động lại nếu đang chờ",
+      "notifyBeforeMinutes": "Thông báo trước (phút)",
+      "notifyOnStart": "Thông báo khi bắt đầu",
+      "notifyOnEnd": "Thông báo khi kết thúc",
+      "assistantEnabled": "Đã bật trợ lý",
+      "firstTab": "Tab đầu tiên",
+      "firstRunNotice": "Thông báo khi chạy lần đầu",
+      "customLinks": "Liên kết tùy chỉnh",
+      "showOpenPortal": "Hiện “Mở cổng”",
+      "showDeviceInfo": "Hiện thông tin thiết bị",
+      "showRequestSupport": "Hiện “Yêu cầu hỗ trợ”",
+      "portalUrl": "URL cổng",
+      "lifecycleMode": "Chế độ chạy",
+      "warnDays": "Cảnh báo trước (ngày)",
+      "criticalDays": "Nghiêm trọng trước (ngày)",
+      "beforePatching": "Trước khi vá",
+      "beforeScripts": "Trước khi chạy tập lệnh",
+      "beforeSoftwareInstall": "Trước khi cài phần mềm",
+      "labelPrefix": "Tiền tố nhãn",
+      "buttonMode": "Chế độ nút",
+      "configureSettings": "Thiết lập cài đặt",
+      "agents": "Tác nhân",
+      "pollIntervalMinutes": "Chu kỳ thăm dò (phút)",
+      "diskHealthIntervalMinutes": "Chu kỳ kiểm tra tình trạng ổ đĩa (phút)",
+      "enforceNtp": "Bắt buộc NTP",
+      "ntpServers": "Máy chủ NTP",
+      "dockerEnabled": "Đã bật Docker",
+      "podmanEnabled": "Đã bật Podman",
+      "hypervEnabled": "Đã bật Hyper-V",
+      "proxmoxEnabled": "Đã bật Proxmox",
+      "checkIntervalSeconds": "Chu kỳ kiểm tra (giây)",
+      "inheritance": "Kế thừa",
+      "uacInterceptionEnabled": "Đã bật chặn bắt UAC",
+      "scheduledScans": "Quét theo lịch",
+      "scanType": "Loại quét",
+      "scanMinute": "Quét: phút",
+      "scanHour": "Quét: giờ",
+      "scanDayOfMonth": "Quét: ngày trong tháng",
+      "scanDayOfWeek": "Quét: ngày trong tuần",
+      "autoQuarantine": "Tự động cách ly",
+      "exclusions": "Loại trừ",
+      "maxFileSizeMb": "Tệp lớn nhất (MB)",
+      "scanTimeoutMinutes": "Thời gian chờ quét (phút)",
+      "ruleSetIds": "Bộ quy tắc",
+      "hpCmslEnabled": "Đã bật HP CMSL",
+      "rules": "Quy tắc",
+      "enforcementLevel": "Mức thực thi",
+      "checkIntervalMinutes": "Chu kỳ kiểm tra (phút)"
+    },
+    "values": {
+      "yes": "có",
+      "no": "không",
+      "items_one": "{{count}} mục",
+      "items_other": "{{count}} mục",
+      "noVendor": "không có nhà cung cấp nào được bật",
+      "weeklyOn": "hằng tuần vào {{day}}",
+      "monthlyOnDay": "hằng tháng vào ngày {{day}}",
+      "vendorSchedule": "{{week}} {{day}}",
+      "vendorScheduleWindow": "{{week}} {{day}}, {{start}}, khung {{hours}} giờ"
+    },
+    "linkedItem": "Đã liên kết: {{name}}",
+    "linkedItemUnreadable": "Mục đã liên kết: không đọc được tên",
+    "linkedItemMissing": "Mục đã liên kết: không còn tồn tại hoặc bạn không thể xem"
   },
   "deviceEventLogViewer": {
     "failedToFetchActivities": "Không thể tải hoạt động",
@@ -1178,7 +1314,6 @@
     "runTimedOut": "Quá trình dọn dẹp vẫn đang diễn ra. Mở lại tab này sau để xem kết quả.",
     "agentUpdateRequired": "Cập nhật tác nhân của thiết bị này lên phiên bản {{version}} trở lên để chạy dọn dẹp hệ điều hành.",
     "confirmTitle": "Chạy dọn dẹp hệ điều hành?",
-    "confirmMessage": "{{count}} hành động sẽ chạy trên thiết bị này. Một số có thể mất đến 90 phút và không thể hoàn tác.",
     "confirmIrreversible": "Tôi hiểu các thay đổi này không thể hoàn tác.",
     "freed": "Đã giải phóng {{size}}",
     "volumeFreed": "{{mount}}: đã giải phóng {{size}}",
@@ -1205,7 +1340,9 @@
       "removes_packages": "Các gói không còn cần thiết sẽ bị gỡ cài đặt.",
       "removes_os_rollback": "Thiết bị này sẽ không thể hoàn nguyên về phiên bản Windows trước đó.",
       "removes_recovery_points": "Các bản chụp cục bộ đã bị xóa. Nếu đĩa Time Machine không được kết nối, thiết bị này không có điểm khôi phục nào khác."
-    }
+    },
+    "confirmMessage_one": "{{count}} thao tác sẽ chạy trên thiết bị này. Có thể mất tới 90 phút và không thể hoàn tác.",
+    "confirmMessage_other": "{{count}} thao tác sẽ chạy trên thiết bị này. Một số có thể mất tới 90 phút và không thể hoàn tác."
   },
   "deviceFilesystemTab": {
     "deviceIsOfflineScansRequireAConnectedAgent": "Thiết bị ngoại tuyến. Quét yêu cầu tác nhân đang kết nối.",
@@ -1297,7 +1434,6 @@
     "selectionSummary": "Đã chọn {{count}} · {{size}}",
     "executeSelected": "Xóa mục đã chọn ({{count}})",
     "confirmTitle": "Xóa vĩnh viễn các đối tượng dọn dẹp",
-    "confirmMessage": "Xóa {{count}} mục tổng dung lượng {{size}} từ {{volume}}? Thao tác này bỏ qua thùng rác và không thể hoàn tác.",
     "confirmPathsHeading": "Hiển thị {{shown}} / {{total}} đường dẫn",
     "confirmLabel": "Xóa vĩnh viễn",
     "cleanupFailed": "Dọn dẹp thất bại",
@@ -1331,16 +1467,12 @@
     "previewSummary": "{{count}} đối tượng · có thể thu hồi {{size}}",
     "historyReclaimable": "Có thể thu hồi {{size}}",
     "filesystemScanFinished": "Quét hệ thống tệp hoàn tất",
-    "storageHistoryLink": "Lịch sử lưu trữ"
+    "storageHistoryLink": "Lịch sử lưu trữ",
+    "confirmMessage_one": "Xóa {{count}} mục, tổng cộng {{size}}, khỏi {{volume}}? Thao tác này bỏ qua thùng rác và không thể hoàn tác.",
+    "confirmMessage_other": "Xóa {{count}} mục, tổng cộng {{size}}, khỏi {{volume}}? Thao tác này bỏ qua thùng rác và không thể hoàn tác."
   },
   "deviceFilterToolbar": {
-    "searchDevices": "Tìm kiếm thiết bị",
-    "quickFilters": "Bộ lọc nhanh",
-    "scrollChipsLeft": "Cuộn bộ lọc sang trái",
-    "scrollChipsRight": "Cuộn bộ lọc sang phải",
-    "addFilter": "Thêm bộ lọc",
-    "advanced": "Nâng cao",
-    "clear": "Xóa"
+    "searchDevices": "Tìm kiếm thiết bị"
   },
   "deviceFilters": {
     "status": "Trạng thái",
@@ -1364,26 +1496,60 @@
     }
   },
   "deviceGroupsPage": {
+    "dashboard": {
+      "show": "Hiện trên tổng quan",
+      "remove": "Gỡ khỏi tổng quan",
+      "limit": "Trang tổng quan của bạn hiển thị tối đa {{count}} nhóm thiết bị. Hãy gỡ bớt một nhóm trước."
+    },
     "viewDevices": "Xem thiết bị",
     "failedToFetchDeviceGroups": "Không thể tải nhóm thiết bị",
     "windows": "windows",
     "put": "PUT",
     "post": "POST",
     "failedToSaveDeviceGroup": "Không thể lưu nhóm thiết bị",
+    "groupCreated": "Đã tạo nhóm \"{{name}}\"",
     "failedToDeleteGroup": "Không thể xóa nhóm",
-    "billedByContracts": "Nhóm này đang được tính phí bởi {{count}} hợp đồng: {{names}}. Hãy xóa các dòng hợp đồng đó trước.",
-    "billedByContractsCount": "Nhóm này đang được tính phí bởi {{count}} hợp đồng. Hãy xóa các dòng hợp đồng đó trước.",
-    "quotedByQuotes": "Nhóm này đang được định giá bởi {{count}} báo giá mở: {{names}}. Hãy xóa các dòng báo giá đó trước.",
-    "quotedByQuotesCount": "Nhóm này đang được định giá bởi {{count}} báo giá mở. Hãy xóa các dòng báo giá đó trước.",
+    "deleteHandsOver": "Khi không còn nhóm này, các thiết bị của nó sẽ theo một chính sách cấu hình khác. {{reason}}",
+    "deleteOtherAssignments": "Nhóm này được gán một chính sách cấu hình mà bạn không thể thay đổi, nên nhóm chưa bị xóa. Hãy nhờ người quản lý chính sách cho tất cả tổ chức gỡ phép gán đó trước.",
+    "groupDeleted": "Đã xóa nhóm \"{{name}}\"",
+    "deleteNotKnown": "Không nhận được phản hồi, nên không rõ {{name}} đã bị xóa hay chưa. Đang đọc lại danh sách nhóm.",
+    "reportSeriesUsingGroup": "{{count}} chuỗi báo cáo đang dùng nhóm này:",
+    "reportUsageMore": "và {{count}} chuỗi khác",
+    "reportUsageNextRun": "Bạn vẫn có thể xóa nhóm. Mỗi báo cáo này sẽ thất bại ở lần chạy tiếp theo cho đến khi chọn một nhóm khác.",
+    "reportUsageUnavailable": "Không thể kiểm tra báo cáo nào đang dùng nhóm này.",
     "failedToRunScriptOnGroups": "Không thể chạy tập lệnh trên các nhóm",
-    "bulkScriptMembershipFailed": "Không thể tải thiết bị trong nhóm {{group}}",
     "bulkScriptNoDevices": "Các nhóm đã chọn không có thiết bị nào để chạy tập lệnh.",
     "bulkScriptTooManyDevices": "Các nhóm đã chọn chứa {{count}} thiết bị; tập lệnh chỉ có thể chạy tối đa trên {{max}} thiết bị cùng lúc. Hãy chọn ít nhóm hơn.",
     "bulkScriptNoneQueued": "Tập lệnh không được đưa vào hàng đợi trên thiết bị nào ({{reasons}}).",
     "bulkScriptPartiallyQueued": "Đã đưa vào hàng đợi {{admitted}} / {{total}} thiết bị; từ chối {{refused}} ({{reasons}}).",
-    "bulkScriptQueued": "Đã đưa {{script}} vào hàng đợi trên {{count}} thiết bị.",
+    "scriptRun": {
+      "question_one": "{{script}} sẽ chạy trên {{count}} thiết bị. Chạy với quyền: {{context}}.",
+      "question_other": "{{script}} sẽ chạy trên {{count}} thiết bị. Chạy với quyền: {{context}}.",
+      "countedOnce": "Thiết bị thuộc nhiều hơn một nhóm trong số này chỉ được tính một lần.",
+      "groupDevicesLeftOut_one": "{{count}} thiết bị của nhóm này bị loại ra.",
+      "groupDevicesLeftOut_other": "{{count}} thiết bị của nhóm này bị loại ra.",
+      "outsideSites_one": "{{count}} thiết bị trong các nhóm này ở chi nhánh bạn không có quyền truy cập. Thiết bị đó bị loại ra.",
+      "outsideSites_other": "{{count}} thiết bị trong các nhóm này ở các chi nhánh bạn không có quyền truy cập. Các thiết bị đó bị loại ra.",
+      "groupsNotFound_one": "Nhóm này không còn tồn tại, hoặc bạn không có quyền truy cập: {{groups}}. Không có gì được chạy.",
+      "groupsNotFound_other": "Các nhóm này không còn tồn tại, hoặc bạn không có quyền truy cập: {{groups}}. Không có gì được chạy.",
+      "readFailed": "Không thể đọc thiết bị của các nhóm đã chọn. Không có gì được chạy.",
+      "changed_one": "Thiết bị trong các nhóm này đã thay đổi sau khi bạn được hỏi. Không có gì được chạy. Hiện có {{count}} thiết bị. Hãy kiểm tra số lượng và xác nhận lại.",
+      "changed_other": "Thiết bị trong các nhóm này đã thay đổi sau khi bạn được hỏi. Không có gì được chạy. Hiện có {{count}} thiết bị. Hãy kiểm tra số lượng và xác nhận lại.",
+      "changedNothingRan": "Thiết bị trong các nhóm này đã thay đổi sau khi bạn được hỏi. Không có gì được chạy.",
+      "organizations_one": "Trong {{count}} tổ chức",
+      "organizations_other": "Trong {{count}} tổ chức",
+      "unnamedOrganizations_one": "{{count}} tổ chức không rõ tên",
+      "unnamedOrganizations_other": "{{count}} tổ chức không rõ tên",
+      "notKnown": "Không nhận được phản hồi, nên không rõ {{script}} đã được đưa vào hàng đợi hay chưa. Hãy kiểm tra các lần chạy của nó trước khi chạy lại.",
+      "viewRuns": "Xem các lần chạy"
+    },
     "failedToApplyPolicyToGroups": "Không thể áp dụng chính sách cho các nhóm",
     "failedToMoveDevice": "Không thể di chuyển thiết bị",
+    "move": {
+      "done": "Đã chuyển {{device}} từ {{source}} sang {{target}}.",
+      "notKnown": "Không nhận được phản hồi nên chưa rõ {{device}} đã được chuyển từ {{source}} sang {{target}} hay chưa. Đang đọc lại các nhóm.",
+      "inBoth": "{{device}} hiện đã ở trong {{target}} và vẫn còn trong {{source}}: {{reason}}"
+    },
     "loadingGroupMembership": "Đang tải thành viên nhóm...",
     "failedToLoadGroupMembership": "Không thể tải thành viên nhóm",
     "failedToUpdateGroupMembership": "Không thể cập nhật thành viên nhóm",
@@ -1410,6 +1576,14 @@
     "devices": "Thiết bị",
     "dragDevicesBetweenGroups": "Kéo thả thiết bị giữa các nhóm",
     "dropDevicesHereOrAssignThem": "Thả thiết bị vào đây hoặc gán chúng trong trình chỉnh sửa nhóm.",
+    "members": {
+      "showing_one": "Đang hiển thị {{shown}} / {{count}} thiết bị.",
+      "showing_other": "Đang hiển thị {{shown}} / {{count}} thiết bị.",
+      "readingRest_one": "Đang hiển thị {{shown}} / {{count}} thiết bị. Đang đọc phần còn lại…",
+      "readingRest_other": "Đang hiển thị {{shown}} / {{count}} thiết bị. Đang đọc phần còn lại…",
+      "loadFailed_one": "Đang hiển thị {{shown}} / {{count}} thiết bị. Không thể đọc phần còn lại.",
+      "loadFailed_other": "Đang hiển thị {{shown}} / {{count}} thiết bị. Không thể đọc phần còn lại."
+    },
     "createDeviceGroup": "Tạo nhóm thiết bị",
     "editDeviceGroup": "Sửa nhóm thiết bị",
     "defineMembershipRulesOrManuallyAssign": "Xác định quy tắc thành viên hoặc thủ công gán thiết bị.",
@@ -1421,7 +1595,7 @@
     "devicesMatchingTheseConditionsWillAutomatically": "Các thiết bị khớp với các điều kiện này sẽ tự động tham gia nhóm.",
     "manualDeviceAssignment": "Gán thiết bị thủ công",
     "selectDevicesThatShouldBelongTo": "Chọn các thiết bị thuộc nhóm này.",
-    "searchDevicesByHostnameOrTag": "Tìm kiếm thiết bị theo tên máy hoặc thẻ",
+    "searchDevicesByHostnameOrTag": "Tìm thiết bị theo tên, tên máy hoặc thẻ",
     "noDevicesMatchYourSearch": "Không tìm thấy thiết bị nào khớp.",
     "cancel": "Hủy",
     "creating": "Đang tạo...",
@@ -1431,12 +1605,17 @@
     "deleteGroup": "Xóa nhóm",
     "reassignDevicesOptional": "Gán lại thiết bị (tùy chọn)",
     "leaveUnassigned": "Để trống không gán",
+    "reassign": {
+      "done_one": "Đã xóa nhóm \"{{name}}\". {{count}} thiết bị của nhóm hiện ở trong {{target}}.",
+      "done_other": "Đã xóa nhóm \"{{name}}\". {{count}} thiết bị của nhóm hiện ở trong {{target}}.",
+      "refused": "Chưa xóa {{name}} vì không phải tất cả thiết bị của nhóm đều được thêm vào {{target}}: {{reason}}.",
+      "incomplete": "Chưa xóa {{name}}: chỉ đọc được {{shown}} / {{total}} thiết bị trong nhóm, nên không thể thêm các thiết bị còn lại vào {{target}}.",
+      "notKnown": "Không nhận được phản hồi nên chưa rõ các thiết bị đã được thêm vào {{target}} hay chưa. Chưa xóa {{name}}.",
+      "targetGone": "Chưa xóa {{name}}: nhóm bạn chọn cho các thiết bị của nó không còn trong danh sách. Hãy chọn lại.",
+      "addedNotDeleted": "Chưa xóa {{name}}: {{reason}}. Các thiết bị của nhóm hiện cũng ở trong {{target}}."
+    },
     "deleting": "Đang xóa...",
     "deleteGroup2": "Xóa nhóm",
-    "runScriptOnGroups": "Chạy tập lệnh trên nhóm",
-    "script": "Tập lệnh",
-    "selectAScript": "Chọn tập lệnh",
-    "running": "Đang chạy...",
     "applyPolicyToGroups": "Áp dụng chính sách cho nhóm",
     "policy2": "Chính sách",
     "selectAPolicy": "Chọn chính sách",
@@ -1463,12 +1642,30 @@
     "deleteConfirm_one": "Bạn có chắc chắn muốn xóa {{name}} không? Thao tác này sẽ gỡ {{count}} thiết bị khỏi nhóm.",
     "deleteConfirm_many": "Bạn có chắc chắn muốn xóa {{name}} không? Thao tác này sẽ gỡ {{count}} thiết bị khỏi nhóm.",
     "deleteConfirm_other": "Bạn có chắc chắn muốn xóa {{name}} không? Thao tác này sẽ gỡ {{count}} thiết bị khỏi nhóm.",
-    "scriptOnGroupsPrompt_one": "Chọn tập lệnh để chạy trên {{count}} nhóm đã chọn.",
-    "scriptOnGroupsPrompt_many": "Chọn tập lệnh để chạy trên {{count}} nhóm đã chọn.",
-    "scriptOnGroupsPrompt_other": "Chọn tập lệnh để chạy trên {{count}} nhóm đã chọn.",
     "policyOnGroupsPrompt_one": "Gán chính sách cho {{count}} nhóm đã chọn.",
     "policyOnGroupsPrompt_many": "Gán chính sách cho {{count}} nhóm đã chọn.",
-    "policyOnGroupsPrompt_other": "Gán chính sách cho {{count}} nhóm đã chọn."
+    "policyOnGroupsPrompt_other": "Gán chính sách cho {{count}} nhóm đã chọn.",
+    "review": {
+      "admitted_one": "{{count}} đã chấp nhận",
+      "admitted_other": "{{count}} đã chấp nhận",
+      "proposed_one": "{{count}} được đề xuất",
+      "proposed_other": "{{count}} được đề xuất",
+      "toReview_one": "{{count}} cần xem xét",
+      "toReview_other": "{{count}} cần xem xét",
+      "filter": "Cần xem xét"
+    },
+    "reportsUsingGroup_one": "{{count}} báo cáo dùng nhóm này:",
+    "reportsUsingGroup_other": "{{count}} báo cáo dùng nhóm này:",
+    "bulkScriptQueued_one": "Đã đưa {{script}} vào hàng đợi trên {{count}} thiết bị.",
+    "bulkScriptQueued_other": "Đã đưa {{script}} vào hàng đợi trên {{count}} thiết bị.",
+    "billedByContracts_one": "Nhóm này được tính phí theo {{count}} hợp đồng: {{names}}. Hãy xóa các dòng hợp đồng đó trước.",
+    "billedByContracts_other": "Nhóm này được tính phí theo {{count}} hợp đồng: {{names}}. Hãy xóa các dòng hợp đồng đó trước.",
+    "billedByContractsCount_one": "Nhóm này được tính phí theo {{count}} hợp đồng. Hãy xóa các dòng hợp đồng đó trước.",
+    "billedByContractsCount_other": "Nhóm này được tính phí theo {{count}} hợp đồng. Hãy xóa các dòng hợp đồng đó trước.",
+    "quotedByQuotes_one": "Nhóm này được định giá trong {{count}} báo giá đang mở: {{names}}. Hãy xóa các dòng báo giá đó trước.",
+    "quotedByQuotes_other": "Nhóm này được định giá trong {{count}} báo giá đang mở: {{names}}. Hãy xóa các dòng báo giá đó trước.",
+    "quotedByQuotesCount_one": "Nhóm này được định giá trong {{count}} báo giá đang mở. Hãy xóa các dòng báo giá đó trước.",
+    "quotedByQuotesCount_other": "Nhóm này được định giá trong {{count}} báo giá đang mở. Hãy xóa các dòng báo giá đó trước."
   },
   "deviceHardwareInventory": {
     "failedToFetchHardwareInventory": "Không thể lấy thông tin kiểm kê phần cứng",
@@ -1525,6 +1722,7 @@
       "webview2Outdated": "Breeze Assist đã được cài đặt nhưng agent không khởi động nó (từ {{since}}): WebView2 Runtime của thiết bị này cũ hơn yêu cầu của Breeze Assist. Các lời nhắc sử dụng hộp thoại Windows tiêu chuẩn cho đến khi WebView2 Runtime được cập nhật. Nhật ký agent nêu tên phiên bản đã tìm thấy.",
       "crashLoop": "Breeze Assist liên tục đóng ngay sau khi khởi động (từ {{since}}), nên agent đã dừng khởi động lại. Agent sẽ thử lại sau 6 giờ, hoặc ngay khi phiên bản Breeze Assist mới được cài đặt. Nhật ký agent có chứa mã thoát.",
       "unmanagedInstall": "Breeze Assist trên thiết bị này không được cài đặt bởi Breeze (từ {{since}}). Tính năng triển khai đang tắt trong chính sách của thiết bị này, vì vậy agent bỏ qua bản sao này: nó không khởi động, cập nhật hoặc xóa bản sao đó. Hãy bật tính năng triển khai để agent quản lý nó.",
+      "noDesktopSession": "Tác nhân không tìm thấy phiên desktop để khởi động Breeze Assist cho người dùng đang đăng nhập (từ {{since}}). Tác nhân sẽ thử lại ở mỗi lần kết nối. Nhật ký tác nhân ghi rõ lý do.",
       "unknown": "Breeze Assist đã được bật nhưng chưa được cài đặt (từ {{since}})."
     },
     "assistStatus": {
@@ -1536,6 +1734,7 @@
         "webview2Outdated": "WebView2 Runtime quá cũ",
         "crashLoop": "liên tục đóng",
         "unmanagedInstall": "không được cài đặt bởi Breeze",
+        "noDesktopSession": "không có phiên desktop",
         "awaitingServerOffer": "chưa được cài đặt",
         "installAbandoned": "cài đặt thất bại",
         "unknown": "xem nhật ký agent"
@@ -1722,7 +1921,15 @@
     "purchaseDateSaved": "Đã lưu ngày mua",
     "purchaseDateSaveFailed": "Lưu ngày mua thất bại",
     "purchaseDateHelp": "Được báo cáo Vòng đời phần cứng dùng để lập kế hoạch thay thế.",
-    "purchaseDateVendorHint": "Lấy theo ngày xuất xưởng của nhà sản xuất. Nhập ngày để ghi đè."
+    "purchaseDateVendorHint": "Lấy theo ngày xuất xưởng của nhà sản xuất. Nhập ngày để ghi đè.",
+    "fieldErrors": {
+      "required": "“{{name}}” là bắt buộc. Hãy nhập giá trị.",
+      "too_short": "“{{name}}” quá ngắn: độ dài tối thiểu là {{min}}.",
+      "too_long": "“{{name}}” quá dài: độ dài tối đa là {{max}}.",
+      "pattern_mismatch": "“{{name}}” không khớp với mẫu đã đặt cho trường này: {{pattern}}",
+      "out_of_range": "“{{name}}” nằm ngoài khoảng giá trị đã đặt cho trường này."
+    },
+    "customFieldsLoadFailed": "Không thể tải các trường tùy chỉnh"
   },
   "deviceIpHistoryTab": {
     "true": "true",
@@ -1773,12 +1980,17 @@
     "profiles": "cấu hình",
     "unlinkThisDevice": "Hủy liên kết thiết bị này",
     "removeLink": "Xóa liên kết",
+    "vmHostTitle": "Máy chủ VM + máy khách",
+    "multibootTitle": "Hồ sơ khởi động liên kết",
     "confirmDissolve": {
       "title": "Xóa liên kết này?",
       "message": "Thao tác này sẽ hủy nhóm tất cả {{count}} thiết bị đã liên kết. Mỗi thiết bị vẫn là một điểm cuối được quản lý đầy đủ với kho lưu trữ và lịch sử riêng — chỉ có nhóm bị xóa. Bạn có thể liên kết lại sau từ danh sách thiết bị.",
       "confirm": "Xóa liên kết"
     },
     "profile": "Cấu hình",
+    "role": "Vai trò",
+    "roleHost": "Máy chủ",
+    "roleGuest": "Máy khách",
     "os": "Hệ điều hành",
     "status": "Trạng thái",
     "agent": "Agent",
@@ -1812,17 +2024,9 @@
   },
   "deviceList": {
     "diskUsage": "Dung lượng đĩa",
-    "diskUsageScope": "Đĩa hiển thị",
-    "allDisks": "Tất cả đĩa",
-    "osDiskOnly": "Chỉ đĩa hệ điều hành",
-    "sortByDiskUsage": "Sắp xếp theo dung lượng đĩa (mức sử dụng hiển thị cao nhất)",
     "osDiskUsageUnavailable": "Agent chưa xác định được đĩa hệ thống.",
-    "selectedComposition": "agent {{agent}}, mạng {{network}}",
     "agentOnlyBulkAction": "Chỉ áp dụng cho thiết bị agent",
     "eligibleOfSelected": "{{count}} / {{total}}",
-    "linkAsVmHost": "Liên kết thành VM host + khách",
-    "notApplicable": "Không áp dụng",
-    "viewDevice": "Xem {{name}}",
     "tableColumns": {
       "class": "Lớp",
       "type": "Loại",
@@ -1843,35 +2047,7 @@
       "location": "Vị trí",
       "source": "Nguồn"
     },
-    "sortBy": {
-      "class": "Sắp xếp theo lớp",
-      "type": "Sắp xếp theo loại",
-      "device": "Sắp xếp theo thiết bị",
-      "organization": "Sắp xếp theo tổ chức",
-      "site": "Sắp xếp theo chi nhánh",
-      "os": "Sắp xếp theo hệ điều hành",
-      "role": "Sắp xếp theo vai trò",
-      "status": "Sắp xếp theo trạng thái",
-      "cpu": "Sắp xếp theo mức sử dụng CPU",
-      "ram": "Sắp xếp theo mức sử dụng RAM",
-      "lastSeen": "Sắp xếp theo thời gian thấy gần nhất",
-      "serial": "Sắp xếp theo số sê-ri",
-      "productSku": "Sắp xếp theo mã sản phẩm",
-      "hardwareModel": "Sắp xếp theo model",
-      "assetTag": "Sắp xếp theo thẻ tài sản",
-      "location": "Sắp xếp theo vị trí",
-      "source": "Sắp xếp theo nguồn"
-    },
     "statuses": {
-      "compact": {
-        "online": "Lên",
-        "offline": "Xuống",
-        "maintenance": "Bảo trì",
-        "decommissioned": "Đã xóa",
-        "quarantined": "Cách ly",
-        "updating": "Đang cập nhật",
-        "pending": "Chờ"
-      },
       "full": {
         "online": "Trực tuyến",
         "offline": "Ngoại tuyến",
@@ -1897,12 +2073,6 @@
       "nas": "NAS",
       "unknown": "Không rõ"
     },
-    "selectDevice": "Chọn {{hostname}}",
-    "desc": "giảm dần",
-    "asc": "tăng dần",
-    "none": "không có",
-    "ascending": "tăng dần",
-    "descending": "giảm dần",
     "text": "—",
     "nA": "Không có",
     "improving": "Đang cải thiện",
@@ -1920,88 +2090,23 @@
     "theOsReportsAPendingReboot": "Hệ điều hành báo cáo đang chờ khởi động lại (registry Windows / cờ yêu cầu khởi động lại của Linux).",
     "rebootPending": "Đang chờ khởi động lại",
     "text2": "+",
-    "of": "của",
-    "devices": "thiết bị",
-    "advancedFilterActive": "Bộ lọc nâng cao đang bật",
     "advancedFilterFailed": "Không tải được bộ lọc — không hiển thị thiết bị nào",
-    "filterByDeviceClass": "Lọc theo lớp thiết bị",
-    "filterByVpn": "Lọc theo VPN",
-    "allVpn": "Tất cả VPN",
-    "anyActiveVpn": "Bất kỳ VPN nào đang hoạt động",
     "vpnDisconnected": "đã ngắt kết nối",
     "vpnClientRunning": "client đang chạy",
-    "off": "tắt",
     "on": "bật",
-    "multiBootMachinesTuckExpectedOffline": "Máy đa khởi động: thu gọn các cấu hình khởi động ngoại tuyến bên dưới bản sao trực tuyến dưới dạng dải mỏng. Tắt = danh sách phẳng.",
-    "collapseLinkedInactiveProfiles": "Thu gọn hồ sơ không hoạt động được liên kết",
-    "exportCsv": "Xuất CSV",
-    "exportCsvSelected": "Xuất CSV (đã chọn {{count}})",
-    "exportingCsv": "Đang xuất…",
-    "exportCsvFailed": "Không thể xuất danh sách thiết bị. Vui lòng thử lại.",
-    "exportCsvAttentionPartial": "Đã xuất, nhưng không thể tải cảnh báo và phiếu hỗ trợ đang mở cho một số thiết bị — các ô đó hiển thị \"không khả dụng\".",
-    "columns": "Cột",
-    "visibleInOrder": "Hiển thị (theo thứ tự)",
-    "moveUp": "Di chuyển lên",
-    "moveDown": "Di chuyển xuống",
-    "hidden": "Ẩn",
-    "customFields": "Trường tùy chỉnh",
-    "resetToDefaults": "Đặt lại về mặc định",
-    "selected": "đã chọn",
-    "bulkActions": "Thao tác hàng loạt",
-    "rebootSelected": "Khởi động lại mục đã chọn",
-    "runScript": "Chạy tập lệnh",
-    "deploySoftware": "Triển khai phần mềm",
-    "enableMaintenance": "Bật bảo trì",
-    "disableMaintenance": "Tắt bảo trì",
-    "wakeSelected": "Bật nguồn mục đã chọn",
-    "compareSelected": "So sánh mục đã chọn",
-    "compareMaxDevices": "So sánh hỗ trợ tối đa {{count}} thiết bị",
-    "linkAsMultiBoot": "Liên kết làm đa khởi động",
-    "decommissionSelected": "Xóa mục đã chọn",
-    "restoreSelected": "Khôi phục mục đã chọn",
-    "permanentDeleteSelected": "Xóa vĩnh viễn…",
-    "clearSelection": "Bỏ chọn",
-    "selectAllDevicesOnThisPage": "Chọn tất cả thiết bị trên trang này",
-    "actions": "Thao tác",
-    "noDevicesFoundTryAdjustingYour": "Không tìm thấy thiết bị nào. Thử điều chỉnh tìm kiếm hoặc bộ lọc.",
-    "linkedMultiBootProfileAllBoot": "Hồ sơ đa khởi động được liên kết — tất cả hồ sơ khởi động của máy này đều ngoại tuyến.",
     "view": "Xem",
-    "deviceActions": "Thao tác thiết bị",
     "remoteTerminal": "Terminal từ xa",
     "reboot": "Khởi động lại",
-    "sendAWakeOnLanPacket": "Gửi gói tin Wake-on-LAN thông qua một agent ngang hàng trực tuyến trên mạng LAN của thiết bị",
-    "wake": "Bật nguồn",
     "editDetails": "Sửa chi tiết",
-    "enterMaintenance": "Vào chế độ bảo trì",
-    "exitMaintenance": "Thoát chế độ bảo trì",
-    "restore": "Khôi phục",
-    "decommission": "Xóa",
-    "permanentlyDelete": "Xóa vĩnh viễn",
-    "inactive": "· không hoạt động",
-    "expectedOffline": "Dự kiến ngoại tuyến",
-    "lastSeen": "Hoạt động lần cuối",
     "agentV": "Agent v",
-    "showing": "Hiển thị",
-    "to": "đến",
-    "perPage": "Mỗi trang",
-    "devicesPerPage": "Thiết bị mỗi trang",
-    "page": "Trang",
     "possibleDuplicate": "Trùng lặp tiềm năng",
     "possibleDuplicateTitle": "Thiết bị này có thể thay thế một dòng trước đó có cùng tên máy. Hãy mở để xem xét.",
-    "manualOnlyBulkAction": "Chọn một tài sản thủ công để dùng thao tác này.",
     "manualAsset": "Tài sản thủ công",
     "manual": "Thủ công",
-    "selectedCompositionManual": "agent {{agent}}, mạng {{network}}, thủ công {{manual}}",
-    "deleteManualSelected": "Xóa tài sản thủ công",
     "editManualAsset": "Sửa {{name}}",
     "deleteManualAsset": "Xóa {{name}}",
     "edit": "Sửa",
     "delete": "Xóa",
-    "source": {
-      "scan": "Quét",
-      "unifi": "UniFi",
-      "manual": "Thủ công"
-    },
     "updateWithheld": "Đã hoãn cập nhật",
     "updateStuck": "Cập nhật bị kẹt",
     "updateStuckTooltip": "Thiết bị này đã thử cập nhật agent lên {{target}} trong hơn một giờ mà không thành công.",
@@ -2016,6 +2121,7 @@
       "webview2Outdated": "Breeze Assist đã cài đặt nhưng chưa chạy: WebView2 Runtime của thiết bị quá cũ.",
       "crashLoop": "Breeze Assist liên tục đóng ngay sau khi khởi động; agent sẽ thử lại sau 6 giờ.",
       "unmanagedInstall": "Breeze Assist không được cài đặt bởi Breeze và tính năng triển khai đang tắt, nên agent sẽ bỏ qua.",
+      "noDesktopSession": "Tác nhân không tìm thấy phiên desktop để khởi động Breeze Assist; tác nhân sẽ thử lại ở mỗi lần kết nối.",
       "unknown": "Breeze Assist đã bật nhưng chưa cài đặt."
     },
     "controlPlaneBlockBadge": "Bộ lọc mạng",
@@ -2046,39 +2152,8 @@
       "unavailable": "Không có số liệu cảnh báo và phiếu hỗ trợ",
       "loading": "Đang tải số liệu cảnh báo và phiếu hỗ trợ"
     },
-    "columnChooser": {
-      "title": "Cột",
-      "searchLabel": "Lọc cột",
-      "searchPlaceholder": "Lọc cột…",
-      "noMatches": "Không có cột nào khớp với “{{query}}”",
-      "alwaysShown": "Luôn hiển thị",
-      "showColumn": "Hiện {{column}}",
-      "hideColumn": "Ẩn {{column}}",
-      "moveColumnUp": "Di chuyển {{column}} lên",
-      "moveColumnDown": "Di chuyển {{column}} xuống",
-      "gate": {
-        "agentOnlyFleet": "Ẩn đối với hệ thống chỉ có agent",
-        "networkOnlyView": "Ẩn khi chỉ liệt kê thiết bị mạng",
-        "noManualAssets": "Chỉ hiển thị khi liệt kê tài sản thủ công"
-      },
-      "groups": {
-        "identity": "Định danh",
-        "platform": "Nền tảng",
-        "health": "Trạng thái",
-        "versions": "Phiên bản",
-        "network": "Mạng",
-        "inventory": "Tài sản"
-      }
-    },
-    "countLine_one": "{{shown}} / {{count}} thiết bị",
-    "countLine_other": "{{shown}} / {{count}} thiết bị",
-    "noMatchesTitle": "Không có thiết bị nào khớp với bộ lọc",
-    "moveToSite": "Chuyển đến chi nhánh",
-    "moveSelectedToSite": "Chuyển đến chi nhánh",
     "moveSiteMixedOrgs": "Các thiết bị đã chọn thuộc nhiều hơn một tổ chức",
     "moveSiteOverCap": "Chọn tối đa {{count}} thiết bị để di chuyển cùng lúc",
-    "addToGroup": "Thêm vào nhóm…",
-    "removeFromGroup": "Xóa khỏi nhóm…",
     "groupMembershipOverCap": "Chọn tối đa {{count}} thiết bị để thay đổi nhóm cùng lúc"
   },
   "deviceLogsTab": {
@@ -2133,7 +2208,12 @@
     "noManagementToolsDetectedOnThis": "Không phát hiện công cụ quản lý nào trên thiết bị này.",
     "scanWarnings": "Cảnh báo quét",
     "lastScanned": "Quét lần cuối:",
-    "scanDuration": "Thời gian quét:"
+    "scanDuration": "Thời gian quét:",
+    "toolStatus": {
+      "active": "Đang hoạt động",
+      "installed": "Đã cài đặt",
+      "unknown": "Không xác định"
+    }
   },
   "deviceMetricsChart": {
     "failedToLoadMetrics": "Không thể tải số liệu",
@@ -2196,12 +2276,14 @@
       "imagesNotChecked_one": "{{count}} ảnh container chưa được kiểm tra",
       "imagesNotChecked_other": "{{count}} ảnh container chưa được kiểm tra",
       "imagesBehind_one": "{{count}} ảnh container cũ",
-      "imagesBehind_other": "{{count}} ảnh container cũ"
+      "imagesBehind_other": "{{count}} ảnh container cũ",
+      "notScanned": "Chưa quét"
     },
     "confirm": {
       "install": "Cài đặt",
-      "message": "Xếp hàng cài đặt {{count}} bản vá trên thiết bị này? Thao tác này có thể yêu cầu khởi động lại.",
-      "title": "Cài đặt bản vá đang chờ"
+      "title": "Cài đặt bản vá đang chờ",
+      "message_one": "Đưa việc cài đặt {{count}} bản vá trên thiết bị này vào hàng đợi? Việc này có thể cần khởi động lại.",
+      "message_other": "Đưa việc cài đặt {{count}} bản vá trên thiết bị này vào hàng đợi? Việc này có thể cần khởi động lại."
     },
     "controls": {
       "description": "Xếp hàng quét và cài đặt cho thiết bị này",
@@ -2268,13 +2350,14 @@
       "installPatchQueuedDetail": "Đã xếp hàng cài đặt cho \"{{name}}\"{{dispatchSuffix}}.",
       "installQueuedForPatches": "Đã xếp hàng {{label}} cho {{count}} bản vá{{commandSuffix}}{{dispatchSuffix}}.",
       "installStatusUnavailable": "Không thể kiểm tra trạng thái cài đặt: không thể tải danh sách bản vá. Làm mới trang để xem trạng thái mới nhất.",
-      "installedSuccessfully": "Đã cài đặt thành công {{installed}} bản vá. Còn lại {{pending}}.",
       "installingPolling": "Đang cài đặt bản vá... Đang truy vấn cập nhật.",
       "noPendingForLabel": "Không có bản vá đang chờ nào cho {{label}}.",
       "pendingApprovalSuffix": " (một số bản vá có thể vẫn đang chờ phê duyệt - hãy phê duyệt trước hoặc làm mới)",
       "queueFailed": "Không thể xếp hàng {{label}}",
       "queued": "Đã xếp hàng {{label}}",
-      "queuedDetail": "{{label}} đã được xếp hàng chờ{{commandSuffix}}{{dispatchSuffix}}{{jobSuffix}}."
+      "queuedDetail": "{{label}} đã được xếp hàng chờ{{commandSuffix}}{{dispatchSuffix}}{{jobSuffix}}.",
+      "installedSuccessfully_one": "Đã cài đặt thành công {{count}} bản vá. Còn {{pending}} đang chờ.",
+      "installedSuccessfully_other": "Đã cài đặt thành công {{count}} bản vá. Còn {{pending}} đang chờ."
     },
     "perUserBadge": "Mỗi người dùng",
     "perUserBadgeTitle": "Được cài đặt trong hồ sơ của người dùng đang đăng nhập; chưa thể vá từ ngữ cảnh hệ thống",
@@ -2315,6 +2398,7 @@
       "excludedSourceTitle": "Các nguồn của chính sách bản vá không bao gồm bản vá này, do đó các lần chạy theo lịch sẽ bỏ qua nó.",
       "excludedCategoryTitle": "Vòng cập nhật {{ring}} loại trừ danh mục của bản vá này, do đó các lần chạy theo lịch sẽ bỏ qua nó.",
       "excludedAppRuleTitle": "Quy tắc chặn hoặc ghim ứng dụng trên Vòng Cập Nhật liên kết đang giữ bản vá này, do đó các lần chạy theo lịch sẽ bỏ qua nó.",
+      "excludedHeldVersionTitle": "Phiên bản này đang bị giữ lại, nên các lần cài đặt theo lịch sẽ bỏ qua cho đến khi hết hạn giữ hoặc được gỡ giữ.",
       "excludedRingReferenceTitle": "Bị giữ lại: chính sách bản vá của thiết bị này liên kết với một vòng cập nhật không còn tồn tại hoặc không khả dụng đối với đối tác này. Hãy sửa vòng cập nhật của chính sách để tiếp tục vá lỗi.",
       "excludedUserScopeTitle": "Không thể cài đặt: đây là bản cài đặt theo người dùng mà Breeze chưa thể áp dụng, do đó không có đợt chạy bản vá nào cài đặt nó.",
       "excludedFeatureUpdateTitle": "Vòng cập nhật {{ring}} chặn bản phát hành tính năng Windows này (hoặc ghim thiết bị vào bản khác), do đó các lần chạy theo lịch sẽ bỏ qua nó.",
@@ -2328,9 +2412,28 @@
       "noRingLine": "Không có vòng cập nhật nào áp dụng cho thiết bị này. Bản vá chỉ cài đặt sau khi được phê duyệt thủ công.",
       "unavailable": "Không thể đánh giá phê duyệt của vòng cập nhật. Huy hiệu chỉ hiển thị phê duyệt thủ công.",
       "autoApprovedUserScopeTitle": "{{ring}} phê duyệt bản vá này, nhưng đây là bản cài đặt theo người dùng mà Breeze chưa thể áp dụng.",
-      "otherRingApprovalTitle": "Bản vá này có phê duyệt thủ công cho một vòng cập nhật khác, không áp dụng cho {{ring}}. Các lần chạy theo lịch sẽ bỏ qua ở đây; nút Cài đặt vẫn chấp nhận nó."
+      "otherRingApprovalTitle": "Bản vá này có phê duyệt thủ công cho một vòng cập nhật khác, không áp dụng cho {{ring}}. Các lần chạy theo lịch sẽ bỏ qua ở đây; nút Cài đặt vẫn chấp nhận nó.",
+      "held": "Đang giữ lại",
+      "heldUntil": "Giữ lại đến {{date}}",
+      "decisionDeferredUntil": "Hoãn đến {{date}}",
+      "decisionDeferredUntilTitle": "Có người đã hoãn bản vá này. Không lần chạy theo lịch nào cài đặt nó trước {{date}}; sau đó các quy tắc riêng của vòng cập nhật sẽ áp dụng lại.",
+      "decisionDeferredNoDate": "Hoãn cho đến khi có người quyết định",
+      "decisionDeferredNoDateTitle": "Có người đã hoãn bản vá này mà không đặt ngày, nên các lần chạy theo lịch sẽ bỏ qua cho đến khi bản vá được phê duyệt hoặc từ chối."
     },
-    "installPatchRingManagedTitle": "{{name}} được xử lý bởi vòng cập nhật {{ring}} và sẽ cài đặt trong lần chạy bản vá theo lịch tiếp theo. Cài đặt ngay bây giờ yêu cầu phê duyệt thủ công."
+    "installPatchRingManagedTitle": "{{name}} được xử lý bởi vòng cập nhật {{ring}} và sẽ cài đặt trong lần chạy bản vá theo lịch tiếp theo. Cài đặt ngay bây giờ yêu cầu phê duyệt thủ công.",
+    "heldInstall": {
+      "title": "Cài đặt phiên bản đang bị giữ lại?",
+      "confirm": "Vẫn cài đặt",
+      "item": "{{name}} {{version}} đang bị giữ lại: {{why}}.",
+      "question_one": "Vẫn cài đặt trên thiết bị này?",
+      "question_other": "Vẫn cài đặt chúng trên thiết bị này?",
+      "agentTooOld": "Tác nhân của thiết bị này quá cũ để kiểm tra phiên bản bị giữ lại cho một gói trong lần cài đặt này. Hãy cập nhật tác nhân rồi thử lại.",
+      "why": {
+        "removesApp": "nó đã gỡ mất ứng dụng trên các thiết bị",
+        "failsToInstall": "nó cài đặt thất bại trên các thiết bị",
+        "manual": "nó được giữ lại thủ công"
+      }
+    }
   },
   "devicePerformanceGraphs": {
     "description": "CPU, RAM, mức sử dụng đĩa và băng thông mạng theo thời gian",
@@ -2399,8 +2502,10 @@
       "read_only": "Chỉ đọc"
     },
     "activePolicies": "Chính sách đang hoạt động",
-    "emptyEvents": "Không có sự kiện ngoại vi nào được ghi lại cho thiết bị này.",
+    "emptyEvents": "Không có sự kiện thiết bị ngoại vi nào trên thiết bị này trong 24 giờ qua.",
+    "eventsLoadFailed": "Không thể tải các sự kiện thiết bị ngoại vi",
     "emptyPolicies": "Không có chính sách thiết bị ngoại vi nào đang hoạt động.",
+    "policiesLoadFailed": "Không thể tải các chính sách thiết bị ngoại vi",
     "eventTypes": {
       "blocked": "Đã chặn",
       "connected": "Đã kết nối",
@@ -2408,7 +2513,7 @@
       "mounted_read_only": "Đã gắn kết Chỉ đọc",
       "policy_override": "Ghi đè chính sách"
     },
-    "recentEvents": "Sự kiện gần đây",
+    "recentEvents": "Sự kiện, 24 giờ qua",
     "summary": {
       "activePolicies": "Chính sách đang hoạt động",
       "blocked24h": "Đã chặn (24h)",
@@ -2426,13 +2531,19 @@
       "target": "Mục tiêu",
       "type": "Loại",
       "vendor": "Nhà cung cấp"
+    },
+    "targets": {
+      "organization": "Tổ chức",
+      "site": "Chi nhánh",
+      "group": "Nhóm",
+      "device": "Thiết bị"
     }
   },
   "devicePlaybookHistory": {
     "duration": "Thời lượng: {{duration}}",
     "empty": "Không tìm thấy lượt thực thi kịch bản tự động nào cho thiết bị này.",
     "emptyHelp": "Có thể kích hoạt kịch bản tự động qua Breeze AI để tự động hóa các tác vụ khắc phục.",
-    "loading": "Đang tải lịch sử kịch bản tự động...",
+    "loadFailed": "Không thể tải lịch sử playbook",
     "noStepResults": "Không có kết quả bước nào được ghi lại.",
     "rollbackExecuted": "Đã thực hiện hoàn tác",
     "status": {
@@ -2523,7 +2634,6 @@
     },
     "updated": "Đã cập nhật {{date}}",
     "uptimeWindow": "Hoạt động {{days}}n",
-    "youngDeviceTooltip": "Thiết bị này đã được đăng ký cách đây {{age}} ngày, vì vậy khoảng thời gian {{days}} ngày chỉ tính trong thời gian hoạt động cho đến nay.",
     "baseline": {
       "reasons": {
         "reimaged": "Cài lại hệ điều hành",
@@ -2570,7 +2680,9 @@
     "eventLogLinkExact": "Xem trong nhật ký sự kiện",
     "eventLogLinkWindow": "Mở nhật ký sự kiện",
     "eventLogLinkTitle": "Nhật ký sự kiện, {{from}} – {{to}}",
-    "eventLogLinkTitleWithSource": "Nhật ký sự kiện cho {{source}}, {{from}} – {{to}}"
+    "eventLogLinkTitleWithSource": "Nhật ký sự kiện cho {{source}}, {{from}} – {{to}}",
+    "youngDeviceTooltip_one": "Thiết bị này được đăng ký {{count}} ngày trước, nên các khoảng {{days}} ngày chỉ bao gồm thời gian hoạt động của nó đến nay.",
+    "youngDeviceTooltip_other": "Thiết bị này được đăng ký {{count}} ngày trước, nên các khoảng {{days}} ngày chỉ bao gồm thời gian hoạt động của nó đến nay."
   },
   "deviceScriptHistory": {
     "copyToClipboard": "Sao chép vào bảng nhớ tạm",
@@ -2587,6 +2699,7 @@
     },
     "noOutput": "Không có kết quả đầu ra",
     "output": "Kết quả đầu ra",
+    "queuedExpires": "Hết hạn {{when}}",
     "refreshing": "Đang làm mới...",
     "runAgain": "Chạy lại",
     "runCount_one": "{{count}} lần chạy",
@@ -2619,10 +2732,8 @@
     "finished": "Hoàn thành: {{date}}",
     "loadingScans": "Đang tải quét...",
     "loadingThreats": "Đang tải mối đe dọa...",
-    "quarantine": "Cách ly",
     "recentScans": "Quét gần đây",
     "recentThreats": "Mối đe dọa gần đây",
-    "restore": "Khôi phục",
     "runFullScan": "Chạy quét toàn diện",
     "scanStatus": {
       "completed": "Đã hoàn thành",
@@ -2650,7 +2761,8 @@
     "threatStatus": {
       "active": "Đang hoạt động",
       "quarantined": "Đã cách ly",
-      "removed": "Đã xóa"
+      "removed": "Đã xóa",
+      "restored": "Đã khôi phục"
     },
     "threatsFound": "Mối đe dọa tìm thấy: {{count}}",
     "waitingForSlot": "Đang chờ khe quét trống. Hết hạn vào {{date}}.",
@@ -2750,12 +2862,12 @@
     "emptyStatus": "Không có lỗ hổng {{status}} trên thiết bị này.",
     "errors": {
       "acceptRisk": "Chấp nhận rủi ro",
-      "load": "Tải",
+      "load": "Không thể tải các lỗ hổng",
       "mitigate": "Giảm thiểu",
       "reopen": "Mở lại",
       "scheduleRemediation": "Lên lịch khắc phục thất bại"
     },
-    "groupSummary": "{{cves}} CVE · {{findings}} phát hiện · {{patchReady}} sẵn sàng vá",
+    "groupSummary": "{{cves}} · {{findings}} · {{patchReady}} có sẵn bản vá",
     "hideFindings": "Ẩn phát hiện",
     "knownExploited": "Đã khai thác (KEV)",
     "modal": {
@@ -2802,7 +2914,11 @@
       "risk": "Rủi ro",
       "severity": "Mức độ",
       "status": "Trạng thái"
-    }
+    },
+    "cveCount_one": "{{count}} CVE",
+    "cveCount_other": "{{count}} CVE",
+    "findingCount_one": "{{count}} phát hiện",
+    "findingCount_other": "{{count}} phát hiện"
   },
   "deviceWarrantyCard": {
     "checking": "Đang kiểm tra",
@@ -2856,7 +2972,6 @@
     "coverageEnds": "Kết thúc bảo hành"
   },
   "devicesPage": {
-    "accessDenied": "Bạn không có quyền xem thiết bị.",
     "actions": {
       "lock": "Khóa",
       "reboot": "Khởi động lại",
@@ -2864,7 +2979,6 @@
       "refresh": "Làm mới",
       "shutdown": "Tắt máy"
     },
-    "addDevice": "Thêm thiết bị",
     "importFromRmm": "Nhập trường tùy chỉnh từ RMM khác",
     "bulkPurge": {
       "andMore": "và {{count}} mục khác",
@@ -2881,9 +2995,16 @@
       "message_other": "{{skipped}} trong số {{total}} thiết bị đã chọn đã bị gỡ và sẽ bị bỏ qua — chúng không còn agent quản lý. Tiếp tục với {{count}} thiết bị còn lại? Các thiết bị ngoại tuyến sẽ thực hiện việc này khi kết nối trở lại."
     },
     "confirmRunAction": "Chạy {{script}}",
+    "confirmRunOrgsUnknown": "{{action}}? Số thiết bị: {{total}}. Danh sách không hiển thị hết, nên chúng có thể thuộc nhiều tổ chức.",
     "confirmScriptRun": "Xác nhận chạy script",
     "emptyDescription": "Bắt đầu bằng cách thêm thiết bị đầu tiên của bạn. Trình cài đặt và khóa đăng ký được tạo tự động.",
-    "emptyTitle": "Hệ thống chưa có thiết bị nào",
+    "filterChoices": {
+      "failed": "Không thể tải các lựa chọn bộ lọc sau: {{names}}.",
+      "denied": "Bạn không có quyền xem các lựa chọn bộ lọc sau: {{names}}.",
+      "orgs": "tổ chức",
+      "sites": "chi nhánh",
+      "groups": "nhóm thiết bị"
+    },
     "gridView": "Dạng lưới",
     "listView": "Dạng danh sách",
     "maintenanceVerb": {
@@ -2891,8 +3012,7 @@
       "on": "đã đưa vào"
     },
     "progress": {
-      "disablingMaintenance": "Đang tắt chế độ bảo trì",
-      "enablingMaintenance": "Đang bật chế độ bảo trì"
+      "disablingMaintenance": "Đang tắt chế độ bảo trì"
     },
     "refresh": "Làm mới",
     "selectedOrganization": "tổ chức được chọn",
@@ -2900,24 +3020,25 @@
     "title": "Thiết bị & Tài sản",
     "toasts": {
       "actionFailed": "{{action}} thất bại trên {{hostname}}",
-      "advancedFilterFailed": "Bộ lọc nâng cao không tải được — không hiển thị thiết bị nào. Sửa hoặc xóa bộ lọc để thử lại.",
       "agentOnlyAction": "Thao tác này chỉ áp dụng cho các thiết bị có agent. Thiết bị mạng không có agent và đã bị bỏ qua.",
       "agentOnlyActionManual": "Thao tác này chỉ áp dụng cho các thiết bị có agent. Tài sản thủ công không có agent.",
       "alreadyPendingTail": ", {{count}} đang chờ sẵn",
+      "lockSkipped": "Khóa bỏ qua {{count}} thiết bị đã chọn: {{reasons}}.",
+      "lockNoneSupported": "Không thể khóa bất kỳ thiết bị nào đã chọn: {{reasons}}.",
+      "lockReasonMacos": "không hỗ trợ trên macOS ({{count}})",
+      "lockReasonOsNotSupported": "không hỗ trợ trên thiết bị này ({{count}})",
+      "lockReasonAgentUpgrade": "cần tác nhân {{version}} trở lên ({{count}})",
+      "lockUnsupportedTail": ", bỏ qua {{count}} ({{reasons}})",
       "bulkActionFailed": "{{action}} hàng loạt thất bại",
       "bulkMaintenanceSuccess": "{{count}} thiết bị {{verb}} chế độ bảo trì",
       "bulkMaintenanceSuccess_one": "{{count}} thiết bị {{verb}} chế độ bảo trì",
       "bulkMaintenanceSuccess_other": "{{count}} thiết bị {{verb}} chế độ bảo trì",
       "bulkPurgeFailed": "Xóa vĩnh viễn thất bại: {{reason}}",
       "bulkPurgeNoneDeleted": "Không có thiết bị nào bị xóa: {{reasons}}",
-      "bulkPurgeSkipOther_one": "{{count}} bị bỏ qua với lý do {{code}}.",
-      "bulkPurgeSkipOther_other": "{{count}} bị bỏ qua với lý do {{code}}.",
+      "bulkPurgeSkipOther_one": "Đã bỏ qua {{count}}: {{reason}}",
+      "bulkPurgeSkipOther_other": "Đã bỏ qua {{count}}: {{reason}}",
       "bulkPurgeSkipUninstallNotConfirmed_one": "{{count}} bị bỏ qua vì agent chưa bao giờ xác nhận gỡ cài đặt. Hãy xóa riêng thiết bị đó từ trang thiết bị.",
       "bulkPurgeSkipUninstallNotConfirmed_other": "{{count}} bị bỏ qua vì agent của chúng chưa bao giờ xác nhận gỡ cài đặt. Hãy xóa từng thiết bị từ trang thiết bị.",
-      "bulkWakeAllFailed": "Đánh thức hàng loạt tất cả thất bại",
-      "bulkWakeSent": "Đã gửi đánh thức hàng loạt",
-      "bulkWakeSomeFailed": "Đánh thức hàng loạt một số thất bại",
-      "commandQueued": "{{action}} đã được xếp hàng — sẽ chạy khi {{hostname}} kết nối lại",
       "commandSent": "{{action}} đã được gửi đến {{hostname}}",
       "commandCancelled": "{{action}} chưa được gửi đến {{hostname}}: lệnh đã bị hủy ({{reason}})",
       "compareNeedsTwo": "So sánh cần ít nhất 2 thiết bị agent.",
@@ -2926,12 +3047,10 @@
       "decommissioned": "Đã xóa",
       "decommissioning": "Đang xóa",
       "deleteFailed": "Xóa {{hostname}} thất bại",
-      "deviceError": "Lỗi thiết bị",
       "deviceOnline": "{{hostname}} đã trực tuyến.",
       "inventoryRefreshRequested": "Đã yêu cầu làm mới kiểm kê cho {{hostname}}. Dữ liệu mới sẽ có sau 1–2 phút.",
-      "listTruncated": "Danh sách đã bị rút gọn",
       "maintenanceOff": "Tắt bảo trì",
-      "maintenanceOn": "Bật bảo trì",
+      "maintenanceOn": "Đã bắt đầu bảo trì",
       "multibootLinked": "Đã liên kết {{count}} thiết bị thành hồ sơ multi-boot.",
       "networkSkipped_one": "Đã bỏ qua 1 thiết bị mạng — thao tác này chỉ áp dụng cho thiết bị agent.",
       "networkSkipped_other": "Đã bỏ qua {{count}} thiết bị mạng — thao tác này chỉ áp dụng cho thiết bị agent.",
@@ -2940,11 +3059,15 @@
       "permanentDeleting": "Đang xóa vĩnh viễn {{hostname}}…",
       "permanentlyDeleted": "Đã xóa vĩnh viễn {{hostname}}",
       "queuedOfflineTail": ", {{count}} thiết bị ngoại tuyến đã được xếp hàng",
-      "refreshFailed": "Không thể làm mới thiết bị. Danh sách hiển thị có thể đã cũ.",
+      "lockQueuedOfflineTail": ", {{count}} đang chờ tối đa {{minutes}} phút cho các thiết bị ngoại tuyến, sau đó hết hạn",
       "restored": "Đã khôi phục",
       "runsWhenOnline": "Chạy khi thiết bị trực tuyến — hết hạn vào {{date}}",
       "runsWhenOnlineNoExpiry": "Chạy khi thiết bị trực tuyến",
       "scriptQueueFailed": "Xếp hàng script thất bại",
+      "scriptOutcomeNotKnown": "Máy chủ không phản hồi nên chưa rõ tập lệnh đã được đưa vào hàng đợi hay chưa. Danh sách các lần chạy tập lệnh sẽ cho biết.",
+      "scriptOutcomeNotKnownDevices": "Máy chủ không phản hồi nên chưa rõ tập lệnh đã được đưa vào hàng đợi trên bao nhiêu trong số {{devices}} thiết bị. Danh sách các lần chạy tập lệnh sẽ cho biết.",
+      "openScriptRuns": "Mở danh sách các lần chạy",
+      "scriptNotPermitted": "Bạn không có quyền chạy tập lệnh.",
       "scriptQueuedMany": "Đã xếp hàng script \"{{script}}\" cho {{count}} thiết bị",
       "scriptQueuedOne": "Đã xếp hàng script \"{{script}}\" cho {{hostname}}",
       "selectDeviceForScript": "Chọn ít nhất một thiết bị để chạy script",
@@ -3007,19 +3130,13 @@
       "bulkWakeAllBlockedByPolicy": "Không gửi lệnh đánh thức: {{count}} bị chặn bởi chính sách Wake-on-LAN",
       "bulkWakeLookupFailedSkipped": "{{count}} không kiểm tra được, hãy thử lại",
       "bulkWakeAllLookupFailed": "Không gửi lệnh đánh thức: {{count}} không kiểm tra được, hãy thử lại",
-      "scriptQueuedOneOffline": "Đã xếp hàng script \"{{script}}\" cho {{hostname}} — sẽ chạy khi thiết bị kết nối lại"
+      "scriptQueuedOneOffline": "Đã xếp hàng script \"{{script}}\" cho {{hostname}} — sẽ chạy khi thiết bị kết nối lại",
+      "matchingOrgUnknown": "Không xác định được tổ chức của các thiết bị khớp. Hãy đánh dấu chọn các thiết bị trên trang.",
+      "matchingBusy": "Một thao tác khác vẫn đang chạy. Hãy thử lại khi nó hoàn tất."
     },
-    "tryAgain": "Thử lại",
     "unknownDevice": "Không xác định",
     "unknownOrg": "Tổ chức không xác định",
     "unknownSite": "Chi nhánh không xác định",
-    "viewInstallationGuide": "Xem hướng dẫn cài đặt",
-    "hiddenNonAgentNotice": "Đã ẩn {{count}} {{class}} — {{fields}} chỉ áp dụng cho thiết bị agent.",
-    "hiddenNonAgentClassLabel": {
-      "network": "thiết bị mạng",
-      "manual": "tài sản thủ công",
-      "mixed": "thiết bị"
-    },
     "addMenu": {
       "trigger": "Thêm",
       "installAgent": "Cài đặt agent…",
@@ -3027,11 +3144,8 @@
       "addManualAsset": "Thêm tài sản thủ công…"
     },
     "confirmBulkCommand": {
-      "message": "{{action}} sẽ được gửi đến {{count}} thiết bị {{scope}}.",
-      "messageSplit": "{{action}} sẽ được gửi đến {{count}} thiết bị {{scope}}: {{online}} đang trực tuyến · {{queued}} đã xếp hàng cho lần kiểm tra tiếp theo.",
       "scopeMulti": "trên {{count}} tổ chức ({{orgs}})",
       "scopeSingle": "trong {{org}}",
-      "title": "{{action}} {{count}} thiết bị?",
       "verbs": {
         "lock": "Khóa",
         "maintenanceOff": "Kết thúc bảo trì",
@@ -3039,12 +3153,16 @@
         "reboot_safe_mode": "Khởi động lại vào chế độ an toàn",
         "shutdown": "Tắt nguồn",
         "wake": "Đánh thức"
-      }
+      },
+      "title_one": "{{action}} {{count}} thiết bị?",
+      "title_other": "{{action}} {{count}} thiết bị?",
+      "message_one": "{{action}} sẽ được gửi tới {{count}} thiết bị {{scope}}.",
+      "message_other": "{{action}} sẽ được gửi tới {{count}} thiết bị {{scope}}.",
+      "messageSplit_one": "{{action}} sẽ được gửi tới {{count}} thiết bị {{scope}}: {{online}} đang trực tuyến · {{queued}} chờ lần kết nối tiếp theo.",
+      "messageSplit_other": "{{action}} sẽ được gửi tới {{count}} thiết bị {{scope}}: {{online}} đang trực tuyến · {{queued}} chờ lần kết nối tiếp theo.",
+      "messageSplitLock_one": "{{action}} sẽ được gửi tới {{count}} thiết bị {{scope}}: {{online}} đang trực tuyến · {{queued}} ngoại tuyến. Thiết bị ngoại tuyến chỉ bị khóa nếu kết nối lại trong vòng {{minutes}} phút; sau đó lệnh khóa hết hạn và không bao giờ chạy.",
+      "messageSplitLock_other": "{{action}} sẽ được gửi tới {{count}} thiết bị {{scope}}: {{online}} đang trực tuyến · {{queued}} ngoại tuyến. Thiết bị ngoại tuyến chỉ bị khóa nếu kết nối lại trong vòng {{minutes}} phút; sau đó lệnh khóa hết hạn và không bao giờ chạy."
     },
-    "emptyOrgTitle": "Chưa có thiết bị nào trong {{org}}",
-    "emptyOrgTitleUnnamed": "Chưa có thiết bị nào trong tổ chức này",
-    "emptyOrgDescription": "Cài đặt agent trên một máy trong tổ chức này để bắt đầu giám sát hoặc chuyển sang tất cả tổ chức để xem phần còn lại của hệ thống.",
-    "viewAllOrganizations": "Xem tất cả tổ chức",
     "importFromRmmShort": "Nhập",
     "wakeSkipReasons": {
       "online": "đã trực tuyến",
@@ -3057,7 +3175,9 @@
       "removed": "đã bị gỡ",
       "invalidRelay": "có cấu hình relay ghi đè không hợp lệ",
       "policyNotReady": "bị chặn bởi chính sách Wake-on-LAN (chưa sẵn sàng)",
-      "policyLookupFailed": "không kiểm tra được chính sách Wake-on-LAN — thử lại"
+      "policyLookupFailed": "không kiểm tra được chính sách Wake-on-LAN — thử lại",
+      "other": "không thể đánh thức",
+      "notAssigned": "chưa được gán vào tổ chức nào"
     },
     "vmHostLink": {
       "linked_one": "Đã liên kết {{count}} máy ảo khách vào {{host}}.",
@@ -3078,13 +3198,33 @@
       "guestsAdded_other": "Đã thêm {{count}} máy ảo khách dưới {{host}}.",
       "profilesAdded_one": "Đã thêm {{count}} cấu hình khởi động vào nhóm liên kết.",
       "profilesAdded_other": "Đã thêm {{count}} cấu hình khởi động vào nhóm liên kết."
+    },
+    "moreActions": "Thao tác khác",
+    "listOptions": {
+      "collapseLinked": "Thu gọn hồ sơ liên kết không hoạt động",
+      "showRemoved": "Hiện thiết bị đã gỡ"
+    },
+    "bulkFailureReasons": {
+      "targetNotFound": "không tìm thấy hoặc bị từ chối truy cập",
+      "siteAccessDenied": "thuộc chi nhánh bạn không có quyền truy cập",
+      "decommissioned": "đã gỡ",
+      "insertFailed": "không thể đưa vào hàng đợi (lỗi máy chủ)",
+      "cancelled": "đã hủy trước khi lệnh tới được thiết bị",
+      "agentUpgradeRequired": "cần phiên bản tác nhân mới hơn",
+      "other": "Không thể gửi lệnh tới thiết bị."
+    },
+    "purgeSkipReasons": {
+      "notFound": "không còn trong danh sách.",
+      "notRemoved": "chưa được gỡ trước. Chỉ thiết bị đã gỡ mới có thể xóa vĩnh viễn.",
+      "uninstallPending": "việc gỡ cài đặt tác nhân vẫn đang chờ.",
+      "siteAccessDenied": "bạn không có quyền truy cập chi nhánh.",
+      "changed": "thiết bị đã thay đổi trong lúc đó. Hãy tải lại danh sách.",
+      "backupProtected": "các bản sao lưu của thiết bị đang được bảo vệ.",
+      "other": "không thể xóa thiết bị."
     }
   },
   "filterAddDropdown": {
-    "addFilter": "Thêm bộ lọc",
     "newGroup": "Nhóm mới…",
-    "noMatchingFields": "Không có trường phù hợp",
-    "searchPlaceholder": "Tìm kiếm trường...",
     "categories": {
       "core": "Cơ bản",
       "os": "Hệ điều hành",
@@ -3094,7 +3234,8 @@
       "software": "Phần mềm",
       "hierarchy": "Phân cấp",
       "computed": "Đã tính toán",
-      "custom": "Trường tùy chỉnh"
+      "custom": "Trường tùy chỉnh",
+      "patches": "Bản vá"
     },
     "fields": {
       "hostname": "Tên máy",
@@ -3151,12 +3292,13 @@
         "diskPercent": "Ổ đĩa %"
       },
       "software": {
-        "installed": "Đã cài đặt phần mềm",
+        "installed": "Phần mềm đã cài",
         "notInstalled": "Thiếu phần mềm",
         "version": "Phiên bản phần mềm",
         "vendor": "Nhà cung cấp phần mềm"
       },
       "logShippingFailing": "Gửi log thất bại",
+      "hasBrokenInstall": "Mất ứng dụng sau khi cập nhật",
       "networkIsolation": {
         "active": "Đã cô lập"
       },
@@ -3169,181 +3311,12 @@
       }
     }
   },
-  "filterChipBar": {
-    "advanced": "Nâng cao",
-    "chip": "Chip",
-    "chipMode": "Chế độ chip",
-    "chipModeDisabled": "Đã vô hiệu hóa — bộ lọc hiện tại có nhóm lồng nhau",
-    "clearAll": "Xóa tất cả",
-    "removeField": "Xóa {{field}}",
-    "showShortcuts": "Hiển thị phím tắt bộ lọc",
-    "unknownField": "không xác định: {{field}}",
-    "fields": {
-      "hostname": "Tên máy",
-      "displayName": "Tên hiển thị",
-      "status": "Trạng thái",
-      "agentVersion": "Phiên bản Agent",
-      "enrolledAt": "Đã đăng ký lúc",
-      "lastSeenAt": "Hoạt động lần cuối lúc",
-      "tags": "Thẻ",
-      "deviceRole": "Vai trò thiết bị",
-      "lastUser": "Người dùng cuối",
-      "isHeadless": "Không có màn hình",
-      "uptimeSeconds": "Thời gian hoạt động (giây)",
-      "watchdogStatus": "Trạng thái Watchdog",
-      "quarantinedAt": "Đã cách ly lúc",
-      "osType": "Loại HĐH",
-      "osVersion": "Phiên bản HĐH",
-      "osBuild": "Bản dựng HĐH",
-      "architecture": "Kiến trúc",
-      "lastSeenIp": "IP nhìn thấy lần cuối",
-      "orgId": "Tổ chức",
-      "siteId": "Chi nhánh",
-      "groupId": "Nhóm thiết bị",
-      "daysSinceLastSeen": "Số ngày kể từ lần cuối trực tuyến",
-      "daysSinceEnrolled": "Số ngày kể từ khi đăng ký",
-      "patches": {
-        "pending": "Cần bản vá"
-      },
-      "alerts": {
-        "critical": "Cảnh báo nghiêm trọng đang bật"
-      },
-      "system": {
-        "rebootRequired": "Yêu cầu khởi động lại"
-      },
-      "hardware": {
-        "manufacturer": "Hãng sản xuất",
-        "model": "Model",
-        "serialNumber": "Số sê-ri",
-        "cpuModel": "Model CPU",
-        "cpuCores": "Số nhân CPU",
-        "ramTotalMb": "RAM (MB)",
-        "diskTotalGb": "Dung lượng ổ đĩa (GB)",
-        "gpuModel": "Model GPU",
-        "health": "Tình trạng phần cứng"
-      },
-      "network": {
-        "ipAddress": "Địa chỉ IP",
-        "publicIp": "IP công khai",
-        "macAddress": "Địa chỉ MAC"
-      },
-      "metrics": {
-        "cpuPercent": "CPU %",
-        "ramPercent": "RAM %",
-        "diskPercent": "Ổ đĩa %"
-      },
-      "software": {
-        "installed": "Đã cài đặt phần mềm",
-        "notInstalled": "Thiếu phần mềm",
-        "version": "Phiên bản phần mềm",
-        "vendor": "Nhà cung cấp phần mềm"
-      },
-      "logShippingFailing": "Gửi log thất bại",
-      "networkIsolation": {
-        "active": "Đã cô lập"
-      }
-    }
-  },
-  "filterHelpPopover": {
-    "ariaLabel": "Phím tắt bộ lọc",
-    "closeHelp": "Đóng trợ giúp",
-    "shortcuts": {
-      "close": "Đóng",
-      "focus": "Tiêu điểm",
-      "help": "Trợ giúp",
-      "navigate": "Điều hướng",
-      "save": "Lưu"
-    },
-    "title": "Lối tắt bộ lọc"
-  },
   "filterPreviewFooter": {
     "awaitingValue": "Chọn giá trị để xem các thiết bị khớp",
     "counting": "…đang đếm",
     "matches_one": "~{{count}} thiết bị khớp",
     "matches_other": "~{{count}} thiết bị khớp",
     "unavailable": "không có bản xem trước"
-  },
-  "filterSentenceBuilder": {
-    "addCondition": "Thêm điều kiện",
-    "addGroup": "Thêm nhóm",
-    "matchAllOf": "khớp tất cả",
-    "matchAnyOf": "khớp bất kỳ",
-    "noConditions": "Chưa có điều kiện nào.",
-    "removeCondition": "Xóa điều kiện",
-    "removeGroup": "Xóa nhóm",
-    "reset": "Đặt lại",
-    "fields": {
-      "hostname": "Tên máy",
-      "displayName": "Tên hiển thị",
-      "status": "Trạng thái",
-      "agentVersion": "Phiên bản Agent",
-      "enrolledAt": "Đã đăng ký lúc",
-      "lastSeenAt": "Lần cuối trực tuyến",
-      "tags": "Thẻ",
-      "deviceRole": "Vai trò thiết bị",
-      "lastUser": "Người dùng cuối",
-      "isHeadless": "Không đầu",
-      "uptimeSeconds": "Thời gian hoạt động (giây)",
-      "watchdogStatus": "Trạng thái Watchdog",
-      "quarantinedAt": "Đã cách ly lúc",
-      "osType": "Loại HĐH",
-      "osVersion": "Phiên bản HĐH",
-      "osBuild": "Build HĐH",
-      "architecture": "Kiến trúc",
-      "lastSeenIp": "IP lần cuối thấy",
-      "orgId": "Tổ chức",
-      "siteId": "Chi nhánh",
-      "groupId": "Nhóm thiết bị",
-      "daysSinceLastSeen": "Số ngày từ lần cuối thấy",
-      "daysSinceEnrolled": "Số ngày từ khi đăng ký",
-      "patches": {
-        "pending": "Cần vá lỗi"
-      },
-      "alerts": {
-        "critical": "Cảnh báo nghiêm trọng đang hoạt động"
-      },
-      "system": {
-        "rebootRequired": "Yêu cầu khởi động lại"
-      },
-      "hardware": {
-        "manufacturer": "Nhà sản xuất",
-        "model": "Model",
-        "serialNumber": "Số sê-ri",
-        "cpuModel": "Model CPU",
-        "cpuCores": "Số nhân CPU",
-        "ramTotalMb": "RAM (MB)",
-        "diskTotalGb": "Dung lượng ổ đĩa (GB)",
-        "gpuModel": "Model GPU",
-        "health": "Tình trạng phần cứng"
-      },
-      "network": {
-        "ipAddress": "Địa chỉ IP",
-        "publicIp": "IP Công cộng",
-        "macAddress": "Địa chỉ MAC"
-      },
-      "metrics": {
-        "cpuPercent": "% CPU",
-        "ramPercent": "% RAM",
-        "diskPercent": "% Ổ đĩa"
-      },
-      "software": {
-        "installed": "Đã cài đặt phần mềm",
-        "notInstalled": "Thiếu phần mềm",
-        "version": "Phiên bản phần mềm",
-        "vendor": "Nhà cung cấp phần mềm"
-      },
-      "logShippingFailing": "Gửi nhật ký thất bại",
-      "networkIsolation": {
-        "active": "Đã cách ly"
-      },
-      "helperVersion": "Phiên bản Assist",
-      "deviceFunction": "Chức năng thiết bị",
-      "hostsWorkloads": "Chạy workload",
-      "workloadRuntimes": "Môi trường chạy workload",
-      "warranty": {
-        "status": "Trạng thái bảo hành"
-      }
-    }
   },
   "filterValueEditor": {
     "deviceGroups": "Nhóm thiết bị",
@@ -3389,8 +3362,8 @@
     "title": "Quyền macOS"
   },
   "maintenanceModeDialog": {
-    "title": "Vào chế độ bảo trì",
-    "titleMany": "Vào chế độ bảo trì trên {{deviceCount}} thiết bị",
+    "title": "Bắt đầu bảo trì",
+    "titleMany": "Bắt đầu bảo trì trên {{deviceCount}} thiết bị",
     "description": "Ghi nhận thời gian bảo trì trên {{hostname}} và ghi chú người bắt đầu. Cảnh báo, giám sát, vá lỗi, tập lệnh và khởi động lại vẫn tiếp tục bình thường.",
     "descriptionMany": "Ghi nhận thời gian bảo trì trên các thiết bị đã chọn và ghi chú người bắt đầu. Cảnh báo, giám sát, vá lỗi, tập lệnh và khởi động lại vẫn tiếp tục bình thường.",
     "reasonLabel": "Lý do",
@@ -3436,6 +3409,14 @@
     "submitting": "Đang gửi…"
   },
   "moveDeviceOrgDialog": {
+    "ssoMethodLabel": "Xác minh bằng",
+    "ssoLocalMethod": "Ứng dụng xác thực Breeze hoặc passkey",
+    "ssoNote": "Nhà cung cấp danh tính của bạn sẽ mở trong một cửa sổ riêng và yêu cầu MFA mới cho lần chuyển này.",
+    "ssoUnavailable": "Không thể tải các tùy chọn xác minh. Hãy thử lại.",
+    "ssoPopupBlocked": "Hãy cho phép cửa sổ bật lên cho Breeze, rồi thử lại.",
+    "ssoFailed": "Nhà cung cấp danh tính của bạn không thể xác minh MFA mới cho lần chuyển này. Hãy thử lại hoặc dùng một yếu tố xác thực Breeze.",
+    "ssoCancelled": "Đã hủy xác minh qua nhà cung cấp danh tính.",
+    "ssoExpired": "Xác minh qua nhà cung cấp danh tính đã hết hạn. Hãy thử lại.",
     "title": "Chuyển sang tổ chức khác",
     "description": "Chuyển {{hostname}} ra khỏi {{orgName}}. Lịch sử và phiếu hỗ trợ của thiết bị sẽ chuyển theo, và agent sẽ kết nối lại dưới tổ chức mới.",
     "targetOrgLabel": "Tổ chức đích",
@@ -3465,7 +3446,13 @@
     "genericError": "Không thể chuyển thiết bị.",
     "timeout": "Quá trình chuyển mất nhiều thời gian hơn dự kiến và có thể vẫn đang hoàn tất trên máy chủ. Đợi một phút, sau đó làm mới trang để kiểm tra thiết bị đang ở tổ chức nào trước khi thử lại.",
     "pamMoveActive": "Thiết bị này có phiên truy cập đặc quyền (PAM) chưa hoàn tất dọn dẹp. Đợi phiên đóng lại, sau đó chuyển thiết bị lần nữa.",
-    "pamMoveBlocked": "Thiết bị này có lịch sử truy cập đặc quyền (PAM), và việc chuyển thiết bị PAM giữa các tổ chức chưa được bật trên hệ thống này."
+    "pamMoveBlocked": "Thiết bị này có lịch sử truy cập đặc quyền (PAM), và việc chuyển thiết bị PAM giữa các tổ chức chưa được bật trên hệ thống này.",
+    "lossesUnread": "Việc chuyển sẽ xóa giá trị của các trường tùy chỉnh mà tổ chức mới không có, cùng tư cách thành viên trong các nhóm tĩnh. Chúng sẽ không được khôi phục.",
+    "lossesHeading": "Bị mất khi chuyển",
+    "lossesCustomFields_one": "Giá trị của một trường tùy chỉnh mà tổ chức mới không có: {{names}}",
+    "lossesCustomFields_other": "{{count}} giá trị của các trường tùy chỉnh mà tổ chức mới không có: {{names}}",
+    "lossesStaticGroups_one": "Tư cách thành viên trong một nhóm tĩnh: {{names}}",
+    "lossesStaticGroups_other": "Tư cách thành viên trong {{count}} nhóm tĩnh: {{names}}"
   },
   "networkDeviceDetailPage": {
     "approval": {
@@ -3603,7 +3590,7 @@
           "other": "Khác"
         },
         "site": "Chi nhánh",
-        "changeSite": "Đổi chi nhánh…"
+        "changeSite": "Chuyển sang chi nhánh…"
       },
       "monitoring": {
         "description": "Cấu hình thu thập SNMP và kiểm tra mạng.",
@@ -3618,7 +3605,7 @@
         "resume": "Tiếp tục thăm dò",
         "disable": "Vô hiệu hóa giám sát SNMP",
         "disableTitle": "Vô hiệu hóa giám sát SNMP?",
-        "disableMessage": "Dừng thăm dò SNMP cho tài sản này? Kiểm tra mạng vẫn được quản lý trong mục Giám sát.",
+        "disableMessage": "Dừng thăm dò SNMP cho {{asset}}? Các kiểm tra mạng vẫn được quản lý trong Trình theo dõi.",
         "checksTitle": "Kiểm tra mạng",
         "noChecks": "Chưa cấu hình kiểm tra mạng.",
         "addCheck": "Thêm kiểm tra",
@@ -3873,7 +3860,8 @@
       },
       "noTemplate": "SNMP đang bật nhưng chưa gán mẫu — nên không có dữ liệu nào được thu thập.",
       "pickTemplate": "Chọn mẫu",
-      "viewAllOids": "Xem tất cả {{count}} OID"
+      "viewAllOids": "Xem tất cả {{count}} OID",
+      "loadFailed": "Không thể tải dữ liệu giám sát"
     },
     "printer": {
       "low": "Thấp",
@@ -3985,7 +3973,6 @@
     "title": "Tiến trình hàng đầu"
   },
   "quickAddChips": {
-    "ariaLabel": "Bộ lọc thêm nhanh",
     "chips": {
       "critical": "Nghiêm trọng",
       "logShippingFailing": "Chuyển tiếp nhật ký thất bại",
@@ -3997,8 +3984,7 @@
       "rebootNeeded": "Cần khởi động lại",
       "servers": "Máy chủ",
       "untagged": "Chưa gán thẻ"
-    },
-    "label": "Bộ lọc nhanh"
+    }
   },
   "queuedActions": {
     "title": "Hành động trong hàng đợi",
@@ -4022,23 +4008,24 @@
   },
   "scriptPickerModal": {
     "allCategories": "Tất cả danh mục",
-    "availableCount": "Có sẵn {{count}} tập lệnh",
     "backToList": "Quay lại danh sách tập lệnh",
     "configureParameters": "Cấu hình tham số",
     "empty": "Không có tập lệnh nào",
     "emptySearch": "Không có tập lệnh nào khớp với tìm kiếm của bạn",
     "errors": {
-      "fetch": "Không thể tải tập lệnh",
       "load": "Không thể tải tập lệnh"
     },
     "generalCategory": "Chung",
-    "paramCount": "{{count}} tham số",
     "boundParamCount": "{{count}} tự động điền",
     "runOnDevice": "Chạy tập lệnh trên {{hostname}}",
     "runScript": "Chạy tập lệnh",
     "searchPlaceholder": "Tìm kiếm tập lệnh...",
     "title": "Chọn tập lệnh",
-    "unnamedScript": "Tập lệnh chưa đặt tên"
+    "unnamedScript": "Tập lệnh chưa đặt tên",
+    "availableCount_one": "{{count}} tập lệnh khả dụng",
+    "availableCount_other": "{{count}} tập lệnh khả dụng",
+    "paramCount_one": "{{count}} tham số",
+    "paramCount_other": "{{count}} tham số"
   },
   "sessionPicker": {
     "titleDesktop": "Chọn phiên để xem",
@@ -4089,8 +4076,8 @@
     "neverScannedHint": "Không rõ trạng thái — xác minh đăng ký trước khi gỡ cài đặt bất cứ thứ gì.",
     "freshOf": "{{fresh}} mới trong tổng số {{total}}",
     "zeroCaveat": "Không phát hiện gì, nhưng có {{unknown}} thiết bị chưa quét gần đây — hãy kiểm tra lại trước khi coi như đã hoàn tất di chuyển.",
-    "securityTitle": "Agent truy cập từ xa mồ côi",
-    "securityBody": "Các công cụ truy cập từ xa này được cài riêng với RMM và vẫn tồn tại sau khi gỡ nó. Một agent truy cập từ xa không giám sát mà không ai theo dõi là rủi ro thường trực — hãy xem xét từng công cụ trước khi kết thúc quá trình chuyển đổi.",
+    "securityTitle": "Phát hiện tác nhân truy cập từ xa",
+    "securityBody": "Các công cụ truy cập từ xa này được cài riêng với RMM và có thể còn sót lại khi nó bị gỡ bỏ. Báo cáo này không kiểm tra RMM đã mang chúng vào có còn hay không: hãy xem xét từng công cụ trước khi bạn hoàn tất một đợt chuyển đổi.",
     "deviceCount_one": "{{count}} thiết bị",
     "deviceCount_other": "{{count}} thiết bị",
     "progressEnrolled_one": "{{count}} đã đăng ký trong Breeze",
@@ -4106,11 +4093,27 @@
     "colDetectionStatus": "Trạng thái phát hiện",
     "colDevices": "Thiết bị",
     "colFresh": "Bản quét mới",
-    "colHostname": "Tên máy chủ",
-    "colOrganization": "Tổ chức",
     "colDetectedVersion": "Phiên bản phát hiện",
     "colScannedAt": "Quét lần cuối",
-    "loadMore": "Tải thêm"
+    "presetDetected": "{{product}} ({{status}})",
+    "fieldDetected": "Sản phẩm phát hiện được",
+    "drilldownUnavailable": "Không thể liệt kê trạng thái phát hiện này.",
+    "drilldownEmpty": "Hiện không có thiết bị nào trong tổ chức này báo cáo sản phẩm này với trạng thái này.",
+    "statusActive": "Đang hoạt động",
+    "statusInstalled": "Đã cài đặt",
+    "statusUnknown": "Không xác định",
+    "subtitleDetected": "Những sản phẩm mà lần quét gần nhất tìm thấy trên thiết bị của bạn, và những thiết bị chưa được quét gần đây.",
+    "productDetected": "Sản phẩm phát hiện được",
+    "noneDetectedHint": "Lần quét không tìm thấy sản phẩm nào thuộc danh mục này. Hãy kiểm tra xem các thiết bị này đã được bảo vệ chưa.",
+    "unknownCaveat": "Không phát hiện gì, nhưng điều này không nói lên gì về các thiết bị chưa có lần quét mới: {{unknown}}.",
+    "progressDetected_one": "{{count}} có sản phẩm được phát hiện",
+    "progressDetected_other": "{{count}} có sản phẩm được phát hiện",
+    "progressNoneDetected_one": "{{count}} không phát hiện sản phẩm nào",
+    "progressNoneDetected_other": "{{count}} không phát hiện sản phẩm nào",
+    "scanListEmpty": "Hiện không có thiết bị nào trong tập này.",
+    "presetStale_one": "Lần quét gần nhất cách đây hơn {{count}} ngày",
+    "presetStale_other": "Lần quét gần nhất cách đây hơn {{count}} ngày",
+    "neverScannedNeutralHint": "Breeze chưa biết các thiết bị này chạy gì. Hãy kiểm tra xem chúng đã được đăng ký và đang trực tuyến chưa."
   },
   "uninstallState": {
     "pending": "Đã xếp hàng gỡ cài đặt agent — hết hạn vào lúc {{when}}",
@@ -4175,7 +4178,8 @@
       "type-conflict": "Xung đột kiểu dữ liệu",
       "key-shadowed": "Khóa đã được dùng ở phạm vi khác",
       "org-not-found": "Không tìm thấy tổ chức",
-      "partner-wide-denied": "Bạn không thể tạo trường cho tất cả tổ chức"
+      "partner-wide-denied": "Bạn không thể tạo trường cho tất cả tổ chức",
+      "invalid-options": "Không thể lưu các tùy chọn"
     },
     "summary": "Đã tạo {{created}}, bỏ qua {{skipped}}, thất bại {{failed}}"
   },
@@ -4437,13 +4441,15 @@
     },
     "selectionCap": "Chỉ có thể gán tối đa {{max}} thiết bị trong một lần.",
     "partnerRequired": "Khu vực chờ thuộc về một đối tác. Hãy chọn một tổ chức của đối tác đó để xem các thiết bị đang chờ và khóa triển khai.",
+    "technicianRoleNeeded": "Khu vực chờ cần một vai trò có devices:write để liệt kê và gán thiết bị đang chờ, và thêm devices:delete để gắn lại chúng. Hãy đề nghị một quản trị viên đối tác toàn quyền cấp cho bạn.",
     "mfaRequired": {
       "title": "Yêu cầu đăng nhập đa yếu tố",
       "setUp": "Khu vực chờ cần phiên đăng nhập bằng xác thực đa yếu tố. <link>Thiết lập MFA trong hồ sơ của bạn</link>, rồi đăng nhập lại.",
       "signInAgain": "Khu vực chờ cần phiên đăng nhập bằng xác thực đa yếu tố. Hãy đăng xuất và đăng nhập lại bằng yếu tố thứ hai của bạn.",
       "sso": "Khu vực chờ cần phiên đăng nhập bằng xác thực đa yếu tố. Tổ chức của bạn đăng nhập qua nhà cung cấp danh tính — hãy yêu cầu quản trị viên bật tính năng tin cậy MFA cho nhà cung cấp đó, hoặc đăng ký một yếu tố trong cài đặt hồ sơ của bạn.",
       "action": "Thao tác này cần phiên đăng nhập bằng xác thực đa yếu tố. Hãy đăng nhập lại bằng yếu tố thứ hai, rồi thử lại."
-    }
+    },
+    "descriptionTechnician": "Đây là khu vực chờ của đối tác bạn. Các thiết bị đăng ký bằng khóa triển khai sẽ chờ tại đây; bạn có thể gán chúng vào các tổ chức bạn quản lý."
   },
   "deployKeys": {
     "title": "Khóa triển khai",
@@ -4556,6 +4562,21 @@
       "retry": "Phiên xác minh đã hết hạn. Hãy xác minh lại.",
       "unavailable": "Không thể bắt đầu xác minh. Hãy thử lại.",
       "twoFactorUnavailable": "Xác thực hai yếu tố đang tắt trên máy chủ này, nên không thể xác minh thao tác này."
+    },
+    "technicianTriage": {
+      "title": "Phân loại bởi kỹ thuật viên",
+      "on": "Bật",
+      "off": "Tắt",
+      "turnOn": "Bật",
+      "turnOff": "Tắt",
+      "turnedOn": "Đã bật phân loại bởi kỹ thuật viên.",
+      "turnedOff": "Đã tắt phân loại bởi kỹ thuật viên. Chỉ quản trị viên đối tác toàn quyền mới có thể gán thiết bị đang chờ.",
+      "failed": "Không thể thay đổi phân loại bởi kỹ thuật viên.",
+      "loadFailed": "Không thể tải cài đặt phân loại bởi kỹ thuật viên.",
+      "description": "Khi bật, các kỹ thuật viên chỉ được giới hạn ở một số tổ chức có thể mở khu vực chờ này và gán hoặc gắn lại thiết bị đang chờ vào các tổ chức họ quản lý. Khóa triển khai, thời hạn và cả hai công tắc vẫn do quản trị viên đối tác toàn quyền nắm giữ. Bật cần yếu tố xác thực thứ hai; tắt có hiệu lực ngay lập tức.",
+      "exposure": "Mỗi kỹ thuật viên như vậy đều thấy tất cả thiết bị đang chờ của đối tác, bao gồm tên máy và số sê-ri của các thiết bị có thể thuộc về khách hàng mà họ không quản lý.",
+      "stepUpIntro": "Thao tác này cho phép các kỹ thuật viên chỉ được giới hạn ở một số tổ chức thấy mọi thiết bị đang chờ của đối tác, nên cần yếu tố xác thực thứ hai của bạn.",
+      "roleNeeded": "Kỹ thuật viên cũng cần một vai trò có devices:write để liệt kê và gán thiết bị đang chờ, và thêm devices:delete để gắn lại chúng. Vai trò Partner Technician tích hợp sẵn không có quyền nào trong số đó."
     }
   },
   "assignParkedDialog": {
@@ -4574,6 +4595,7 @@
     "targetSitePlaceholder": "Chọn chi nhánh",
     "loadingSites": "Đang tải chi nhánh…",
     "noSites": "Tổ chức này không có chi nhánh nào.",
+    "sitesFailed": "Không thể tải các chi nhánh của tổ chức này.",
     "noOrgs": "Không có tổ chức nào có thể nhận thiết bị.",
     "possession": "Tôi đã xác nhận ngoài băng tần rằng máy này thuộc về khách hàng này",
     "collisionHeading": "Đã có thiết bị mang tên máy chủ này tại chi nhánh đó.",
@@ -4603,13 +4625,19 @@
       "DEVICE_IDENTITY_COLLISION": "Tên máy chủ đã tồn tại tại chi nhánh",
       "PARTNER_DEVICE_LIMIT_REACHED": "Đã đạt giới hạn thiết bị",
       "STEP_UP_REQUIRED": "Cần xác nhận",
-      "ASSIGNMENT_FAILED": "Thất bại"
+      "ASSIGNMENT_FAILED": "Thất bại",
+      "TARGET_ORG_ACCESS_DENIED": "Không phải tổ chức của bạn",
+      "PARTNER_WIDE_WRITE_DENIED": "Phân loại bởi kỹ thuật viên đang tắt"
     },
     "modeLegend": "Xử lý thiết bị này thế nào",
     "modeAssign": "Gán làm thiết bị mới",
     "modeReattach": "Gắn lại vào {{hostname}} (bản cài lại của một bản ghi hiện có)",
     "reattachPending": "Đang chờ gắn lại thiết bị này: bản cài mới sẽ hoàn tất khi agent của nó kết nối. Yêu cầu hết hạn {{expiresAt}}.",
-    "cancelReattachConfirm": "Gán thiết bị này làm thiết bị mới sẽ hủy yêu cầu gắn lại đang chờ. Tôi hiểu."
+    "cancelReattachConfirm": "Gán thiết bị này làm thiết bị mới sẽ hủy yêu cầu gắn lại đang chờ. Tôi hiểu.",
+    "refusals": {
+      "TARGET_ORG_ACCESS_DENIED": "Bạn chỉ có thể gán thiết bị vào các tổ chức bạn quản lý.",
+      "PARTNER_WIDE_WRITE_DENIED": "Phân loại bởi kỹ thuật viên đã bị tắt cho đối tác của bạn. Hãy đề nghị một quản trị viên đối tác toàn quyền gán thiết bị này."
+    }
   },
   "timeFleet": {
     "title": "Đồng bộ thời gian",
@@ -4634,7 +4662,11 @@
     "never": "Không bao giờ",
     "none": "Không có",
     "noDomain": "Không có miền AD được báo cáo",
-    "pdcContext": "PDC được ghim để giữ ngữ cảnh và có thể nằm ngoài các bộ lọc hoặc trang đã chọn.",
+    "domainCount": "Miền: {{shown}}, tình trạng kém nhất trước. Các thiết bị của một tổ chức không báo cáo miền nào được gộp thành một dòng.",
+    "openDevices": "{{domain}}, {{name}}: {{shown}}. Hiện các thiết bị này",
+    "readFromPdc": "Đọc từ PDC",
+    "domain": "Miền AD",
+    "clearDomain": "Hiện tất cả miền",
     "pdcMissing": "PDC không có trong kho thiết bị bạn có quyền truy cập. Nó có thể nằm ngoài quyền của bạn.",
     "exportCurrent": "Xuất CSV hiện tại",
     "exportHistory": "Xuất CSV hàng ngày",
@@ -5008,7 +5040,9 @@
         "retractPartial": "Đã thu hồi tin nhắn, nhưng không thể cập nhật {{count}} thiết bị.",
         "retractFailed": "Không thể thu hồi tin nhắn.",
         "resendSuccess": "Đã gửi lại tin nhắn. Thiết bị: {{count}}.",
-        "resendFailed": "Không thể gửi lại tin nhắn."
+        "resendFailed": "Không thể gửi lại tin nhắn.",
+        "retractWaiting": "Đã gửi lệnh thu hồi. Thiết bị chưa phản hồi: {{waiting}}.",
+        "retractWaitingPartial": "Đã gửi lệnh thu hồi. Thiết bị chưa phản hồi: {{waiting}}. Thiết bị không thể cập nhật: {{failed}}."
       },
       "resendErrors": {
         "retracted": "Tin nhắn này đã bị thu hồi và không thể gửi lại.",
@@ -5016,20 +5050,19 @@
         "in_progress": "Đang tiến hành gửi tin nhắn này.",
         "idempotency_conflict": "Yêu cầu gửi lại này đã được gửi trước đó với thông tin khác.",
         "nothing_to_resend": "Không có thiết bị lỗi hoặc hết hạn để gửi lại."
+      },
+      "badgeRetractRequested": "Đã yêu cầu thu hồi",
+      "retractStates": {
+        "open": "Chưa xác nhận thu hồi",
+        "waiting": "Đã gửi lệnh thu hồi, chưa có phản hồi",
+        "failed": "Thu hồi thất bại",
+        "unknown": "Đã gửi lệnh thu hồi, chưa rõ phản hồi",
+        "failedHint": "Thiết bị chưa gỡ tin nhắn. Tin nhắn có thể vẫn đang hiện trên màn hình."
       }
     }
   },
   "endpointChat": {
-    "tabLabel": "Trò chuyện",
-    "tabTitle": "Trò chuyện trực tiếp với người dùng trên thiết bị này",
-    "unsupported": "Thiết bị này không dùng được tính năng trò chuyện. Trò chuyện cần Breeze Assist trong phiên desktop đang đăng nhập trên Windows, hoặc trên Linux với agent 0.131.1 trở lên.",
     "footer": "Người dùng nhìn thấy đây là cửa sổ trò chuyện. Trò chuyện không bao giờ cấp quyền truy cập từ xa.",
-    "startHeading": "Bắt đầu trò chuyện",
-    "firstMessageLabel": "Tin nhắn đầu tiên",
-    "startChat": "Bắt đầu trò chuyện",
-    "starting": "Đang bắt đầu...",
-    "recentHeading": "Trò chuyện gần đây",
-    "empty": "Chưa có cuộc trò chuyện nào với thiết bị này.",
     "loadFailed": "Không thể tải danh sách trò chuyện.",
     "loading": "Đang tải...",
     "back": "Quay lại trò chuyện",
@@ -5038,7 +5071,6 @@
     "messageLabel": "Tin nhắn",
     "send": "Gửi",
     "sending": "Đang gửi...",
-    "openExisting": "Mở cuộc trò chuyện hiện có",
     "user": "Người dùng",
     "technician": "Kỹ thuật viên",
     "fromUser": "{{name}} (người dùng)",
@@ -5047,15 +5079,11 @@
       "opening": "Đang chờ người dùng mở cửa sổ trò chuyện...",
       "open": "Đã mở trò chuyện",
       "closed": "Cuộc trò chuyện này đã kết thúc.",
-      "expired": "Cuộc trò chuyện này đã kết thúc do không hoạt động trong 30 phút.",
-      "failed": "Không thể bắt đầu trò chuyện."
+      "expired": "Cuộc trò chuyện này đã kết thúc do không hoạt động trong 30 phút."
     },
     "statusShort": {
       "opening": "Đang mở",
-      "open": "Mở",
-      "closed": "Đã kết thúc",
-      "expired": "Đã hết hạn",
-      "failed": "Thất bại"
+      "open": "Mở"
     },
     "errors": {
       "chat_requires_assist": "Tính năng trò chuyện cần Breeze Assist đang chạy trong phiên của người đang dùng máy (phiên console trên Windows, phiên desktop đang hoạt động trên Linux).",
@@ -5071,7 +5099,6 @@
       "no_permission": "Bạn không có quyền trò chuyện với thiết bị này.",
       "device_not_found": "Không tìm thấy thiết bị này.",
       "generic": "Đã xảy ra lỗi với trò chuyện. Thử lại.",
-      "open_failed": "Không thể bắt đầu trò chuyện. Thử lại.",
       "send_failed": "Không thể gửi tin nhắn. Thử lại.",
       "close_failed": "Không thể kết thúc trò chuyện. Thử lại."
     },
@@ -5181,6 +5208,7 @@
     "retryHint": "Breeze tự động thử lại các tổ chức này. Lưu bộ lọc của nhóm sẽ bắt đầu một đợt đánh giá mới.",
     "showMembers": "Hiển thị thành viên",
     "hideMembers": "Ẩn thành viên",
+    "membersLabel": "Thành viên nhóm",
     "device": "Thiết bị",
     "organizationColumn": "Tổ chức",
     "status": "Trạng thái",
@@ -5312,6 +5340,8 @@
     "whenFinishedDescription": "Breeze khởi động lại thiết bị sau khi chạy, kèm cảnh báo theo chính sách bản vá của thiết bị. Bao gồm cả cập nhật BIOS và firmware.",
     "leaveToMeLabel": "Để tôi tự khởi động lại",
     "leaveToMeDescription": "Breeze không khởi động lại thiết bị. Người dùng sẽ khởi động lại sau để hoàn tất cập nhật.",
+    "leaveToMeUnavailable": "Với lựa chọn này, bản cập nhật {{vendor}} sẽ không được chạy. Công cụ {{vendor}} tự khởi động lại thiết bị khi không có ai đăng nhập.",
+    "vendorRestartsItselfNote": "Khi không có ai đăng nhập, công cụ {{vendor}} sẽ khởi động lại thiết bị trong vòng vài phút sau khi cài đặt, không có đếm ngược.",
     "skippedNote": "Với lựa chọn này, cập nhật BIOS và firmware sẽ bị bỏ qua vì cần lần khởi động lại do Breeze kiểm soát. Driver và ứng dụng vẫn được chạy.",
     "confirm": "Chạy cập nhật",
     "submitting": "Đang bắt đầu...",
@@ -5357,9 +5387,14 @@
       "failing": "Lần chạy gần nhất chưa hoàn tất. Xem bên dưới để biết cách xử lý.",
       "notSupported": "Công cụ của nhà sản xuất không hỗ trợ model này.",
       "notManaged": "Không có chính sách nào lên lịch cập nhật của nhà sản xuất ở đây. Bạn vẫn có thể chạy theo yêu cầu.",
+      "notManagedRestartNever": "Chính sách được gán không chạy bản cập nhật {{vendor}}, vì nó được đặt là Không bao giờ khởi động lại.",
+      "notManagedWindowTooShort": "Chính sách được gán không chạy bản cập nhật {{vendor}}, vì khung thời gian của nó ngắn hơn {{hours}} giờ.",
       "notOffered": "Cập nhật của nhà sản xuất hiện không khả dụng trên thiết bị này.",
       "waitingForReboot": "Bản cập nhật đã được cài và sẽ có hiệu lực sau lần khởi động lại tiếp theo.",
-      "rebootOverdue": "Một lần khởi động lại đã chờ hơn ba ngày."
+      "rebootOverdue": "Một lần khởi động lại đã chờ hơn ba ngày.",
+      "notManagedVendorNotAvailable": "Chính sách “{{policy}}” lên lịch bản cập nhật {{vendor}}. Chúng sẽ chạy khi Breeze hỗ trợ nhà sản xuất này.",
+      "notManagedVendorNotAvailableUnnamed": "Chính sách được gán lên lịch bản cập nhật {{vendor}}. Chúng sẽ chạy khi Breeze hỗ trợ nhà sản xuất này.",
+      "notManagedNothingOpen": "Không có chính sách nào lên lịch bản cập nhật của nhà sản xuất ở đây, và Breeze chưa chạy bản cập nhật {{vendor}}."
     },
     "lastRunHeading": "Lần chạy gần nhất",
     "outcomeLabel": "Kết quả",
@@ -5396,6 +5431,10 @@
       "blockedNoRecoveryKey": "BIOS và firmware sẽ bị chặn cho đến khi Breeze lưu khóa khôi phục BitLocker hiện tại của thiết bị này. Hãy sao lưu khóa lên Breeze rồi chạy lại cập nhật của nhà sản xuất.",
       "retryLater": "Công cụ của nhà sản xuất yêu cầu thử lại sau. Breeze không thay đổi gì trên thiết bị.",
       "interrupted": "Lần chạy đã dừng trước khi hoàn tất, thường do thiết bị khởi động lại hoặc agent dừng. Hãy chạy lại cập nhật của nhà sản xuất."
+    },
+    "biosUnchanged": {
+      "afterRestart": "Phiên bản BIOS không thay đổi sau khi khởi động lại: bản cập nhật đã được chuẩn bị nhưng chưa áp dụng. Hãy chạy lại bản cập nhật của nhà sản xuất, nếu vẫn không áp dụng được, hãy kiểm tra cài đặt BIOS của thiết bị.",
+      "needsDisplay": "Phiên bản BIOS không thay đổi sau khi khởi động lại. Mẫu máy này chỉ áp dụng bản cập nhật BIOS đã chuẩn bị khi có màn hình được gắn. Hãy gắn màn hình rồi chạy lại bản cập nhật của nhà sản xuất."
     },
     "toolConfigOutcome": {
       "notManual": "Công cụ nhà sản xuất không ở chế độ cập nhật thủ công",
@@ -5556,7 +5595,7 @@
       "user_inactive": "Tài khoản của bạn không hoạt động.",
       "permission_denied": "Bạn cần quyền sửa và gỡ bỏ thiết bị trong tổ chức của cả hai thiết bị.",
       "org_access_denied": "Bạn không có quyền truy cập tổ chức của cả hai thiết bị.",
-      "full_admin_required": "Gắn lại thiết bị từ khu vực chờ dựa trên định danh được báo cáo cần quản trị viên đối tác toàn quyền.",
+      "full_admin_required": "Gắn lại thiết bị này dựa trên định danh được báo cáo cần quản trị viên đối tác đầy đủ quyền: thiết bị đang ở khu vực chờ, hoặc một khóa triển khai đã đưa nó vào đó trước khi được gán.",
       "partner_mismatch": "Các thiết bị không còn thuộc đối tác của bạn.",
       "MFA_REQUIRED": "Gắn lại cần phiên đăng nhập bằng xác thực hai yếu tố. Hãy đăng nhập lại bằng yếu tố thứ hai.",
       "target_alive": "{{hostname}} vẫn đang được sử dụng: bản cài của nó vừa xác thực gần đây. Gắn lại yêu cầu bản cài cũ đã ngừng hoạt động.",
@@ -5587,7 +5626,8 @@
       "targetKeyChanged": "Khóa TPM không được tính: bản ghi cũ có một thay đổi khóa đang chờ xem xét.",
       "keysDiffer": "Hai bản ghi có khóa TPM khác nhau.",
       "keyShared": "Khóa TPM không được tính: một thiết bị khác của đối tác bạn có cùng khóa (ví dụ một máy ảo được nhân bản)."
-    }
+    },
+    "technicianHintBlocked": "Thiết bị này được đăng ký bằng khóa triển khai, và kết quả khớp này chỉ dựa trên các mã định danh do thiết bị tự báo cáo. Việc gắn lại như vậy cần quản trị viên đối tác toàn quyền: hãy đề nghị một người, hoặc gán thiết bị như thiết bị mới."
   },
   "deviceHeaderFacts": {
     "ariaLabel": "Thông tin thiết bị",
@@ -5609,7 +5649,26 @@
   },
   "deviceAssetRecord": {
     "title": "Hồ sơ tài sản",
-    "description": "Liên hệ ai, đặt ở đâu và ai chi trả."
+    "description": "Liên hệ với ai, thiết bị thuộc nhóm thiết bị nào, đặt ở đâu và ai chi trả cho nó."
+  },
+  "deviceGroupsCard": {
+    "title": "Nhóm thiết bị",
+    "empty": "Không có nhóm thiết bị nào để hiển thị",
+    "openPage": "Mở Nhóm thiết bị",
+    "showAll": "Hiện tất cả {{count}}",
+    "siteLimited": "Chỉ hiển thị các nhóm thuộc chi nhánh của bạn.",
+    "loadError": "Không thể tải các nhóm thiết bị",
+    "selectAllOrgs": "Mở nhóm, rồi chọn Tất cả tổ chức để xem xét",
+    "line": {
+      "run": "Các tác vụ trên nhóm này chạy trên thiết bị này.",
+      "proposed": "Đang chờ người xem xét. Các tác vụ trên nhóm này không chạy trên thiết bị này.",
+      "removalProposed": "Quy tắc không còn khớp. Các tác vụ trên nhóm này vẫn chạy trên thiết bị này cho đến khi có người gỡ nó.",
+      "dismissed": "Đã có người bỏ qua. Các tác vụ trên nhóm này không chạy trên thiết bị này.",
+      "pinnedUnmatched": "Được ghim vào nhóm, nhưng quy tắc không khớp. Các tác vụ trên nhóm này không chạy trên thiết bị này cho đến khi có người chấp nhận nó.",
+      "notAdmitted": "Các tác vụ trên nhóm này không chạy trên thiết bị này.",
+      "refused": "Các tác vụ không chạy trên nhóm này do cách nhóm được thiết lập.",
+      "managedByPartner": "Do nhà cung cấp dịch vụ của bạn quản lý, họ quyết định các tác vụ của nhóm có chạy trên thiết bị này hay không."
+    }
   },
   "tpmKeyPanel": {
     "title": "Khóa TPM",
@@ -5851,17 +5910,82 @@
     "fetchFailed": "Không thể lấy danh mục phần mềm"
   },
   "deviceGroupForm": {
+    "createdWithSomeDevices": "Đã tạo {{name}} với {{added}} / {{total}} thiết bị. Hãy sửa nhóm để thêm phần còn lại.",
     "description": "Mô tả (tùy chọn)",
+    "members": {
+      "loading": "Đang tải thiết bị…",
+      "chooseOrganization": "Hãy chọn tổ chức trước để xem thiết bị của tổ chức đó.",
+      "loadFailed": "Không thể tải các thiết bị",
+      "listed_one": "Đã liệt kê {{shown}} / {{count}} thiết bị",
+      "listed_other": "Đã liệt kê {{shown}} / {{count}} thiết bị",
+      "loadMore": "Tải thêm",
+      "unlisted_one": "{{count}} thiết bị đã chọn không có trong danh sách này. Thiết bị vẫn được chọn.",
+      "unlisted_other": "{{count}} thiết bị đã chọn không có trong danh sách này. Chúng vẫn được chọn."
+    },
     "partnerRefusedReason": "Không khả dụng: quy tắc dùng điều kiện tổ chức hoặc nhóm thiết bị, mà nhóm toàn đối tác không thể dùng.",
     "lagHint": "Khoảng thời gian của quy tắc này ngắn hơn {{minutes}} phút. Các quy tắc phụ thuộc thời gian được đánh giá lại mỗi {{minutes}} phút, nên thành viên nhóm có thể trễ tới {{minutes}} phút.",
     "notSavedTitle": "Không được lưu cùng nhóm",
     "nameRequired": "Tên nhóm là bắt buộc.",
-    "conditionRequired": "Hãy thêm ít nhất một điều kiện lọc cho nhóm động."
+    "conditionRequired": "Hãy thêm ít nhất một điều kiện lọc cho nhóm động.",
+    "conditionIncomplete": "Hãy hoàn tất hoặc xóa điều kiện \"{{field}}\" trước khi lưu.",
+    "conditionGroupEmpty": "Hãy thêm điều kiện vào nhóm điều kiện trống, hoặc xóa nhóm đó, trước khi lưu.",
+    "reviewChange": {
+      "title": "Xác nhận thay đổi xem xét",
+      "message": "Lần lưu này đưa các nhóm vào hoặc ra khỏi chế độ xem xét. Các tác vụ trên nhóm đang xem xét chỉ chạy trên các thiết bị đã được người chấp nhận.",
+      "changedAgain": "Các nhóm đã thay đổi sau khi bạn xác nhận. Hãy kiểm tra các thay đổi bên dưới và xác nhận lại.",
+      "thisGroup": "{{name}} (nhóm này)",
+      "otherGroup": "Một nhóm khác dùng nhóm này",
+      "enters": "Vào chế độ xem xét",
+      "leaves": "Rời chế độ xem xét",
+      "runsOnMembersNow_one": "Hiện đang chạy trên {{count}} thành viên.",
+      "runsOnMembersNow_other": "Hiện đang chạy trên {{count}} thành viên.",
+      "enterEffect": "Các tác vụ trên nhóm này sẽ chạy trên 0 thiết bị cho đến khi có thành viên được chấp nhận.",
+      "openReviewList": "Mở danh sách xem xét",
+      "opensInNewTab": "(mở trong thẻ mới)",
+      "runsOnAdmittedNow_one": "Hiện đang chạy trên {{count}} thiết bị đã chấp nhận.",
+      "runsOnAdmittedNow_other": "Hiện đang chạy trên {{count}} thiết bị đã chấp nhận.",
+      "runsOnMembersAfter_one": "Sau khi lưu, nhóm sẽ chạy trên {{count}} thành viên của nó.",
+      "runsOnMembersAfter_other": "Sau khi lưu, nhóm sẽ chạy trên tất cả {{count}} thành viên.",
+      "usedBy": "Được dùng bởi",
+      "usedByNothing": "Không có gì chạy trên nhóm này.",
+      "kind": {
+        "policy_assignment": "Chính sách",
+        "automation": "Tự động hóa",
+        "flow": "Luồng"
+      },
+      "hidden": {
+        "policy_assignment_one": "và {{count}} chính sách bạn không thể xem",
+        "policy_assignment_other": "và {{count}} chính sách bạn không thể xem",
+        "automation_one": "và {{count}} tự động hóa bạn không thể xem",
+        "automation_other": "và {{count}} tự động hóa bạn không thể xem",
+        "flow_one": "và {{count}} luồng bạn không thể xem",
+        "flow_other": "và {{count}} luồng bạn không thể xem"
+      },
+      "more_one": "và {{count}} mục khác",
+      "more_other": "và {{count}} mục khác",
+      "confirm": "Xác nhận và lưu",
+      "keepEditing": "Tiếp tục chỉnh sửa",
+      "removal": {
+        "title": "Gỡ các thiết bị mà quy tắc mới không khớp?",
+        "message_one": "Gỡ luôn {{count}} thiết bị đã chấp nhận mà quy tắc mới không khớp?",
+        "message_other": "Gỡ luôn {{count}} thiết bị đã chấp nhận mà quy tắc mới không khớp?",
+        "keepNote": "Nếu bạn giữ lại, chúng vẫn được chấp nhận và các tác vụ vẫn tiếp tục chạy trên chúng. Danh sách xem xét sẽ hiển thị chúng là được đề xuất gỡ.",
+        "confirm": "Gỡ chúng",
+        "keep": "Giữ chấp nhận",
+        "removed_one": "Đã gỡ {{count}} thiết bị khỏi danh sách thiết bị đã chấp nhận.",
+        "removed_other": "Đã gỡ {{count}} thiết bị khỏi danh sách thiết bị đã chấp nhận.",
+        "partial": "Đã gỡ {{removed}} / {{total}} thiết bị. Các thiết bị còn lại đã thay đổi sau khi lưu; hãy kiểm tra danh sách xem xét.",
+        "nothingLeft": "Hiện không có thiết bị đã chấp nhận nào được đề xuất gỡ.",
+        "failed": "Không thể gỡ các thiết bị. Chúng vẫn được chấp nhận."
+      }
+    },
+    "siteRequired": "Hãy chọn chi nhánh của nhóm."
   },
   "groupEvaluation": {
     "evaluated": "Đã đánh giá {{time}}",
     "pending": "Chưa đánh giá · đã xếp hàng một lượt đánh giá",
     "pendingSince": "Đã xếp hàng đánh giá · đánh giá lần cuối {{time}}",
+    "failed": "Lần đánh giá gần nhất thất bại ({{time}}). Danh sách thành viên có thể đã cũ.",
     "evaluating": "Đang đánh giá…",
     "refresh": "Làm mới",
     "refreshFailed": "Không thể làm mới nhóm",
@@ -5878,6 +6002,8 @@
     "loadFailed": "Không thể tải các bộ lọc đã lưu chưa được chuyển đổi.",
     "retry": "Thử lại",
     "truncated": "Số bộ lọc đã lưu chưa được chuyển đổi nhiều hơn số liệt kê ở đây. Hãy chọn một tổ chức để thu hẹp danh sách.",
+    "loadMore": "Tải thêm",
+    "loadMoreFailed": "Không thể tải thêm bộ lọc đã lưu.",
     "retryStateUnavailable": "Một số bộ lọc đã lưu chuyển đổi thất bại có thể hiện chưa được liệt kê.",
     "reasons": {
       "invalid_json": "Không đọc được quy tắc đã lưu của bộ lọc.",
@@ -5891,6 +6017,10 @@
     }
   },
   "deviceGroupMenu": {
+    "dashboard": {
+      "show": "Hiện trên tổng quan",
+      "remove": "Gỡ khỏi tổng quan"
+    },
     "trigger": "Nhóm",
     "title": "Nhóm thiết bị",
     "showing": "Đang hiển thị",
@@ -5912,6 +6042,7 @@
     "saveAsGroupTitle": "Lưu bộ lọc hiện tại thành nhóm thiết bị",
     "buildFilterFirst": "Hãy tạo bộ lọc trước",
     "listShowsGroup": "Danh sách đang hiển thị một nhóm. Để tạo nhóm mới từ đó, hãy chỉnh sửa quy tắc của nhóm trước.",
+    "waitForList": "Hãy chờ đến khi danh sách hiển thị bộ lọc này, rồi lưu nó thành nhóm.",
     "notSaved": {
       "search": "Văn bản tìm kiếm",
       "vpn": "Bộ lọc VPN",
@@ -5934,8 +6065,509 @@
     "updateConfirmTitle": "Cập nhật quy tắc của \"{{name}}\"?",
     "updateConfirmMessage": "Quy tắc mới áp dụng ở mọi nơi nhóm này được dùng. Mọi chính sách, tự động hóa và mục tiêu có nêu tên nhóm sẽ tác động lên các thiết bị khớp với quy tắc mới.",
     "updateConfirmStale": "Có người đã thay đổi quy tắc của nhóm này sau khi bạn bắt đầu chỉnh sửa. Cập nhật sẽ thay thế thay đổi của họ bằng bộ lọc của bạn.",
+    "updateConflict": "Nhóm này đã thay đổi trong lúc bạn xác nhận, nên chưa có gì được lưu. Hãy tải lại để xem trạng thái hiện tại, rồi cập nhật lại.",
+    "reload": "Tải lại",
     "updateConfirm": "Cập nhật nhóm",
     "updated": "Đã cập nhật quy tắc của \"{{name}}\"",
-    "updateFailed": "Không thể cập nhật nhóm"
+    "updateFailed": "Không thể cập nhật nhóm",
+    "saveAsGroupPageFields": "Bộ lọc này dùng các trường mà chỉ danh sách này đọc được, nên không thể trở thành nhóm thiết bị"
+  },
+  "deviceListV2": {
+    "label": "Thiết bị",
+    "openInDevices": "Mở trong Thiết bị",
+    "matchingNotAvailable": "Danh sách này chưa hỗ trợ thao tác trên mọi thiết bị khớp. Hãy đánh dấu chọn các thiết bị trên trang.",
+    "actions": {
+      "compare": "So sánh",
+      "reboot": "Khởi động lại",
+      "rebootSafeMode": "Khởi động lại ở chế độ an toàn",
+      "shutdown": "Tắt máy",
+      "lock": "Khóa",
+      "sendMessage": "Gửi tin nhắn",
+      "runScript": "Chạy tập lệnh",
+      "deploySoftware": "Triển khai phần mềm",
+      "maintenanceOn": "Bắt đầu bảo trì",
+      "maintenanceOff": "Kết thúc bảo trì",
+      "moveSite": "Chuyển sang chi nhánh",
+      "addToGroup": "Thêm vào nhóm",
+      "removeFromGroup": "Gỡ khỏi nhóm",
+      "wake": "Đánh thức",
+      "linkMultiboot": "Liên kết dạng đa khởi động",
+      "linkVmHost": "Liên kết dạng máy chủ VM và máy khách",
+      "decommission": "Gỡ",
+      "deleteManual": "Xóa tài sản thủ công",
+      "restore": "Khôi phục",
+      "permanentDelete": "Xóa vĩnh viễn",
+      "connect": "Kết nối",
+      "connectWith": "Kết nối bằng…",
+      "view": "Xem",
+      "edit": "Sửa",
+      "reasons": {
+        "manualOnly": "Chỉ áp dụng cho tài sản thủ công",
+        "removedOnly": "Chỉ áp dụng cho thiết bị đã gỡ",
+        "noBulkAccess": "Bạn không có quyền chạy thao tác hàng loạt trên thiết bị.",
+        "alreadyOnline": "Đã trực tuyến",
+        "notInMaintenance": "Không trong chế độ bảo trì"
+      }
+    },
+    "loadError": {
+      "forbidden": "Bạn không có quyền truy cập các thiết bị này.",
+      "timeout": "Danh sách thiết bị tải quá lâu. Hãy thu hẹp bộ lọc hoặc thử lại.",
+      "invalid": "Danh sách thiết bị không thể dùng bộ lọc hoặc tìm kiếm này. Hãy thay đổi rồi thử lại.",
+      "network": "Không thể tải danh sách thiết bị. Hãy kiểm tra kết nối và thử lại."
+    },
+    "columns": {
+      "organizationHidden": "Bị ẩn vì đang chọn một tổ chức"
+    },
+    "classes": {
+      "sortNotForClass": "Không thể sắp xếp cột này khi đang hiển thị loại thiết bị này."
+    },
+    "matching": {
+      "title": "{{action}}: tất cả thiết bị khớp",
+      "included": "Bao gồm: {{formatted}}",
+      "lockOfflineExpiry": "Thiết bị ngoại tuyến chỉ bị khóa nếu kết nối lại trong vòng {{minutes}} phút; sau đó lệnh khóa hết hạn và không bao giờ chạy.",
+      "skippedHeading": "Bỏ qua:",
+      "skipped": {
+        "excluded": "Bỏ đánh dấu: {{formatted}}",
+        "notAgent": "Không phải thiết bị có tác nhân: {{formatted}}",
+        "notManual": "Không phải tài sản thủ công: {{formatted}}",
+        "decommissioned": "Đã gỡ: {{formatted}}",
+        "status": "Ở trạng thái mà thao tác này bỏ qua: {{formatted}}",
+        "admissionState": "Trạng thái xem xét không cho phép thao tác này: {{formatted}}",
+        "lockMacos": "Khóa không được hỗ trợ trên macOS: {{formatted}}",
+        "lockOsNotSupported": "Khóa không được hỗ trợ trên thiết bị này: {{formatted}}",
+        "lockAgentUpgrade": "Tác nhân cũ hơn {{version}}: {{formatted}}",
+        "noApprovedPatches": "Không có bản vá đã phê duyệt để cài đặt: {{formatted}}"
+      },
+      "devices": "Các thiết bị thuộc quyết định này",
+      "deviceReported": "Được chọn theo {{fields}}, là thông tin do thiết bị tự báo cáo.",
+      "groupHidden": "Được chọn theo một nhóm thiết bị có quy tắc có thể dùng các giá trị do thiết bị tự báo cáo.",
+      "projectionFields": {
+        "softwareInstalled": "Ứng dụng đã cài đặt",
+        "softwareVersion": "Phiên bản ứng dụng",
+        "patchMissing": "Bản vá còn thiếu"
+      },
+      "requestFailed": "Không thể tải các thiết bị khớp. Hãy thử lại."
+    },
+    "export": {
+      "label": "Xuất CSV",
+      "page": "Trang này",
+      "selection": "Đã chọn ({{formatted}})",
+      "selectionEmpty": "Hãy đánh dấu các dòng để xuất.",
+      "selectionExcluded": "Không thể xuất tất cả mục khớp khi có dòng bị bỏ đánh dấu. Hãy xuất tất cả mục khớp, hoặc đánh dấu các dòng.",
+      "matching": "Tất cả mục khớp ({{formatted}})",
+      "tooMany": "Mỗi lần xuất tối đa {{max}} dòng. Hãy thu hẹp bộ lọc.",
+      "totalUnknown": "Chưa biết số dòng khớp.",
+      "failed": "Xuất thất bại. Hãy thử lại.",
+      "nothing": "Không có mục nào khớp bộ lọc.",
+      "omitted": "Không có trong tệp (các cột này không hỗ trợ xuất): {{columns}}"
+    },
+    "live": {
+      "changed": "Danh sách đã thay đổi.",
+      "refresh": "Làm mới"
+    },
+    "deploy": {
+      "handoffFailed": "Không thể chuyển lựa chọn sang Phần mềm. Hãy chọn ít thiết bị hơn, hoặc thử lại.",
+      "selectionGone": "Lựa chọn thiết bị không còn khả dụng. Hãy chọn lại các thiết bị trên trang Thiết bị.",
+      "unavailable": "Tài khoản của bạn không thể triển khai phần mềm."
+    },
+    "vmHost": {
+      "hide_one": "Ẩn VM khách của {{host}}",
+      "hide_other": "Ẩn {{count}} VM khách của {{host}}",
+      "show_one": "Hiện VM khách của {{host}}",
+      "show_other": "Hiện {{count}} VM khách của {{host}}",
+      "hostTitle_one": "Máy chủ VM: {{count}} VM khách trên trang này",
+      "hostTitle_other": "Máy chủ VM: {{count}} VM khách trên trang này",
+      "hidden_one": "{{count}} VM khách bị ẩn — nhấp để mở rộng",
+      "hidden_other": "{{count}} VM khách bị ẩn — nhấp để mở rộng",
+      "guestOf": "VM khách của {{host}}",
+      "missing_one": "+{{count}} không có trên trang này",
+      "missing_other": "+{{count}} không có trên trang này",
+      "fullList_one": "Máy chủ VM {{host}}: {{count}} VM khách. Mở danh sách đầy đủ.",
+      "fullList_other": "Máy chủ VM {{host}}: {{count}} VM khách. Mở danh sách đầy đủ."
+    },
+    "foldedOutOfView_one": "Bao gồm {{formatted}} thiết bị đang được thu gọn trên trang này",
+    "foldedOutOfView_other": "Bao gồm {{formatted}} thiết bị đang được thu gọn trên trang này",
+    "multiboot": {
+      "inactive": "· không hoạt động",
+      "expectedOffline": "Dự kiến ngoại tuyến",
+      "lastSeen": "Lần cuối thấy {{time}}",
+      "agentVersion": "Tác nhân v{{version}}",
+      "allOffline": "Hồ sơ đa khởi động liên kết — tất cả hồ sơ khởi động bạn thấy được cho máy này đều đang ngoại tuyến.",
+      "profileOf": "Hồ sơ khởi động liên kết của {{name}}",
+      "show_one": "Hiện hồ sơ dự kiến ngoại tuyến của {{name}}",
+      "show_other": "Hiện {{count}} hồ sơ dự kiến ngoại tuyến của {{name}}",
+      "hide_one": "Thu gọn hồ sơ dự kiến ngoại tuyến của {{name}}",
+      "hide_other": "Thu gọn {{count}} hồ sơ dự kiến ngoại tuyến của {{name}}",
+      "leadTitle_one": "Máy đa khởi động: {{count}} hồ sơ dự kiến ngoại tuyến trên trang này",
+      "leadTitle_other": "Máy đa khởi động: {{count}} hồ sơ dự kiến ngoại tuyến trên trang này"
+    }
+  },
+  "admissions": {
+    "bulk": {
+      "groupLabel": "Quyết định xem xét cho {{group}}",
+      "admit": "Chấp nhận",
+      "dismiss": "Bỏ qua",
+      "remove": "Gỡ",
+      "keep": "Giữ chấp nhận",
+      "undismiss": "Hoàn tác bỏ qua",
+      "notInState": "Quyết định này không áp dụng cho trạng thái xem xét của thiết bị.",
+      "confirmAdmitTitle_one": "Chấp nhận {{count}} thiết bị vào {{group}}?",
+      "confirmAdmitTitle_other": "Chấp nhận {{count}} thiết bị vào {{group}}?",
+      "confirmAdmitMessage_one": "Các tác vụ trên nhóm này sẽ chạy trên thiết bị đó.",
+      "confirmAdmitMessage_other": "Các tác vụ trên nhóm này sẽ chạy trên các thiết bị đó.",
+      "confirmRemoveTitle_one": "Gỡ {{count}} thiết bị khỏi {{group}}?",
+      "confirmRemoveTitle_other": "Gỡ {{count}} thiết bị khỏi {{group}}?",
+      "confirmRemoveMessage_one": "Các tác vụ trên nhóm này sẽ ngừng chạy trên thiết bị đó.",
+      "confirmRemoveMessage_other": "Các tác vụ trên nhóm này sẽ ngừng chạy trên các thiết bị đó.",
+      "errorFallback": "Không thể lưu quyết định xem xét.",
+      "noneDecided": "Không có thiết bị nào thay đổi.",
+      "outcome": {
+        "admit_one": "{{count}} đã chấp nhận",
+        "admit_other": "{{count}} đã chấp nhận",
+        "dismiss_one": "{{count}} đã bỏ qua",
+        "dismiss_other": "{{count}} đã bỏ qua",
+        "remove_one": "{{count}} đã gỡ",
+        "remove_other": "{{count}} đã gỡ",
+        "keep_one": "{{count}} được giữ",
+        "keep_other": "{{count}} được giữ",
+        "undismiss_one": "{{count}} đã khôi phục",
+        "undismiss_other": "{{count}} đã khôi phục",
+        "notMember_one": "{{count}} không phải thành viên",
+        "notMember_other": "{{count}} không phải thành viên",
+        "noAccess_one": "{{count}} ngoài phạm vi truy cập của bạn",
+        "noAccess_other": "{{count}} ngoài phạm vi truy cập của bạn",
+        "notAdmitted_one": "{{count}} chưa được chấp nhận",
+        "notAdmitted_other": "{{count}} chưa được chấp nhận",
+        "notDismissed_one": "{{count}} chưa bị bỏ qua",
+        "notDismissed_other": "{{count}} chưa bị bỏ qua"
+      },
+      "partial": "Một số thiết bị đã được quyết định trước khi xảy ra lỗi: {{summary}}."
+    },
+    "review": {
+      "column": "Chấp nhận",
+      "filterLabel": "Danh sách xem xét của {{group}}",
+      "all": "Tất cả thành viên",
+      "state": {
+        "admitted": "Đã chấp nhận",
+        "proposed": "Đề xuất",
+        "removalProposed": "Được đề xuất gỡ",
+        "dismissed": "Đã bỏ qua",
+        "pinnedUnmatched": "Đã ghim, không khớp"
+      },
+      "decidedBy": "{{name}}, {{when}}",
+      "enrolled": "Đăng ký {{date}}",
+      "reportedNote_one": "{{fields}} do thiết bị tự báo cáo. Hãy kiểm tra tổ chức, chi nhánh và thời điểm đăng ký của từng đề xuất trước khi chấp nhận.",
+      "reportedNote_other": "{{fields}} do thiết bị tự báo cáo. Hãy kiểm tra tổ chức, chi nhánh và thời điểm đăng ký của từng đề xuất trước khi chấp nhận.",
+      "truncated": "Chỉ những thiết bị đầu tiên của danh sách xem xét được liệt kê ở đây. Các số đếm phía trên bao gồm tất cả.",
+      "loading": "Đang tải danh sách xem xét…",
+      "error": "Không thể tải danh sách xem xét: {{message}}",
+      "retry": "Thử lại",
+      "selectAllOrgs": "Chọn tất cả tổ chức để xem xét các thiết bị của nhóm này."
+    }
+  },
+  "restartBitLockerChoice": {
+    "label": "Không tạm ngưng BitLocker lần này",
+    "hint": "Nếu chính sách bản vá của thiết bị này tạm ngưng BitLocker trước khi khởi động lại, hãy bỏ qua việc đó cho lần khởi động lại này. Khi đó máy có thể dừng ở màn hình nhập PIN hoặc khóa BitLocker.",
+    "disabledReason": "Đã khóa trong lúc bạn xác nhận bằng yếu tố thứ hai; lần khởi động lại này giữ lựa chọn bạn đã chọn."
+  },
+  "siteDevicesTab": {
+    "presetLabel": "Chi nhánh: {{name}}",
+    "empty": "Chưa có thiết bị nào tại {{name}}",
+    "addDevice": "Thêm thiết bị"
+  },
+  "deviceRecord": {
+    "object": "thiết bị",
+    "hostname": "Tên máy",
+    "os": "Hệ điều hành",
+    "agent": "Tác nhân",
+    "forbidden": "Bạn không có quyền truy cập thiết bị này.",
+    "errorTitle": "Không thể tải thiết bị này",
+    "notFoundDetail": "Không tìm thấy thiết bị. Thiết bị có thể đã bị xóa hoặc liên kết đã cũ.",
+    "remoteToolsPolicy": "Công cụ từ xa đã bị tắt bởi chính sách",
+    "remoteToolsPolicyNamed": "Công cụ từ xa đã bị tắt bởi chính sách \"{{name}}\"",
+    "checkingState": "Đang đọc trạng thái hiện tại của thiết bị…",
+    "notPossibleNow": "Trạng thái hiện tại của thiết bị không còn cho phép thao tác này.",
+    "notStarted": "{{action}} chưa được bắt đầu cho {{hostname}}, vì bạn đã chuyển sang việc khác trong lúc đang đọc trạng thái của thiết bị.",
+    "actionBusy": "Một thao tác khác vẫn đang được gửi. Vui lòng thử lại sau giây lát.",
+    "removalPending": "Thiết bị này đang được gỡ bỏ. Dùng Hoàn tác để dừng lại.",
+    "maintenanceUntil": "Đang bảo trì đến {{date}}.",
+    "maintenanceReason": "Lý do: {{reason}}",
+    "toasts": {
+      "commandSent": "{{action}}: đã gửi lệnh đến {{hostname}}",
+      "homebrewFailed": "Không thể đưa cài đặt Homebrew vào hàng đợi cho {{hostname}}",
+      "homebrewQueued": "Đã đưa cài đặt Homebrew vào hàng đợi cho {{hostname}}. Lệnh chạy dưới quyền người dùng đang đăng nhập console.",
+      "sessionsCleared_one": "Đã xóa {{count}} phiên cho {{hostname}}",
+      "sessionsCleared_other": "Đã xóa {{count}} phiên cho {{hostname}}",
+      "removed": "Đã gỡ bỏ {{hostname}}",
+      "removeFailed": "Không thể gỡ bỏ {{hostname}}",
+      "removing": "Đang gỡ bỏ \"{{hostname}}\"...",
+      "restored": "Đã khôi phục {{hostname}}",
+      "restoreFailed": "Không thể khôi phục {{hostname}}",
+      "deleted": "Đã xóa vĩnh viễn {{hostname}}",
+      "deleting": "Đang xóa vĩnh viễn \"{{hostname}}\"...",
+      "actionFailed": "{{action}} thất bại cho {{hostname}}",
+      "movedToSite": "Đã chuyển {{hostname}} sang chi nhánh mới",
+      "maintenanceStarted": "Đã bắt đầu bảo trì trên {{hostname}}",
+      "maintenanceEnded": "Đã kết thúc bảo trì trên {{hostname}}"
+    },
+    "wakeError": {
+      "NO_MACS": "Chưa có địa chỉ MAC nào được ghi nhận. Tác nhân phải kết nối ít nhất một lần trước khi có thể dùng Wake-on-LAN.",
+      "NO_SUBNET": "Không có bản ghi IPv4 nào kèm subnet mask trong lịch sử.",
+      "IPV6_ONLY": "Thiết bị chỉ có lịch sử IPv6. Wake-on-LAN yêu cầu IPv4.",
+      "NO_RELAY": "Không có tác nhân ngang hàng nào đang trực tuyến cùng chi nhánh và subnet để chuyển tiếp gói tin.",
+      "RELAY_OVERRIDE_INVALID": "Thiết bị chuyển tiếp đã chọn không đủ điều kiện (phải đang trực tuyến và ở cùng chi nhánh và subnet với thiết bị đích).",
+      "WS_SEND_FAILED": "Tác nhân chuyển tiếp bị mất kết nối khi đang gửi. Vui lòng thử lại.",
+      "TARGET_NOT_FOUND": "Không tìm thấy thiết bị.",
+      "WAKE_NOT_READY": "Chính sách Wake-on-LAN của thiết bị này chỉ hiển thị đánh thức cho các thiết bị đã sẵn sàng. Hãy kiểm tra trạng thái Wake-on-LAN của chính sách.",
+      "WAKE_LOOKUP_FAILED": "Không thể kiểm tra chính sách Wake-on-LAN của thiết bị này. Vui lòng thử lại."
+    }
+  },
+  "recordWords": {
+    "result": {
+      "success": "Thành công",
+      "failure": "Thất bại",
+      "denied": "Bị từ chối",
+      "dispatched": "Đã gửi đi"
+    },
+    "source": {
+      "all": "Tất cả nguồn",
+      "manual": "Thủ công",
+      "ai": "AI",
+      "automation": "Tự động hóa",
+      "policy": "Chính sách",
+      "schedule": "Lịch",
+      "agent": "Tác nhân",
+      "integration": "Tích hợp"
+    },
+    "category": {
+      "all": "Tất cả danh mục",
+      "device": "Thiết bị",
+      "agent": "Tác nhân",
+      "script": "Tập lệnh",
+      "patch": "Bản vá",
+      "alert": "Cảnh báo",
+      "policy": "Chính sách",
+      "deployment": "Triển khai",
+      "software": "Phần mềm",
+      "backup": "Sao lưu",
+      "discovery": "Dò tìm",
+      "automation": "Tự động hóa",
+      "maintenance": "Bảo trì",
+      "monitoring": "Giám sát",
+      "ai": "AI",
+      "system": "Hệ thống"
+    },
+    "actorType": {
+      "user": "người dùng",
+      "agent": "tác nhân",
+      "system": "hệ thống",
+      "api_key": "Khóa API"
+    },
+    "severity": {
+      "critical": "Nghiêm trọng",
+      "important": "Quan trọng",
+      "high": "Cao",
+      "moderate": "Vừa phải",
+      "medium": "Trung bình",
+      "low": "Thấp",
+      "error": "Lỗi",
+      "warning": "Cảnh báo",
+      "info": "Thông tin",
+      "unknown": "Không xác định"
+    },
+    "logCategory": {
+      "security": "Bảo mật",
+      "hardware": "Phần cứng",
+      "application": "Ứng dụng",
+      "system": "Hệ thống"
+    },
+    "logSource": {
+      "security": "Bảo mật",
+      "system": "Hệ thống",
+      "application": "Ứng dụng",
+      "disk": "Ổ đĩa",
+      "unifiedLog": "Unified Log",
+      "crashReports": "Báo cáo sự cố",
+      "power": "Nguồn điện (pmset)",
+      "kernel": "Kernel"
+    },
+    "logHint": {
+      "windows": {
+        "security": "Windows Security Event Log (đăng nhập thất bại, thay đổi đặc quyền)",
+        "hardware": "Nhật ký hệ thống (lỗi ổ đĩa, driver, WHEA)",
+        "application": "Nhật ký ứng dụng (sự cố, ngoại lệ .NET, WER)",
+        "system": "Sự kiện nguồn (tắt máy, khởi động lại, khởi động)"
+      },
+      "macos": {
+        "security": "Unified log (opendirectoryd, TCC, sự kiện xác thực)",
+        "hardware": "Lỗi IOKit, sự kiện nhiệt độ, kernel panic",
+        "application": "Báo cáo sự cố (tệp .ips/.crash)",
+        "system": "Sự kiện nguồn (ngủ, đánh thức, tắt máy qua pmset)"
+      },
+      "linux": {
+        "security": "Sự kiện xác thực (sshd, PAM, sudo)",
+        "hardware": "Thông điệp kernel (I/O ổ đĩa, OOM, lỗi phần cứng)",
+        "application": "Lỗi dịch vụ và coredump",
+        "system": "Sự kiện khởi động, tắt máy và unit systemd"
+      }
+    },
+    "compliance": {
+      "compliant": "Tuân thủ",
+      "non_compliant": "Không tuân thủ",
+      "pending": "Đang chờ",
+      "error": "Lỗi",
+      "rule": "Quy tắc tuân thủ"
+    },
+    "battery": {
+      "charging": "Đang sạc",
+      "discharging": "Đang xả",
+      "full": "Đầy",
+      "not_charging": "Không sạc",
+      "unknown": "Không xác định"
+    },
+    "desktopMode": {
+      "user_session": "Sẵn sàng sau khi người dùng đăng nhập",
+      "login_window": "Sẵn sàng tại màn hình đăng nhập",
+      "unavailable": "Không khả dụng",
+      "unknown": "Không xác định"
+    },
+    "desktopReason": {
+      "missing_permission": "Thiếu quyền",
+      "missing_entitlement": "Thiếu entitlement",
+      "helper_not_connected": "Helper chưa kết nối",
+      "virtual_display_unavailable": "Màn hình ảo không khả dụng",
+      "manual_install": "Cài đặt thủ công",
+      "no_display_session": "Không có phiên hiển thị",
+      "wayland_unsupported": "Không hỗ trợ Wayland",
+      "x11_connect_failed": "Kết nối X11 thất bại",
+      "x11_auth_failed": "Xác thực X11 thất bại"
+    },
+    "notInstalled": "Chưa cài đặt",
+    "notReported": "Chưa báo cáo",
+    "never": "Chưa bao giờ",
+    "unknown": "Không xác định",
+    "notSet": "Chưa đặt",
+    "roleSource": {
+      "auto": "Tự động phát hiện",
+      "manual": "Đặt thủ công",
+      "discovery": "Từ dò tìm"
+    },
+    "role": {
+      "fetchFailed": "Không thể tải chi tiết thiết bị (HTTP {{status}})",
+      "saved": "Đã lưu vai trò thiết bị",
+      "saveFailed": "Không thể lưu vai trò thiết bị"
+    },
+    "displayNameSaveFailed": "Không thể lưu tên hiển thị",
+    "customField": {
+      "saved": "Đã lưu trường tùy chỉnh",
+      "saveFailed": "Không thể lưu \"{{name}}\""
+    },
+    "ipAssignment": {
+      "static": "Tĩnh",
+      "link-local": "Link-local",
+      "unknown": "Không xác định"
+    },
+    "patchCategory": {
+      "system": "Hệ thống",
+      "security": "Bảo mật",
+      "application": "Ứng dụng",
+      "definitions": "Định nghĩa",
+      "driver": "Driver",
+      "feature": "Tính năng"
+    },
+    "patchSource": {
+      "third_party": "Bên thứ ba",
+      "custom": "Tùy chỉnh"
+    },
+    "patchApproval": {
+      "declined": "Đã từ chối"
+    },
+    "patch": {
+      "unnamed": "Bản vá chưa đặt tên",
+      "installedNoDate": "Đã cài đặt (không rõ ngày)",
+      "installedTo": "Đã cài đặt {{from}} → {{to}}",
+      "installedVersion": "Đã cài đặt {{version}}",
+      "availableVersion": "Có sẵn {{version}}",
+      "installOs": "Cài đặt các bản vá {{provider}} đang chờ",
+      "scanOs": "Chạy quét bản vá {{provider}}",
+      "installThirdParty": "Cài đặt các bản vá bên thứ ba đang chờ",
+      "scanThirdParty": "Chạy quét bản vá bên thứ ba"
+    },
+    "health": {
+      "healthy": "Khỏe mạnh",
+      "warning": "Cảnh báo",
+      "critical": "Nghiêm trọng",
+      "unknown": "Không xác định"
+    },
+    "hardware": {
+      "disk": "Ổ đĩa {{number}}",
+      "adapter": "Bộ điều hợp {{number}}"
+    },
+    "startup": {
+      "registry": "Registry",
+      "folder": "Thư mục Startup",
+      "service": "Dịch vụ",
+      "scheduled_task": "Tác vụ theo lịch",
+      "login_item": "Mục đăng nhập"
+    },
+    "totalBootTime": "Tổng thời gian khởi động",
+    "join": {
+      "hybrid_azure_ad": "Hybrid Azure AD (Entra ID + AD tại chỗ)",
+      "on_prem_ad": "Active Directory tại chỗ",
+      "workplace": "Workplace Join",
+      "none": "Chưa tham gia"
+    },
+    "metric": {
+      "ram_used": "RAM đã dùng",
+      "disk": "Ổ đĩa",
+      "disk_used": "Ổ đĩa đã dùng",
+      "disk_read": "Đọc ổ đĩa",
+      "disk_write": "Ghi ổ đĩa",
+      "net_in": "Mạng vào",
+      "net_out": "Mạng ra",
+      "process_count": "Số tiến trình",
+      "process_cpu": "CPU của tiến trình",
+      "process_ram": "RAM của tiến trình",
+      "process_disk": "I/O ổ đĩa của tiến trình",
+      "process_net": "I/O mạng của tiến trình",
+      "process_count_top": "Số tiến trình hàng đầu"
+    },
+    "dimension": {
+      "diskBps": "I/O ổ đĩa",
+      "netBps": "I/O mạng"
+    },
+    "linked": {
+      "unlinked": "Đã hủy liên kết thiết bị",
+      "unlinkFailed": "Không thể hủy liên kết thiết bị này",
+      "removed": "Đã gỡ liên kết",
+      "removeFailed": "Không thể gỡ liên kết",
+      "vmHostHint": "Với máy chủ ảo hóa và các VM khách của nó, hãy chọn \"{{action}}\": các máy khách sẽ nằm dưới hàng của máy chủ trong danh sách thiết bị và vẫn là máy trạm được quản lý đầy đủ."
+    },
+    "alertReported": "Đã báo cáo cảnh báo",
+    "onedrive": {
+      "signedIn": "Đã đăng nhập",
+      "notSignedIn": "Chưa đăng nhập",
+      "filesOnDemand": "Files On-Demand: {{state}}",
+      "on": "Bật",
+      "off": "Tắt",
+      "reported": "Báo cáo lúc {{time}}",
+      "knownFolders": "Thư mục đã biết được chuyển sang OneDrive",
+      "folder": {
+        "Desktop": "Desktop",
+        "Documents": "Documents",
+        "Pictures": "Pictures"
+      },
+      "kfm": {
+        "redirected": "Đã chuyển hướng",
+        "not_redirected": "Chưa chuyển hướng",
+        "unknown": "Không xác định"
+      },
+      "entitled": "Thư viện được cấp quyền",
+      "noneEntitled": "Không có thư viện nào được cấp quyền.",
+      "mounted": "Đường dẫn đã gắn",
+      "noneMounted": "Không có đường dẫn nào được gắn.",
+      "drift": "Sai lệch",
+      "overLimit": "Không xác định: thiết bị báo cáo nhiều hơn lượng được lưu trữ."
+    }
   }
 }

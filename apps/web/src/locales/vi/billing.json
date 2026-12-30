@@ -106,7 +106,8 @@
         "outcomeDevicesEvaluated": "Số thiết bị đã đánh giá: {{count}}",
         "outcomeBilledOverage": "Số vượt mức tính phí: {{count}}",
         "empty": "Chưa có hóa đơn nào được tạo.",
-        "viewInvoice": "Xem hóa đơn"
+        "viewInvoice": "Xem hóa đơn",
+        "outcomeLoadError": "Không thể tải kết quả của kỳ này."
       },
       "summary": {
         "active": "Hợp đồng này đang hoạt động và sẽ tạo hóa đơn theo tần suất.",
@@ -134,6 +135,7 @@
           "cancel": "Đã hủy hợp đồng"
         },
         "invoiceGenerated": "Đã tạo hóa đơn",
+        "notEmailed": "Hóa đơn đã được tạo, nhưng việc phát hành hoặc gửi email thất bại. Hãy kiểm tra ở trang tiếp theo.",
         "flaggedOverage": "{{count}} dòng đã vượt số lượng được bao gồm và không được tính phí: {{names}}",
         "uncoveredDevices": "Đã tạo hóa đơn, nhưng {{count}} thiết bị không được tính phí bởi bất kỳ dòng nào trong hợp đồng này: {{breakdown}}",
         "priceBookGaps": "{{count}} dòng danh mục được tính phí theo bản chụp hợp đồng — không có giá {{currency}} trong danh mục: {{lines}}",
@@ -153,8 +155,19 @@
       },
       "deleteConfirm": {
         "title": "Xóa hợp đồng nháp",
-        "message": "Thao tác này sẽ xóa vĩnh viễn hợp đồng nháp. Không thể hoàn tác.",
+        "message": "Thao tác này xóa vĩnh viễn hợp đồng nháp “{{name}}”. Không thể hoàn tác.",
         "confirm": "Xóa bản nháp"
+      },
+      "generateConfirm": {
+        "title": "Tạo hóa đơn ngay?",
+        "draft": "Thao tác này tạo một hóa đơn nháp cho “{{name}}” cho kỳ {{start}} – {{end}}. Không có gì được gửi đến khách hàng.",
+        "issue": "Thao tác này tạo một hóa đơn cho “{{name}}” cho kỳ {{start}} – {{end}}, phát hành và gửi email cho khách hàng. Nếu không có liên hệ thanh toán, hoặc chưa thiết lập email, hóa đơn được phát hành nhưng không gửi email. Với thanh toán tự động, khách hàng sẽ nhận thông báo thanh toán thay thế.",
+        "notDue": "“{{name}}” được lập hóa đơn tiếp theo vào {{date}}. Không có hóa đơn nào được tạo trước ngày đó.",
+        "renewal": "“{{name}}” đã đến ngày kết thúc, {{date}}, và đang chờ gia hạn. Không có hóa đơn nào được tạo cho đến khi được gia hạn.",
+        "expires": "“{{name}}” đã đến ngày kết thúc, {{date}}, nên không còn kỳ nào để lập hóa đơn. Không có hóa đơn nào được tạo, và thao tác này đánh dấu hợp đồng là đã hết hạn.",
+        "noLines": "“{{name}}” không có dòng nào để lập hóa đơn, nên không có hóa đơn nào được tạo.",
+        "unknown": "Tạo hóa đơn đến hạn cho “{{name}}”? Trang không hiển thị ngày lập hóa đơn tiếp theo cho hợp đồng này.",
+        "confirm": "Tạo hóa đơn"
       },
       "documents": {
         "title": "Thỏa thuận đã ký",
@@ -177,7 +190,6 @@
     "contractEditor": {
       "validation": {
         "enterMonths": "Nhập số tháng",
-        "enterRenewalTermBeforeSaving": "Nhập thời hạn gia hạn (tháng) trước khi lưu.",
         "enterContractName": "Nhập tên hợp đồng.",
         "enterStartDate": "Nhập ngày bắt đầu.",
         "renewalTermRange": "Nhập kỳ gia hạn từ 1 đến 120 tháng.",
@@ -280,7 +292,10 @@
         "resolvingPrice": "Đang tra cứu giá {{currency}}…",
         "priceLookupFailed": "Không thể tra cứu giá {{currency}}.",
         "priceNotRepresentable": "Giá {{currency}} đã lưu cho mục này không hợp lệ trong {{currency}} — hãy sửa lại trong danh mục, hoặc xóa liên kết danh mục và nhập dòng thủ công.",
-        "priceSourceOrgOverride": "Giá riêng cho tổ chức {{org}}"
+        "priceSourceOrgOverride": "Giá riêng cho tổ chức {{org}}",
+        "catalogUnread": "Không thể đọc danh mục.",
+        "sitesUnread": "Không thể đọc các chi nhánh. Bạn có thể chọn khi đọc được.",
+        "priceInvalid": "Nhập giá từ 0 trở lên, tối đa 2 chữ số thập phân (ví dụ 12.50) và tối đa 10 chữ số phần nguyên."
       },
       "editLine": {
         "save": "Lưu dòng",
@@ -412,7 +427,8 @@
       "relink": "Liên kết lại",
       "link": "Liên kết",
       "errors": {
-        "loadSubscriptions": "Không thể tải gói đăng ký Pax8 cho tổ chức này."
+        "loadSubscriptions": "Không thể tải gói đăng ký Pax8 cho tổ chức này.",
+        "loadMore": "Không thể tải các gói đăng ký tiếp theo."
       }
     },
     "tabs": {
@@ -447,7 +463,8 @@
         "ORPHANED_BILLING_PERIOD": "Một kỳ lập hóa đơn không có hóa đơn liên kết",
         "BROKEN_CONTRACT_LINEAGE": "Kiểm tra chuỗi hóa đơn thất bại",
         "UNBILLED_MONETARY_ROWS": "Hóa đơn nháp vẫn giữ số tiền được lập hóa đơn theo hợp đồng này"
-      }
+      },
+      "loadMoreError": "Không thể tải thêm hợp đồng."
     },
     "currency": {
       "actions": {
@@ -471,6 +488,10 @@
         "ORPHANED_CONTRACT_SOURCE": "Các dòng hóa đơn nguồn từ hợp đồng này không thể gán cho hợp đồng. Hãy giải quyết chúng trước khi cập nhật tiền tệ:",
         "BROKEN_CONTRACT_LINEAGE": "Kiểm tra chuỗi hóa đơn thất bại đối với các hóa đơn này. Hãy giải quyết chúng trước khi cập nhật tiền tệ:"
       },
+      "blockerRow": {
+        "createdOn": "Tạo ngày {{date}}",
+        "notDescribed": "Một bản ghi không thể hiển thị tại đây"
+      },
       "toast": {
         "changed": "Đã đổi tiền tệ hợp đồng thành {{currency}}."
       },
@@ -493,6 +514,10 @@
       "created": "Đã tạo mẫu",
       "archiveError": "Không thể lưu trữ mẫu",
       "archiveSuccess": "Đã lưu trữ mẫu",
+      "restore": "Khôi phục",
+      "restoreNamed": "Khôi phục {{name}}",
+      "restoreError": "Không thể khôi phục mẫu",
+      "restoreSuccess": "“{{name}}” đã hoạt động trở lại",
       "columns": {
         "name": "Tên",
         "owner": "Người sở hữu",
@@ -523,7 +548,8 @@
         "nameRequired": "Nhập tên mẫu.",
         "cancel": "Hủy",
         "create": "Tạo mẫu thỏa thuận",
-        "creating": "Đang tạo…"
+        "creating": "Đang tạo…",
+        "orgsUnread": "Không thể đọc danh sách tổ chức."
       }
     },
     "documentsTab": {
@@ -563,8 +589,9 @@
       "loadError": "Không thể tải mẫu",
       "newVersion": "Phiên bản mới",
       "newVersionConfirm": {
-        "title": "Hủy bỏ các thay đổi chưa lưu?",
-        "message": "Bắt đầu phiên bản mới sẽ xóa trắng trình soạn thảo. Các chỉnh sửa chưa lưu của bạn trong bản nháp này sẽ bị mất.",
+        "title": "Bắt đầu phiên bản mới?",
+        "message": "Phiên bản mới bắt đầu với nội dung trống. Các phiên bản đã lưu vẫn ở trong danh sách. Nếu muốn bắt đầu từ nội dung đang hiển thị, hãy hủy và chỉnh sửa nó: mỗi lần lưu sẽ tạo một phiên bản mới.",
+        "unsaved": "Nội dung chưa lưu trong trình soạn thảo sẽ bị mất.",
         "confirm": "Bắt đầu phiên bản mới"
       },
       "uploadPdf": "Tải lên PDF",
@@ -583,6 +610,12 @@
       "publishDirtyHint": "Lưu bản nháp trước khi xuất bản",
       "body": "Nội dung",
       "bodyAria": "Nội dung mẫu thỏa thuận",
+      "bodySource": {
+        "version": "Nội dung này bắt đầu từ văn bản của phiên bản {{number}}. Khi lưu sẽ tạo một phiên bản mới từ đó.",
+        "new": "Đây là văn bản mới. Khi lưu sẽ tạo một phiên bản mới từ đó.",
+        "empty": "Trình soạn thảo đang trống. Hãy viết ở đây và lưu để tạo phiên bản mới."
+      },
+      "previewExamples": "Tên, ngày và số tiền trong bản xem trước này chỉ là ví dụ. Mỗi báo giá sẽ điền giá trị riêng.",
       "preview": "Xem trước",
       "edit": "Sửa",
       "saveDraft": "Lưu bản nháp",
@@ -591,7 +624,7 @@
       "autoVariables": "Biến tự động",
       "manualVariables": "Biến thủ công",
       "noManualVariables": "Không phát hiện thấy",
-      "archivedNotice": "Mẫu này đã lưu trữ. Không thể thêm phiên bản mới.",
+      "archivedNotice": "Mẫu này đã được lưu trữ. Không thể thêm phiên bản mới cho đến khi bạn khôi phục.",
       "saveError": "Không thể lưu phiên bản nháp",
       "saveSuccess": "Đã lưu phiên bản nháp",
       "uploadError": "Không thể tải lên PDF",
@@ -600,7 +633,11 @@
       "publishSuccess": "Đã xuất bản phiên bản",
       "warnings": {
         "markupRemoved": "Đã lưu, nhưng một số định dạng không được hỗ trợ đã bị xóa: {{tags}}. Nội dung thỏa thuận hỗ trợ tiêu đề, đậm, nghiêng, gạch chân, danh sách và liên kết."
-      }
+      },
+      "unsavedConfirm": "Mẫu này có nội dung chưa lưu. Rời trang này và bỏ nội dung đó?",
+      "stale": "Không thể đọc lại mẫu này, nên danh sách phiên bản có thể đã cũ. Nội dung của bạn vẫn còn ở đây.",
+      "archiveUnsaved": "Nội dung chưa lưu trong trình soạn thảo sẽ bị mất.",
+      "regionLabel": "Mẫu thỏa thuận"
     },
     "hourBlock": {
       "form": {
@@ -694,7 +731,8 @@
   "agreements": {
     "tabs": {
       "templates": "Mẫu thỏa thuận",
-      "signed": "Thỏa thuận đã ký"
+      "signed": "Thỏa thuận đã ký",
+      "label": "Các chế độ xem thỏa thuận"
     },
     "signedPage": {
       "title": "Thỏa thuận đã ký",
@@ -737,11 +775,45 @@
       "usage": "Được dùng trên {{quotes}} báo giá · {{signed}} thỏa thuận đã ký",
       "usageUnavailable": "Không có dữ liệu sử dụng",
       "backToTemplates": "Quay lại mẫu thỏa thuận",
+      "oneOrganization": "Một tổ chức",
       "archiveConfirm": {
         "title": "Lưu trữ mẫu thỏa thuận này?",
-        "message": "Được dùng trên {{quotes}} báo giá · {{signed}} thỏa thuận đã ký. Các báo giá đã gắn với mẫu vẫn hoạt động bình thường, nhưng không thể thêm phần thỏa thuận mới.",
-        "messageUnknownUsage": "Chúng tôi không thể kiểm tra mẫu này đang được sử dụng bởi gì. Các báo giá đã gắn với mẫu vẫn hoạt động bình thường, nhưng không thể thêm phần thỏa thuận mới.",
+        "message": "“{{name}}” sẽ không thể thêm vào báo giá hoặc gửi để ký nữa. Các báo giá và yêu cầu ký đã gửi vẫn giữ mẫu này. Trong báo giá nháp, khối thỏa thuận của mẫu sẽ không thể chỉnh sửa nữa. Bạn có thể khôi phục sau.",
+        "usageReading": "Đang kiểm tra nơi sử dụng mẫu này…",
+        "usageNotCounted": "Các yêu cầu thỏa thuận đang chờ ký không được tính.",
+        "usageUnknown": "Không thể kiểm tra mẫu này đang được dùng ở đâu.",
         "confirm": "Lưu trữ mẫu"
+      },
+      "publishConfirm": {
+        "title": "Phát hành phiên bản này?",
+        "first": "Khi đó “{{name}}” có thể được thêm vào báo giá, và báo giá mới sẽ dùng phiên bản {{number}}. Phiên bản đã phát hành không thể thay đổi nữa.",
+        "replaces": "Báo giá mới dùng “{{name}}” sẽ nhận phiên bản {{number}} thay cho phiên bản {{current}}. Các báo giá đã có mẫu này giữ nguyên phiên bản hiện có. Phiên bản đã phát hành không thể thay đổi nữa.",
+        "older": "Phiên bản {{number}} của “{{name}}” cũ hơn phiên bản đang dùng: báo giá mới vẫn tiếp tục dùng phiên bản {{current}}. Phiên bản đã phát hành không thể thay đổi nữa."
+      },
+      "version": {
+        "open": "Mở v{{number}}",
+        "title": "Phiên bản {{number}}",
+        "unknownTitle": "Không tìm thấy phiên bản",
+        "unknown": "Mẫu này không có phiên bản như vậy.",
+        "notEdited": "Chỉ đọc. Đây không phải phiên bản đang được chỉnh sửa.",
+        "edited": "Chỉ đọc. Nội dung trong trình soạn thảo bắt đầu từ phiên bản này; đây là nội dung như lúc đã lưu.",
+        "saved": "Đã lưu",
+        "published": "Đã phát hành",
+        "notPublished": "Chưa phát hành",
+        "author": "Tác giả",
+        "authorHidden": "Không hiển thị với bạn",
+        "authorLoading": "Đang tải tên…",
+        "authorUnknown": "Không thể đọc tên",
+        "readFailed": "Không thể đọc nội dung của phiên bản này",
+        "empty": "Phiên bản này không có nội dung.",
+        "uploaded": "Phiên bản này là một tệp PDF được tải lên.",
+        "download": "Tải xuống PDF",
+        "fileFailed": "Không thể đọc tệp PDF của phiên bản này"
+      },
+      "details": {
+        "title": "Tên và mô tả",
+        "success": "Đã lưu thông tin mẫu",
+        "error": "Không lưu được thông tin mẫu"
       }
     },
     "contractPill": {
@@ -768,6 +840,7 @@
       "signerEmail": "Email của họ (tùy chọn)",
       "signedAt": "Ngày ký",
       "file": "Bản sao đã ký (tùy chọn)",
+      "signedCopy": "Bản đã ký",
       "fileHelp": "PDF, PNG hoặc JPEG, tối đa 10 MB. Nếu đính kèm bản sao đã ký, tệp đó sẽ được lưu trữ.",
       "fileTooLarge": "Tệp có dung lượng lớn hơn 10 MB.",
       "fileWrongType": "Đính kèm tệp PDF, PNG hoặc JPEG.",
@@ -830,11 +903,16 @@
       },
       "deleteDraft": {
         "label": "Xóa bản nháp",
+        "confirmTitle": "Xóa bản nháp này?",
+        "confirmMessage": "Yêu cầu thỏa thuận cho “{{name}}” sẽ bị xóa. Yêu cầu này chưa được gửi. Không thể hoàn tác.",
         "success": "Đã xóa bản nháp.",
         "error": "Không thể xóa bản nháp."
       },
       "remind": {
         "label": "Nhắc nhở",
+        "confirmTitle": "Gửi lời nhắc?",
+        "confirmMessage": "Những người sau sẽ nhận email ngay bây giờ, kèm liên kết để ký “{{name}}”:",
+        "confirm": "Gửi lời nhắc",
         "success_one": "Đã gửi nhắc nhở tới {{count}} người nhận",
         "success_other": "Đã gửi nhắc nhở tới {{count}} người nhận",
         "error": "Không thể gửi nhắc nhở.",
@@ -885,6 +963,12 @@
       "createError": "Không thể tạo bản nháp.",
       "updateError": "Không thể cập nhật thỏa thuận.",
       "sendError": "Không thể gửi thỏa thuận.",
+      "check": {
+        "sent": "Thỏa thuận đã được gửi để ký. Chưa rõ email có đến được người nhận hay không.",
+        "stillDraft": "Không có phản hồi, và thỏa thuận vẫn là bản nháp. Bạn có thể gửi lại: đó vẫn là cùng một yêu cầu.",
+        "unknown": "Chưa rõ thỏa thuận đã được gửi hay chưa. Hãy kiểm tra lại trước khi làm gì khác. Gửi lại vẫn là cùng một yêu cầu, và yêu cầu đó chỉ được gửi đi một lần.",
+        "again": "Kiểm tra lại"
+      },
       "discardError": "Không thể hủy bản nháp — bản nháp vẫn nằm trong mục Chờ ký, nơi bạn có thể xóa nó.",
       "sent_one": "Đã gửi thỏa thuận tới {{count}} người nhận",
       "sent_other": "Đã gửi thỏa thuận tới {{count}} người nhận",
@@ -930,7 +1014,6 @@
         "driftChip": "số lượng đã đổi: {{stored}} → {{live}}",
         "refresh": "Làm mới số lượng",
         "estimateError": "Không thể kiểm tra số lượng thiết bị thực tế.",
-        "pickerError": "Không thể tải nhóm thiết bị hoặc chi nhánh. Hãy làm mới và thử lại.",
         "groupDeleted": "Nhóm thiết bị “{{name}}” đã bị xóa — hãy chọn nhóm khác",
         "siteDeleted": "Chi nhánh “{{name}}” đã bị xóa — hãy chọn chi nhánh khác",
         "typeLocked": "Không thể thay đổi tập thiết bị sau khi dòng được tạo — hãy xóa dòng đó và thêm lại.",
@@ -942,7 +1025,9 @@
         "overageFlag": "Báo cáo để xem xét",
         "overagePriceLabel": "Giá vượt mức",
         "driftToast": "{{count}} dòng không còn khớp với số lượng thiết bị thực tế: {{lines}}",
-        "retargetToast": "{{count}} dòng cần chọn lại nhóm thiết bị hoặc chi nhánh cho tổ chức này"
+        "retargetToast": "{{count}} dòng cần chọn lại nhóm thiết bị hoặc chi nhánh cho tổ chức này",
+        "sitesUnread": "Không thể đọc danh sách chi nhánh. Bạn có thể chọn khi đọc được.",
+        "groupsUnread": "Không thể đọc danh sách nhóm thiết bị. Bạn có thể chọn khi đọc được."
       },
       "actions": {
         "addImage": "Thêm hình ảnh",
@@ -1051,9 +1136,8 @@
       "catalog": {
         "addSome": "Thêm một số vào Danh mục sản phẩm",
         "empty": "Không có mục nào trong danh mục.",
-        "loadError": "Không thể tải danh mục. Mở lại trình chỉnh sửa để thử lại — các mục hiện tại của bạn vẫn được an toàn.",
-        "searchPlaceholder": "Tìm kiếm danh mục theo tên hoặc SKU",
-        "capNote": "Hiển thị {{count}} mục danh mục đầu tiên — hãy tìm kiếm để xem các mục còn lại."
+        "loadError": "Không thể đọc danh mục. Các mục hiện có của bạn vẫn an toàn.",
+        "searchPlaceholder": "Tìm kiếm danh mục theo tên hoặc SKU"
       },
       "categories": {
         "hardware": "Phần cứng",
@@ -1133,7 +1217,8 @@
         "sectionAddedListStale": "Đã thêm phần, nhưng không thể làm mới danh sách. Tải lại trang để xem.",
         "lineAddedListStale": "Đã thêm dòng, nhưng không thể làm mới danh sách. Tải lại trang để xem.",
         "saveExpiry": "Không thể lưu ngày hết hạn.",
-        "saveIntroNotes": "Không thể lưu ghi chú mở đầu."
+        "saveIntroNotes": "Không thể lưu ghi chú mở đầu.",
+        "atMostTwoDecimals": "Dùng tối đa 2 chữ số thập phân."
       },
       "image": {
         "alt": "Hình ảnh báo giá",
@@ -1313,7 +1398,8 @@
         "updateToVersion": "Cập nhật lên v{{version}}",
         "saveVariables": "Lưu các biến",
         "unresolvedWarning": "Biến chưa giải quyết (sẽ chặn việc gửi): {{names}}",
-        "placementHint": "Khách hàng nhìn thấy phần này sau tổng tiền, được thu gọn cho đến khi mở ra. Trong PDF, phần này nằm sau giá."
+        "placementHint": "Khách hàng nhìn thấy phần này sau tổng tiền, được thu gọn cho đến khi mở ra. Trong PDF, phần này nằm sau giá.",
+        "templatesUnread": "Không thể đọc danh sách mẫu thỏa thuận."
       },
       "coverPage": {
         "title": "Trang bìa",
@@ -1532,7 +1618,9 @@
         "submit": "Đánh dấu đã từ chối",
         "success": "Báo giá được đánh dấu là đã từ chối.",
         "error": "Không thể ghi nhận việc từ chối."
-      }
+      },
+      "staleHint": "Tạm dừng cho đến khi đọc lại được báo giá này: khách hàng hoặc trạng thái có thể đã thay đổi, hoặc báo giá có thể đã được gửi.",
+      "sentMeanwhile": "Báo giá này đang được gửi hoặc đã được gửi, nên tin nhắn đã đóng và không có gì được gửi lại."
     },
     "detail": {
       "addContentInEditor": "Thêm nội dung trong Trình soạn thảo",
@@ -1796,7 +1884,11 @@
         "title": "Báo giá mới",
         "titleOptional": "Tiêu đề (tùy chọn)",
         "titlePlaceholder": "ví dụ: Làm mới hệ thống mạng văn phòng",
-        "working": "Đang xử lý…"
+        "working": "Đang xử lý…",
+        "sourceSearch": "Tìm theo số, tiêu đề hoặc khách hàng…",
+        "sourceSearching": "Đang tìm…",
+        "sourceNoMatch": "Không có báo giá phù hợp.",
+        "sourceFailed": "Không thể tìm báo giá."
       },
       "deposit": {
         "deposit": "Tiền cọc",
@@ -1853,7 +1945,10 @@
       "searchFailed": "Tìm kiếm thất bại.",
       "searching": "Đang tìm kiếm…",
       "sellPrice": "Giá bán",
-      "term": "Kỳ hạn"
+      "term": "Kỳ hạn",
+      "noResults": "Không có sản phẩm phù hợp.",
+      "pricingUnread": "Không thể đọc giá của sản phẩm này.",
+      "noPrices": "Pax8 không có giá nào cho sản phẩm này."
     },
     "recurrence": {
       "one_time": "Một lần",
@@ -1886,7 +1981,11 @@
         "detail": "Chi tiết"
       },
       "loading": "Đang tải báo giá…",
-      "revisionBanner": "Đây là bản sửa đổi của {{number}}. Gửi bản này sẽ thay thế bản gốc và vô hiệu hóa liên kết mà khách hàng đang có."
+      "revisionBanner": "Đây là bản sửa đổi của {{number}}. Gửi bản này sẽ thay thế bản gốc và vô hiệu hóa liên kết mà khách hàng đang có.",
+      "stale": {
+        "done": "Thay đổi của bạn đã được áp dụng, nhưng không thể đọc lại báo giá này. Thông tin bạn thấy ở đây có thể đã cũ.",
+        "unknown": "Không thể đọc lại báo giá này. Thông tin bạn thấy ở đây có thể đã cũ."
+      }
     }
   },
   "billingUi": {
@@ -1912,6 +2011,17 @@
       "searchPlaceholder": "Tìm kiếm tổ chức…",
       "noResults": "Không có tổ chức phù hợp.",
       "capNote": "Hiển thị {{count}} kết quả phù hợp đầu tiên — tiếp tục nhập để thu hẹp."
+    },
+    "listFooter": {
+      "shown": "Đang hiển thị {{shown}} / {{total}}",
+      "shownOnly": "Đang hiển thị {{shown}}",
+      "loadMore": "Tải thêm",
+      "loadingMore": "Đang tải…",
+      "moreFailed": "Không thể tải thêm. Các bản ghi ở trên vẫn chính xác.",
+      "retry": "Thử lại"
+    },
+    "totals": {
+      "failed": "Không thể tải tổng số."
     }
   },
   "bulk": {
@@ -1961,7 +2071,8 @@
       "saveTerms": "Không thể lưu điều khoản.",
       "updateLine": "Không thể cập nhật dòng.",
       "noPriceForCurrency": "Không có giá {{currency}} cho mục này. Thêm giá trong danh mục hoặc nhập dòng thủ công.",
-      "saveLineDetail": "Không thể cập nhật cách in các mục thời gian"
+      "saveLineDetail": "Không thể cập nhật cách in các mục thời gian",
+      "atMostTwoDecimals": "Dùng tối đa 2 chữ số thập phân."
     },
     "fields": {
       "descriptionOptional": "Mô tả (tùy chọn)",
@@ -2077,7 +2188,8 @@
       "tooManyRecipients": "Tối đa {{max}} địa chỉ.",
       "recipientRequired": "Thêm ít nhất một người nhận.",
       "noBillingContactHint": "Công ty này chưa có liên hệ thanh toán — <orgLink>thêm liên hệ</orgLink> hoặc nhập địa chỉ ở trên.",
-      "payLinkNote": "Email bao gồm một liên kết bảo mật mà khách hàng có thể dùng để xem, tải xuống và thanh toán hóa đơn này — không cần đăng nhập."
+      "payLinkNote": "Email bao gồm một liên kết bảo mật mà khách hàng có thể dùng để xem, tải xuống và thanh toán hóa đơn này — không cần đăng nhập.",
+      "deviceAppendixUnread": "Không thể đọc giá trị mặc định của bạn cho mục này. Hóa đơn sẽ được gửi đúng như ô này hiển thị."
     },
     "copyInvoiceLink": "Sao chép liên kết hóa đơn",
     "copyInvoiceLinkTitle": "Sao chép liên kết xem & thanh toán của khách hàng — không cần đăng nhập",
@@ -2103,6 +2215,13 @@
       "message": "Thao tác này phát hành hóa đơn và gửi email cho {{customer}} với số tiền {{amount}}. Không thể hoàn tác hành động này.",
       "title": "Phát hành và gửi hóa đơn này?"
     },
+    "issueConfirm": {
+      "title": "Phát hành hóa đơn này?",
+      "message": "Hóa đơn cho {{customer}} ({{amount}}) sẽ được cấp số hóa đơn và không thể chỉnh sửa nữa, trừ ngày đến hạn. Thao tác này không gửi email hóa đơn, nhưng khách hàng dùng thanh toán tự động sẽ nhận thông báo về khoản thu sắp tới. Sau đó hóa đơn chỉ có thể bị hủy bỏ.",
+      "beforeTax": "{{amount}} trước thuế",
+      "taxAtIssue": "Thuế (nếu có) được tính khi phát hành hóa đơn.",
+      "confirm": "Phát hành hóa đơn"
+    },
     "issueSendError": "Đã phát hành hóa đơn, nhưng gửi không thành công.",
     "issueSentSuccess": "Đã phát hành và gửi hóa đơn",
     "issueSuccess": "Đã phát hành hóa đơn",
@@ -2125,7 +2244,9 @@
     },
     "sourceHeldForHourBlock": "Một số thời gian trên bản nháp này được giữ cho giờ trọn gói của tổ chức này và sẽ được tính phí khi kỳ trọn gói kết thúc. Xóa các dòng đó, sau đó tiến hành Phát hành.",
     "unsavedHint": "“{{field}}” có thay đổi chưa lưu — Nút phát hành sẽ mở khóa khi đã lưu.",
-    "unsavedTitle": "“{{field}}” có thay đổi chưa lưu — Nút phát hành sẽ mở khóa khi đã lưu."
+    "unsavedTitle": "“{{field}}” có thay đổi chưa lưu — Nút phát hành sẽ mở khóa khi đã lưu.",
+    "staleHint": "Tạm dừng cho đến khi đọc lại được hóa đơn này: hóa đơn có thể đã được phát hành, đã được gửi hoặc đã thay đổi.",
+    "sentMeanwhile": "Hóa đơn này đã được gửi trong lúc đó, nên tin nhắn đã đóng và không có gì được gửi lại."
   },
   "invoiceDetail": {
     "currency": {
@@ -2187,7 +2308,8 @@
       "showing": "Hiển thị {{shown}} trên {{total}}",
       "flaggedHeading": "Đã gắn cờ, không tính phí",
       "empty": "Không có thiết bị nào được tính cho dòng này.",
-      "loadError": "Không thể tải danh sách thiết bị."
+      "loadError": "Không thể tải danh sách thiết bị.",
+      "loadMoreError": "Không thể tải thêm thiết bị."
     },
     "paymentMethods": {
       "cash": "Tiền mặt",
@@ -2243,7 +2365,10 @@
       "overpayment": "Số tiền vượt quá số dư còn lại ({{balance}}).",
       "fillLabel": "Điền số tiền",
       "fillDeposit": "Đặt cọc ({{amount}})",
-      "fillBalance": "Toàn bộ số dư ({{amount}})"
+      "fillBalance": "Toàn bộ số dư ({{amount}})",
+      "refreshFailed": "Không thể đọc lại các khoản thanh toán. Danh sách này có thể đã cũ.",
+      "staleBalance": "Số dư {{balance}} có thể đã cũ: không thể đọc lại hóa đơn này. Hãy kiểm tra xem khoản thanh toán đã được ghi nhận chưa.",
+      "amountInvalid": "Nhập số tiền lớn hơn 0, tối đa 2 chữ số thập phân."
     },
     "requestPayment": {
       "invoiceSent": "Đã gửi hóa đơn",
@@ -2264,6 +2389,7 @@
     "terms": "Điều khoản & Điều kiện",
     "void": {
       "button": "Hủy hiệu lực hóa đơn",
+      "contractDescription": "Hóa đơn này lập cho một hợp đồng. Hủy bỏ sẽ giải phóng thời gian và linh kiện trên đó, nhưng kỳ thanh toán của hợp đồng vẫn được tính là đã lập hóa đơn và không có hóa đơn mới nào được tạo. Để lập hóa đơn lại cho kỳ này, hãy chọn \"{{reissue}}\" bên dưới. Không thể hoàn tác.",
       "description": "Việc hủy hiệu lực sẽ giải phóng công việc đã lập hóa đơn để có thể lập lại hóa đơn. Không thể hoàn tác thao tác này.",
       "error": "Không thể hủy hiệu lực hóa đơn.",
       "reason": "Lý do",
@@ -2328,6 +2454,10 @@
       "editor": "Trình chỉnh sửa",
       "preview": "Xem trước",
       "detail": "Chi tiết"
+    },
+    "stale": {
+      "done": "Thay đổi của bạn đã được áp dụng, nhưng không thể đọc lại hóa đơn này. Thông tin bạn thấy ở đây có thể đã cũ.",
+      "unknown": "Không thể đọc lại hóa đơn này. Thông tin bạn thấy ở đây có thể đã cũ."
     }
   },
   "invoicesPage": {
@@ -2353,7 +2483,14 @@
       "message": "Xóa (các) hóa đơn đã chọn {{count}}? Chỉ các hóa đơn NHÁP mới bị xóa; không thể hoàn tác thao tác này.",
       "title": "Xóa hóa đơn nháp"
     },
+    "bulkIssue": {
+      "title": "Phát hành các hóa đơn đã chọn?",
+      "message_one": "Đã chọn {{count}} hóa đơn. Bản nháp sẽ được cấp số hóa đơn và không thể chỉnh sửa nữa, trừ ngày đến hạn. Sau đó hóa đơn chỉ có thể bị hủy bỏ. Thao tác này không gửi email hóa đơn, nhưng khách hàng dùng thanh toán tự động sẽ nhận thông báo về khoản thu sắp tới. Hóa đơn không phải bản nháp, hoặc bản nháp không thể phát hành, sẽ bị bỏ qua.",
+      "message_other": "Đã chọn {{count}} hóa đơn. Mỗi bản nháp sẽ được cấp số hóa đơn và không thể chỉnh sửa nữa, trừ ngày đến hạn. Sau đó các hóa đơn chỉ có thể bị hủy bỏ. Thao tác này không gửi email hóa đơn, nhưng khách hàng dùng thanh toán tự động sẽ nhận thông báo về khoản thu sắp tới. Các hóa đơn không phải bản nháp, và các bản nháp không thể phát hành, sẽ bị bỏ qua.",
+      "confirm": "Phát hành hóa đơn"
+    },
     "bulkVoid": {
+      "contractNote": "Kỳ thanh toán của hợp đồng vẫn được tính là đã lập hóa đơn. Để lập hóa đơn lại, hãy mở hóa đơn và hủy bỏ ở đó bằng \"{{reissue}}\".",
       "description": "Việc hủy hiệu lực sẽ giải phóng công việc đã lập hóa đơn để có thể lập lại hóa đơn. Không thể hoàn tác thao tác này.",
       "reason": "Lý do",
       "submit": "Hủy hiệu lực hóa đơn",
@@ -2724,7 +2861,18 @@
       "summaryBillableUnpriced": "Tính phí · chưa thiết lập giá",
       "summaryIncluded": "Đã bao gồm",
       "summaryNotBilled": "Không tính phí"
-    }
+    },
+    "workTypesMissing": "Không thể tải các loại công việc, nên bảng này thiếu các cột tương ứng.",
+    "archiveTitle": "Lưu trữ hồ sơ thanh toán?",
+    "archiveConfirm": "\"{{name}}\" sẽ bị gỡ khỏi danh sách và không thể chọn nữa.",
+    "archiveUnused": "Không có tổ chức nào sử dụng.",
+    "archiveUsageFailed": "Không thể đọc các tổ chức đang dùng hồ sơ này, nên chưa thể lưu trữ.",
+    "archiveUsedBy": "{{count}} tổ chức đang dùng và sẽ chuyển sang mức giá mặc định:",
+    "archiveUsedBy_one": "{{count}} tổ chức đang dùng và sẽ chuyển sang mức giá mặc định:",
+    "archiveUsedBy_other": "{{count}} tổ chức đang dùng và sẽ chuyển sang mức giá mặc định:",
+    "archiveUnnamed": "{{count}} tổ chức không được liệt kê ở đây, ví dụ các tổ chức bị tạm ngưng",
+    "archiveUnnamed_one": "{{count}} tổ chức không được liệt kê ở đây, ví dụ tổ chức bị tạm ngưng",
+    "archiveUnnamed_other": "{{count}} tổ chức không được liệt kê ở đây, ví dụ các tổ chức bị tạm ngưng"
   },
   "autopay": {
     "chargeConfirmTitle": "Xác nhận thanh toán tự động",
@@ -2739,7 +2887,6 @@
     "error": "Không thể hoàn tất thao tác này. Vui lòng thử lại.",
     "saved": "Đã cập nhật thanh toán tự động",
     "save": "Lưu",
-    "invalid": "Nhập số nguyên từ 0–60 ngày và hạn mức dương kèm theo mã tiền tệ 3 chữ cái.",
     "offset-days": "Số ngày sau khi phát hành",
     "offset-rule": "So với hạn thanh toán",
     "cap-enabled": "Hạn mức thanh toán tự động",
@@ -2799,6 +2946,14 @@
     "chargeDate": "Thu tiền vào hoặc khoảng ngày {{date}}",
     "excludeInvoice": "Loại trừ hóa đơn này khỏi thanh toán tự động",
     "excludeRefusedProcessing": "Thanh toán của hóa đơn này đang được xử lý và không thể dừng. Bạn có thể loại trừ hóa đơn sau khi thanh toán hoàn tất hoặc thất bại.",
+    "excludeBlocked": {
+      "permission": "Bạn không có quyền thay đổi mục này.",
+      "closed": "Không thể thay đổi: hóa đơn không còn mở.",
+      "processing": "Không thể thay đổi khi đang xử lý một khoản thanh toán.",
+      "unapplied": "Không thể thay đổi: đã thu một khoản thanh toán nhưng chưa áp vào hóa đơn.",
+      "pending": "Không thể thay đổi cho đến khi thay đổi trước đó hoàn tất.",
+      "other": "Hiện không thể thay đổi mục này."
+    },
     "excludeContract": "Loại trừ các hóa đơn chứa hợp đồng này",
     "failed": "Không thể cập nhật thanh toán tự động. Vui lòng thử lại.",
     "states": {
@@ -2935,6 +3090,7 @@
       "retry_not_due": "Chưa đến hạn thử lại tiếp theo.",
       "not_payable": "Hóa đơn này không mở để thanh toán.",
       "nothing_to_pay": "Không còn khoản nào cần thanh toán trên hóa đơn này.",
+      "balance_not_representable": "Không thể thu số dư của hóa đơn này bằng đơn vị tiền tệ của nó. Hãy sửa số dư rồi thử lại.",
       "enrollment_inactive": "Thanh toán tự động không được bật cho khách hàng này.",
       "schedule_inactive": "Hóa đơn này không còn được lên lịch thanh toán tự động.",
       "generic": "Không thể bắt đầu thanh toán tự động. Làm mới hóa đơn để xem trạng thái hiện tại.",
@@ -2960,6 +3116,19 @@
     "notEnabled": {
       "title": "Thanh toán tự động chưa được bật cho tài khoản của bạn",
       "hint": "Thanh toán tự động chưa được bật. Hãy yêu cầu quản trị viên Breeze bật tính năng này, sau đó quay lại để yêu cầu đăng ký từ khách hàng của bạn."
+    },
+    "invalidOffsetDays": "Nhập số ngày nguyên từ 0 đến 60, hoặc để trống để kế thừa.",
+    "invalidCapAmount": "Nhập số tiền lớn hơn 0, tối đa hai chữ số thập phân.",
+    "invalidCapCurrency": "Nhập mã tiền tệ gồm ba chữ cái.",
+    "invalidCardFee": "Nhập số điểm cơ bản nguyên từ 0 đến 300, hoặc để trống để kế thừa.",
+    "invalidAchFee": "Nhập số tiền từ 0.00 đến 25.00 với hai chữ số thập phân, hoặc để trống để kế thừa.",
+    "invalidAttestation": "Đánh dấu cả hai cam kết, hoặc không đánh dấu cái nào.",
+    "listUnread": "Không thể đọc danh sách.",
+    "listStale": "Không thể đọc lại danh sách. Các trạng thái bên dưới có thể đã cũ.",
+    "sendNowConfirm": {
+      "title": "Gửi yêu cầu ngay bây giờ?",
+      "message_one": "{{count}} khách hàng sẽ nhận email đề nghị thanh toán tự động:",
+      "message_other": "{{count}} khách hàng sẽ nhận email đề nghị thanh toán tự động:"
     }
   },
   "reminders": {

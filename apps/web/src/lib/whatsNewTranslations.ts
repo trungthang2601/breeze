@@ -10,6 +10,36 @@ export type WhatsNewTranslation = Pick<WhatsNewEntry, 'title' | 'highlights'>;
 /** locale (i18next language code) → release version → translated content */
 export const WHATS_NEW_TRANSLATIONS: Record<string, Record<string, WhatsNewTranslation>> = {
   vi: {
+    '0.134.0': {
+      title: 'Gỡ phần mềm trên nhiều thiết bị, trang riêng cho từng chi nhánh, và bản vá hoãn lại sẽ chờ đúng hẹn',
+      highlights: [
+        'Trong Kiểm kê phần mềm, chọn Gỡ khỏi thiết bị để gỡ một ứng dụng trên tối đa 500 thiết bị cùng lúc và theo dõi trạng thái từng máy. Máy đang offline sẽ được gỡ khi kết nối lại, trong tối đa 7 ngày. Tùy chọn Tiếp tục gỡ sẽ gỡ lại ứng dụng mỗi khi phát hiện nó.',
+        'Bản vá đã hoãn nay chờ đến đúng ngày hẹn hoặc đến khi có người quyết định, kể cả trên máy offline đã có lệnh cài trong hàng đợi. Các bản vá bạn hoãn trước đây cũng bắt đầu chờ, nên hãy lọc danh sách bản vá theo Đã hoãn và rà lại một lượt.',
+        'Tìm kiếm toàn cục mở thẳng một tổ chức, chi nhánh hoặc phiếu hỗ trợ. Mỗi chi nhánh có trang riêng, và từ tab Tổng quan bạn mở được cảnh báo, phiếu hỗ trợ, phần mềm và máy in của chi nhánh đó.',
+        'Kết nối từ bất kỳ dòng nào trong danh sách Thiết bị, và tích chọn thiết bị để khóa màn hình (Windows và Linux, cần tác nhân của bản này). Tập lệnh, trình theo dõi, flow và tác vụ sao lưu có thể tích chọn và sửa cùng lúc, kết quả cho biết mục nào bị bỏ qua và vì sao.',
+        'Cú nhấp chuột khi điều khiển từ xa trên Windows rơi đúng điểm ảnh, kể cả trên màn hình thứ hai và trên hộp thoại nâng quyền. Sau một lần mất mạng ngắn, hình ảnh hiện tại tự hiện lại. Cần tác nhân và viewer của bản này.',
+      ],
+    },
+    '0.133.0': {
+      title: 'Danh sách Thiết bị mới, thông báo khi khách trả lời phiếu hỗ trợ và nhóm thiết bị được duyệt',
+      highlights: [
+        'Danh sách Thiết bị nay tải từng trang thay vì toàn bộ thiết bị, và lọc, sắp xếp, tìm kiếm trên mọi thiết bị bạn được xem. Chọn tất cả kết quả khớp sẽ chọn mọi thiết bị bộ lọc tìm thấy, và đường liên kết sao chép mở lại đúng chế độ xem đó. Trong bản này danh sách cũ vẫn còn ở Thao tác khác → Dùng danh sách cũ.',
+        'Khi khách hàng trả lời phiếu hỗ trợ qua email hoặc cổng khách hàng, kỹ thuật viên được giao sẽ nhận thông báo. Lọc phiếu theo Trả lời chưa đọc hoặc Đang chờ kỹ thuật viên, và xem mỗi tin nhắn do người yêu cầu, kỹ thuật viên hay trợ lý AI viết.',
+        'Nhóm thiết bị có quy tắc dựa trên thông tin máy tự báo cáo, như tên máy hoặc thẻ, nay có thể làm đích cho tập lệnh, tự động hóa và chính sách. Chọn nhóm trong danh sách Thiết bị và duyệt các thiết bị được phép chạy. Trước khi duyệt, nhóm không chạy trên máy nào.',
+        'Ở tab Tuân thủ của trang Bản vá, tích chọn thiết bị hoặc chọn tất cả kết quả khớp, rồi quét hoặc cài các bản vá đã duyệt. Mỗi lần cài tối đa 100 thiết bị.',
+        'Bắt đầu trò chuyện thay cho tab Trò chuyện trên thiết bị. Nó mở một phiếu hỗ trợ mà người dùng trả lời trong Breeze Assist, nên cần bật yêu cầu Breeze Assist trước (mặc định đang tắt). Gửi tin nhắn vẫn dùng được mà không cần bật.',
+      ],
+    },
+    '0.132.0': {
+      title: 'Dung lượng ổ đĩa theo thời gian, mực in máy in, nhóm thiết bị và Breeze Assist mới',
+      highlights: [
+        'Tab Hiệu năng của mỗi thiết bị có thẻ Lưu trữ với lịch sử hằng ngày của từng ổ và ngày dự kiến đầy. Phân tích → Dung lượng liệt kê các ổ sắp đầy nhất của mọi khách hàng, và trình theo dõi tùy chọn Ổ đĩa dự kiến đầy cảnh báo bạn trước.',
+        'Xem mức mực, ước tính ngày hết và số trang của các máy in mạng đang theo dõi trên trang Máy in mới. Lọc theo vật tư sắp hết và xuất CSV.',
+        'Lưu bộ lọc danh sách Thiết bị thành nhóm thiết bị từ menu Nhóm mới, và làm mới nhóm động để xem thành viên hiện tại. Tự động hóa và chạy tập lệnh toàn đối tác nay có thể nhắm tới các nhóm thiết bị của MSP.',
+        'Breeze Assist có màn hình Trang chủ với logo và màu của bạn, tab Máy tính này với các thông tin kỹ thuật viên hay hỏi, biểu tượng khay riêng, cùng số điện thoại và email hỗ trợ của bạn. Cần tác nhân và Breeze Assist của bản này.',
+        'Xem khóa khôi phục mã hóa ổ đĩa hoặc tạo mã khôi phục nay yêu cầu yếu tố xác thực thứ hai, và lưu hoặc bật một Job chạy tập lệnh cần quyền chạy tập lệnh.',
+      ],
+    },
     '0.131.0': {
       title: 'Thiết kế lại chính sách cấu hình, chat với máy trạm, trình soạn flow và phần đầu trang thiết bị mới',
       highlights: [

@@ -183,7 +183,7 @@ func WriteFileChunk(payload map[string]any) CommandResult {
 		sweepStaleUploads(parentDir)
 		// Truncates a temp file left by a retried first chunk; creates it
 		// exclusively (refusing a planted link) otherwise.
-		f, err = openForWriteChecked("write", tempPath, 0644)
+		f, err = openForWriteChecked("write", tempPath, 0644, nil)
 	} else {
 		// O_RDWR: writeChunkAt reads back a replayed chunk to compare it.
 		f, err = os.OpenFile(tempPath, os.O_RDWR, 0)

@@ -55,20 +55,17 @@
   },
   "discoveredAssetList": {
     "actions": {
-      "approve": "Phê duyệt",
       "approveSelected": "Phê duyệt mục đã chọn ({{count}})",
       "approving": "Đang phê duyệt...",
       "clearAll": "Xóa tất cả",
       "clearSelection": "Bỏ chọn",
       "deselectAllVisible": "Bỏ chọn tất cả mục hiển thị",
-      "dismiss": "Bỏ qua",
       "dismissSelected": "Bỏ qua mục đã chọn ({{count}})",
       "dismissing": "Đang bỏ qua...",
       "selectAllVisible": "Chọn tất cả hiển thị",
       "selectAllVisibleAssets": "Chọn tất cả tài sản hiển thị",
       "selectAsset": "Chọn tài sản {{asset}}",
-      "viewDetails": "Xem chi tiết",
-      "settings": "Cài đặt…"
+      "viewDetails": "Xem chi tiết"
     },
     "columns": {
       "approval": "Phê duyệt",
@@ -88,7 +85,9 @@
     },
     "filters": {
       "profile": "Cấu hình",
-      "subnet": "Mạng con"
+      "subnet": "Mạng con",
+      "noAddress": "Không có địa chỉ",
+      "otherSubnets": "Subnet khác"
     },
     "loading": "Đang tải tài sản được khám phá...",
     "monitored": "Đã giám sát",
@@ -155,12 +154,13 @@
       "loadProfileDetails": "Không thể tải chi tiết cấu hình",
       "loadProfileDetailsHttp": "Không thể tải chi tiết cấu hình (HTTP {{status}})",
       "profileDeletedRefresh": "Cấu hình này có thể đã bị xóa. Vui lòng làm mới trang.",
-      "profileDetailsUnavailable": "Điểm cuối chi tiết cấu hình không khả dụng. Thông tin xác thực SNMP có thể chưa được tải.",
       "runProfile": "Không thể chạy cấu hình dò quét \"{{name}}\"",
       "saveProfile": "Không thể lưu cấu hình",
       "selectSite": "Vui lòng chọn một chi nhánh cho cấu hình dò quét này.",
       "snmpAuthPassphrase": "Cần có mật khẩu xác thực SNMPv3.",
-      "snmpUsername": "Cần có tên người dùng SNMPv3."
+      "snmpUsername": "Cần có tên người dùng SNMPv3.",
+      "profileChanged": "Có người khác đã thay đổi hồ sơ này, nên thay đổi của bạn chưa được lưu. Biểu mẫu hiện hiển thị dữ liệu đã lưu: hãy thực hiện lại thay đổi của bạn.",
+      "profileChangedUnread": "Có người khác đã thay đổi hồ sơ này, nên thay đổi của bạn chưa được lưu. Không thể đọc lại hồ sơ: hãy đóng biểu mẫu này và mở lại."
     },
     "modal": {
       "closeAria": "Đóng cửa sổ cài đặt cấu hình",
@@ -222,6 +222,10 @@
       "friday": "Thứ Sáu",
       "saturday": "Thứ Bảy",
       "sunday": "Chủ Nhật"
+    },
+    "siteJumpOffs": {
+      "networkMap": "Sơ đồ mạng",
+      "networkAssets": "Tài sản mạng"
     }
   },
   "discoveryProfileForm": {
@@ -238,7 +242,9 @@
       "hourly": "Hàng giờ",
       "interval": "Khoảng thời gian tùy chỉnh",
       "monthly": "Hàng tháng",
-      "weekly": "Hàng tuần"
+      "weekly": "Hàng tuần",
+      "manual": "Thủ công (chỉ khi được khởi chạy bằng tay)",
+      "stored": "Giữ nguyên: {{schedule}}"
     },
     "days": {
       "monday": "Thứ Hai",
@@ -290,11 +296,15 @@
     },
     "schedule": {
       "description": "Đặt thời gian chạy tác vụ phát hiện.",
-      "title": "Lịch trình"
+      "title": "Lịch trình",
+      "manualHelp": "Hồ sơ này không có lịch. Nó chỉ quét khi có người khởi chạy.",
+      "storedHelp": "Lịch đã lưu là {{schedule}}. Biểu mẫu này không có trường cho lịch đó. Lịch được giữ nguyên trừ khi bạn chọn tần suất khác."
     },
     "snmp": {
       "description": "Thông tin xác thực dùng cho các lệnh thăm dò SNMP.",
-      "title": "Cài đặt SNMP"
+      "title": "Cài đặt SNMP",
+      "reentry": "Hồ sơ này sẽ quét các địa chỉ mà trước đây nó chưa quét. Hãy nhập lại các bí mật SNMP đã lưu, hoặc xóa chúng, trước khi lưu.",
+      "reentryElsewhere": "Hồ sơ này sẽ quét các địa chỉ mà trước đây nó chưa quét, nên phải nhập lại các bí mật SNMP đã lưu. Biểu mẫu này không có trường cho một số bí mật: hãy thay đổi subnet hoặc chi nhánh qua API, cùng với các bí mật."
     },
     "subnetsHelp": "Nhập dải CIDR cách nhau bằng dấu phẩy hoặc xuống dòng.",
     "validation": {
@@ -303,7 +313,8 @@
       "octet": "\"{{value}}\": giá trị octet vượt quá 255",
       "prefix": "\"{{value}}\": độ dài tiền tố phải từ 0–32",
       "subnetRequired": "Cần có ít nhất một subnet hoặc địa chỉ IP.",
-      "subnetTooLarge": "\"{{value}}\": subnet quá lớn. Agent sẽ bỏ qua các subnet có trên {{limit}} địa chỉ (lớn hơn /16); hãy chia thành các dải nhỏ hơn"
+      "subnetTooLarge": "\"{{value}}\": subnet quá lớn. Agent sẽ bỏ qua các subnet có trên {{limit}} địa chỉ (lớn hơn /16); hãy chia thành các dải nhỏ hơn",
+      "communityRequired": "Không có community, các cài đặt này không thu thập dữ liệu SNMP nào. Hãy nhập một community (nhiều thiết bị dùng \"public\"), hoặc tắt phương thức SNMP."
     },
     "actions": {
       "saveProfile": "Lưu Hồ sơ"
@@ -325,7 +336,37 @@
       "pinned": "Quét chỉ chạy từ agent này. Nếu ngoại tuyến, quá trình quét sẽ thất bại thay vì dùng agent khác.",
       "loadError": "Không thể tải agent của chi nhánh này. Vẫn có sẵn tính năng chọn tự động."
     },
-    "subnetTopologyNote": "Các subnet ở đây cũng xác định mạng của chi nhánh này trên bản đồ sơ đồ mạng."
+    "subnetTopologyNote": "Các subnet ở đây cũng xác định mạng của chi nhánh này trên bản đồ sơ đồ mạng.",
+    "secret": {
+      "stored": "Đã lưu",
+      "communitiesStored_one": "Đã lưu {{count}}",
+      "communitiesStored_other": "Đã lưu {{count}}",
+      "replace": "Thay thế",
+      "remove": "Xóa",
+      "keep": "Giữ dữ liệu đã lưu",
+      "willBeRemoved": "Dữ liệu đã lưu sẽ bị xóa khi bạn lưu.",
+      "onePerLine": "Mỗi dòng một giá trị. Mỗi lần quét sẽ thử theo thứ tự này.",
+      "communitiesWithV3": "Lần quét vẫn thử các community này sau khi đăng nhập SNMPv3. Hãy xóa chúng nếu chỉ muốn dùng SNMPv3.",
+      "empty": "Nhập giá trị mới, hoặc chọn \"Giữ dữ liệu đã lưu\".",
+      "keepAsWell": "Giữ cả những giá trị này"
+    },
+    "kept": {
+      "title": "Các cài đặt biểu mẫu này không hiển thị",
+      "help": "Hồ sơ này còn có các cài đặt sau. Chúng được giữ nguyên khi bạn lưu.",
+      "paused": "Đã tạm dừng: lịch không chạy",
+      "description": "Mô tả",
+      "methods": "Phương thức dò tìm khác: {{methods}}",
+      "excludeIps": "Địa chỉ bị loại trừ: {{addresses}}",
+      "portRanges": "Dải cổng",
+      "network": "Giới hạn trong một mạng đã học",
+      "deepScan": "Quét sâu",
+      "identifyOs": "Nhận diện hệ điều hành",
+      "resolveHostnames": "Tra cứu tên máy",
+      "timeout": "Giới hạn thời gian quét",
+      "concurrency": "Số địa chỉ được quét cùng lúc",
+      "severalLogins": "Nhiều thông tin đăng nhập SNMP, được thử lần lượt",
+      "loginFields": "Các trường khác của thông tin đăng nhập SNMP: {{fields}}"
+    }
   },
   "discoveryProfileList": {
     "actions": {
@@ -496,7 +537,9 @@
       "details": "Chi tiết",
       "goToProfiles": "Đi tới Hồ sơ",
       "link": "Liên kết",
-      "resetFilters": "Đặt lại bộ lọc"
+      "resetFilters": "Đặt lại bộ lọc",
+      "loadMore": "Tải thêm",
+      "loadingMore": "Đang tải thêm..."
     },
     "columns": {
       "detected": "Đã phát hiện",
@@ -521,7 +564,8 @@
       "loadChanges": "Không thể tải thay đổi mạng",
       "loadDevices": "Không thể tải thiết bị",
       "loadMetadata": "Không thể tải siêu dữ liệu mạng",
-      "loadProfileFilters": "Không thể tải bộ lọc cấu hình"
+      "loadProfileFilters": "Không thể tải bộ lọc cấu hình",
+      "loadMore": "Không thể tải các sự kiện tiếp theo"
     },
     "eventsLoaded": "Đã tải {{count}} sự kiện",
     "fields": {
@@ -554,7 +598,9 @@
       "unacknowledged": "Chưa xác nhận"
     },
     "title": "Thay đổi mạng",
-    "unknownHost": "Host không xác định"
+    "unknownHost": "Host không xác định",
+    "eventsLoadedOf": "Đã tải {{shown}} / {{total}} sự kiện",
+    "eventsLoadedMore": "Đã tải {{shown}} sự kiện, vẫn còn nữa"
   },
   "networkEvents": {
     "type": {
@@ -633,6 +679,9 @@
       "layoutSaved": "Đã lưu bố cục",
       "nodeAdded": "Đã thêm nút",
       "nodeRemoved": "Đã xóa nút"
+    },
+    "status": {
+      "warning": "Cảnh báo"
     },
     "title": "Topology mạng",
     "tryAgain": "Thử lại",
