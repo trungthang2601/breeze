@@ -30,12 +30,14 @@ vi.mock('../../middleware/auth', () => ({
   requireScope: () => async (_c: unknown, next: () => Promise<void>) => next(),
   // The scripts:execute gate is covered by fileWriteRequiresScriptsExecute.test.ts.
   requirePermission: () => async (_c: unknown, next: () => Promise<void>) => next(),
+  dbAccessContextFromAuth: () => ({ scope: 'organization', orgId: ORG_ID }),
+  withAuthDbAccessContext: (_auth: unknown, fn: () => Promise<unknown>) => fn(),
 }));
 
 // The failure classifier in fileBrowserHelpers reads DEVICE_UNREACHABLE_ERROR,
 // so it must exist on the mock or every failure-path test answers 500.
 vi.mock('../../services/commandQueue', () => ({
-  executeCommand: executeCommandMock,
+  executeCommandWithCallerPrecheck: executeCommandMock,
   CommandTypes: { FILE_WRITE_CHUNK: 'file_write_chunk', FILE_READ_CHUNK: 'file_read_chunk' },
   DEVICE_UNREACHABLE_ERROR:
     'Device is not currently reachable over the live connection. Please try again in a moment.',
@@ -102,7 +104,8 @@ describe('POST /files/upload-chunk', () => {
       DEVICE_ID,
       'file_write_chunk',
       expect.objectContaining({ path: '/tmp/big.bin', transferId: TRANSFER_ID, offset: 0, totalSize: 10, final: false }),
-      expect.objectContaining({ timeoutMs: expect.any(Number) }),
+      expect.anything(),
+      expect.objectContaining({ timeoutMs: expect.any(Number), expectedOrgId: ORG_ID }),
     );
     expect(createAuditLogMock).not.toHaveBeenCalled();
   });

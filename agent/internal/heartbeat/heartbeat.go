@@ -37,6 +37,7 @@ import (
 	"github.com/breeze-rmm/agent/internal/elevaccount"
 	"github.com/breeze-rmm/agent/internal/etwlua"
 	"github.com/breeze-rmm/agent/internal/executor"
+	"github.com/breeze-rmm/agent/internal/fileegress"
 	"github.com/breeze-rmm/agent/internal/flashguard"
 	"github.com/breeze-rmm/agent/internal/health"
 	"github.com/breeze-rmm/agent/internal/helper"
@@ -47,7 +48,6 @@ import (
 	"github.com/breeze-rmm/agent/internal/isolation"
 	"github.com/breeze-rmm/agent/internal/logging"
 	"github.com/breeze-rmm/agent/internal/mgmtdetect"
-	"github.com/breeze-rmm/agent/internal/fileegress"
 	"github.com/breeze-rmm/agent/internal/monitoring"
 	"github.com/breeze-rmm/agent/internal/mtls"
 	"github.com/breeze-rmm/agent/internal/netattach"
@@ -3800,6 +3800,11 @@ func (h *Heartbeat) SubmitFileEgressEvents(events []fileegress.Event) error {
 	}
 
 	url := fmt.Sprintf("%s/api/v1/agents/%s/file-egress/events", h.serverURL(), h.config.AgentID)
+	// A deferred route (server Retry-After, parked) keeps the batch: the
+	// poster retries it on its next flush.
+	if !h.loopReady("PUT", url) {
+		return fmt.Errorf("file-egress events deferred: %s", h.loopRefusalReason())
+	}
 	headers := http.Header{
 		"Content-Type":  {"application/json"},
 		"Authorization": {h.authHeader()},
@@ -3810,6 +3815,7 @@ func (h *Heartbeat) SubmitFileEgressEvents(events []fileegress.Event) error {
 
 	resp, err := httputil.Do(ctx, h.httpClient(), "PUT", url, body, headers, h.retryCfg)
 	if err != nil {
+		h.noteLoopAnswer("PUT", url, err)
 		return fmt.Errorf("PUT file-egress events: %w", err)
 	}
 	defer resp.Body.Close()

@@ -15,6 +15,7 @@ import {
   type DeviceDetailSummary,
 } from '@breeze/shared';
 import { db } from '../db';
+import { DEVICE_HARDWARE_READ_COLUMNS } from './deviceHardwareColumns';
 import {
   deviceDisks,
   deviceHardware,
@@ -78,7 +79,8 @@ export async function buildDeviceDetailSummary(
     lastSeenAt: Date | null;
     enrolledAt: Date | null;
   }> = [];
-  const hardware: Array<typeof deviceHardware.$inferSelect> = [];
+  // Never the whole row: the TPM EK hashes stay out of every generic read (#8318 T1).
+  const hardware: Array<Omit<typeof deviceHardware.$inferSelect, 'tpmEkPubSha256' | 'tpmEkMismatchSha256'>> = [];
   const volumes: Array<{ deviceId: string; mountPoint: string; fsType: string | null; totalGb: number; usedGb: number; freeGb: number; usedPercent: number }> = [];
   const network: Array<{ deviceId: string; interfaceName: string; macAddress: string | null; ipAddress: string | null; ipType: string | null; isPrimary: boolean }> = [];
   const warranty: Array<{ deviceId: string | null; status: string | null; startDate: string | null; endDate: string | null }> = [];
@@ -108,7 +110,7 @@ export async function buildDeviceDetailSummary(
       .where(and(eq(devices.orgId, orgId), inArray(devices.id, part))));
 
     hardware.push(...await db
-      .select()
+      .select(DEVICE_HARDWARE_READ_COLUMNS)
       .from(deviceHardware)
       .where(and(eq(deviceHardware.orgId, orgId), inArray(deviceHardware.deviceId, part))));
 

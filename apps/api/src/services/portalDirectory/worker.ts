@@ -17,7 +17,7 @@
  * embeds its parameters.
  */
 import { Worker, type Job } from 'bullmq';
-import { and, eq, sql } from 'drizzle-orm';
+import { and, eq, lt, sql } from 'drizzle-orm';
 import { db, withSystemDbAccessContext } from '../../db';
 import { portalDirectoryRuns } from '../../db/schema';
 import { attachWorkerObservability } from '../../jobs/workerObservability';

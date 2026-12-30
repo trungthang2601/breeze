@@ -54,7 +54,8 @@ describe('report email names device groups (#13138)', () => {
     await emailReportRun({ ...base, rows: [{ hostname: 'WS-01', osType: 'windows' }], format: 'csv', deviceGroups: groups });
     const [file] = state.sent[0]!.attachments as Array<{ content: Buffer }>;
     expect(file!.content.toString('utf8').split('\n')).toEqual([
-      '"hostname","osType"', '"WS-01","windows"', '"Device groups: Kiosks <A&B>, Spares",""',
+      // fork: the CSV starts with a UTF-8 BOM so Excel reads Vietnamese text.
+      '\ufeff"hostname","osType"', '"WS-01","windows"', '"Device groups: Kiosks <A&B>, Spares",""',
     ]);
   });
 

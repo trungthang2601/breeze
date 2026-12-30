@@ -99,7 +99,7 @@ describe('command reconcile policy registry', () => {
     const { reads, changes, ...settings } = groups;
     expect(reads).toEqual([
       'collect_audit_policy', 'collect_reliability_metrics', 'diag_file_list', 'diag_file_read', 'event_log_get', 'event_logs_list',
-      'event_logs_query', 'file_list', 'file_list_drives', 'file_read', 'file_trash_list', 'get_process', 'get_service',
+      'event_logs_query', 'file_list', 'file_list_drives', 'file_read', 'file_read_chunk', 'file_trash_list', 'get_process', 'get_service',
       'hardware_profile', 'hyperv_discover', 'list_processes', 'list_services', 'mssql_discover', 'refresh_inventory', 'registry_get',
       'registry_keys', 'registry_values', 'security_collect_status', 'system_cleanup_list', 'take_screenshot', 'task_get',
       'task_history', 'tasks_list', 'vss_status', 'vss_writer_list',

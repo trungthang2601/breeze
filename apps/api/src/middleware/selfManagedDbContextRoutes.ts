@@ -551,6 +551,11 @@ const SELF_MANAGED_DB_CONTEXT_ROUTES: readonly SelfManagedRoute[] = [
     method: 'POST',
     pattern: /^\/api\/v1\/system-tools\/devices\/[^/]+\/files\/(?:upload|copy|move|mkdir|delete|trash\/restore|trash\/purge)\/?$/,
   },
+  // Fork: chunked File Browser transfers (routes/systemTools/fileBrowserChunked.ts),
+  // one chunk per request with a wait of up to 60 s; same shape as above.
+  { method: 'POST', pattern: /^\/api\/v1\/system-tools\/devices\/[^/]+\/files\/(?:upload-chunk|upload-abort)\/?$/ },
+  { method: 'GET', pattern: /^\/api\/v1\/system-tools\/devices\/[^/]+\/files\/download-chunk\/?$/ },
+  { method: 'HEAD', pattern: /^\/api\/v1\/system-tools\/devices\/[^/]+\/files\/download-chunk\/?$/ },
   // Checking a replaced storage key (routes/backup/storageCredentials.ts)
   // calls the storage provider with that key, against a TENANT-CONTROLLED
   // endpoint. The handler reads and records in short withAuthDbAccessContext

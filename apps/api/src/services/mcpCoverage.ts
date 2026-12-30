@@ -332,6 +332,7 @@ export const MCP_COVERAGE: Readonly<Record<string, McpCoverageEntry>> = {
   'agents/pamElevationUnable.ts': { exempt: 'agent_transport' },
   'agents/elevationWithdraw.ts': { exempt: 'agent_transport' },
   'agents/patches.ts': { exempt: 'agent_transport' },
+  'agents/fileEgress.ts': { exempt: 'agent_transport' },
   'agents/peripherals.ts': { exempt: 'agent_transport' },
   'agents/processSample.ts': { exempt: 'agent_transport' },
   'agents/promptIdentityLogo.ts': { exempt: 'agent_transport' },
@@ -625,6 +626,7 @@ export const MCP_COVERAGE: Readonly<Record<string, McpCoverageEntry>> = {
   'extensionsAdmin.ts': { exempt: 'platform_admin', note: 'Extension runtime administration is platform-admin gated.' },
   'extensionsWeb.ts': { exempt: 'internal_plumbing', note: 'Extension frontend registry and signed static asset delivery.' },
   'externalServices.ts': { exempt: 'breeze_account', note: 'The partner\'s Breeze billing portal and support forward.' },
+  'fileEgress.ts': { exempt: 'human_only_trust_material', note: 'fork: file-egress (DLP) policies and their event feed. A DLP policy is the control that watches files leaving a device; an agent-reachable write could switch off the monitoring of its own exfiltration, so it stays a person\'s decision in the Security UI.' },
   'filters.ts': { tools: ['manage_groups'], note: 'saved filters are device groups (#13117); the CRUD shim retires in W6b' },
   'fixMemory.ts': { tools: ['find_proven_fixes'] },
   'fleetDesign.ts': { tools: ['list_fleet_designs', 'get_fleet_design', 'manage_fleet_designs'] }, // W10 (#6780) reads; W16 PR B (#6786): run, preview, applied, four-eyes apply and rollback, document. Left human: POST /designer/enable creates or enables an autonomous agent (manage_ai_agents territory), and GET /designer is its setup probe
@@ -879,6 +881,7 @@ export const MCP_COVERAGE: Readonly<Record<string, McpCoverageEntry>> = {
   'system.ts': { exempt: 'internal_plumbing', note: "Version/config-status reads are low AI value; setup-complete is onboarding UI. From #6807." },
   'systemTools/eventLogs.ts': { tools: ['browse_device_event_log'] }, // W13 (#6783)
   'systemTools/fileBrowser.ts': { tools: ['file_operations'] },
+  'systemTools/fileBrowserChunked.ts': { exempt: 'ui_file_transfer', note: 'fork: chunked File Browser upload/download -- a browser file flow; the AI uses file_operations.' },
   'systemTools/helpers.ts': { exempt: 'internal_plumbing', note: 'Authorization/helper or router composition module; the textual scanner matches context access, not a standalone endpoint.' },
   'systemTools/index.ts': { exempt: 'internal_plumbing', note: 'Authorization/helper or router composition module; the textual scanner matches context access, not a standalone endpoint.' },
   'systemTools/processes.ts': { tools: ['manage_processes'] },

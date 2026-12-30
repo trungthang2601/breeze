@@ -126,6 +126,8 @@ const WRITE_ROUTES_WITHOUT_PERMISSION_GATE: Record<string, string> = {
   'PUT /api/v1/agents/:id/patches': 'device credential: agentAuthMiddleware (agent bearer token), device-scoped',
   // routes/agents/peripherals.ts
   'PUT /api/v1/agents/:id/peripherals/events': 'device credential: agentAuthMiddleware (agent bearer token), device-scoped',
+  // routes/agents/fileEgress.ts (fork)
+  'PUT /api/v1/agents/:id/file-egress/events': 'device credential: agentAuthMiddleware (agent bearer token), device-scoped',
   // routes/agents/processSample.ts
   'POST /api/v1/agents/:id/process-sample': 'device credential: agentAuthMiddleware (agent bearer token), device-scoped',
   // routes/agents/recoveryKeys.ts

@@ -2290,7 +2290,7 @@ describe('user routes', () => {
       expect(res.status).toBe(400);
       const body = await res.json();
       expect(body.error).toBe(
-        'Invalid locale value. Must be en, pt-BR, es-419, fr-FR, fr-CA, de-DE, it-IT, or tr-TR.'
+        'Invalid locale value. Must be en, pt-BR, es-419, fr-FR, fr-CA, de-DE, it-IT, tr-TR, or vi.'
       );
     });
 

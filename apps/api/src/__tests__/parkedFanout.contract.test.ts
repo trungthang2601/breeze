@@ -133,6 +133,7 @@ const VISIBILITY_MODULES: Record<string, string> = {
   'services/deviceListQuery/run.ts': 'POST /devices/query (#13852): the device list page and total; every statement takes its WHERE from services/deviceListQuery/scope.ts, a FANOUT_MODULES entry, so Quick Support and parked devices are never listed',
   'services/aiToolsExportShared.ts': 'read model: export_dataset device set — reads only devices already frozen into an analysis run frame, under the caller ceiling; selects no fan-out targets',
   'services/aiToolsExportDatasets/customFields.ts': 'read model: custom_fields export — pages the custom field values of devices exportDeviceSet already resolved in the run org; selects no fan-out targets',
+  'services/deviceDetailReport.ts': 'fork: Device Detail PDF report -- reads the devices a person picked in the report builder, under the caller org; selects no fan-out targets and runs nothing',
   'services/configPolicyAppliesTo.ts': 'list and detail read model; no fan-out',
   'services/configPolicyLegibleAssignments.ts': 'read model: which assignment rows of a policy the caller may see (W03a); resolves target orgs, selects no fan-out targets',
   'services/configPolicyReach.ts': 'policy reach counts; no fan-out',

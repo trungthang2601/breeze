@@ -285,7 +285,7 @@ describe('the Not reported filter reads as labels on every security page', () =>
   it('the quick filter\'s label and the field\'s label are translated in every locale', () => {
     const locales = join(__dirname, '..', '..', 'locales');
     const all = readdirSync(locales).filter((name) => statSync(join(locales, name)).isDirectory());
-    expect(all).toHaveLength(8);
+    expect(all).toHaveLength(9); // fork: + vi
     for (const locale of all) {
       const security = JSON.parse(readFileSync(join(locales, locale, 'security.json'), 'utf8')) as {
         securityDeviceList?: { notReported?: string; securityReport?: string };

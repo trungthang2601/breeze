@@ -117,7 +117,8 @@ describe('DiscoveryPage: an edit sends only what was edited', () => {
 
   it('shows a stored time zone that is not in the list', async () => {
     await openEditor({ schedule: { type: 'cron', cron: '30 6 * * *', timezone: 'Asia/Tokyo' } });
-    expect(screen.getByLabelText('Timezone')).toHaveValue('Asia/Tokyo');
+    // fork: the field is the searchable TimezoneSelect, a button that shows the stored zone.
+    expect(screen.getByLabelText('Timezone')).toHaveTextContent('Asia/Tokyo');
   });
 
   it('a manual profile gets a schedule only when one is chosen', async () => {

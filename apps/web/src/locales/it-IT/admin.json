@@ -1269,6 +1269,7 @@
       "pax8_integration": "Integrazione Pax8",
       "pax8_order": "Ordine Pax8",
       "pax8_subscription_snapshot": "Snapshot abbonamento Pax8",
+      "file_egress_policy": "Criterio di uscita dei file",
       "peripheral_policy": "Criterio periferiche",
       "platform_admin": "Amministratore della piattaforma",
       "plugin": "Plugin",

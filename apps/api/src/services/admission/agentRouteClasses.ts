@@ -93,6 +93,8 @@ export const AGENT_ROUTE_ADMISSION_CLASSES: Readonly<Record<string, RouteClass>>
   'PUT /:id/time-status': 'standard',
   'PUT /:id/wake-status': 'standard',
   'PUT /:id/peripherals/events': 'standard',
+  // fork: file-egress (DLP) event ingest, the same shape as peripheral events.
+  'PUT /:id/file-egress/events': 'standard',
   'POST /:id/boot-performance': 'standard',
   'POST /:id/reliability': 'standard',
   'POST /:id/topology/adjacency': 'standard',

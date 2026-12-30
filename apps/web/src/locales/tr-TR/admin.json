@@ -1269,6 +1269,7 @@
       "pax8_integration": "Pax8 entegrasyonu",
       "pax8_order": "Pax8 siparişi",
       "pax8_subscription_snapshot": "Pax8 abonelik anlık görüntüsü",
+      "file_egress_policy": "Dosya çıkışı ilkesi",
       "peripheral_policy": "Çevre birimi ilkesi",
       "platform_admin": "Platform yöneticisi",
       "plugin": "Eklenti",

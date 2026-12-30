@@ -1269,6 +1269,7 @@
       "pax8_integration": "Tích hợp Pax8",
       "pax8_order": "Đơn hàng Pax8",
       "pax8_subscription_snapshot": "Bản chụp gói đăng ký Pax8",
+      "file_egress_policy": "Chính sách tệp đi (DLP)",
       "peripheral_policy": "Chính sách thiết bị ngoại vi",
       "platform_admin": "Quản trị viên nền tảng",
       "plugin": "Plugin",

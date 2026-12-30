@@ -14,15 +14,26 @@
  * config/secrets directory is refused outright. The router-wide gates in
  * index.ts (devices:execute, MFA, org/site check, remote-tools policy) apply.
  *
+ * Database context: these routes are self-managed
+ * (middleware/selfManagedDbContextRoutes.ts) — each check runs in a short
+ * caller-scoped context and the wait for the device holds none
+ * (routes/deviceWaits.contract.test.ts), like the single-shot routes.
+ *
  * Auditing: one audit row per TRANSFER, not per chunk — the final chunk (or
  * the first failure) of an upload, and the first chunk of a download.
  */
 import { Hono } from 'hono';
 import type { Context } from 'hono';
 import { zValidator } from '../../lib/validation';
-import { authMiddleware, requirePermission, requireScope } from '../../middleware/auth';
+import {
+  authMiddleware,
+  dbAccessContextFromAuth,
+  requirePermission,
+  requireScope,
+  withAuthDbAccessContext,
+} from '../../middleware/auth';
 import { PERMISSIONS } from '../../services/permissions';
-import { executeCommand, CommandTypes, type CommandResult } from '../../services/commandQueue';
+import { executeCommandWithCallerPrecheck, CommandTypes, type CommandResult } from '../../services/commandQueue';
 import { createAuditLog } from '../../services/auditService';
 import { getTrustedClientIpOrUndefined } from '../../services/clientIp';
 import { auditSensitiveRead } from '../../services/sensitiveReadAudit';
@@ -65,7 +76,7 @@ export function isUnknownChunkCommand(result: CommandResult): boolean {
 
 async function resolveDevice(c: Context, deviceId: string) {
   const auth = c.get('auth');
-  const device = await getDeviceWithOrgAndSiteCheck(c, deviceId, auth);
+  const device = await withAuthDbAccessContext(auth, () => getDeviceWithOrgAndSiteCheck(c, deviceId, auth));
   if (device === SITE_ACCESS_DENIED) {
     return { response: c.json({ error: 'Access to this site denied' }, 403) } as const;
   }
@@ -104,7 +115,7 @@ fileBrowserChunkedRoutes.post(
       return c.json({ error: 'Access to this path is not permitted', code: 'sensitive_path_denied' }, 403);
     }
 
-    const result = await executeCommand(deviceId, CommandTypes.FILE_WRITE_CHUNK, {
+    const result = await executeCommandWithCallerPrecheck(deviceId, CommandTypes.FILE_WRITE_CHUNK, {
       path: body.path,
       transferId: body.transferId,
       offset: body.offset,
@@ -112,7 +123,7 @@ fileBrowserChunkedRoutes.post(
       content: body.content,
       final: body.final,
       ...(body.sha256 ? { sha256: body.sha256.toLowerCase() } : {}),
-    }, { userId: auth.user?.id, timeoutMs: CHUNK_TIMEOUT_MS });
+    }, dbAccessContextFromAuth(auth), { userId: auth.user?.id, timeoutMs: CHUNK_TIMEOUT_MS, expectedOrgId: device.orgId });
 
     const failed = isCommandFailure(result);
     if (body.final || failed) {
@@ -172,17 +183,18 @@ fileBrowserChunkedRoutes.post(
     const auth = c.get('auth');
     const resolved = await resolveDevice(c, deviceId);
     if ('response' in resolved) return resolved.response;
+    const { device } = resolved;
 
     const body = c.req.valid('json');
     if (isAgentConfigPath(body.path)) {
       return c.json({ error: 'Access to this path is not permitted', code: 'sensitive_path_denied' }, 403);
     }
 
-    const result = await executeCommand(deviceId, CommandTypes.FILE_WRITE_CHUNK, {
+    const result = await executeCommandWithCallerPrecheck(deviceId, CommandTypes.FILE_WRITE_CHUNK, {
       path: body.path,
       transferId: body.transferId,
       abort: true,
-    }, { userId: auth.user?.id, timeoutMs: 30_000 });
+    }, dbAccessContextFromAuth(auth), { userId: auth.user?.id, timeoutMs: 30_000, expectedOrgId: device.orgId });
 
     if (isCommandFailure(result)) {
       if (isUnknownChunkCommand(result)) {
@@ -211,19 +223,19 @@ fileBrowserChunkedRoutes.get(
     const { device } = resolved;
 
     // Same parity rule as the single-shot download (requireDevicesExecute).
-    if (!(await requireDevicesExecute(c, auth))) {
+    if (!(await withAuthDbAccessContext(auth, () => requireDevicesExecute(c, auth)))) {
       return c.json({ error: 'Permission denied' }, 403);
     }
     if (isAgentConfigPath(query.path)) {
       return c.json({ error: 'Access to this path is not permitted', code: 'sensitive_path_denied' }, 403);
     }
 
-    const result = await executeCommand(deviceId, CommandTypes.FILE_READ_CHUNK, {
+    const result = await executeCommandWithCallerPrecheck(deviceId, CommandTypes.FILE_READ_CHUNK, {
       path: query.path,
       offset: query.offset,
       ...(query.length ? { length: query.length } : {}),
       withHash: query.withHash,
-    }, { userId: auth.user?.id, timeoutMs: CHUNK_TIMEOUT_MS });
+    }, dbAccessContextFromAuth(auth), { userId: auth.user?.id, timeoutMs: CHUNK_TIMEOUT_MS, expectedOrgId: device.orgId });
 
     if (isCommandFailure(result)) {
       if (isUnknownChunkCommand(result)) {

@@ -4,13 +4,14 @@ package heartbeat
 
 import (
 	"context"
-	"os/exec"
 	"regexp"
 	"sync"
 	"syscall"
 	"time"
 
 	"github.com/shirou/gopsutil/v3/host"
+
+	"github.com/breeze-rmm/agent/internal/procspawn"
 )
 
 // With Fast Startup (the Windows 10/11 default) "Shut down" hibernates the
@@ -51,7 +52,7 @@ func lastKernelBootEvent() time.Time {
 
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, "wevtutil.exe", "qe", "System",
+	cmd := procspawn.CommandContext(ctx, "wevtutil.exe", "qe", "System",
 		"/q:*[System[Provider[@Name='Microsoft-Windows-Kernel-Boot'] and (EventID=27)]]",
 		"/c:1", "/rd:true", "/f:xml")
 	cmd.SysProcAttr = &syscall.SysProcAttr{HideWindow: true, CreationFlags: 0x08000000} // CREATE_NO_WINDOW
