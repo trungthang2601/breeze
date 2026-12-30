@@ -52,7 +52,7 @@ const TABS: Record<CoreTab, true> = {
   scripts: true, performance: true, eventlog: true, topology: true, monitoring: true, compliance: true,
   activities: true, connections: true, filesystem: true, 'ip-history': true, 'change-history': true,
   'boot-performance': true, playbooks: true, peripherals: true, workloads: true, 'system-restore': true,
-  backup: true, 'linked-profiles': true, tickets: true, 'operator-tasks': true,
+  backup: true, 'linked-profiles': true, tickets: true, 'operator-tasks': true, egress: true, // egress: fork
 };
 
 /** Requests that belong to no organization: the device names itself, or the read is the user's, the partner's or the product's. */

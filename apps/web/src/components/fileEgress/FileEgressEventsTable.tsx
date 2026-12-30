@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Usb, Network, Upload } from "lucide-react";
-import { fetchWithAuth } from "../../stores/auth";
+import { useRecordOrgId } from "@/hooks/useRecordOrg";
+import { fetchForOrg } from "@/lib/orgFetch";
 import { formatDateTime } from "../../lib/dateTimeFormat";
 import type { FileEgressEvent, FileEgressType } from "./types";
 
@@ -22,6 +23,8 @@ const TYPE_ICON: Record<FileEgressType, ReactNode> = {
 
 export default function FileEgressEventsTable({ deviceId, timezone }: Props) {
   const { t } = useTranslation("file-egress");
+  // On a device record: the device's organization, whatever the header stands on.
+  const recordOrgId = useRecordOrgId();
   const [events, setEvents] = useState<FileEgressEvent[]>([]);
   const [total, setTotal] = useState(0);
   const [offset, setOffset] = useState(0);
@@ -44,7 +47,7 @@ export default function FileEgressEventsTable({ deviceId, timezone }: Props) {
       if (to) params.set("end", new Date(to + "T23:59:59").toISOString());
       params.set("limit", String(LIMIT));
       params.set("offset", String(offset));
-      const response = await fetchWithAuth(`/file-egress/events?${params.toString()}`);
+      const response = await fetchForOrg(recordOrgId, `/file-egress/events?${params.toString()}`);
       if (!response.ok) throw new Error(t("eventsTable.loadError"));
       const json = await response.json();
       const data: FileEgressEvent[] = Array.isArray(json.data) ? json.data : Array.isArray(json) ? json : [];
@@ -55,7 +58,7 @@ export default function FileEgressEventsTable({ deviceId, timezone }: Props) {
     } finally {
       setLoading(false);
     }
-  }, [deviceId, typeFilter, from, to, offset, t]);
+  }, [deviceId, recordOrgId, typeFilter, from, to, offset, t]);
 
   useEffect(() => {
     void load();
